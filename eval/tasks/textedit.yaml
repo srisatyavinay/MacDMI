@@ -17,8 +17,8 @@ tasks:
     check: {name: window_open, title: Fonts}
   - id: te_plain_text_pref
     tier: stateful
-    prompt: "In TextEdit's settings, make new documents use Plain text format."
-    check: {name: defaults_equals, domain: com.apple.TextEdit, key: RichText, value: 0}
+    prompt: "In TextEdit's Settings window, set the New Document format to Plain text, and leave the Settings window open."
+    check: {name: radio_selected, label: Plain text}
   - id: te_bold_italic_center
     tier: multi-step
     prompt: "Make the selected text bold and italic, and center-align it."

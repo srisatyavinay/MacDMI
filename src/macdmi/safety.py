@@ -25,3 +25,12 @@ def is_destructive(label: str, role: str | None = None, extra: list[str] | None 
     if _RX.search(label):
         return True
     return any(x.lower() in label.lower() for x in (extra or []))
+
+
+# Submenus whose "..." items leave the target app (System Settings, Contacts, Passwords, share targets)
+# or are dynamic lists; the crawler does not open anything below them.
+EXCLUDED_SUBMENUS = {"Services", "Share", "AutoFill", "Open Recent", "Insert from iPhone or iPad", "Revert To"}
+
+
+def excluded_path(path_hint: str) -> bool:
+    return any(part.strip() in EXCLUDED_SUBMENUS for part in (path_hint or "").split(">"))

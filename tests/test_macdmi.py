@@ -216,3 +216,15 @@ def test_agent_loop_metrics_with_stub_client(model, tmp_path):
     m = run_agent(Stub(), "stub", Toolset(app, "dmi", tmp_path), "bold it", "Fake")
     assert app.bold and m["llm_calls"] == 2 and m["tool_calls"] == 1 and m["finished"]
     assert m["input_tokens"] == 200 and m["error_codes"] == []
+
+
+def test_lazy_menu_marks_still_verify(model):
+    """TextEdit refreshes menu check marks only while the menu is open; read-back must reopen the menu."""
+    g, f = model
+    app = FakeApp(lazy_marks=True); app.launch()
+    dmi = DMI(app, f, g)
+    bold = by_label(g, "Bold")
+    r = dmi.declare([{"set_state": bold, "value": True}])
+    assert r[0]["ok"] and r[0]["checked"] and app.bold
+    assert dmi.observe(bold)["checked"] is True
+    assert dmi.declare([{"set_state": bold, "value": False}])[0]["ok"] and not app.bold

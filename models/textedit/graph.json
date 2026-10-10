@@ -15,7 +15,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1d42516e": {
    "id": "1d42516e",
@@ -32,24 +33,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
-  },
-  "92be3d40": {
-   "id": "92be3d40",
-   "role": "MenuItem",
-   "label": "_NS:847",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "23c642ea",
-   "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "163c6560": {
    "id": "163c6560",
@@ -66,24 +51,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
-  },
-  "3a173a14": {
-   "id": "3a173a14",
-   "role": "MenuItem",
-   "label": "_NS:848",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "23c642ea",
-   "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2f019ff9": {
    "id": "2f019ff9",
@@ -100,7 +69,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5bb9670b": {
    "id": "5bb9670b",
@@ -117,7 +87,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "35e5d90a": {
    "id": "35e5d90a",
@@ -134,7 +105,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c0c06cf5": {
    "id": "c0c06cf5",
@@ -151,7 +123,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ff4002e9": {
    "id": "ff4002e9",
@@ -168,7 +141,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "33918f18": {
    "id": "33918f18",
@@ -185,7 +159,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "fd791fff": {
    "id": "fd791fff",
@@ -202,7 +177,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1a5823e1": {
    "id": "1a5823e1",
@@ -219,7 +195,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b5245724": {
    "id": "b5245724",
@@ -236,7 +213,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "04e33e98": {
    "id": "04e33e98",
@@ -253,24 +231,8 @@
    ],
    "parent_id": "2f019ff9",
    "path_hint": "TextEdit > Services",
-   "kind": "menu"
-  },
-  "e054a1c4": {
-   "id": "e054a1c4",
-   "role": "MenuItem",
-   "label": "_NS:858",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "23c642ea",
-   "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "091222de": {
    "id": "091222de",
@@ -287,7 +249,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1b21e5ba": {
    "id": "1b21e5ba",
@@ -304,7 +267,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f9c6c483": {
    "id": "f9c6c483",
@@ -321,24 +285,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
-  },
-  "1268ef44": {
-   "id": "1268ef44",
-   "role": "MenuItem",
-   "label": "_NS:859",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "23c642ea",
-   "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "aa47fff6": {
    "id": "aa47fff6",
@@ -355,7 +303,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2337a777": {
    "id": "2337a777",
@@ -372,7 +321,8 @@
    ],
    "parent_id": "23c642ea",
    "path_hint": "TextEdit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2d7fb11a": {
    "id": "2d7fb11a",
@@ -389,7 +339,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5711a5f2": {
    "id": "5711a5f2",
@@ -406,7 +357,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c38a041e": {
    "id": "c38a041e",
@@ -423,7 +375,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f28e3870": {
    "id": "f28e3870",
@@ -440,7 +393,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3794d8c1": {
    "id": "3794d8c1",
@@ -457,7 +411,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "14572577": {
    "id": "14572577",
@@ -474,7 +429,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3f908de6": {
    "id": "3f908de6",
@@ -491,7 +447,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b493e523": {
    "id": "b493e523",
@@ -508,7 +465,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "bc3ddcb1": {
    "id": "bc3ddcb1",
@@ -525,7 +483,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "fd53a9eb": {
    "id": "fd53a9eb",
@@ -542,7 +501,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "92de4d0d": {
    "id": "92de4d0d",
@@ -559,7 +519,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d3049ef7": {
    "id": "d3049ef7",
@@ -576,7 +537,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "54eec590": {
    "id": "54eec590",
@@ -593,24 +555,8 @@
    ],
    "parent_id": "f28e3870",
    "path_hint": "File > Open Recent",
-   "kind": "menu"
-  },
-  "5eebad25": {
-   "id": "5eebad25",
-   "role": "MenuItem",
-   "label": "_NS:878",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "2d7fb11a",
-   "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3c2de540": {
    "id": "3c2de540",
@@ -627,7 +573,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4030a860": {
    "id": "4030a860",
@@ -644,7 +591,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "6609d44f": {
    "id": "6609d44f",
@@ -661,7 +609,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e642d0ef": {
    "id": "e642d0ef",
@@ -678,7 +627,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5240db03": {
    "id": "5240db03",
@@ -695,7 +645,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5f97d8cd": {
    "id": "5f97d8cd",
@@ -712,7 +663,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d59cc025": {
    "id": "d59cc025",
@@ -729,7 +681,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2b1d90ff": {
    "id": "2b1d90ff",
@@ -746,7 +699,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "75629d87": {
    "id": "75629d87",
@@ -763,7 +717,8 @@
    ],
    "parent_id": "2b1d90ff",
    "path_hint": "File > Revert To",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "8a0a1905": {
    "id": "8a0a1905",
@@ -780,24 +735,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
-  },
-  "915aa68d": {
-   "id": "915aa68d",
-   "role": "MenuItem",
-   "label": "_NS:879",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "2d7fb11a",
-   "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2a45222f": {
    "id": "2a45222f",
@@ -814,24 +753,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
-  },
-  "bb69c59d": {
-   "id": "bb69c59d",
-   "role": "MenuItem",
-   "label": "_NS:880",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "2d7fb11a",
-   "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "70741c69": {
    "id": "70741c69",
@@ -848,7 +771,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "16b10791": {
    "id": "16b10791",
@@ -865,7 +789,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b820ee59": {
    "id": "b820ee59",
@@ -882,7 +807,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c0890e31": {
    "id": "c0890e31",
@@ -899,7 +825,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "464985a1": {
    "id": "464985a1",
@@ -916,7 +843,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3c286847": {
    "id": "3c286847",
@@ -933,7 +861,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "fb190354": {
    "id": "fb190354",
@@ -950,7 +879,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2f12f92d": {
    "id": "2f12f92d",
@@ -967,7 +897,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "dfca15ac": {
    "id": "dfca15ac",
@@ -984,7 +915,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "fef4a6fc": {
    "id": "fef4a6fc",
@@ -1001,24 +933,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
-  },
-  "e738c0af": {
-   "id": "e738c0af",
-   "role": "MenuItem",
-   "label": "_shareFromInterposedItem:",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "16b10791",
-   "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1d91e589": {
    "id": "1d91e589",
@@ -1035,24 +951,8 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
-  },
-  "8f75362b": {
-   "id": "8f75362b",
-   "role": "MenuItem",
-   "label": "_NS:886",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "2d7fb11a",
-   "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "00ae476b": {
    "id": "00ae476b",
@@ -1069,7 +969,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f47c27af": {
    "id": "f47c27af",
@@ -1086,7 +987,8 @@
    ],
    "parent_id": "2d7fb11a",
    "path_hint": "File",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d2c48fd5": {
    "id": "d2c48fd5",
@@ -1103,7 +1005,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ec30b32c": {
    "id": "ec30b32c",
@@ -1120,7 +1023,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0b381db6": {
    "id": "0b381db6",
@@ -1137,24 +1041,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
-  },
-  "46126d30": {
-   "id": "46126d30",
-   "role": "MenuItem",
-   "label": "_NS:894",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "d2c48fd5",
-   "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b2493124": {
    "id": "b2493124",
@@ -1171,7 +1059,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4823e29c": {
    "id": "4823e29c",
@@ -1188,7 +1077,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ff466620": {
    "id": "ff466620",
@@ -1205,7 +1095,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "16675bf9": {
    "id": "16675bf9",
@@ -1222,7 +1113,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1de354f0": {
    "id": "1de354f0",
@@ -1239,7 +1131,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "48405e3f": {
    "id": "48405e3f",
@@ -1256,7 +1149,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e19bf631": {
    "id": "e19bf631",
@@ -1273,24 +1167,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
-  },
-  "9dd56e99": {
-   "id": "9dd56e99",
-   "role": "MenuItem",
-   "label": "_NS:895",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "d2c48fd5",
-   "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0f499220": {
    "id": "0f499220",
@@ -1307,7 +1185,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "899254f7": {
    "id": "899254f7",
@@ -1324,7 +1203,8 @@
    ],
    "parent_id": "0f499220",
    "path_hint": "Edit > Insert",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4ce80553": {
    "id": "4ce80553",
@@ -1341,7 +1221,8 @@
    ],
    "parent_id": "0f499220",
    "path_hint": "Edit > Insert",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "eca5cd67": {
    "id": "eca5cd67",
@@ -1358,14 +1239,15 @@
    ],
    "parent_id": "0f499220",
    "path_hint": "Edit > Insert",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a33d0e85": {
    "id": "a33d0e85",
    "role": "MenuItem",
    "label": "Attach Files…",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -1375,14 +1257,15 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "696be6a7": {
    "id": "696be6a7",
    "role": "MenuItem",
    "label": "Add Link…",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -1392,24 +1275,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
-  },
-  "574ab4e4": {
-   "id": "574ab4e4",
-   "role": "MenuItem",
-   "label": "_NS:903",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "d2c48fd5",
-   "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f7d9cbcb": {
    "id": "f7d9cbcb",
@@ -1426,7 +1293,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0d2e7518": {
    "id": "0d2e7518",
@@ -1443,7 +1311,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1822f17e": {
    "id": "1822f17e",
@@ -1460,7 +1329,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "90a27b5d": {
    "id": "90a27b5d",
@@ -1477,7 +1347,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b954a4b3": {
    "id": "b954a4b3",
@@ -1494,7 +1365,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "21a6745b": {
    "id": "21a6745b",
@@ -1511,7 +1383,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d9395ede": {
    "id": "d9395ede",
@@ -1528,7 +1401,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "994521c4": {
    "id": "994521c4",
@@ -1545,7 +1419,8 @@
    ],
    "parent_id": "f7d9cbcb",
    "path_hint": "Edit > Find",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "05bff49b": {
    "id": "05bff49b",
@@ -1562,7 +1437,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9fd64568": {
    "id": "9fd64568",
@@ -1579,7 +1455,8 @@
    ],
    "parent_id": "05bff49b",
    "path_hint": "Edit > Spelling and Grammar",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9855fbb6": {
    "id": "9855fbb6",
@@ -1596,24 +1473,8 @@
    ],
    "parent_id": "05bff49b",
    "path_hint": "Edit > Spelling and Grammar",
-   "kind": "menu"
-  },
-  "5bf3031d": {
-   "id": "5bf3031d",
-   "role": "MenuItem",
-   "label": "_NS:920",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "05bff49b",
-   "path_hint": "Edit > Spelling and Grammar",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "8b471f43": {
    "id": "8b471f43",
@@ -1630,7 +1491,8 @@
    ],
    "parent_id": "05bff49b",
    "path_hint": "Edit > Spelling and Grammar",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "6147f093": {
    "id": "6147f093",
@@ -1647,7 +1509,8 @@
    ],
    "parent_id": "05bff49b",
    "path_hint": "Edit > Spelling and Grammar",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "957ef88e": {
    "id": "957ef88e",
@@ -1664,7 +1527,8 @@
    ],
    "parent_id": "05bff49b",
    "path_hint": "Edit > Spelling and Grammar",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "6a49d6c1": {
    "id": "6a49d6c1",
@@ -1681,7 +1545,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d0c77ad3": {
    "id": "d0c77ad3",
@@ -1698,24 +1563,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
-  },
-  "14cd85f4": {
-   "id": "14cd85f4",
-   "role": "MenuItem",
-   "label": "_NS:929",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "6a49d6c1",
-   "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ac8b4c47": {
    "id": "ac8b4c47",
@@ -1732,7 +1581,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1870f9fb": {
    "id": "1870f9fb",
@@ -1740,7 +1590,7 @@
    "label": "Smart Quotes",
    "value": null,
    "enabled": true,
-   "mark": "",
+   "mark": "✓",
    "selected": false,
    "actions": [
     "AXCancel",
@@ -1749,7 +1599,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2a2684f9": {
    "id": "2a2684f9",
@@ -1757,7 +1608,7 @@
    "label": "Smart Dashes",
    "value": null,
    "enabled": true,
-   "mark": "",
+   "mark": "✓",
    "selected": false,
    "actions": [
     "AXCancel",
@@ -1766,7 +1617,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "105f686d": {
    "id": "105f686d",
@@ -1783,7 +1635,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b9ef5ce1": {
    "id": "b9ef5ce1",
@@ -1800,7 +1653,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "219b6b3a": {
    "id": "219b6b3a",
@@ -1817,7 +1671,8 @@
    ],
    "parent_id": "6a49d6c1",
    "path_hint": "Edit > Substitutions",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1b6830ba": {
    "id": "1b6830ba",
@@ -1834,7 +1689,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e182b1ce": {
    "id": "e182b1ce",
@@ -1851,7 +1707,8 @@
    ],
    "parent_id": "1b6830ba",
    "path_hint": "Edit > Transformations",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a29dcf2c": {
    "id": "a29dcf2c",
@@ -1868,7 +1725,8 @@
    ],
    "parent_id": "1b6830ba",
    "path_hint": "Edit > Transformations",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5815eefe": {
    "id": "5815eefe",
@@ -1885,7 +1743,8 @@
    ],
    "parent_id": "1b6830ba",
    "path_hint": "Edit > Transformations",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a5d0e754": {
    "id": "a5d0e754",
@@ -1902,7 +1761,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "84fd6330": {
    "id": "84fd6330",
@@ -1919,7 +1779,8 @@
    ],
    "parent_id": "a5d0e754",
    "path_hint": "Edit > Speech",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "67e62a9c": {
    "id": "67e62a9c",
@@ -1936,7 +1797,8 @@
    ],
    "parent_id": "a5d0e754",
    "path_hint": "Edit > Speech",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "91cbe09f": {
    "id": "91cbe09f",
@@ -1953,7 +1815,8 @@
    ],
    "parent_id": "a5d0e754",
    "path_hint": "Edit > Speech",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "16c70236": {
    "id": "16c70236",
@@ -1970,7 +1833,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "684803d9": {
    "id": "684803d9",
@@ -1987,7 +1851,8 @@
    ],
    "parent_id": "16c70236",
    "path_hint": "Edit > AutoFill",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ec7a8fd6": {
    "id": "ec7a8fd6",
@@ -2004,7 +1869,8 @@
    ],
    "parent_id": "16c70236",
    "path_hint": "Edit > AutoFill",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9f4c9081": {
    "id": "9f4c9081",
@@ -2021,7 +1887,8 @@
    ],
    "parent_id": "16c70236",
    "path_hint": "Edit > AutoFill",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f43c939a": {
    "id": "f43c939a",
@@ -2038,7 +1905,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a30810dc": {
    "id": "a30810dc",
@@ -2055,7 +1923,8 @@
    ],
    "parent_id": "d2c48fd5",
    "path_hint": "Edit",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4750397a": {
    "id": "4750397a",
@@ -2072,7 +1941,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c9b4d3c7": {
    "id": "c9b4d3c7",
@@ -2089,7 +1959,8 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "52d36b9b": {
    "id": "52d36b9b",
@@ -2106,24 +1977,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
-  },
-  "2ef18036": {
-   "id": "2ef18036",
-   "role": "MenuItem",
-   "label": "_NS:41",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c9b4d3c7",
-   "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "85ac9149": {
    "id": "85ac9149",
@@ -2140,7 +1995,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "75808848": {
    "id": "75808848",
@@ -2157,7 +2013,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d3c2965e": {
    "id": "d3c2965e",
@@ -2174,7 +2031,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f96b436c": {
    "id": "f96b436c",
@@ -2191,7 +2049,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b6cf2051": {
    "id": "b6cf2051",
@@ -2208,7 +2067,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0dc144c9": {
    "id": "0dc144c9",
@@ -2225,7 +2085,8 @@
    ],
    "parent_id": "b6cf2051",
    "path_hint": "Format > Font > Highlight",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "86c7268c": {
    "id": "86c7268c",
@@ -2242,7 +2103,8 @@
    ],
    "parent_id": "b6cf2051",
    "path_hint": "Format > Font > Highlight",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e798c1da": {
    "id": "e798c1da",
@@ -2259,7 +2121,8 @@
    ],
    "parent_id": "b6cf2051",
    "path_hint": "Format > Font > Highlight",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "349840f6": {
    "id": "349840f6",
@@ -2276,7 +2139,8 @@
    ],
    "parent_id": "b6cf2051",
    "path_hint": "Format > Font > Highlight",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "7b772086": {
    "id": "7b772086",
@@ -2293,7 +2157,8 @@
    ],
    "parent_id": "b6cf2051",
    "path_hint": "Format > Font > Highlight",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a9bdb21c": {
    "id": "a9bdb21c",
@@ -2310,7 +2175,8 @@
    ],
    "parent_id": "b6cf2051",
    "path_hint": "Format > Font > Highlight",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3566811e": {
    "id": "3566811e",
@@ -2327,24 +2193,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
-  },
-  "c2c5ea2e": {
-   "id": "c2c5ea2e",
-   "role": "MenuItem",
-   "label": "_NS:69",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c9b4d3c7",
-   "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d4b3614a": {
    "id": "d4b3614a",
@@ -2361,7 +2211,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "64f8378d": {
    "id": "64f8378d",
@@ -2378,24 +2229,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
-  },
-  "faede2fe": {
-   "id": "faede2fe",
-   "role": "MenuItem",
-   "label": "_NS:80",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c9b4d3c7",
-   "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0730043c": {
    "id": "0730043c",
@@ -2412,7 +2247,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "8dafe0ab": {
    "id": "8dafe0ab",
@@ -2429,7 +2265,8 @@
    ],
    "parent_id": "0730043c",
    "path_hint": "Format > Font > Kern",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1bdadf03": {
    "id": "1bdadf03",
@@ -2446,7 +2283,8 @@
    ],
    "parent_id": "0730043c",
    "path_hint": "Format > Font > Kern",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0d256af3": {
    "id": "0d256af3",
@@ -2463,7 +2301,8 @@
    ],
    "parent_id": "0730043c",
    "path_hint": "Format > Font > Kern",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "860a9b5d": {
    "id": "860a9b5d",
@@ -2480,7 +2319,8 @@
    ],
    "parent_id": "0730043c",
    "path_hint": "Format > Font > Kern",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4ce4d34c": {
    "id": "4ce4d34c",
@@ -2497,7 +2337,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "6f9cd341": {
    "id": "6f9cd341",
@@ -2514,7 +2355,8 @@
    ],
    "parent_id": "4ce4d34c",
    "path_hint": "Format > Font > Ligatures",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c61efe9f": {
    "id": "c61efe9f",
@@ -2531,7 +2373,8 @@
    ],
    "parent_id": "4ce4d34c",
    "path_hint": "Format > Font > Ligatures",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "8fd7fd9f": {
    "id": "8fd7fd9f",
@@ -2548,7 +2391,8 @@
    ],
    "parent_id": "4ce4d34c",
    "path_hint": "Format > Font > Ligatures",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9afc341c": {
    "id": "9afc341c",
@@ -2565,7 +2409,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "8c5401db": {
    "id": "8c5401db",
@@ -2582,7 +2427,8 @@
    ],
    "parent_id": "9afc341c",
    "path_hint": "Format > Font > Baseline",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9ef321fb": {
    "id": "9ef321fb",
@@ -2599,7 +2445,8 @@
    ],
    "parent_id": "9afc341c",
    "path_hint": "Format > Font > Baseline",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b0f3fa50": {
    "id": "b0f3fa50",
@@ -2616,7 +2463,8 @@
    ],
    "parent_id": "9afc341c",
    "path_hint": "Format > Font > Baseline",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "13b2d41c": {
    "id": "13b2d41c",
@@ -2633,7 +2481,8 @@
    ],
    "parent_id": "9afc341c",
    "path_hint": "Format > Font > Baseline",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "05da2d3c": {
    "id": "05da2d3c",
@@ -2650,7 +2499,8 @@
    ],
    "parent_id": "9afc341c",
    "path_hint": "Format > Font > Baseline",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4210ccb6": {
    "id": "4210ccb6",
@@ -2667,7 +2517,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ced12fd8": {
    "id": "ced12fd8",
@@ -2684,24 +2535,8 @@
    ],
    "parent_id": "4210ccb6",
    "path_hint": "Format > Font > Character Shape",
-   "kind": "menu"
-  },
-  "fd8a72b6": {
-   "id": "fd8a72b6",
-   "role": "MenuItem",
-   "label": "_NS:165",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c9b4d3c7",
-   "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5e08a8cb": {
    "id": "5e08a8cb",
@@ -2718,24 +2553,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
-  },
-  "d6c67720": {
-   "id": "d6c67720",
-   "role": "MenuItem",
-   "label": "_NS:171",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c9b4d3c7",
-   "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e1c96b5a": {
    "id": "e1c96b5a",
@@ -2752,7 +2571,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0fb4ad96": {
    "id": "0fb4ad96",
@@ -2769,7 +2589,8 @@
    ],
    "parent_id": "c9b4d3c7",
    "path_hint": "Format > Font",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "8171e90a": {
    "id": "8171e90a",
@@ -2786,14 +2607,15 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "413382ec": {
    "id": "413382ec",
    "role": "MenuItem",
    "label": "Align Left",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "✓",
    "selected": false,
    "actions": [
@@ -2803,14 +2625,15 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "38546062": {
    "id": "38546062",
    "role": "MenuItem",
    "label": "Center",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -2820,14 +2643,15 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "20c46582": {
    "id": "20c46582",
    "role": "MenuItem",
    "label": "Justify",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -2837,14 +2661,15 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "26cfb9f2": {
    "id": "26cfb9f2",
    "role": "MenuItem",
    "label": "Align Right",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -2854,24 +2679,8 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
-  },
-  "0f38bf90": {
-   "id": "0f38bf90",
-   "role": "MenuItem",
-   "label": "_NS:965",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "8171e90a",
-   "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3119778f": {
    "id": "3119778f",
@@ -2888,7 +2697,8 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4180d2ba": {
    "id": "4180d2ba",
@@ -2905,7 +2715,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c29294df": {
    "id": "c29294df",
@@ -2922,7 +2733,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "74477814": {
    "id": "74477814",
@@ -2939,7 +2751,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "7964181f": {
    "id": "7964181f",
@@ -2956,24 +2769,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
-  },
-  "e6052e80": {
-   "id": "e6052e80",
-   "role": "MenuItem",
-   "label": "_NS:974",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "3119778f",
-   "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ca429976": {
    "id": "ca429976",
@@ -2990,7 +2787,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5a98396a": {
    "id": "5a98396a",
@@ -3007,7 +2805,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e2c3563f": {
    "id": "e2c3563f",
@@ -3024,7 +2823,8 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "65c5cd4b": {
    "id": "65c5cd4b",
@@ -3041,32 +2841,16 @@
    ],
    "parent_id": "3119778f",
    "path_hint": "Format > Text > Writing Direction",
-   "kind": "menu"
-  },
-  "b6e35adf": {
-   "id": "b6e35adf",
-   "role": "MenuItem",
-   "label": "_NS:975",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "8171e90a",
-   "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "56720a64": {
    "id": "56720a64",
    "role": "MenuItem",
    "label": "Show Ruler",
    "value": null,
-   "enabled": false,
-   "mark": "",
+   "enabled": true,
+   "mark": "✓",
    "selected": false,
    "actions": [
     "AXCancel",
@@ -3075,14 +2859,15 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9855f159": {
    "id": "9855f159",
    "role": "MenuItem",
    "label": "Copy Ruler",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -3092,14 +2877,15 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "43ef0b1f": {
    "id": "43ef0b1f",
    "role": "MenuItem",
    "label": "Paste Ruler",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -3109,31 +2895,15 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
-  },
-  "fb3915e8": {
-   "id": "fb3915e8",
-   "role": "MenuItem",
-   "label": "_NS:976",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "8171e90a",
-   "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "bfcd4353": {
    "id": "bfcd4353",
    "role": "MenuItem",
    "label": "Spacing...",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -3143,29 +2913,13 @@
    ],
    "parent_id": "8171e90a",
    "path_hint": "Format > Text",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
-  "6eef3daf": {
-   "id": "6eef3daf",
+  "5a957f01": {
+   "id": "5a957f01",
    "role": "MenuItem",
-   "label": "_NS:977",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "4750397a",
-   "path_hint": "Format",
-   "kind": "menu"
-  },
-  "ac74a5c1": {
-   "id": "ac74a5c1",
-   "role": "MenuItem",
-   "label": "Make Rich Text",
+   "label": "Make Plain Text",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -3177,7 +2931,8 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5a9bd3bf": {
    "id": "5a9bd3bf",
@@ -3194,7 +2949,8 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ada8fe52": {
    "id": "ada8fe52",
@@ -3211,7 +2967,8 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "407387ae": {
    "id": "407387ae",
@@ -3228,7 +2985,8 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5d4fa0f0": {
    "id": "5d4fa0f0",
@@ -3245,31 +3003,15 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
-  },
-  "f5015915": {
-   "id": "f5015915",
-   "role": "MenuItem",
-   "label": "_NS:978",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "4750397a",
-   "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c85bf7de": {
    "id": "c85bf7de",
    "role": "MenuItem",
    "label": "List…",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -3279,14 +3021,15 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d9c3f32f": {
    "id": "d9c3f32f",
    "role": "MenuItem",
    "label": "Table…",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -3296,7 +3039,8 @@
    ],
    "parent_id": "4750397a",
    "path_hint": "Format",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c5a1eca0": {
    "id": "c5a1eca0",
@@ -3313,7 +3057,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "898eff0b": {
    "id": "898eff0b",
@@ -3330,7 +3075,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a15488e5": {
    "id": "a15488e5",
@@ -3347,7 +3093,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5e01a7e6": {
    "id": "5e01a7e6",
@@ -3364,24 +3111,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
-  },
-  "488edf0b": {
-   "id": "488edf0b",
-   "role": "MenuItem",
-   "label": "_NS:987",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c5a1eca0",
-   "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5892cb15": {
    "id": "5892cb15",
@@ -3398,7 +3129,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "60d02814": {
    "id": "60d02814",
@@ -3415,7 +3147,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "47f79ca5": {
    "id": "47f79ca5",
@@ -3432,24 +3165,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
-  },
-  "240a12d9": {
-   "id": "240a12d9",
-   "role": "MenuItem",
-   "label": "_NS:988",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "c5a1eca0",
-   "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4438a846": {
    "id": "4438a846",
@@ -3466,7 +3183,8 @@
    ],
    "parent_id": "c5a1eca0",
    "path_hint": "View",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "133a1ff7": {
    "id": "133a1ff7",
@@ -3483,7 +3201,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d617bfce": {
    "id": "d617bfce",
@@ -3500,7 +3219,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d45d5ccb": {
    "id": "d45d5ccb",
@@ -3517,7 +3237,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d7db9496": {
    "id": "d7db9496",
@@ -3534,7 +3255,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ddefa092": {
    "id": "ddefa092",
@@ -3551,7 +3273,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "fb94cf3d": {
    "id": "fb94cf3d",
@@ -3568,7 +3291,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1b1e14ed": {
    "id": "1b1e14ed",
@@ -3585,7 +3309,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "134bdca1": {
    "id": "134bdca1",
@@ -3602,7 +3327,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "af41d956": {
    "id": "af41d956",
@@ -3619,7 +3345,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "262eff2b": {
    "id": "262eff2b",
@@ -3636,7 +3363,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3a8c0c1d": {
    "id": "3a8c0c1d",
@@ -3653,7 +3381,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5fb14f55": {
    "id": "5fb14f55",
@@ -3670,7 +3399,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "9f4f5fe5": {
    "id": "9f4f5fe5",
@@ -3687,7 +3417,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "09b95664": {
    "id": "09b95664",
@@ -3704,7 +3435,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "5aae66ff": {
    "id": "5aae66ff",
@@ -3721,7 +3453,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "45eb295f": {
    "id": "45eb295f",
@@ -3738,7 +3471,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "07c786a7": {
    "id": "07c786a7",
@@ -3755,7 +3489,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b37863c2": {
    "id": "b37863c2",
@@ -3772,7 +3507,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "c09c0338": {
    "id": "c09c0338",
@@ -3789,7 +3525,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "91b06375": {
    "id": "91b06375",
@@ -3806,7 +3543,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "a0733729": {
    "id": "a0733729",
@@ -3823,7 +3561,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "75372a99": {
    "id": "75372a99",
@@ -3840,7 +3579,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "b0ffd3cf": {
    "id": "b0ffd3cf",
@@ -3857,7 +3597,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "d791b350": {
    "id": "d791b350",
@@ -3874,7 +3615,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "dc871333": {
    "id": "dc871333",
@@ -3891,7 +3633,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ec360eb5": {
    "id": "ec360eb5",
@@ -3908,7 +3651,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "ff64f161": {
    "id": "ff64f161",
@@ -3925,7 +3669,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "e66383e7": {
    "id": "e66383e7",
@@ -3942,7 +3687,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "02817f95": {
    "id": "02817f95",
@@ -3959,7 +3705,8 @@
    ],
    "parent_id": "134bdca1",
    "path_hint": "Window > Move & Resize",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "0b41497f": {
    "id": "0b41497f",
@@ -3976,7 +3723,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "7a821c9b": {
    "id": "7a821c9b",
@@ -3993,7 +3741,8 @@
    ],
    "parent_id": "0b41497f",
    "path_hint": "Window > Full Screen Tile",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "681f4d83": {
    "id": "681f4d83",
@@ -4010,7 +3759,8 @@
    ],
    "parent_id": "0b41497f",
    "path_hint": "Window > Full Screen Tile",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2c0b0bc8": {
    "id": "2c0b0bc8",
@@ -4027,7 +3777,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "bb994f52": {
    "id": "bb994f52",
@@ -4044,7 +3795,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "3a47589c": {
    "id": "3a47589c",
@@ -4061,7 +3813,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "2ee163e0": {
    "id": "2ee163e0",
@@ -4078,29 +3831,13 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "93a8ce7b": {
    "id": "93a8ce7b",
    "role": "MenuItem",
    "label": "Merge All Windows",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "133a1ff7",
-   "path_hint": "Window",
-   "kind": "menu"
-  },
-  "74216591": {
-   "id": "74216591",
-   "role": "MenuItem",
-   "label": "_NS:997",
    "value": null,
    "enabled": false,
    "mark": "",
@@ -4112,7 +3849,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "7300691c": {
    "id": "7300691c",
@@ -4129,7 +3867,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "f35cb720": {
    "id": "f35cb720",
@@ -4146,7 +3885,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "4fdd511a": {
    "id": "4fdd511a",
@@ -4163,29 +3903,13 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "816ddb37": {
    "id": "816ddb37",
    "role": "MenuItem",
    "label": "Untitled",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "133a1ff7",
-   "path_hint": "Window",
-   "kind": "menu"
-  },
-  "f9ab48ba": {
-   "id": "f9ab48ba",
-   "role": "MenuItem",
-   "label": "Untitled 2",
    "value": null,
    "enabled": true,
    "mark": "✓",
@@ -4197,7 +3921,8 @@
    ],
    "parent_id": "133a1ff7",
    "path_hint": "Window",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "20916815": {
    "id": "20916815",
@@ -4214,7 +3939,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "02d70844": {
    "id": "02d70844",
@@ -4231,43 +3957,13 @@
    ],
    "parent_id": "20916815",
    "path_hint": "Help",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "6668b676": {
    "id": "6668b676",
    "role": "Window",
-   "label": "Window",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXRaise",
-    "AXCancel"
-   ],
-   "parent_id": null,
-   "path_hint": "",
-   "kind": "window"
-  },
-  "4b25b1dc": {
-   "id": "4b25b1dc",
-   "role": "Button",
-   "label": "Siri Waveform Orb",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXPress"
-   ],
-   "parent_id": "6668b676",
-   "path_hint": "",
-   "kind": "window"
-  },
-  "f0cab0b1": {
-   "id": "f0cab0b1",
-   "role": "Window",
-   "label": "Untitled 2",
+   "label": "Untitled",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -4277,7 +3973,8 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
   "3c14c4cf": {
    "id": "3c14c4cf",
@@ -4288,9 +3985,273 @@
    "mark": "",
    "selected": false,
    "actions": [],
-   "parent_id": "f0cab0b1",
+   "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8b720ab0": {
+   "id": "8b720ab0",
+   "role": "CheckBox",
+   "label": "bold",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "3ef6b6be": {
+   "id": "3ef6b6be",
+   "role": "CheckBox",
+   "label": "italic",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6b3735e5": {
+   "id": "6b3735e5",
+   "role": "CheckBox",
+   "label": "underline",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "5f46a686": {
+   "id": "5f46a686",
+   "role": "CheckBox",
+   "label": "strikethrough",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "75956258": {
+   "id": "75956258",
+   "role": "Button",
+   "label": "text color",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "Name:Show color panel\nTarget:0x0\nSelector:(null)"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d1df86f1": {
+   "id": "d1df86f1",
+   "role": "Button",
+   "label": "text background color",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "Name:Show color panel\nTarget:0x0\nSelector:(null)"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e503c06c": {
+   "id": "e503c06c",
+   "role": "PopUpButton",
+   "label": "typeface",
+   "value": "Helvetica",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8e03102a": {
+   "id": "8e03102a",
+   "role": "PopUpButton",
+   "label": "style",
+   "value": "Regular",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e468eede": {
+   "id": "e468eede",
+   "role": "ComboBox",
+   "label": "font size",
+   "value": "12",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "0c3bcf01": {
+   "id": "0c3bcf01",
+   "role": "Button",
+   "label": "font size",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "e468eede",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c954d002": {
+   "id": "c954d002",
+   "role": "CheckBox",
+   "label": "align left",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "56b3056a": {
+   "id": "56b3056a",
+   "role": "CheckBox",
+   "label": "align center",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4896ac95": {
+   "id": "4896ac95",
+   "role": "CheckBox",
+   "label": "align right",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fc34a9c6": {
+   "id": "fc34a9c6",
+   "role": "CheckBox",
+   "label": "fully justify",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b8161449": {
+   "id": "b8161449",
+   "role": "MenuButton",
+   "label": "list style",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "41c93f72": {
+   "id": "41c93f72",
+   "role": "PopUpButton",
+   "label": "line spacing",
+   "value": "1.0",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
   },
   "e7e81421": {
    "id": "e7e81421",
@@ -4303,9 +4264,10 @@
    "actions": [
     "AXPress"
    ],
-   "parent_id": "f0cab0b1",
+   "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
   "976ba463": {
    "id": "976ba463",
@@ -4320,9 +4282,10 @@
     "AXZoomWindow",
     "AXShowMenu"
    ],
-   "parent_id": "f0cab0b1",
+   "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
   "eed933b1": {
    "id": "eed933b1",
@@ -4335,9 +4298,10 @@
    "actions": [
     "AXPress"
    ],
-   "parent_id": "f0cab0b1",
+   "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
   "c68c53d8": {
    "id": "c68c53d8",
@@ -4351,113 +4315,10 @@
     "AXPress",
     "AXShowMenu"
    ],
-   "parent_id": "f0cab0b1",
+   "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
-  },
-  "59f40e77": {
-   "id": "59f40e77",
-   "role": "StaticText",
-   "label": "Untitled 2",
-   "value": "Untitled 2",
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [],
-   "parent_id": "f0cab0b1",
-   "path_hint": "",
-   "kind": "window"
-  },
-  "a1a2f45e": {
-   "id": "a1a2f45e",
-   "role": "Window",
-   "label": "Untitled",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXRaise"
-   ],
-   "parent_id": null,
-   "path_hint": "",
-   "kind": "window"
-  },
-  "2bbdc452": {
-   "id": "2bbdc452",
-   "role": "TextArea",
-   "label": "First Text View",
-   "value": "",
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [],
-   "parent_id": "a1a2f45e",
-   "path_hint": "",
-   "kind": "window"
-  },
-  "18d3baf4": {
-   "id": "18d3baf4",
-   "role": "Button",
-   "label": "",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXPress"
-   ],
-   "parent_id": "a1a2f45e",
-   "path_hint": "",
-   "kind": "window"
-  },
-  "96380104": {
-   "id": "96380104",
-   "role": "Button",
-   "label": "",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXPress",
-    "AXZoomWindow",
-    "AXShowMenu"
-   ],
-   "parent_id": "a1a2f45e",
-   "path_hint": "",
-   "kind": "window"
-  },
-  "7bf0b25a": {
-   "id": "7bf0b25a",
-   "role": "Button",
-   "label": "",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXPress"
-   ],
-   "parent_id": "a1a2f45e",
-   "path_hint": "",
-   "kind": "window"
-  },
-  "ebfc754a": {
-   "id": "ebfc754a",
-   "role": "MenuButton",
-   "label": "document actions",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXPress",
-    "AXShowMenu"
-   ],
-   "parent_id": "a1a2f45e",
-   "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
   "967e423c": {
    "id": "967e423c",
@@ -4468,9 +4329,10 @@
    "mark": "",
    "selected": false,
    "actions": [],
-   "parent_id": "a1a2f45e",
+   "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
   "7d67e1cc": {
    "id": "7d67e1cc",
@@ -4487,7 +4349,8 @@
    ],
    "parent_id": "2b1d90ff",
    "path_hint": "File > Revert To",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
   "1d8abbe9": {
    "id": "1d8abbe9",
@@ -4504,12 +4367,287 @@
    ],
    "parent_id": "16b10791",
    "path_hint": "File > Share",
-   "kind": "menu"
+   "kind": "menu",
+   "in_tabs": false
   },
-  "0efb602c": {
-   "id": "0efb602c",
+  "528a6dab": {
+   "id": "528a6dab",
+   "role": "Button",
+   "label": "Restore All Defaults",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "548940cc": {
+   "id": "548940cc",
+   "role": "RadioButton",
+   "label": "New Document",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "445d1deb": {
+   "id": "445d1deb",
+   "role": "RadioButton",
+   "label": "Open and Save",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "9ff48b85": {
+   "id": "9ff48b85",
+   "role": "CheckBox",
+   "label": "Wrap to page",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "73f52372": {
+   "id": "73f52372",
+   "role": "RadioButton",
+   "label": "Rich text",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "1693a649": {
+   "id": "1693a649",
+   "role": "RadioButton",
+   "label": "Plain text",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "c66d380c": {
+   "id": "c66d380c",
+   "role": "StaticText",
+   "label": "Width:",
+   "value": "Width:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "5f08692d": {
+   "id": "5f08692d",
    "role": "TextField",
-   "label": "line number",
+   "label": "_NS:91",
+   "value": "96",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "99f9c569": {
+   "id": "99f9c569",
+   "role": "StaticText",
+   "label": "characters",
+   "value": "characters",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "e975e255": {
+   "id": "e975e255",
+   "role": "TextField",
+   "label": "_NS:139",
+   "value": "30",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "8933a0ae": {
+   "id": "8933a0ae",
+   "role": "StaticText",
+   "label": "lines",
+   "value": "lines",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "9de19388": {
+   "id": "9de19388",
+   "role": "StaticText",
+   "label": "Height:",
+   "value": "Height:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "e08fb9a4": {
+   "id": "e08fb9a4",
+   "role": "StaticText",
+   "label": "Plain text font:",
+   "value": "Plain text font:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "1854a42e": {
+   "id": "1854a42e",
+   "role": "StaticText",
+   "label": "Helvetica 12",
+   "value": "Helvetica 12",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "05b9d332": {
+   "id": "05b9d332",
+   "role": "Button",
+   "label": "Change...",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "c73c1254": {
+   "id": "c73c1254",
+   "role": "Button",
+   "label": "Change...",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "f621cbe1": {
+   "id": "f621cbe1",
+   "role": "StaticText",
+   "label": "Menlo Regular 11",
+   "value": "Menlo Regular 11",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "3b8f6e80": {
+   "id": "3b8f6e80",
+   "role": "StaticText",
+   "label": "Rich text font:",
+   "value": "Rich text font:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "4a993f30": {
+   "id": "4a993f30",
+   "role": "TextField",
+   "label": "_NS:193",
    "value": "",
    "enabled": true,
    "mark": "",
@@ -4520,13 +4658,90 @@
    ],
    "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": true
   },
-  "1a6458c6": {
-   "id": "1a6458c6",
-   "role": "Button",
-   "label": "Select",
-   "value": null,
+  "102c2ad6": {
+   "id": "102c2ad6",
+   "role": "StaticText",
+   "label": "Author:",
+   "value": "Author:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "0c529834": {
+   "id": "0c529834",
+   "role": "TextField",
+   "label": "_NS:206",
+   "value": "",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "74c4279c": {
+   "id": "74c4279c",
+   "role": "StaticText",
+   "label": "Organization:",
+   "value": "Organization:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "aa3d44d3": {
+   "id": "aa3d44d3",
+   "role": "TextField",
+   "label": "_NS:216",
+   "value": "",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "d5b474a0": {
+   "id": "d5b474a0",
+   "role": "StaticText",
+   "label": "Copyright:",
+   "value": "Copyright:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "c2df8024": {
+   "id": "c2df8024",
+   "role": "CheckBox",
+   "label": "Show ruler",
+   "value": 1,
    "enabled": true,
    "mark": "",
    "selected": false,
@@ -4535,23 +4750,299 @@
    ],
    "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": true
   },
-  "60856d67": {
-   "id": "60856d67",
+  "e3bf0e02": {
+   "id": "e3bf0e02",
+   "role": "CheckBox",
+   "label": "Check spelling as you type ",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "ef3ee0aa": {
+   "id": "ef3ee0aa",
    "role": "StaticText",
-   "label": "Select Line",
-   "value": "Select Line",
+   "label": "Format",
+   "value": "Format",
    "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [],
    "parent_id": "6668b676",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": true
   },
-  "0f8b4f95": {
-   "id": "0f8b4f95",
+  "80199f78": {
+   "id": "80199f78",
+   "role": "StaticText",
+   "label": "Window Size",
+   "value": "Window Size",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "e510f0d9": {
+   "id": "e510f0d9",
+   "role": "StaticText",
+   "label": "Font",
+   "value": "Font",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "85928cbb": {
+   "id": "85928cbb",
+   "role": "StaticText",
+   "label": "Properties",
+   "value": "Properties",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "1fa87724": {
+   "id": "1fa87724",
+   "role": "StaticText",
+   "label": "Options",
+   "value": "Options",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "67ee4559": {
+   "id": "67ee4559",
+   "role": "StaticText",
+   "label": "Use the Format menu to choose settings for an open document.",
+   "value": "Use the Format menu to choose settings for an open document.",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "66524e43": {
+   "id": "66524e43",
+   "role": "StaticText",
+   "label": "Document properties are saved only with rich text files. Choose File > Show Properties to change the properties for an open document.",
+   "value": "Document properties are saved only with rich text files. Choose File > Show Properties to change the properties for an open document.",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "61ba8be3": {
+   "id": "61ba8be3",
+   "role": "CheckBox",
+   "label": "Check grammar with spelling ",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "a0c5a88e": {
+   "id": "a0c5a88e",
+   "role": "CheckBox",
+   "label": "Correct spelling automatically",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "8e49b093": {
+   "id": "8e49b093",
+   "role": "CheckBox",
+   "label": "Smart quotes",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "6d91c0a7": {
+   "id": "6d91c0a7",
+   "role": "CheckBox",
+   "label": "Smart dashes",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "3b515ea1": {
+   "id": "3b515ea1",
+   "role": "CheckBox",
+   "label": "Smart links",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "3cda9cfe": {
+   "id": "3cda9cfe",
+   "role": "CheckBox",
+   "label": "Text replacement",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "b6c38612": {
+   "id": "b6c38612",
+   "role": "CheckBox",
+   "label": "Data detectors",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "a4cff22b": {
+   "id": "a4cff22b",
+   "role": "CheckBox",
+   "label": "Smart copy/paste",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "61d4a585": {
+   "id": "61d4a585",
+   "role": "CheckBox",
+   "label": "Smart quotes and dashes in rich text documents only",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "b9faddd6": {
+   "id": "b9faddd6",
+   "role": "CheckBox",
+   "label": "Check and correct spelling in rich text documents only",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "17891df7": {
+   "id": "17891df7",
+   "role": "StaticText",
+   "label": "Settings",
+   "value": "Settings",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f0cab0b1": {
+   "id": "f0cab0b1",
    "role": "Window",
    "label": "Untitled",
    "value": null,
@@ -4563,10 +5054,11 @@
    ],
    "parent_id": null,
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
-  "4786cd02": {
-   "id": "4786cd02",
+  "18d3baf4": {
+   "id": "18d3baf4",
    "role": "Button",
    "label": "",
    "value": null,
@@ -4576,12 +5068,13 @@
    "actions": [
     "AXPress"
    ],
-   "parent_id": "0f8b4f95",
+   "parent_id": "f0cab0b1",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
-  "ba7d5dff": {
-   "id": "ba7d5dff",
+  "96380104": {
+   "id": "96380104",
    "role": "Button",
    "label": "",
    "value": null,
@@ -4593,12 +5086,13 @@
     "AXZoomWindow",
     "AXShowMenu"
    ],
-   "parent_id": "0f8b4f95",
+   "parent_id": "f0cab0b1",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
   },
-  "af68934a": {
-   "id": "af68934a",
+  "7bf0b25a": {
+   "id": "7bf0b25a",
    "role": "Button",
    "label": "",
    "value": null,
@@ -4608,9 +5102,3540 @@
    "actions": [
     "AXPress"
    ],
-   "parent_id": "0f8b4f95",
+   "parent_id": "f0cab0b1",
    "path_hint": "",
-   "kind": "window"
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4b2814f1": {
+   "id": "4b2814f1",
+   "role": "CheckBox",
+   "label": "Display RTF files as RTF code instead of formatted text",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "add2f0bc": {
+   "id": "add2f0bc",
+   "role": "CheckBox",
+   "label": "Display HTML files as HTML code instead of formatted text",
+   "value": 0,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "831b5642": {
+   "id": "831b5642",
+   "role": "CheckBox",
+   "label": "Add \".txt\" extension to plain text files",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "1e15f1db": {
+   "id": "1e15f1db",
+   "role": "PopUpButton",
+   "label": "_NS:496",
+   "value": "Automatic",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "b69fbc74": {
+   "id": "b69fbc74",
+   "role": "PopUpButton",
+   "label": "_NS:522",
+   "value": "Automatic",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "6ecb0f30": {
+   "id": "6ecb0f30",
+   "role": "StaticText",
+   "label": "Opening files:",
+   "value": "Opening files:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "d8ffb482": {
+   "id": "d8ffb482",
+   "role": "StaticText",
+   "label": "Saving files:",
+   "value": "Saving files:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "7fb5ac19": {
+   "id": "7fb5ac19",
+   "role": "StaticText",
+   "label": "When Saving a File:",
+   "value": "When Saving a File:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "a5e1b895": {
+   "id": "a5e1b895",
+   "role": "StaticText",
+   "label": "When Opening a File:",
+   "value": "When Opening a File:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "8dfdd2a2": {
+   "id": "8dfdd2a2",
+   "role": "StaticText",
+   "label": "Plain Text File Encoding",
+   "value": "Plain Text File Encoding",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "14e00542": {
+   "id": "14e00542",
+   "role": "StaticText",
+   "label": "HTML Saving Options",
+   "value": "HTML Saving Options",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "f9919ef1": {
+   "id": "f9919ef1",
+   "role": "CheckBox",
+   "label": "Preserve white space",
+   "value": 1,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "3efad04b": {
+   "id": "3efad04b",
+   "role": "StaticText",
+   "label": "Document type:",
+   "value": "Document type:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "93416ce2": {
+   "id": "93416ce2",
+   "role": "StaticText",
+   "label": "Encoding:",
+   "value": "Encoding:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "3cb735d5": {
+   "id": "3cb735d5",
+   "role": "PopUpButton",
+   "label": "_NS:586",
+   "value": "HTML 4.01 Strict",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "aea253cc": {
+   "id": "aea253cc",
+   "role": "StaticText",
+   "label": "Styling:",
+   "value": "Styling:",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "96b06382": {
+   "id": "96b06382",
+   "role": "PopUpButton",
+   "label": "_NS:616",
+   "value": "Embedded CSS",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "df09e732": {
+   "id": "df09e732",
+   "role": "PopUpButton",
+   "label": "_NS:635",
+   "value": "Unicode (UTF-8)",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "751d3359": {
+   "id": "751d3359",
+   "role": "StaticText",
+   "label": "A",
+   "value": "A",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "75768430": {
+   "id": "75768430",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "261c762a": {
+   "id": "261c762a",
+   "role": "StaticText",
+   "label": "Academy Engraved LET",
+   "value": "Academy Engraved LET",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1db68cc6": {
+   "id": "1db68cc6",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "57408b22": {
+   "id": "57408b22",
+   "role": "StaticText",
+   "label": "Adelle Sans Devanagari",
+   "value": "Adelle Sans Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "36b9b2a8": {
+   "id": "36b9b2a8",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "759d2bd2": {
+   "id": "759d2bd2",
+   "role": "StaticText",
+   "label": "AkayaTelivigala",
+   "value": "AkayaTelivigala",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "24a21033": {
+   "id": "24a21033",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "55359cb9": {
+   "id": "55359cb9",
+   "role": "StaticText",
+   "label": "American Typewriter",
+   "value": "American Typewriter",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e5df1841": {
+   "id": "e5df1841",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "bfb2b54a": {
+   "id": "bfb2b54a",
+   "role": "StaticText",
+   "label": "Andale Mono",
+   "value": "Andale Mono",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fa4740a9": {
+   "id": "fa4740a9",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "90eeccd9": {
+   "id": "90eeccd9",
+   "role": "StaticText",
+   "label": "Annai MN",
+   "value": "Annai MN",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e1c410c2": {
+   "id": "e1c410c2",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8cf69675": {
+   "id": "8cf69675",
+   "role": "StaticText",
+   "label": "Apple Chancery",
+   "value": "Apple Chancery",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "491f22a0": {
+   "id": "491f22a0",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c679c382": {
+   "id": "c679c382",
+   "role": "StaticText",
+   "label": "Arial",
+   "value": "Arial",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "3cb2c065": {
+   "id": "3cb2c065",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "36f11c00": {
+   "id": "36f11c00",
+   "role": "StaticText",
+   "label": "Arial Black",
+   "value": "Arial Black",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "17bd0a74": {
+   "id": "17bd0a74",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fd85d9f7": {
+   "id": "fd85d9f7",
+   "role": "StaticText",
+   "label": "Arial Narrow",
+   "value": "Arial Narrow",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f7bddcd2": {
+   "id": "f7bddcd2",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "37d69f37": {
+   "id": "37d69f37",
+   "role": "StaticText",
+   "label": "Arial Rounded MT Bold",
+   "value": "Arial Rounded MT Bold",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "cf296c4f": {
+   "id": "cf296c4f",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "24e124dc": {
+   "id": "24e124dc",
+   "role": "StaticText",
+   "label": "Arial Unicode MS",
+   "value": "Arial Unicode MS",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "0f185d95": {
+   "id": "0f185d95",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "a7d7ad3a": {
+   "id": "a7d7ad3a",
+   "role": "StaticText",
+   "label": "Avenir",
+   "value": "Avenir",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e4b836b0": {
+   "id": "e4b836b0",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6a79968f": {
+   "id": "6a79968f",
+   "role": "StaticText",
+   "label": "Avenir Next",
+   "value": "Avenir Next",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "a96483ca": {
+   "id": "a96483ca",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "68429124": {
+   "id": "68429124",
+   "role": "StaticText",
+   "label": "Avenir Next Condensed",
+   "value": "Avenir Next Condensed",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "bd174958": {
+   "id": "bd174958",
+   "role": "StaticText",
+   "label": "B",
+   "value": "B",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "cf1fd959": {
+   "id": "cf1fd959",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6b32bde0": {
+   "id": "6b32bde0",
+   "role": "StaticText",
+   "label": "Baloo 2",
+   "value": "Baloo 2",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b49442a9": {
+   "id": "b49442a9",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "776d25de": {
+   "id": "776d25de",
+   "role": "StaticText",
+   "label": "Baloo Tammudu 2",
+   "value": "Baloo Tammudu 2",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9cb888d0": {
+   "id": "9cb888d0",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "98f1f628": {
+   "id": "98f1f628",
+   "role": "StaticText",
+   "label": "Baskerville",
+   "value": "Baskerville",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d0cb1f17": {
+   "id": "d0cb1f17",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "ad5e9a7e": {
+   "id": "ad5e9a7e",
+   "role": "StaticText",
+   "label": "Big Caslon",
+   "value": "Big Caslon",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "32adc051": {
+   "id": "32adc051",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e09b8908": {
+   "id": "e09b8908",
+   "role": "StaticText",
+   "label": "Bodoni 72",
+   "value": "Bodoni 72",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "24765084": {
+   "id": "24765084",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "de9cf59c": {
+   "id": "de9cf59c",
+   "role": "StaticText",
+   "label": "Bodoni 72 Oldstyle",
+   "value": "Bodoni 72 Oldstyle",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9427bdec": {
+   "id": "9427bdec",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "00901f57": {
+   "id": "00901f57",
+   "role": "StaticText",
+   "label": "Bodoni 72 Smallcaps",
+   "value": "Bodoni 72 Smallcaps",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "04bfef4b": {
+   "id": "04bfef4b",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9825cda4": {
+   "id": "9825cda4",
+   "role": "StaticText",
+   "label": "Bradley Hand",
+   "value": "Bradley Hand",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6666ef3a": {
+   "id": "6666ef3a",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c24c7b05": {
+   "id": "c24c7b05",
+   "role": "StaticText",
+   "label": "Brush Script MT",
+   "value": "Brush Script MT",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "09ff8871": {
+   "id": "09ff8871",
+   "role": "StaticText",
+   "label": "C",
+   "value": "C",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6c0cc806": {
+   "id": "6c0cc806",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "cf52bf9b": {
+   "id": "cf52bf9b",
+   "role": "StaticText",
+   "label": "Cambay Devanagari",
+   "value": "Cambay Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "0e78ee2b": {
+   "id": "0e78ee2b",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "09d0275d": {
+   "id": "09d0275d",
+   "role": "StaticText",
+   "label": "Canela Text",
+   "value": "Canela Text",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "bab5f54d": {
+   "id": "bab5f54d",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8f32de99": {
+   "id": "8f32de99",
+   "role": "StaticText",
+   "label": "Chalkboard",
+   "value": "Chalkboard",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8b1fe6c3": {
+   "id": "8b1fe6c3",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "53c88080": {
+   "id": "53c88080",
+   "role": "StaticText",
+   "label": "Chalkboard SE",
+   "value": "Chalkboard SE",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f08258c1": {
+   "id": "f08258c1",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "79bd9f1f": {
+   "id": "79bd9f1f",
+   "role": "StaticText",
+   "label": "Chalkduster",
+   "value": "Chalkduster",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fcb5d60c": {
+   "id": "fcb5d60c",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "7157faaa": {
+   "id": "7157faaa",
+   "role": "StaticText",
+   "label": "Charter",
+   "value": "Charter",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9d63a018": {
+   "id": "9d63a018",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "003d1167": {
+   "id": "003d1167",
+   "role": "StaticText",
+   "label": "Cochin",
+   "value": "Cochin",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f092e8d1": {
+   "id": "f092e8d1",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "93c76622": {
+   "id": "93c76622",
+   "role": "StaticText",
+   "label": "Comic Sans MS",
+   "value": "Comic Sans MS",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4a8afbd0": {
+   "id": "4a8afbd0",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1635ea70": {
+   "id": "1635ea70",
+   "role": "StaticText",
+   "label": "Copperplate",
+   "value": "Copperplate",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "595d5d2b": {
+   "id": "595d5d2b",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1e098123": {
+   "id": "1e098123",
+   "role": "StaticText",
+   "label": "Courier New",
+   "value": "Courier New",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4b68fdd5": {
+   "id": "4b68fdd5",
+   "role": "StaticText",
+   "label": "D",
+   "value": "D",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "3426f3db": {
+   "id": "3426f3db",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6f891db2": {
+   "id": "6f891db2",
+   "role": "StaticText",
+   "label": "Devanagari MT",
+   "value": "Devanagari MT",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d56fafd8": {
+   "id": "d56fafd8",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "53cccefc": {
+   "id": "53cccefc",
+   "role": "StaticText",
+   "label": "Devanagari Sangam MN",
+   "value": "Devanagari Sangam MN",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b0f2f012": {
+   "id": "b0f2f012",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4b5419d7": {
+   "id": "4b5419d7",
+   "role": "StaticText",
+   "label": "Didot",
+   "value": "Didot",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "008fdfbd": {
+   "id": "008fdfbd",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "ace52e5a": {
+   "id": "ace52e5a",
+   "role": "StaticText",
+   "label": "DIN Alternate",
+   "value": "DIN Alternate",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "7dafb688": {
+   "id": "7dafb688",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fff72f5c": {
+   "id": "fff72f5c",
+   "role": "StaticText",
+   "label": "DIN Condensed",
+   "value": "DIN Condensed",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e87a38b0": {
+   "id": "e87a38b0",
+   "role": "StaticText",
+   "label": "F",
+   "value": "F",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "92ed29d4": {
+   "id": "92ed29d4",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b269869b": {
+   "id": "b269869b",
+   "role": "StaticText",
+   "label": "Futura",
+   "value": "Futura",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "a8cee66b": {
+   "id": "a8cee66b",
+   "role": "StaticText",
+   "label": "G",
+   "value": "G",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "5a80765a": {
+   "id": "5a80765a",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1d5caec4": {
+   "id": "1d5caec4",
+   "role": "StaticText",
+   "label": "Geneva",
+   "value": "Geneva",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b0fd0625": {
+   "id": "b0fd0625",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6ab90af7": {
+   "id": "6ab90af7",
+   "role": "StaticText",
+   "label": "Georgia",
+   "value": "Georgia",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "71104c0e": {
+   "id": "71104c0e",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "010dc6b4": {
+   "id": "010dc6b4",
+   "role": "StaticText",
+   "label": "Gill Sans",
+   "value": "Gill Sans",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f91e8f01": {
+   "id": "f91e8f01",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "34b6ee80": {
+   "id": "34b6ee80",
+   "role": "StaticText",
+   "label": "Gotu",
+   "value": "Gotu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fc520ed5": {
+   "id": "fc520ed5",
+   "role": "StaticText",
+   "label": "H",
+   "value": "H",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "645effe2": {
+   "id": "645effe2",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c5b3b55d": {
+   "id": "c5b3b55d",
+   "role": "StaticText",
+   "label": "Helvetica",
+   "value": "Helvetica",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "5d894250": {
+   "id": "5d894250",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c5c519a0": {
+   "id": "c5c519a0",
+   "role": "StaticText",
+   "label": "Helvetica Neue",
+   "value": "Helvetica Neue",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "2a69bd2b": {
+   "id": "2a69bd2b",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4887199d": {
+   "id": "4887199d",
+   "role": "StaticText",
+   "label": "Herculanum",
+   "value": "Herculanum",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d60b3c71": {
+   "id": "d60b3c71",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f37dda71": {
+   "id": "f37dda71",
+   "role": "StaticText",
+   "label": "Hoefler Text",
+   "value": "Hoefler Text",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4aca61e2": {
+   "id": "4aca61e2",
+   "role": "StaticText",
+   "label": "I",
+   "value": "I",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1f441f46": {
+   "id": "1f441f46",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "48a31d89": {
+   "id": "48a31d89",
+   "role": "StaticText",
+   "label": "Impact",
+   "value": "Impact",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "083ac479": {
+   "id": "083ac479",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "a121c802": {
+   "id": "a121c802",
+   "role": "StaticText",
+   "label": "ITF Devanagari",
+   "value": "ITF Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "dd357372": {
+   "id": "dd357372",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f936424f": {
+   "id": "f936424f",
+   "role": "StaticText",
+   "label": "ITF Devanagari Marathi",
+   "value": "ITF Devanagari Marathi",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8c13201f": {
+   "id": "8c13201f",
+   "role": "StaticText",
+   "label": "J",
+   "value": "J",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "63f7537b": {
+   "id": "63f7537b",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "50d98554": {
+   "id": "50d98554",
+   "role": "StaticText",
+   "label": "Jaini",
+   "value": "Jaini",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b3d67944": {
+   "id": "b3d67944",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e90e0506": {
+   "id": "e90e0506",
+   "role": "StaticText",
+   "label": "Jaini Purva",
+   "value": "Jaini Purva",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f39630c9": {
+   "id": "f39630c9",
+   "role": "StaticText",
+   "label": "K",
+   "value": "K",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "2f3a4fac": {
+   "id": "2f3a4fac",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "dd52d50e": {
+   "id": "dd52d50e",
+   "role": "StaticText",
+   "label": "Katari",
+   "value": "Katari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "2ea71ea3": {
+   "id": "2ea71ea3",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "ca8e97fa": {
+   "id": "ca8e97fa",
+   "role": "StaticText",
+   "label": "Kohinoor Devanagari",
+   "value": "Kohinoor Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8dcd1f7d": {
+   "id": "8dcd1f7d",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "495404a7": {
+   "id": "495404a7",
+   "role": "StaticText",
+   "label": "Kohinoor Telugu",
+   "value": "Kohinoor Telugu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f29a6bfc": {
+   "id": "f29a6bfc",
+   "role": "StaticText",
+   "label": "L",
+   "value": "L",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fde3d363": {
+   "id": "fde3d363",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "3def8df7": {
+   "id": "3def8df7",
+   "role": "StaticText",
+   "label": "Lava Devanagari",
+   "value": "Lava Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "09827d1d": {
+   "id": "09827d1d",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "df60fd4a": {
+   "id": "df60fd4a",
+   "role": "StaticText",
+   "label": "Lava Telugu",
+   "value": "Lava Telugu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "43982802": {
+   "id": "43982802",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9b48222c": {
+   "id": "9b48222c",
+   "role": "StaticText",
+   "label": "Lucida Grande",
+   "value": "Lucida Grande",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e29dce90": {
+   "id": "e29dce90",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1fed1f4d": {
+   "id": "1fed1f4d",
+   "role": "StaticText",
+   "label": "Luminari",
+   "value": "Luminari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d5ca59b3": {
+   "id": "d5ca59b3",
+   "role": "StaticText",
+   "label": "M",
+   "value": "M",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1c5dff9d": {
+   "id": "1c5dff9d",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "da054e24": {
+   "id": "da054e24",
+   "role": "StaticText",
+   "label": "Maku",
+   "value": "Maku",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b78a7c1d": {
+   "id": "b78a7c1d",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "18beeef8": {
+   "id": "18beeef8",
+   "role": "StaticText",
+   "label": "Marker Felt",
+   "value": "Marker Felt",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "941a6098": {
+   "id": "941a6098",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e2ed509a": {
+   "id": "e2ed509a",
+   "role": "StaticText",
+   "label": "Menlo",
+   "value": "Menlo",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "bfdd1b2a": {
+   "id": "bfdd1b2a",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e6eac958": {
+   "id": "e6eac958",
+   "role": "StaticText",
+   "label": "Microsoft Sans Serif",
+   "value": "Microsoft Sans Serif",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d0adb413": {
+   "id": "d0adb413",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "60a2375d": {
+   "id": "60a2375d",
+   "role": "StaticText",
+   "label": "Modak",
+   "value": "Modak",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "87ec5b5f": {
+   "id": "87ec5b5f",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b52c8122": {
+   "id": "b52c8122",
+   "role": "StaticText",
+   "label": "Monaco",
+   "value": "Monaco",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e5b561e1": {
+   "id": "e5b561e1",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8fb989e2": {
+   "id": "8fb989e2",
+   "role": "StaticText",
+   "label": "Mukta",
+   "value": "Mukta",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "74a9561d": {
+   "id": "74a9561d",
+   "role": "StaticText",
+   "label": "N",
+   "value": "N",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "a04f8f00": {
+   "id": "a04f8f00",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "5ee7f0fd": {
+   "id": "5ee7f0fd",
+   "role": "StaticText",
+   "label": "Noteworthy",
+   "value": "Noteworthy",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9efeb388": {
+   "id": "9efeb388",
+   "role": "StaticText",
+   "label": "O",
+   "value": "O",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "79f5488f": {
+   "id": "79f5488f",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c23c6e1b": {
+   "id": "c23c6e1b",
+   "role": "StaticText",
+   "label": "October Compressed Devanagari",
+   "value": "October Compressed Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "19a50f7d": {
+   "id": "19a50f7d",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "eca9e361": {
+   "id": "eca9e361",
+   "role": "StaticText",
+   "label": "October Compressed Telugu",
+   "value": "October Compressed Telugu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b436e018": {
+   "id": "b436e018",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "ce7c9405": {
+   "id": "ce7c9405",
+   "role": "StaticText",
+   "label": "October Condensed Devanagari",
+   "value": "October Condensed Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "efa6fa88": {
+   "id": "efa6fa88",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "0f751a91": {
+   "id": "0f751a91",
+   "role": "StaticText",
+   "label": "October Condensed Telugu",
+   "value": "October Condensed Telugu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9257ab49": {
+   "id": "9257ab49",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "af678463": {
+   "id": "af678463",
+   "role": "StaticText",
+   "label": "October Devanagari",
+   "value": "October Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "f242751a": {
+   "id": "f242751a",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "eb3430d5": {
+   "id": "eb3430d5",
+   "role": "StaticText",
+   "label": "October Telugu",
+   "value": "October Telugu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "49148178": {
+   "id": "49148178",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e17de749": {
+   "id": "e17de749",
+   "role": "StaticText",
+   "label": "Optima",
+   "value": "Optima",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b58b25a9": {
+   "id": "b58b25a9",
+   "role": "StaticText",
+   "label": "P",
+   "value": "P",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "067569c2": {
+   "id": "067569c2",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "03db40e7": {
+   "id": "03db40e7",
+   "role": "StaticText",
+   "label": "Palatino",
+   "value": "Palatino",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "856b10a3": {
+   "id": "856b10a3",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "24dc4863": {
+   "id": "24dc4863",
+   "role": "StaticText",
+   "label": "Papyrus",
+   "value": "Papyrus",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "82d9e66e": {
+   "id": "82d9e66e",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "2c0ecdf7": {
+   "id": "2c0ecdf7",
+   "role": "StaticText",
+   "label": "Party LET",
+   "value": "Party LET",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4470d2b8": {
+   "id": "4470d2b8",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "6998c194": {
+   "id": "6998c194",
+   "role": "StaticText",
+   "label": "Phosphate",
+   "value": "Phosphate",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "b7973974": {
+   "id": "b7973974",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "32b69ea3": {
+   "id": "32b69ea3",
+   "role": "StaticText",
+   "label": "Proxima Nova",
+   "value": "Proxima Nova",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "55eac91b": {
+   "id": "55eac91b",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4c43a289": {
+   "id": "4c43a289",
+   "role": "StaticText",
+   "label": "Publico Text",
+   "value": "Publico Text",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "14f78bc6": {
+   "id": "14f78bc6",
+   "role": "StaticText",
+   "label": "S",
+   "value": "S",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9db2c391": {
+   "id": "9db2c391",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "ce67d5a5": {
+   "id": "ce67d5a5",
+   "role": "StaticText",
+   "label": "Sama Devanagari",
+   "value": "Sama Devanagari",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "bb7dc554": {
+   "id": "bb7dc554",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "0dbe5317": {
+   "id": "0dbe5317",
+   "role": "StaticText",
+   "label": "Savoye LET",
+   "value": "Savoye LET",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "ac5c1878": {
+   "id": "ac5c1878",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "4e886d26": {
+   "id": "4e886d26",
+   "role": "StaticText",
+   "label": "Shobhika",
+   "value": "Shobhika",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "967fd4c6": {
+   "id": "967fd4c6",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "8aa19341": {
+   "id": "8aa19341",
+   "role": "StaticText",
+   "label": "Shree Devanagari 714",
+   "value": "Shree Devanagari 714",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "871aad5f": {
+   "id": "871aad5f",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d8422db9": {
+   "id": "d8422db9",
+   "role": "StaticText",
+   "label": "SignPainter",
+   "value": "SignPainter",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1dd87bb2": {
+   "id": "1dd87bb2",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "db33008b": {
+   "id": "db33008b",
+   "role": "StaticText",
+   "label": "Skia",
+   "value": "Skia",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9191befa": {
+   "id": "9191befa",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "cfd300ff": {
+   "id": "cfd300ff",
+   "role": "StaticText",
+   "label": "Snell Roundhand",
+   "value": "Snell Roundhand",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "150c2f0c": {
+   "id": "150c2f0c",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "02fc4048": {
+   "id": "02fc4048",
+   "role": "StaticText",
+   "label": "STIX Two Math",
+   "value": "STIX Two Math",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "7178be00": {
+   "id": "7178be00",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fd7c92e5": {
+   "id": "fd7c92e5",
+   "role": "StaticText",
+   "label": "STIX Two Text",
+   "value": "STIX Two Text",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e800b380": {
+   "id": "e800b380",
+   "role": "StaticText",
+   "label": "T",
+   "value": "T",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "7d2fbde6": {
+   "id": "7d2fbde6",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "d4b0d857": {
+   "id": "d4b0d857",
+   "role": "StaticText",
+   "label": "Tahoma",
+   "value": "Tahoma",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "268a0b38": {
+   "id": "268a0b38",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "84c2bc12": {
+   "id": "84c2bc12",
+   "role": "StaticText",
+   "label": "Telugu MN",
+   "value": "Telugu MN",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "2f3dc5bb": {
+   "id": "2f3dc5bb",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "42b89b34": {
+   "id": "42b89b34",
+   "role": "StaticText",
+   "label": "Telugu Sangam MN",
+   "value": "Telugu Sangam MN",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "aabce301": {
+   "id": "aabce301",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "287428ac": {
+   "id": "287428ac",
+   "role": "StaticText",
+   "label": "Times New Roman",
+   "value": "Times New Roman",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "96a32f6e": {
+   "id": "96a32f6e",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9b72cbf4": {
+   "id": "9b72cbf4",
+   "role": "StaticText",
+   "label": "Tiro Devanagari Hindi",
+   "value": "Tiro Devanagari Hindi",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "364daa88": {
+   "id": "364daa88",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "1ec8dfa3": {
+   "id": "1ec8dfa3",
+   "role": "StaticText",
+   "label": "Tiro Devanagari Marathi",
+   "value": "Tiro Devanagari Marathi",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9b87fd1b": {
+   "id": "9b87fd1b",
+   "role": "StaticText",
+   "label": "क",
+   "value": "क",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e55b9665": {
+   "id": "e55b9665",
+   "role": "StaticText",
+   "label": "Tiro Devanagari Sanskrit",
+   "value": "Tiro Devanagari Sanskrit",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "e6485e61": {
+   "id": "e6485e61",
+   "role": "StaticText",
+   "label": "క",
+   "value": "క",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "46cd1cfe": {
+   "id": "46cd1cfe",
+   "role": "StaticText",
+   "label": "Tiro Telugu",
+   "value": "Tiro Telugu",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "7a7de282": {
+   "id": "7a7de282",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "9e1875a8": {
+   "id": "9e1875a8",
+   "role": "StaticText",
+   "label": "Trattatello",
+   "value": "Trattatello",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "470baac9": {
+   "id": "470baac9",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "c4b05c0c": {
+   "id": "c4b05c0c",
+   "role": "StaticText",
+   "label": "Trebuchet MS",
+   "value": "Trebuchet MS",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "bed211d4": {
+   "id": "bed211d4",
+   "role": "StaticText",
+   "label": "V",
+   "value": "V",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "cf13d0a1": {
+   "id": "cf13d0a1",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "fb109922": {
+   "id": "fb109922",
+   "role": "StaticText",
+   "label": "Verdana",
+   "value": "Verdana",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "a9ba6074": {
+   "id": "a9ba6074",
+   "role": "StaticText",
+   "label": "Z",
+   "value": "Z",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "2bc0e05d": {
+   "id": "2bc0e05d",
+   "role": "StaticText",
+   "label": "Aa",
+   "value": "Aa",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "28a72887": {
+   "id": "28a72887",
+   "role": "StaticText",
+   "label": "Zapfino",
+   "value": "Zapfino",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "998ba311": {
+   "id": "998ba311",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "205e3595": {
+   "id": "205e3595",
+   "role": "StaticText",
+   "label": "Please select a font.",
+   "value": "Please select a font.",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": false
+  },
+  "efd15069": {
+   "id": "efd15069",
+   "role": "MenuButton",
+   "label": "Collections",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress",
+    "Name:Move next\nTarget:0x0\nSelector:(null)"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "7dddbf13": {
+   "id": "7dddbf13",
+   "role": "ComboBox",
+   "label": "Font Size",
+   "value": "",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "7d4a1ebe": {
+   "id": "7d4a1ebe",
+   "role": "Button",
+   "label": "font_size_picker",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "7dddbf13",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "5b3140ce": {
+   "id": "5b3140ce",
+   "role": "Button",
+   "label": "Typography Panel",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "Name:Move previous\nTarget:0x0\nSelector:(null)",
+    "Name:Move next\nTarget:0x0\nSelector:(null)",
+    "Name:Remove from toolbar\nTarget:0x0\nSelector:(null)"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "75eaa714": {
+   "id": "75eaa714",
+   "role": "Button",
+   "label": "Search",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
+  },
+  "d4e508a9": {
+   "id": "d4e508a9",
+   "role": "PopUpButton",
+   "label": "more toolbar items",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window",
+   "in_tabs": true
   }
  },
  "edges": [
@@ -4621,17 +8646,7 @@
   },
   {
    "src": "23c642ea",
-   "dst": "92be3d40",
-   "kind": "reveal"
-  },
-  {
-   "src": "23c642ea",
    "dst": "163c6560",
-   "kind": "reveal"
-  },
-  {
-   "src": "23c642ea",
-   "dst": "3a173a14",
    "kind": "reveal"
   },
   {
@@ -4686,11 +8701,6 @@
   },
   {
    "src": "23c642ea",
-   "dst": "e054a1c4",
-   "kind": "reveal"
-  },
-  {
-   "src": "23c642ea",
    "dst": "091222de",
    "kind": "reveal"
   },
@@ -4702,11 +8712,6 @@
   {
    "src": "23c642ea",
    "dst": "f9c6c483",
-   "kind": "reveal"
-  },
-  {
-   "src": "23c642ea",
-   "dst": "1268ef44",
    "kind": "reveal"
   },
   {
@@ -4781,11 +8786,6 @@
   },
   {
    "src": "2d7fb11a",
-   "dst": "5eebad25",
-   "kind": "reveal"
-  },
-  {
-   "src": "2d7fb11a",
    "dst": "3c2de540",
    "kind": "reveal"
   },
@@ -4836,17 +8836,7 @@
   },
   {
    "src": "2d7fb11a",
-   "dst": "915aa68d",
-   "kind": "reveal"
-  },
-  {
-   "src": "2d7fb11a",
    "dst": "2a45222f",
-   "kind": "reveal"
-  },
-  {
-   "src": "2d7fb11a",
-   "dst": "bb69c59d",
    "kind": "reveal"
   },
   {
@@ -4901,17 +8891,7 @@
   },
   {
    "src": "16b10791",
-   "dst": "e738c0af",
-   "kind": "reveal"
-  },
-  {
-   "src": "16b10791",
    "dst": "1d91e589",
-   "kind": "reveal"
-  },
-  {
-   "src": "2d7fb11a",
-   "dst": "8f75362b",
    "kind": "reveal"
   },
   {
@@ -4932,11 +8912,6 @@
   {
    "src": "d2c48fd5",
    "dst": "0b381db6",
-   "kind": "reveal"
-  },
-  {
-   "src": "d2c48fd5",
-   "dst": "46126d30",
    "kind": "reveal"
   },
   {
@@ -4976,11 +8951,6 @@
   },
   {
    "src": "d2c48fd5",
-   "dst": "9dd56e99",
-   "kind": "reveal"
-  },
-  {
-   "src": "d2c48fd5",
    "dst": "0f499220",
    "kind": "reveal"
   },
@@ -5007,11 +8977,6 @@
   {
    "src": "d2c48fd5",
    "dst": "696be6a7",
-   "kind": "reveal"
-  },
-  {
-   "src": "d2c48fd5",
-   "dst": "574ab4e4",
    "kind": "reveal"
   },
   {
@@ -5071,11 +9036,6 @@
   },
   {
    "src": "05bff49b",
-   "dst": "5bf3031d",
-   "kind": "reveal"
-  },
-  {
-   "src": "05bff49b",
    "dst": "8b471f43",
    "kind": "reveal"
   },
@@ -5097,11 +9057,6 @@
   {
    "src": "6a49d6c1",
    "dst": "d0c77ad3",
-   "kind": "reveal"
-  },
-  {
-   "src": "6a49d6c1",
-   "dst": "14cd85f4",
    "kind": "reveal"
   },
   {
@@ -5216,11 +9171,6 @@
   },
   {
    "src": "c9b4d3c7",
-   "dst": "2ef18036",
-   "kind": "reveal"
-  },
-  {
-   "src": "c9b4d3c7",
    "dst": "85ac9149",
    "kind": "reveal"
   },
@@ -5281,22 +9231,12 @@
   },
   {
    "src": "c9b4d3c7",
-   "dst": "c2c5ea2e",
-   "kind": "reveal"
-  },
-  {
-   "src": "c9b4d3c7",
    "dst": "d4b3614a",
    "kind": "reveal"
   },
   {
    "src": "c9b4d3c7",
    "dst": "64f8378d",
-   "kind": "reveal"
-  },
-  {
-   "src": "c9b4d3c7",
-   "dst": "faede2fe",
    "kind": "reveal"
   },
   {
@@ -5386,17 +9326,7 @@
   },
   {
    "src": "c9b4d3c7",
-   "dst": "fd8a72b6",
-   "kind": "reveal"
-  },
-  {
-   "src": "c9b4d3c7",
    "dst": "5e08a8cb",
-   "kind": "reveal"
-  },
-  {
-   "src": "c9b4d3c7",
-   "dst": "d6c67720",
    "kind": "reveal"
   },
   {
@@ -5436,11 +9366,6 @@
   },
   {
    "src": "8171e90a",
-   "dst": "0f38bf90",
-   "kind": "reveal"
-  },
-  {
-   "src": "8171e90a",
    "dst": "3119778f",
    "kind": "reveal"
   },
@@ -5466,11 +9391,6 @@
   },
   {
    "src": "3119778f",
-   "dst": "e6052e80",
-   "kind": "reveal"
-  },
-  {
-   "src": "3119778f",
    "dst": "ca429976",
    "kind": "reveal"
   },
@@ -5491,11 +9411,6 @@
   },
   {
    "src": "8171e90a",
-   "dst": "b6e35adf",
-   "kind": "reveal"
-  },
-  {
-   "src": "8171e90a",
    "dst": "56720a64",
    "kind": "reveal"
   },
@@ -5511,22 +9426,12 @@
   },
   {
    "src": "8171e90a",
-   "dst": "fb3915e8",
-   "kind": "reveal"
-  },
-  {
-   "src": "8171e90a",
    "dst": "bfcd4353",
    "kind": "reveal"
   },
   {
    "src": "4750397a",
-   "dst": "6eef3daf",
-   "kind": "reveal"
-  },
-  {
-   "src": "4750397a",
-   "dst": "ac74a5c1",
+   "dst": "5a957f01",
    "kind": "reveal"
   },
   {
@@ -5547,11 +9452,6 @@
   {
    "src": "4750397a",
    "dst": "5d4fa0f0",
-   "kind": "reveal"
-  },
-  {
-   "src": "4750397a",
-   "dst": "f5015915",
    "kind": "reveal"
   },
   {
@@ -5581,11 +9481,6 @@
   },
   {
    "src": "c5a1eca0",
-   "dst": "488edf0b",
-   "kind": "reveal"
-  },
-  {
-   "src": "c5a1eca0",
    "dst": "5892cb15",
    "kind": "reveal"
   },
@@ -5597,11 +9492,6 @@
   {
    "src": "c5a1eca0",
    "dst": "47f79ca5",
-   "kind": "reveal"
-  },
-  {
-   "src": "c5a1eca0",
-   "dst": "240a12d9",
    "kind": "reveal"
   },
   {
@@ -5791,11 +9681,6 @@
   },
   {
    "src": "133a1ff7",
-   "dst": "74216591",
-   "kind": "reveal"
-  },
-  {
-   "src": "133a1ff7",
    "dst": "7300691c",
    "kind": "reveal"
   },
@@ -5815,79 +9700,154 @@
    "kind": "reveal"
   },
   {
-   "src": "133a1ff7",
-   "dst": "f9ab48ba",
-   "kind": "reveal"
-  },
-  {
    "src": "20916815",
    "dst": "02d70844",
    "kind": "reveal"
   },
   {
    "src": "6668b676",
-   "dst": "4b25b1dc",
-   "kind": "contains"
-  },
-  {
-   "src": "f0cab0b1",
    "dst": "3c14c4cf",
    "kind": "contains"
   },
   {
-   "src": "f0cab0b1",
+   "src": "6668b676",
+   "dst": "8b720ab0",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "3ef6b6be",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "6b3735e5",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "5f46a686",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "75956258",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "d1df86f1",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "e503c06c",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "8e03102a",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "e468eede",
+   "kind": "contains"
+  },
+  {
+   "src": "e468eede",
+   "dst": "0c3bcf01",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "c954d002",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "56b3056a",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "4896ac95",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "fc34a9c6",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "b8161449",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
+   "dst": "41c93f72",
+   "kind": "contains"
+  },
+  {
+   "src": "6668b676",
    "dst": "e7e81421",
    "kind": "contains"
   },
   {
-   "src": "f0cab0b1",
+   "src": "6668b676",
    "dst": "976ba463",
    "kind": "contains"
   },
   {
-   "src": "f0cab0b1",
+   "src": "6668b676",
    "dst": "eed933b1",
    "kind": "contains"
   },
   {
-   "src": "f0cab0b1",
+   "src": "6668b676",
    "dst": "c68c53d8",
    "kind": "contains"
   },
   {
+   "src": "6668b676",
+   "dst": "967e423c",
+   "kind": "contains"
+  },
+  {
    "src": "f0cab0b1",
-   "dst": "59f40e77",
-   "kind": "contains"
-  },
-  {
-   "src": "a1a2f45e",
-   "dst": "2bbdc452",
-   "kind": "contains"
-  },
-  {
-   "src": "a1a2f45e",
    "dst": "18d3baf4",
    "kind": "contains"
   },
   {
-   "src": "a1a2f45e",
+   "src": "f0cab0b1",
    "dst": "96380104",
    "kind": "contains"
   },
   {
-   "src": "a1a2f45e",
+   "src": "f0cab0b1",
    "dst": "7bf0b25a",
    "kind": "contains"
   },
   {
-   "src": "a1a2f45e",
-   "dst": "ebfc754a",
-   "kind": "contains"
+   "src": "163c6560",
+   "dst": "e975e255",
+   "kind": "reveal"
   },
   {
-   "src": "a1a2f45e",
-   "dst": "967e423c",
-   "kind": "contains"
+   "src": "163c6560",
+   "dst": "8933a0ae",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "445d1deb",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "73f52372",
+   "kind": "reveal"
   },
   {
    "src": "163c6560",
@@ -5896,42 +9856,1492 @@
   },
   {
    "src": "163c6560",
+   "dst": "3cda9cfe",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "3b8f6e80",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "f0cab0b1",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "aa3d44d3",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "4a993f30",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "1693a649",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "85928cbb",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "c2df8024",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "1854a42e",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "1fa87724",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "e08fb9a4",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "61ba8be3",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "b6c38612",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "3b515ea1",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "9de19388",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "e3bf0e02",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "8e49b093",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "6d91c0a7",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "548940cc",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "0c529834",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
    "dst": "7d67e1cc",
    "kind": "reveal"
   },
   {
-   "src": "0f8b4f95",
-   "dst": "4786cd02",
-   "kind": "contains"
-  },
-  {
-   "src": "0f8b4f95",
-   "dst": "ba7d5dff",
-   "kind": "contains"
-  },
-  {
-   "src": "0f8b4f95",
-   "dst": "af68934a",
-   "kind": "contains"
-  },
-  {
-   "src": "994521c4",
-   "dst": "0f8b4f95",
+   "src": "163c6560",
+   "dst": "05b9d332",
    "kind": "reveal"
   },
   {
-   "src": "994521c4",
-   "dst": "0efb602c",
+   "src": "163c6560",
+   "dst": "66524e43",
    "kind": "reveal"
   },
   {
-   "src": "994521c4",
-   "dst": "60856d67",
+   "src": "163c6560",
+   "dst": "a0c5a88e",
    "kind": "reveal"
   },
   {
-   "src": "994521c4",
-   "dst": "1a6458c6",
+   "src": "163c6560",
+   "dst": "e510f0d9",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "f621cbe1",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "ef3ee0aa",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "80199f78",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "74c4279c",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "528a6dab",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "c66d380c",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "102c2ad6",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "b9faddd6",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "99f9c569",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "67ee4559",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "a4cff22b",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "d5b474a0",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "c73c1254",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "17891df7",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "9ff48b85",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "5f08692d",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "61d4a585",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "14e00542",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "7fb5ac19",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "93416ce2",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "df09e732",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "96b06382",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "3cb735d5",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "add2f0bc",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "b69fbc74",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "8dfdd2a2",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "aea253cc",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "f9919ef1",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "a5e1b895",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "d8ffb482",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "3efad04b",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "6ecb0f30",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "4b2814f1",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "831b5642",
+   "kind": "reveal"
+  },
+  {
+   "src": "445d1deb",
+   "dst": "1e15f1db",
+   "kind": "reveal"
+  },
+  {
+   "src": "7dddbf13",
+   "dst": "7d4a1ebe",
+   "kind": "contains"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "36f11c00",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1635ea70",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4470d2b8",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "74a9561d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d4b0d857",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7157faaa",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8aa19341",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "ac5c1878",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7a7de282",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "c24c7b05",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "09ff8871",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "46cd1cfe",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "c23c6e1b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "04bfef4b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "dd357372",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b52c8122",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fd7c92e5",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e4b836b0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7bf0b25a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "93c76622",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e29dce90",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "49148178",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "3cb2c065",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d60b3c71",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "a04f8f00",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "63f7537b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e6eac958",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "dd52d50e",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1dd87bb2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7d2fbde6",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "75eaa714",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b49442a9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "067569c2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e7e81421",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "17bd0a74",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "a96483ca",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4aca61e2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "48a31d89",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fde3d363",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "87ec5b5f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4c43a289",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "db33008b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "32b69ea3",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "150c2f0c",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6a79968f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "cf52bf9b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "79f5488f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "af678463",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8cf69675",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fa4740a9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "856b10a3",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b269869b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "261c762a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "96380104",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4a8afbd0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "24dc4863",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "cf1fd959",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "5ee7f0fd",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e09b8908",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7dafb688",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fc520ed5",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "c679c382",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9257ab49",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "595d5d2b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "de9cf59c",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "ce7c9405",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "75768430",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e5df1841",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f936424f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "5b3140ce",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "941a6098",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "ce67d5a5",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9cb888d0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "68429124",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "a8cee66b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b0fd0625",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f91e8f01",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d0adb413",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "3426f3db",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9191befa",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "c5c519a0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e55b9665",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8b1fe6c3",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "efd15069",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "42b89b34",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1f441f46",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "79bd9f1f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "50d98554",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "2c0ecdf7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9db2c391",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "02fc4048",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f242751a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e87a38b0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "bb7dc554",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e6485e61",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9b72cbf4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "2ea71ea3",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "da054e24",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "cfd300ff",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6998c194",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e5b561e1",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "aabce301",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "53c88080",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "976ba463",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "19a50f7d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9427bdec",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "00901f57",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d5ca59b3",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "32adc051",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "53cccefc",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fff72f5c",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "205e3595",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "008fdfbd",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "28a72887",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b7973974",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "60a2375d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "eca9e361",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9b48222c",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8fb989e2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "03db40e7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d56fafd8",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "495404a7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "287428ac",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "cf13d0a1",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "71104c0e",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f092e8d1",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "09d0275d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "2bc0e05d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4b5419d7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "18beeef8",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1d5caec4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9efeb388",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "ad5e9a7e",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "36b9b2a8",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "0e78ee2b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "eed933b1",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "491f22a0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "57408b22",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "083ac479",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b436e018",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fd85d9f7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b0f2f012",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9e1875a8",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "09827d1d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1c5dff9d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "ca8e97fa",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b58b25a9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "55359cb9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e1c410c2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "645effe2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8dcd1f7d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "470baac9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e17de749",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "c5b3b55d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "268a0b38",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "364daa88",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8c13201f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f08258c1",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "eb3430d5",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "751d3359",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "cf296c4f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4b68fdd5",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b3d67944",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1db68cc6",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6f891db2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9d63a018",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "bfb2b54a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f37dda71",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "55eac91b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "b78a7c1d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "0f751a91",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e90e0506",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e2ed509a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "efa6fa88",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "ace52e5a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "bed211d4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7dddbf13",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "8f32de99",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d0cb1f17",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "df60fd4a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "0f185d95",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1fed1f4d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4e886d26",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "871aad5f",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "18d3baf4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f7bddcd2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "bab5f54d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f0cab0b1",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "4887199d",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "82d9e66e",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "5d894250",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "7178be00",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6666ef3a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "24a21033",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fcb5d60c",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "a9ba6074",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "5a80765a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "2f3dc5bb",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9b87fd1b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f29a6bfc",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "2a69bd2b",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d8422db9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "e800b380",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "3def8df7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "759d2bd2",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "a121c802",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "90eeccd9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "776d25de",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "24e124dc",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "fb109922",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "bd174958",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "f39630c9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "010dc6b4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "34b6ee80",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "003d1167",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "24765084",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6c0cc806",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "2f3a4fac",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "bfdd1b2a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1ec8dfa3",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6ab90af7",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "967fd4c6",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "37d69f37",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "6b32bde0",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "43982802",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "9825cda4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "998ba311",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "14f78bc6",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "98f1f628",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "a7d7ad3a",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "0dbe5317",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "d4e508a9",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "1e098123",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "92ed29d4",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "96a32f6e",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "84c2bc12",
+   "kind": "reveal"
+  },
+  {
+   "src": "52d36b9b",
+   "dst": "c4b05c0c",
    "kind": "reveal"
   }
  ],
@@ -6054,61 +11464,12 @@
     "reason": "destructive"
    }
   ],
-  "errors": [
-   {
-    "opener": "More…",
-    "code": "DESTRUCTIVE_BLOCKED",
-    "message": "'Share' is blocked by the safety policy",
-    "step": 1
-   },
-   {
-    "opener": "Page Setup…",
-    "code": "NOT_ENABLED",
-    "message": "'Page Setup…' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   },
-   {
-    "opener": "Find…",
-    "code": "NOT_ENABLED",
-    "message": "'Find…' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   },
-   {
-    "opener": "Find and Replace…",
-    "code": "NOT_ENABLED",
-    "message": "'Find and Replace…' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   },
-   {
-    "opener": "Contact…",
-    "code": "NOT_ENABLED",
-    "message": "'Contact…' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   },
-   {
-    "opener": "Passwords…",
-    "code": "NOT_ENABLED",
-    "message": "'Passwords…' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   },
-   {
-    "opener": "Credit Card…",
-    "code": "NOT_ENABLED",
-    "message": "'Credit Card…' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   },
-   {
-    "opener": "Styles...",
-    "code": "NOT_ENABLED",
-    "message": "'Styles...' is disabled",
-    "hint": "a precondition (selection, open document) may be missing"
-   }
-  ],
-  "seconds": 22.7,
-  "nodes": 274,
-  "menu_items": 251,
-  "window_controls": 23,
-  "dialogs_explored": 11,
+  "errors": [],
+  "seconds": 9.7,
+  "nodes": 542,
+  "menu_items": 222,
+  "window_controls": 320,
+  "dialogs_explored": 2,
   "forest_errors": []
  }
 }

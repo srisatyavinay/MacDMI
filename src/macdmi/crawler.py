@@ -15,7 +15,7 @@ import time
 from . import graph as G
 from .extract import MENU_ROLES, Snapshot, snapshot
 from .resolver import DMIError, Resolver
-from .safety import is_destructive
+from .safety import excluded_path, is_destructive
 
 OPENER_SUFFIXES = ("…", "...")
 TAB_ROLES = {"RadioButton", "Tab"}
@@ -46,7 +46,7 @@ def _close_extra_windows(app, baseline_windows: int) -> bool:
     return sum(1 for r in app.roots() if r.role != "MenuBar") <= baseline_windows
 
 
-def crawl(app, max_dialogs: int = 20, time_budget: float = 300.0, log=print) -> dict:
+def crawl(app, max_dialogs: int = 20, time_budget: float = 300.0, log=print, openers: list[str] | None = None) -> dict:
     t0 = time.time()
     app.launch()
     base = snapshot(app)
@@ -59,10 +59,14 @@ def crawl(app, max_dialogs: int = 20, time_budget: float = 300.0, log=print) -> 
         if c.kind == "menu" and c.role == "MenuItem" and is_destructive(c.label, c.role):
             graph["meta"]["skipped"].append({"id": c.id, "label": c.label, "reason": "destructive"})
 
-    openers = [c for c in base.controls.values()
-               if c.kind == "menu" and c.role == "MenuItem" and c.label.endswith(OPENER_SUFFIXES)
-               and c.enabled and not is_destructive(c.label, c.role)]
-    openers = openers[:max_dialogs]
+    if openers:  # explicit allowlist of menu item labels that open windows (e.g. "Show Fonts")
+        cands = [c for c in base.controls.values() if c.kind == "menu" and c.role == "MenuItem"
+                 and c.label in openers and c.enabled and not is_destructive(c.label, c.role)]
+    else:  # heuristic: macOS convention is that "..." items open a window or sheet
+        cands = [c for c in base.controls.values()
+                 if c.kind == "menu" and c.role == "MenuItem" and c.label.endswith(OPENER_SUFFIXES)
+                 and c.enabled and not is_destructive(c.label, c.role) and not excluded_path(c.path_hint)]
+    openers = cands[:max_dialogs]
 
     for op in openers:
         if time.time() - t0 > time_budget:
@@ -104,7 +108,7 @@ def _explore_opener(app, graph, op, baseline_windows, base_ids, log):
         if p is None or p not in new:
             graph["edges"].append({"src": op.id, "dst": cid, "kind": "reveal"})
     # one level of tab exploration inside the new window
-    tabs = [opened.controls[c] for c in new if opened.controls[c].role in TAB_ROLES
+    tabs = [opened.controls[c] for c in new if opened.controls[c].role in TAB_ROLES and opened.controls[c].in_tabs
             and not is_destructive(opened.controls[c].label, opened.controls[c].role) and opened.controls[c].enabled]
     for tab in tabs:
         s = snapshot(app)
@@ -128,6 +132,7 @@ def main():
     ap.add_argument("--app", required=True, help="bundle id, e.g. com.apple.TextEdit")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-dialogs", type=int, default=20)
+    ap.add_argument("--openers", default="", help="comma-separated menu item labels to open, e.g. 'Settings…,Show Fonts'")
     ap.add_argument("--keys", default="", help="key spec pressed after launch, e.g. cmd+n to open a document")
     a = ap.parse_args()
     from .ax import MacApp, trusted
@@ -138,7 +143,7 @@ def main():
     if a.keys:
         app.press_keys(a.keys)
         app.wait(0.8)
-    g = crawl(app, max_dialogs=a.max_dialogs)
+    g = crawl(app, max_dialogs=a.max_dialogs, openers=[x.strip() for x in a.openers.split(',') if x.strip()] or None)
     f = G.build_forest(g)
     G.save(a.out, g, f)
     print({k: v for k, v in g["meta"].items() if k != "skipped"}, "skipped:", len(g["meta"]["skipped"]))

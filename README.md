@@ -40,6 +40,7 @@ export ANTHROPIC_API_KEY=...
 Tasks live in `eval/tasks/*.yaml`; success is checked from real app state (`eval/checks.py`), not the agent's claim.
 
 ## Status
-Verified: unit tests against a fake UI (stable ids, crawler safety, forest invariants, resolver errors, DMI, tool-sets, agent loop).
-**Not yet run live**: the real-AX layer (`ax.py`), real TextEdit/Calculator crawls and the LLM eval need Accessibility permission and an API key.
-Expect to tune AX details per app (e.g. Calculator button labels, TextEdit settings tabs) on first live run.
+Verified live on macOS (TextEdit, Calculator): extraction with stable IDs, crawler, forest, resolver, and the declarative
+`access` / `set_state` / `observe` including the Settings-window path, plus the automatic success checks.
+Not yet run: the LLM eval (needs `ANTHROPIC_API_KEY`) and the MCP server against a real client.
+See [docs/RUNNING.md](docs/RUNNING.md) and `.claude/skills/run-macdmi/SKILL.md`.

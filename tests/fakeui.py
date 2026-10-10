@@ -37,7 +37,9 @@ class FakeNode:
 class FakeApp:
     bundle_id = "fake.textedit"
 
-    def __init__(self):
+    def __init__(self, lazy_marks=False):
+        self.lazy_marks = lazy_marks  # real macOS only refreshes menu marks while the menu is open
+        self._marks: dict = {}
         self.reset()
 
     def reset(self):
@@ -97,6 +99,10 @@ class FakeApp:
         return run
 
     def _menu_item(self, title, fn=None, enabled=True, mark=False):
+        if self.lazy_marks:
+            if self.open_menus or title not in self._marks:
+                self._marks[title] = mark
+            mark = self._marks[title]
         return FakeNode("MenuItem", title, on_press=self._act(title, fn or (lambda: None)),
                         enabled=enabled, mark="✓" if mark else "")
 
@@ -169,8 +175,7 @@ class FakeApp:
         else:
             body = [FakeNode("CheckBox", "Add .txt extension", value=int(self.txt_ext), on_press=toggle_ext)]
         return FakeNode("Window", "Settings", subrole="AXStandardWindow",
-                        children=[FakeNode("Group", children=[tab("New Document"), tab("Open and Save")]
-                                           + body)])
+                        children=[FakeNode("Toolbar", children=[tab("New Document"), tab("Open and Save")])] + body)
 
     def roots(self):
         def set_text(v):

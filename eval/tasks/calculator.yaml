@@ -1,7 +1,7 @@
 app: com.apple.calculator
 name: Calculator
 model_dir: models/calculator
-setup: [fresh]
+setup: [fresh, "key:escape"]
 tasks:
   - id: calc_press_7
     tier: single-step

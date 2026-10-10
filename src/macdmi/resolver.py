@@ -83,3 +83,18 @@ class Resolver:
             raise DMIError("TIMEOUT", f"{self.label(cid)} did not appear after navigating {len(path)} step(s)",
                            step=len(path), expected=self.label(cid))
         return s
+
+    # ---- fresh reads --------------------------------------------------------
+    def close_menus(self, levels: int):
+        for _ in range(levels):
+            self.app.press_keys("escape")
+            self.app.wait(0.15)
+
+    def read_fresh(self, cid: str):
+        """Current state of a control. macOS only refreshes a menu item's check mark / enabled state
+        while its menu is open, so menu targets are re-reached (menus opened) before reading, then closed."""
+        snap = self.reach(cid)
+        c = snap.controls[cid]
+        if c.kind == "menu":
+            self.close_menus(len(self.forest["path"].get(cid, [])))
+        return c

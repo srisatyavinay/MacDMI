@@ -27,6 +27,7 @@ class Control:
     parent_id: str | None = None
     path_hint: str = ""     # "Format > Font" for a menu item; window title for window content
     kind: str = "window"    # "menu" (reachable only via menus) or "window"
+    in_tabs: bool = False   # inside a toolbar / tab group: radio buttons here switch panes
 
     def to_json(self) -> dict:
         return asdict(self)
@@ -54,6 +55,8 @@ class Snapshot:
 def _label(node, role) -> str:
     if role == "StaticText":
         return str(node.title or node.value or node.identifier or "")
+    if role == "MenuItem":  # separators have no title but an "_NS:n" identifier: not controls
+        return str(node.title or "")
     return str(node.title or node.identifier or "")
 
 
@@ -72,14 +75,14 @@ def snapshot(app, bundle_id: str | None = None) -> Snapshot:
             key += f"#{n}"
         return hashlib.sha1(key.encode()).hexdigest()[:8]
 
-    def walk(node, emit_parent, chain, hint, kind, depth):
+    def walk(node, emit_parent, chain, hint, kind, depth, in_tabs=False):
         if len(controls) >= MAX_NODES or depth > MAX_DEPTH:
             return
         seen: dict[tuple, int] = {}
         for ch in node.children():
             role = ch.role
             if role == "Menu":  # transparent container between menu items and their parent
-                walk(ch, emit_parent, chain, hint, kind, depth + 1)
+                walk(ch, emit_parent, chain, hint, kind, depth + 1, in_tabs)
                 continue
             label = _label(ch, role)
             if role == "MenuItem" and not label:  # separator
@@ -88,7 +91,8 @@ def snapshot(app, bundle_id: str | None = None) -> Snapshot:
                 continue
             emit = role in SEMANTIC
             if not emit:
-                walk(ch, emit_parent, chain + ([f"{role}:{label}"] if label else []), hint, kind, depth + 1)
+                walk(ch, emit_parent, chain + ([f"{role}:{label}"] if label else []), hint, kind, depth + 1,
+                     in_tabs or role in ("TabGroup", "Toolbar"))
                 continue
             k = (role, label)
             idx = seen[k] = seen.get(k, -1) + 1
@@ -101,14 +105,14 @@ def snapshot(app, bundle_id: str | None = None) -> Snapshot:
                 enabled=ch.enabled, mark=ch.mark if role == "MenuItem" else "",
                 selected=ch.selected if role in MENU_ROLES or role in ("RadioButton", "Tab") else False,
                 actions=ch.actions() if role not in ("StaticText", "TextArea") else [],
-                parent_id=emit_parent, path_hint=hint, kind=kind,
+                parent_id=emit_parent, path_hint=hint, kind=kind, in_tabs=in_tabs,
             )
             controls[cid] = ctrl
             nodes[cid] = ch
             child_hint = f"{hint} > {label}" if (kind == "menu" and hint and role != "MenuBarItem") else (
                 label if kind == "menu" and role == "MenuBarItem" else hint)
             walk(ch, cid, chain + ([f"{role}:{label}"] if role != "Window" else ["Window"]),
-                 child_hint, kind, depth + 1)
+                 child_hint, kind, depth + 1, in_tabs)
 
     for i, root in enumerate(app.roots()):
         if root.role == "MenuBar":

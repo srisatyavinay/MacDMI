@@ -64,7 +64,7 @@ class DMI:
             if _checked(c) != want:
                 self.r.press_checked(snap, target)
                 self.app.wait(0.3)
-            got = self.r.poll(target)[1]
+            got = self.r.read_fresh(target)
             if got is None or _checked(got) != want:
                 raise DMIError("VERIFY_FAILED", f"{c.label!r} is not {'on' if want else 'off'} after the action",
                                expected=want, observed=_checked(got) if got else None,
@@ -91,13 +91,12 @@ class DMI:
             self.app.wait(0.3)
         else:
             raise DMIError("BAD_TARGET", f"{c.role} {c.label!r} has no settable state; use access")
-        final = self.r.poll(target)[1]
+        final = self.r.read_fresh(target) if c.role in BOOLEAN_ROLES else self.r.poll(target)[1]
         return {"op": "set_state", **(_state(final) if final else {"target": c.label})}
 
     def observe(self, target: str) -> dict:
         """Return the current state of `target` (navigating to it if needed)."""
-        snap = self.r.reach(target)
-        return {"op": "observe", **_state(snap.controls[target])}
+        return {"op": "observe", **_state(self.r.read_fresh(target))}
 
     # ---- batch -----------------------------------------------------------
     def declare(self, declarations: list[dict]) -> list[dict]:

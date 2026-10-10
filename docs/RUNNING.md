@@ -61,9 +61,9 @@ EOF
 Expect menus and the document's text area as `[id] Role "label"` lines. Run it twice, quitting TextEdit in
 between: the IDs must be identical. If output is empty or odd, the fix goes in `src/macdmi/ax.py` / `extract.py`.
 
-**d. Crawl** (close important TextEdit documents first; the crawl opens real menus and windows):
+**d. Crawl** (`--openers` lists menu items that open windows; without it, every "…" item outside Services/Share/AutoFill is tried. For a rich-text crawl use `driver.py crawl-textedit`.) (close important TextEdit documents first; the crawl opens real menus and windows):
 ```bash
-.venv/bin/python -m macdmi.crawler --app com.apple.TextEdit --out models/textedit --keys cmd+n
+.venv/bin/python -m macdmi.crawler --app com.apple.TextEdit --out models/textedit --keys cmd+n --openers "Settings…,Show Fonts"
 .venv/bin/python -m macdmi.crawler --app com.apple.calculator --out models/calculator
 ```
 Check in `graph.json`: `meta.skipped` lists Save, Quit, Close, Open; `forest_errors` is empty;
@@ -104,12 +104,9 @@ Modes: `imp` (S1), `forest` (S2), `dmi` (S3).
 - **No unsaved TextEdit work.** The harness quits and relaunches TextEdit and Calculator.
 - **Safety.** The crawler never presses controls matching `src/macdmi/safety.py` (Save, Quit, Close, Open, ...).
   It still opens real windows, so do not crawl with important documents open.
-- **TextEdit preferences.** The eval temporarily forces two keys and restores them afterwards. If a run is
-  killed midway they stay changed. To undo:
-  ```bash
-  defaults delete com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile
-  ```
-  then re-check Settings → New Document → Format by hand.
+- **TextEdit preferences.** TextEdit is sandboxed, so `defaults write` does not work. The eval switches
+  Settings > New Document to *Rich text* through the UI (Format > Font/Text are disabled in plain text) and restores
+  your original choice afterwards. If a run is killed midway, re-check that setting by hand.
 - **Stopping.** Ctrl-C in the terminal; also move the mouse away since keystrokes may be queued.
 - **macOS version differences.** Menu and settings labels vary between versions. If a checker cannot find
   "Bold" or "Center", update the label in `eval/tasks/*.yaml`.

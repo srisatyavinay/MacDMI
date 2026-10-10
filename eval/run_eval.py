@@ -33,13 +33,12 @@ def load_tasks(names=None):
 def one_run(client, model, task, system, rep, temperature):
     from agent import run_agent
     from checks import run_check
-    from envs import TEXTEDIT_PREFS, isolated_defaults, setup_step
+    from envs import setup_step, textedit_rich
     from macdmi.ax import MacApp
     from macdmi.tools import Toolset
 
     app = MacApp(task["app"])
-    prefs = isolated_defaults("com.apple.TextEdit", TEXTEDIT_PREFS) if task["app"] == "com.apple.TextEdit" \
-        else contextlib.nullcontext()
+    prefs = textedit_rich(app) if task["app"] == "com.apple.TextEdit" else contextlib.nullcontext()
     rec = {"system": system, "task": task["id"], "tier": task["tier"], "rep": rep, "model": model, "ts": time.time()}
     with prefs:
         for step in task["setup"]:
