@@ -1,0 +1,17 @@
+app: com.apple.calculator
+name: Calculator
+model_dir: models/calculator
+setup: [fresh]
+tasks:
+  - id: calc_press_7
+    tier: single-step
+    prompt: "Press the 7 key so the display shows 7."
+    check: {name: display_equals, value: "7"}
+  - id: calc_multiply
+    tier: stateful
+    prompt: "Compute 12 x 34 so that the result is shown on the display."
+    check: {name: display_equals, value: "408"}
+  - id: calc_scientific
+    tier: deep-navigation
+    prompt: "Switch the calculator to Scientific mode."
+    check: {name: menu_mark, hint: View, label: Scientific}

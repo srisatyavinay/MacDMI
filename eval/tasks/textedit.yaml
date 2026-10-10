@@ -1,0 +1,28 @@
+app: com.apple.TextEdit
+name: TextEdit
+model_dir: models/textedit
+setup: [fresh, new_doc, "type:hello world", select_all]
+tasks:
+  - id: te_bold
+    tier: single-step
+    prompt: "Make the selected text bold."
+    check: {name: menu_mark, hint: "Format > Font", label: Bold}
+  - id: te_center
+    tier: single-step
+    prompt: "Center-align the paragraph."
+    check: {name: menu_mark, hint: "Format > Text", label: Center}
+  - id: te_show_fonts
+    tier: deep-navigation
+    prompt: "Open the Fonts panel (the font picker window)."
+    check: {name: window_open, title: Fonts}
+  - id: te_plain_text_pref
+    tier: stateful
+    prompt: "In TextEdit's settings, make new documents use Plain text format."
+    check: {name: defaults_equals, domain: com.apple.TextEdit, key: RichText, value: 0}
+  - id: te_bold_italic_center
+    tier: multi-step
+    prompt: "Make the selected text bold and italic, and center-align it."
+    check:
+      - {name: menu_mark, hint: "Format > Font", label: Bold}
+      - {name: menu_mark, hint: "Format > Font", label: Italic}
+      - {name: menu_mark, hint: "Format > Text", label: Center}

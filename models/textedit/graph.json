@@ -1,0 +1,6114 @@
+{
+ "nodes": {
+  "23c642ea": {
+   "id": "23c642ea",
+   "role": "MenuBarItem",
+   "label": "TextEdit",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "1d42516e": {
+   "id": "1d42516e",
+   "role": "MenuItem",
+   "label": "About TextEdit",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "92be3d40": {
+   "id": "92be3d40",
+   "role": "MenuItem",
+   "label": "_NS:847",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "163c6560": {
+   "id": "163c6560",
+   "role": "MenuItem",
+   "label": "Settings…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "3a173a14": {
+   "id": "3a173a14",
+   "role": "MenuItem",
+   "label": "_NS:848",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "2f019ff9": {
+   "id": "2f019ff9",
+   "role": "MenuItem",
+   "label": "Services",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "5bb9670b": {
+   "id": "5bb9670b",
+   "role": "MenuItem",
+   "label": "Activity Monitor",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "35e5d90a": {
+   "id": "35e5d90a",
+   "role": "MenuItem",
+   "label": "Allocations & Leaks",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "c0c06cf5": {
+   "id": "c0c06cf5",
+   "role": "MenuItem",
+   "label": "File Activity",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "ff4002e9": {
+   "id": "ff4002e9",
+   "role": "MenuItem",
+   "label": "System Trace",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "33918f18": {
+   "id": "33918f18",
+   "role": "MenuItem",
+   "label": "Time Profile Active Application",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "fd791fff": {
+   "id": "fd791fff",
+   "role": "MenuItem",
+   "label": "Time Profile App Under Mouse",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "1a5823e1": {
+   "id": "1a5823e1",
+   "role": "MenuItem",
+   "label": "Time Profile Entire System",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "b5245724": {
+   "id": "b5245724",
+   "role": "MenuItem",
+   "label": "Toggle Instruments Recording",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "04e33e98": {
+   "id": "04e33e98",
+   "role": "MenuItem",
+   "label": "Services Settings…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2f019ff9",
+   "path_hint": "TextEdit > Services",
+   "kind": "menu"
+  },
+  "e054a1c4": {
+   "id": "e054a1c4",
+   "role": "MenuItem",
+   "label": "_NS:858",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "091222de": {
+   "id": "091222de",
+   "role": "MenuItem",
+   "label": "Hide TextEdit",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "1b21e5ba": {
+   "id": "1b21e5ba",
+   "role": "MenuItem",
+   "label": "Hide Others",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "f9c6c483": {
+   "id": "f9c6c483",
+   "role": "MenuItem",
+   "label": "Show All",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "1268ef44": {
+   "id": "1268ef44",
+   "role": "MenuItem",
+   "label": "_NS:859",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "aa47fff6": {
+   "id": "aa47fff6",
+   "role": "MenuItem",
+   "label": "Quit TextEdit",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "2337a777": {
+   "id": "2337a777",
+   "role": "MenuItem",
+   "label": "Quit and Keep Windows",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "23c642ea",
+   "path_hint": "TextEdit",
+   "kind": "menu"
+  },
+  "2d7fb11a": {
+   "id": "2d7fb11a",
+   "role": "MenuBarItem",
+   "label": "File",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "5711a5f2": {
+   "id": "5711a5f2",
+   "role": "MenuItem",
+   "label": "New",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "c38a041e": {
+   "id": "c38a041e",
+   "role": "MenuItem",
+   "label": "Open…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "f28e3870": {
+   "id": "f28e3870",
+   "role": "MenuItem",
+   "label": "Open Recent",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "3794d8c1": {
+   "id": "3794d8c1",
+   "role": "MenuItem",
+   "label": "mac-mouse-fix.txt",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "14572577": {
+   "id": "14572577",
+   "role": "MenuItem",
+   "label": "Bank_ps.txt",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "3f908de6": {
+   "id": "3f908de6",
+   "role": "MenuItem",
+   "label": "meeseva.txt",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "b493e523": {
+   "id": "b493e523",
+   "role": "MenuItem",
+   "label": "refer",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "bc3ddcb1": {
+   "id": "bc3ddcb1",
+   "role": "MenuItem",
+   "label": "workday_link",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "fd53a9eb": {
+   "id": "fd53a9eb",
+   "role": "MenuItem",
+   "label": "ClearTaxEVerifyAcknowledgement",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "92de4d0d": {
+   "id": "92de4d0d",
+   "role": "MenuItem",
+   "label": "hdfc_pd",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "d3049ef7": {
+   "id": "d3049ef7",
+   "role": "MenuItem",
+   "label": "sbi_pd",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "54eec590": {
+   "id": "54eec590",
+   "role": "MenuItem",
+   "label": "Clear Menu",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f28e3870",
+   "path_hint": "File > Open Recent",
+   "kind": "menu"
+  },
+  "5eebad25": {
+   "id": "5eebad25",
+   "role": "MenuItem",
+   "label": "_NS:878",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "3c2de540": {
+   "id": "3c2de540",
+   "role": "MenuItem",
+   "label": "Close",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "4030a860": {
+   "id": "4030a860",
+   "role": "MenuItem",
+   "label": "Close All",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "6609d44f": {
+   "id": "6609d44f",
+   "role": "MenuItem",
+   "label": "Save…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "e642d0ef": {
+   "id": "e642d0ef",
+   "role": "MenuItem",
+   "label": "Save As…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "5240db03": {
+   "id": "5240db03",
+   "role": "MenuItem",
+   "label": "Duplicate",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "5f97d8cd": {
+   "id": "5f97d8cd",
+   "role": "MenuItem",
+   "label": "Rename…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "d59cc025": {
+   "id": "d59cc025",
+   "role": "MenuItem",
+   "label": "Move To…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "2b1d90ff": {
+   "id": "2b1d90ff",
+   "role": "MenuItem",
+   "label": "Revert To",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "75629d87": {
+   "id": "75629d87",
+   "role": "MenuItem",
+   "label": "Browse All Versions…",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2b1d90ff",
+   "path_hint": "File > Revert To",
+   "kind": "menu"
+  },
+  "8a0a1905": {
+   "id": "8a0a1905",
+   "role": "MenuItem",
+   "label": "Export as PDF…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "915aa68d": {
+   "id": "915aa68d",
+   "role": "MenuItem",
+   "label": "_NS:879",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "2a45222f": {
+   "id": "2a45222f",
+   "role": "MenuItem",
+   "label": "Show Properties",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "bb69c59d": {
+   "id": "bb69c59d",
+   "role": "MenuItem",
+   "label": "_NS:880",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "70741c69": {
+   "id": "70741c69",
+   "role": "MenuItem",
+   "label": "<<Import From Device - unlocalized>>",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "16b10791": {
+   "id": "16b10791",
+   "role": "MenuItem",
+   "label": "Share",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "b820ee59": {
+   "id": "b820ee59",
+   "role": "MenuItem",
+   "label": "AirDrop",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "c0890e31": {
+   "id": "c0890e31",
+   "role": "MenuItem",
+   "label": "Mail",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "464985a1": {
+   "id": "464985a1",
+   "role": "MenuItem",
+   "label": "Notes",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "3c286847": {
+   "id": "3c286847",
+   "role": "MenuItem",
+   "label": "Shortcuts",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "fb190354": {
+   "id": "fb190354",
+   "role": "MenuItem",
+   "label": "Freeform",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "2f12f92d": {
+   "id": "2f12f92d",
+   "role": "MenuItem",
+   "label": "LocalSend",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "dfca15ac": {
+   "id": "dfca15ac",
+   "role": "MenuItem",
+   "label": "OneNote",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "fef4a6fc": {
+   "id": "fef4a6fc",
+   "role": "MenuItem",
+   "label": "Messages",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "e738c0af": {
+   "id": "e738c0af",
+   "role": "MenuItem",
+   "label": "_shareFromInterposedItem:",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "1d91e589": {
+   "id": "1d91e589",
+   "role": "MenuItem",
+   "label": "More…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "8f75362b": {
+   "id": "8f75362b",
+   "role": "MenuItem",
+   "label": "_NS:886",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "00ae476b": {
+   "id": "00ae476b",
+   "role": "MenuItem",
+   "label": "Page Setup…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "f47c27af": {
+   "id": "f47c27af",
+   "role": "MenuItem",
+   "label": "Print…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2d7fb11a",
+   "path_hint": "File",
+   "kind": "menu"
+  },
+  "d2c48fd5": {
+   "id": "d2c48fd5",
+   "role": "MenuBarItem",
+   "label": "Edit",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "ec30b32c": {
+   "id": "ec30b32c",
+   "role": "MenuItem",
+   "label": "Undo",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "0b381db6": {
+   "id": "0b381db6",
+   "role": "MenuItem",
+   "label": "Redo",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "46126d30": {
+   "id": "46126d30",
+   "role": "MenuItem",
+   "label": "_NS:894",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "b2493124": {
+   "id": "b2493124",
+   "role": "MenuItem",
+   "label": "Cut",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "4823e29c": {
+   "id": "4823e29c",
+   "role": "MenuItem",
+   "label": "Copy",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "ff466620": {
+   "id": "ff466620",
+   "role": "MenuItem",
+   "label": "Paste",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "16675bf9": {
+   "id": "16675bf9",
+   "role": "MenuItem",
+   "label": "Paste and Match Style",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "1de354f0": {
+   "id": "1de354f0",
+   "role": "MenuItem",
+   "label": "Delete",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "48405e3f": {
+   "id": "48405e3f",
+   "role": "MenuItem",
+   "label": "Complete",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "e19bf631": {
+   "id": "e19bf631",
+   "role": "MenuItem",
+   "label": "Select All",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "9dd56e99": {
+   "id": "9dd56e99",
+   "role": "MenuItem",
+   "label": "_NS:895",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "0f499220": {
+   "id": "0f499220",
+   "role": "MenuItem",
+   "label": "Insert",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "899254f7": {
+   "id": "899254f7",
+   "role": "MenuItem",
+   "label": "Line Break",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0f499220",
+   "path_hint": "Edit > Insert",
+   "kind": "menu"
+  },
+  "4ce80553": {
+   "id": "4ce80553",
+   "role": "MenuItem",
+   "label": "Paragraph Break",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0f499220",
+   "path_hint": "Edit > Insert",
+   "kind": "menu"
+  },
+  "eca5cd67": {
+   "id": "eca5cd67",
+   "role": "MenuItem",
+   "label": "Page Break",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0f499220",
+   "path_hint": "Edit > Insert",
+   "kind": "menu"
+  },
+  "a33d0e85": {
+   "id": "a33d0e85",
+   "role": "MenuItem",
+   "label": "Attach Files…",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "696be6a7": {
+   "id": "696be6a7",
+   "role": "MenuItem",
+   "label": "Add Link…",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "574ab4e4": {
+   "id": "574ab4e4",
+   "role": "MenuItem",
+   "label": "_NS:903",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "f7d9cbcb": {
+   "id": "f7d9cbcb",
+   "role": "MenuItem",
+   "label": "Find",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "0d2e7518": {
+   "id": "0d2e7518",
+   "role": "MenuItem",
+   "label": "Find…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "1822f17e": {
+   "id": "1822f17e",
+   "role": "MenuItem",
+   "label": "Find and Replace…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "90a27b5d": {
+   "id": "90a27b5d",
+   "role": "MenuItem",
+   "label": "Find Next",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "b954a4b3": {
+   "id": "b954a4b3",
+   "role": "MenuItem",
+   "label": "Find Previous",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "21a6745b": {
+   "id": "21a6745b",
+   "role": "MenuItem",
+   "label": "Use Selection for Find",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "d9395ede": {
+   "id": "d9395ede",
+   "role": "MenuItem",
+   "label": "Jump to Selection",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "994521c4": {
+   "id": "994521c4",
+   "role": "MenuItem",
+   "label": "Select Line...",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "f7d9cbcb",
+   "path_hint": "Edit > Find",
+   "kind": "menu"
+  },
+  "05bff49b": {
+   "id": "05bff49b",
+   "role": "MenuItem",
+   "label": "Spelling and Grammar",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "9fd64568": {
+   "id": "9fd64568",
+   "role": "MenuItem",
+   "label": "Show Spelling and Grammar",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "05bff49b",
+   "path_hint": "Edit > Spelling and Grammar",
+   "kind": "menu"
+  },
+  "9855fbb6": {
+   "id": "9855fbb6",
+   "role": "MenuItem",
+   "label": "Check Document Now",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "05bff49b",
+   "path_hint": "Edit > Spelling and Grammar",
+   "kind": "menu"
+  },
+  "5bf3031d": {
+   "id": "5bf3031d",
+   "role": "MenuItem",
+   "label": "_NS:920",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "05bff49b",
+   "path_hint": "Edit > Spelling and Grammar",
+   "kind": "menu"
+  },
+  "8b471f43": {
+   "id": "8b471f43",
+   "role": "MenuItem",
+   "label": "Check Spelling While Typing",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "05bff49b",
+   "path_hint": "Edit > Spelling and Grammar",
+   "kind": "menu"
+  },
+  "6147f093": {
+   "id": "6147f093",
+   "role": "MenuItem",
+   "label": "Check Grammar With Spelling",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "05bff49b",
+   "path_hint": "Edit > Spelling and Grammar",
+   "kind": "menu"
+  },
+  "957ef88e": {
+   "id": "957ef88e",
+   "role": "MenuItem",
+   "label": "Correct Spelling Automatically",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "05bff49b",
+   "path_hint": "Edit > Spelling and Grammar",
+   "kind": "menu"
+  },
+  "6a49d6c1": {
+   "id": "6a49d6c1",
+   "role": "MenuItem",
+   "label": "Substitutions",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "d0c77ad3": {
+   "id": "d0c77ad3",
+   "role": "MenuItem",
+   "label": "Show Substitutions",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "14cd85f4": {
+   "id": "14cd85f4",
+   "role": "MenuItem",
+   "label": "_NS:929",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "ac8b4c47": {
+   "id": "ac8b4c47",
+   "role": "MenuItem",
+   "label": "Smart Copy/Paste",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "1870f9fb": {
+   "id": "1870f9fb",
+   "role": "MenuItem",
+   "label": "Smart Quotes",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "2a2684f9": {
+   "id": "2a2684f9",
+   "role": "MenuItem",
+   "label": "Smart Dashes",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "105f686d": {
+   "id": "105f686d",
+   "role": "MenuItem",
+   "label": "Smart Links",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "b9ef5ce1": {
+   "id": "b9ef5ce1",
+   "role": "MenuItem",
+   "label": "Data Detectors",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "219b6b3a": {
+   "id": "219b6b3a",
+   "role": "MenuItem",
+   "label": "Text Replacement",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "6a49d6c1",
+   "path_hint": "Edit > Substitutions",
+   "kind": "menu"
+  },
+  "1b6830ba": {
+   "id": "1b6830ba",
+   "role": "MenuItem",
+   "label": "Transformations",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "e182b1ce": {
+   "id": "e182b1ce",
+   "role": "MenuItem",
+   "label": "Make Upper Case",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "1b6830ba",
+   "path_hint": "Edit > Transformations",
+   "kind": "menu"
+  },
+  "a29dcf2c": {
+   "id": "a29dcf2c",
+   "role": "MenuItem",
+   "label": "Make Lower Case",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "1b6830ba",
+   "path_hint": "Edit > Transformations",
+   "kind": "menu"
+  },
+  "5815eefe": {
+   "id": "5815eefe",
+   "role": "MenuItem",
+   "label": "Capitalize",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "1b6830ba",
+   "path_hint": "Edit > Transformations",
+   "kind": "menu"
+  },
+  "a5d0e754": {
+   "id": "a5d0e754",
+   "role": "MenuItem",
+   "label": "Speech",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "84fd6330": {
+   "id": "84fd6330",
+   "role": "MenuItem",
+   "label": "Start Speaking",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "a5d0e754",
+   "path_hint": "Edit > Speech",
+   "kind": "menu"
+  },
+  "67e62a9c": {
+   "id": "67e62a9c",
+   "role": "MenuItem",
+   "label": "Stop Speaking",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "a5d0e754",
+   "path_hint": "Edit > Speech",
+   "kind": "menu"
+  },
+  "91cbe09f": {
+   "id": "91cbe09f",
+   "role": "MenuItem",
+   "label": "Open in Accessibility Reader",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "a5d0e754",
+   "path_hint": "Edit > Speech",
+   "kind": "menu"
+  },
+  "16c70236": {
+   "id": "16c70236",
+   "role": "MenuItem",
+   "label": "AutoFill",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "684803d9": {
+   "id": "684803d9",
+   "role": "MenuItem",
+   "label": "Contact…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16c70236",
+   "path_hint": "Edit > AutoFill",
+   "kind": "menu"
+  },
+  "ec7a8fd6": {
+   "id": "ec7a8fd6",
+   "role": "MenuItem",
+   "label": "Passwords…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16c70236",
+   "path_hint": "Edit > AutoFill",
+   "kind": "menu"
+  },
+  "9f4c9081": {
+   "id": "9f4c9081",
+   "role": "MenuItem",
+   "label": "Credit Card…",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16c70236",
+   "path_hint": "Edit > AutoFill",
+   "kind": "menu"
+  },
+  "f43c939a": {
+   "id": "f43c939a",
+   "role": "MenuItem",
+   "label": "Start Dictation",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "a30810dc": {
+   "id": "a30810dc",
+   "role": "MenuItem",
+   "label": "Emoji & Symbols",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "d2c48fd5",
+   "path_hint": "Edit",
+   "kind": "menu"
+  },
+  "4750397a": {
+   "id": "4750397a",
+   "role": "MenuBarItem",
+   "label": "Format",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "c9b4d3c7": {
+   "id": "c9b4d3c7",
+   "role": "MenuItem",
+   "label": "Font",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "52d36b9b": {
+   "id": "52d36b9b",
+   "role": "MenuItem",
+   "label": "Show Fonts",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "2ef18036": {
+   "id": "2ef18036",
+   "role": "MenuItem",
+   "label": "_NS:41",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "85ac9149": {
+   "id": "85ac9149",
+   "role": "MenuItem",
+   "label": "Bold",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "75808848": {
+   "id": "75808848",
+   "role": "MenuItem",
+   "label": "Italic",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "d3c2965e": {
+   "id": "d3c2965e",
+   "role": "MenuItem",
+   "label": "Underline",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "f96b436c": {
+   "id": "f96b436c",
+   "role": "MenuItem",
+   "label": "Outline",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "b6cf2051": {
+   "id": "b6cf2051",
+   "role": "MenuItem",
+   "label": "Highlight",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "0dc144c9": {
+   "id": "0dc144c9",
+   "role": "MenuItem",
+   "label": "Accent",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "b6cf2051",
+   "path_hint": "Format > Font > Highlight",
+   "kind": "menu"
+  },
+  "86c7268c": {
+   "id": "86c7268c",
+   "role": "MenuItem",
+   "label": "Purple",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "b6cf2051",
+   "path_hint": "Format > Font > Highlight",
+   "kind": "menu"
+  },
+  "e798c1da": {
+   "id": "e798c1da",
+   "role": "MenuItem",
+   "label": "Pink",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "b6cf2051",
+   "path_hint": "Format > Font > Highlight",
+   "kind": "menu"
+  },
+  "349840f6": {
+   "id": "349840f6",
+   "role": "MenuItem",
+   "label": "Orange",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "b6cf2051",
+   "path_hint": "Format > Font > Highlight",
+   "kind": "menu"
+  },
+  "7b772086": {
+   "id": "7b772086",
+   "role": "MenuItem",
+   "label": "Mint",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "b6cf2051",
+   "path_hint": "Format > Font > Highlight",
+   "kind": "menu"
+  },
+  "a9bdb21c": {
+   "id": "a9bdb21c",
+   "role": "MenuItem",
+   "label": "Blue",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "b6cf2051",
+   "path_hint": "Format > Font > Highlight",
+   "kind": "menu"
+  },
+  "3566811e": {
+   "id": "3566811e",
+   "role": "MenuItem",
+   "label": "Styles...",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "c2c5ea2e": {
+   "id": "c2c5ea2e",
+   "role": "MenuItem",
+   "label": "_NS:69",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "d4b3614a": {
+   "id": "d4b3614a",
+   "role": "MenuItem",
+   "label": "Bigger",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "64f8378d": {
+   "id": "64f8378d",
+   "role": "MenuItem",
+   "label": "Smaller",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "faede2fe": {
+   "id": "faede2fe",
+   "role": "MenuItem",
+   "label": "_NS:80",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "0730043c": {
+   "id": "0730043c",
+   "role": "MenuItem",
+   "label": "Kern",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "8dafe0ab": {
+   "id": "8dafe0ab",
+   "role": "MenuItem",
+   "label": "Use Default",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0730043c",
+   "path_hint": "Format > Font > Kern",
+   "kind": "menu"
+  },
+  "1bdadf03": {
+   "id": "1bdadf03",
+   "role": "MenuItem",
+   "label": "Use None",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0730043c",
+   "path_hint": "Format > Font > Kern",
+   "kind": "menu"
+  },
+  "0d256af3": {
+   "id": "0d256af3",
+   "role": "MenuItem",
+   "label": "Tighten",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0730043c",
+   "path_hint": "Format > Font > Kern",
+   "kind": "menu"
+  },
+  "860a9b5d": {
+   "id": "860a9b5d",
+   "role": "MenuItem",
+   "label": "Loosen",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0730043c",
+   "path_hint": "Format > Font > Kern",
+   "kind": "menu"
+  },
+  "4ce4d34c": {
+   "id": "4ce4d34c",
+   "role": "MenuItem",
+   "label": "Ligatures",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "6f9cd341": {
+   "id": "6f9cd341",
+   "role": "MenuItem",
+   "label": "Use Default",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4ce4d34c",
+   "path_hint": "Format > Font > Ligatures",
+   "kind": "menu"
+  },
+  "c61efe9f": {
+   "id": "c61efe9f",
+   "role": "MenuItem",
+   "label": "Use None",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4ce4d34c",
+   "path_hint": "Format > Font > Ligatures",
+   "kind": "menu"
+  },
+  "8fd7fd9f": {
+   "id": "8fd7fd9f",
+   "role": "MenuItem",
+   "label": "Use All",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4ce4d34c",
+   "path_hint": "Format > Font > Ligatures",
+   "kind": "menu"
+  },
+  "9afc341c": {
+   "id": "9afc341c",
+   "role": "MenuItem",
+   "label": "Baseline",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "8c5401db": {
+   "id": "8c5401db",
+   "role": "MenuItem",
+   "label": "Use Default",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "9afc341c",
+   "path_hint": "Format > Font > Baseline",
+   "kind": "menu"
+  },
+  "9ef321fb": {
+   "id": "9ef321fb",
+   "role": "MenuItem",
+   "label": "Superscript",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "9afc341c",
+   "path_hint": "Format > Font > Baseline",
+   "kind": "menu"
+  },
+  "b0f3fa50": {
+   "id": "b0f3fa50",
+   "role": "MenuItem",
+   "label": "Subscript",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "9afc341c",
+   "path_hint": "Format > Font > Baseline",
+   "kind": "menu"
+  },
+  "13b2d41c": {
+   "id": "13b2d41c",
+   "role": "MenuItem",
+   "label": "Raise",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "9afc341c",
+   "path_hint": "Format > Font > Baseline",
+   "kind": "menu"
+  },
+  "05da2d3c": {
+   "id": "05da2d3c",
+   "role": "MenuItem",
+   "label": "Lower",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "9afc341c",
+   "path_hint": "Format > Font > Baseline",
+   "kind": "menu"
+  },
+  "4210ccb6": {
+   "id": "4210ccb6",
+   "role": "MenuItem",
+   "label": "Character Shape",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "ced12fd8": {
+   "id": "ced12fd8",
+   "role": "MenuItem",
+   "label": "Traditional Form",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4210ccb6",
+   "path_hint": "Format > Font > Character Shape",
+   "kind": "menu"
+  },
+  "fd8a72b6": {
+   "id": "fd8a72b6",
+   "role": "MenuItem",
+   "label": "_NS:165",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "5e08a8cb": {
+   "id": "5e08a8cb",
+   "role": "MenuItem",
+   "label": "Show Colors",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "d6c67720": {
+   "id": "d6c67720",
+   "role": "MenuItem",
+   "label": "_NS:171",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "e1c96b5a": {
+   "id": "e1c96b5a",
+   "role": "MenuItem",
+   "label": "Copy Style",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "0fb4ad96": {
+   "id": "0fb4ad96",
+   "role": "MenuItem",
+   "label": "Paste Style",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c9b4d3c7",
+   "path_hint": "Format > Font",
+   "kind": "menu"
+  },
+  "8171e90a": {
+   "id": "8171e90a",
+   "role": "MenuItem",
+   "label": "Text",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "413382ec": {
+   "id": "413382ec",
+   "role": "MenuItem",
+   "label": "Align Left",
+   "value": null,
+   "enabled": false,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "38546062": {
+   "id": "38546062",
+   "role": "MenuItem",
+   "label": "Center",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "20c46582": {
+   "id": "20c46582",
+   "role": "MenuItem",
+   "label": "Justify",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "26cfb9f2": {
+   "id": "26cfb9f2",
+   "role": "MenuItem",
+   "label": "Align Right",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "0f38bf90": {
+   "id": "0f38bf90",
+   "role": "MenuItem",
+   "label": "_NS:965",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "3119778f": {
+   "id": "3119778f",
+   "role": "MenuItem",
+   "label": "Writing Direction",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "4180d2ba": {
+   "id": "4180d2ba",
+   "role": "MenuItem",
+   "label": "Paragraph",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "c29294df": {
+   "id": "c29294df",
+   "role": "MenuItem",
+   "label": "Default",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "74477814": {
+   "id": "74477814",
+   "role": "MenuItem",
+   "label": "Left to Right",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "7964181f": {
+   "id": "7964181f",
+   "role": "MenuItem",
+   "label": "Right to Left",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "e6052e80": {
+   "id": "e6052e80",
+   "role": "MenuItem",
+   "label": "_NS:974",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "ca429976": {
+   "id": "ca429976",
+   "role": "MenuItem",
+   "label": "Selection",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "5a98396a": {
+   "id": "5a98396a",
+   "role": "MenuItem",
+   "label": "Default",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "e2c3563f": {
+   "id": "e2c3563f",
+   "role": "MenuItem",
+   "label": "Left to Right",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "65c5cd4b": {
+   "id": "65c5cd4b",
+   "role": "MenuItem",
+   "label": "Right to Left",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "3119778f",
+   "path_hint": "Format > Text > Writing Direction",
+   "kind": "menu"
+  },
+  "b6e35adf": {
+   "id": "b6e35adf",
+   "role": "MenuItem",
+   "label": "_NS:975",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "56720a64": {
+   "id": "56720a64",
+   "role": "MenuItem",
+   "label": "Show Ruler",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "9855f159": {
+   "id": "9855f159",
+   "role": "MenuItem",
+   "label": "Copy Ruler",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "43ef0b1f": {
+   "id": "43ef0b1f",
+   "role": "MenuItem",
+   "label": "Paste Ruler",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "fb3915e8": {
+   "id": "fb3915e8",
+   "role": "MenuItem",
+   "label": "_NS:976",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "bfcd4353": {
+   "id": "bfcd4353",
+   "role": "MenuItem",
+   "label": "Spacing...",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "8171e90a",
+   "path_hint": "Format > Text",
+   "kind": "menu"
+  },
+  "6eef3daf": {
+   "id": "6eef3daf",
+   "role": "MenuItem",
+   "label": "_NS:977",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "ac74a5c1": {
+   "id": "ac74a5c1",
+   "role": "MenuItem",
+   "label": "Make Rich Text",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "5a9bd3bf": {
+   "id": "5a9bd3bf",
+   "role": "MenuItem",
+   "label": "Prevent Editing",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "ada8fe52": {
+   "id": "ada8fe52",
+   "role": "MenuItem",
+   "label": "Wrap to Page",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "407387ae": {
+   "id": "407387ae",
+   "role": "MenuItem",
+   "label": "Allow Hyphenation",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "5d4fa0f0": {
+   "id": "5d4fa0f0",
+   "role": "MenuItem",
+   "label": "Make Layout Vertical",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "f5015915": {
+   "id": "f5015915",
+   "role": "MenuItem",
+   "label": "_NS:978",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "c85bf7de": {
+   "id": "c85bf7de",
+   "role": "MenuItem",
+   "label": "List…",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "d9c3f32f": {
+   "id": "d9c3f32f",
+   "role": "MenuItem",
+   "label": "Table…",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "4750397a",
+   "path_hint": "Format",
+   "kind": "menu"
+  },
+  "c5a1eca0": {
+   "id": "c5a1eca0",
+   "role": "MenuBarItem",
+   "label": "View",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "898eff0b": {
+   "id": "898eff0b",
+   "role": "MenuItem",
+   "label": "Show Tab Bar",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "a15488e5": {
+   "id": "a15488e5",
+   "role": "MenuItem",
+   "label": "Show All Tabs",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "5e01a7e6": {
+   "id": "5e01a7e6",
+   "role": "MenuItem",
+   "label": "Use Dark Background for Windows",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "488edf0b": {
+   "id": "488edf0b",
+   "role": "MenuItem",
+   "label": "_NS:987",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "5892cb15": {
+   "id": "5892cb15",
+   "role": "MenuItem",
+   "label": "Actual Size",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "60d02814": {
+   "id": "60d02814",
+   "role": "MenuItem",
+   "label": "Zoom In",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "47f79ca5": {
+   "id": "47f79ca5",
+   "role": "MenuItem",
+   "label": "Zoom Out",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "240a12d9": {
+   "id": "240a12d9",
+   "role": "MenuItem",
+   "label": "_NS:988",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "4438a846": {
+   "id": "4438a846",
+   "role": "MenuItem",
+   "label": "Enter Full Screen",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "c5a1eca0",
+   "path_hint": "View",
+   "kind": "menu"
+  },
+  "133a1ff7": {
+   "id": "133a1ff7",
+   "role": "MenuBarItem",
+   "label": "Window",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "d617bfce": {
+   "id": "d617bfce",
+   "role": "MenuItem",
+   "label": "Minimize",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "d45d5ccb": {
+   "id": "d45d5ccb",
+   "role": "MenuItem",
+   "label": "Minimize All",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "d7db9496": {
+   "id": "d7db9496",
+   "role": "MenuItem",
+   "label": "Zoom",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "ddefa092": {
+   "id": "ddefa092",
+   "role": "MenuItem",
+   "label": "Zoom All",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "fb94cf3d": {
+   "id": "fb94cf3d",
+   "role": "MenuItem",
+   "label": "Fill",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "1b1e14ed": {
+   "id": "1b1e14ed",
+   "role": "MenuItem",
+   "label": "Center",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "134bdca1": {
+   "id": "134bdca1",
+   "role": "MenuItem",
+   "label": "Move & Resize",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "af41d956": {
+   "id": "af41d956",
+   "role": "MenuItem",
+   "label": "Halves",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "262eff2b": {
+   "id": "262eff2b",
+   "role": "MenuItem",
+   "label": "Left",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "3a8c0c1d": {
+   "id": "3a8c0c1d",
+   "role": "MenuItem",
+   "label": "Right",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "5fb14f55": {
+   "id": "5fb14f55",
+   "role": "MenuItem",
+   "label": "Top",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "9f4f5fe5": {
+   "id": "9f4f5fe5",
+   "role": "MenuItem",
+   "label": "Bottom",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "09b95664": {
+   "id": "09b95664",
+   "role": "MenuItem",
+   "label": "Quarters",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "5aae66ff": {
+   "id": "5aae66ff",
+   "role": "MenuItem",
+   "label": "Top Left",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "45eb295f": {
+   "id": "45eb295f",
+   "role": "MenuItem",
+   "label": "Top Right",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "07c786a7": {
+   "id": "07c786a7",
+   "role": "MenuItem",
+   "label": "Bottom Left",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "b37863c2": {
+   "id": "b37863c2",
+   "role": "MenuItem",
+   "label": "Bottom Right",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "c09c0338": {
+   "id": "c09c0338",
+   "role": "MenuItem",
+   "label": "Arrange",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "91b06375": {
+   "id": "91b06375",
+   "role": "MenuItem",
+   "label": "Left & Right",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "a0733729": {
+   "id": "a0733729",
+   "role": "MenuItem",
+   "label": "Left & Quarters",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "75372a99": {
+   "id": "75372a99",
+   "role": "MenuItem",
+   "label": "Right & Left",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "b0ffd3cf": {
+   "id": "b0ffd3cf",
+   "role": "MenuItem",
+   "label": "Right & Quarters",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "d791b350": {
+   "id": "d791b350",
+   "role": "MenuItem",
+   "label": "Top & Bottom",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "dc871333": {
+   "id": "dc871333",
+   "role": "MenuItem",
+   "label": "Top & Quarters",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "ec360eb5": {
+   "id": "ec360eb5",
+   "role": "MenuItem",
+   "label": "Bottom & Top",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "ff64f161": {
+   "id": "ff64f161",
+   "role": "MenuItem",
+   "label": "Bottom & Quarters",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "e66383e7": {
+   "id": "e66383e7",
+   "role": "MenuItem",
+   "label": "Quarters",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "02817f95": {
+   "id": "02817f95",
+   "role": "MenuItem",
+   "label": "Return to Previous Size",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "134bdca1",
+   "path_hint": "Window > Move & Resize",
+   "kind": "menu"
+  },
+  "0b41497f": {
+   "id": "0b41497f",
+   "role": "MenuItem",
+   "label": "Full Screen Tile",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "7a821c9b": {
+   "id": "7a821c9b",
+   "role": "MenuItem",
+   "label": "Left of Screen",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0b41497f",
+   "path_hint": "Window > Full Screen Tile",
+   "kind": "menu"
+  },
+  "681f4d83": {
+   "id": "681f4d83",
+   "role": "MenuItem",
+   "label": "Right of Screen",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "0b41497f",
+   "path_hint": "Window > Full Screen Tile",
+   "kind": "menu"
+  },
+  "2c0b0bc8": {
+   "id": "2c0b0bc8",
+   "role": "MenuItem",
+   "label": "Move to Vpad",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "bb994f52": {
+   "id": "bb994f52",
+   "role": "MenuItem",
+   "label": "Show Previous Tab",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "3a47589c": {
+   "id": "3a47589c",
+   "role": "MenuItem",
+   "label": "Show Next Tab",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "2ee163e0": {
+   "id": "2ee163e0",
+   "role": "MenuItem",
+   "label": "Move Tab to New Window",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "93a8ce7b": {
+   "id": "93a8ce7b",
+   "role": "MenuItem",
+   "label": "Merge All Windows",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "74216591": {
+   "id": "74216591",
+   "role": "MenuItem",
+   "label": "_NS:997",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "7300691c": {
+   "id": "7300691c",
+   "role": "MenuItem",
+   "label": "Bring All to Front",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "f35cb720": {
+   "id": "f35cb720",
+   "role": "MenuItem",
+   "label": "Arrange in Front",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "4fdd511a": {
+   "id": "4fdd511a",
+   "role": "MenuItem",
+   "label": "Remove Window from Set",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "816ddb37": {
+   "id": "816ddb37",
+   "role": "MenuItem",
+   "label": "Untitled",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "f9ab48ba": {
+   "id": "f9ab48ba",
+   "role": "MenuItem",
+   "label": "Untitled 2",
+   "value": null,
+   "enabled": true,
+   "mark": "✓",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "133a1ff7",
+   "path_hint": "Window",
+   "kind": "menu"
+  },
+  "20916815": {
+   "id": "20916815",
+   "role": "MenuBarItem",
+   "label": "Help",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "menu"
+  },
+  "02d70844": {
+   "id": "02d70844",
+   "role": "MenuItem",
+   "label": "TextEdit Help",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "20916815",
+   "path_hint": "Help",
+   "kind": "menu"
+  },
+  "6668b676": {
+   "id": "6668b676",
+   "role": "Window",
+   "label": "Window",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXRaise",
+    "AXCancel"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "window"
+  },
+  "4b25b1dc": {
+   "id": "4b25b1dc",
+   "role": "Button",
+   "label": "Siri Waveform Orb",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "f0cab0b1": {
+   "id": "f0cab0b1",
+   "role": "Window",
+   "label": "Untitled 2",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXRaise"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "window"
+  },
+  "3c14c4cf": {
+   "id": "3c14c4cf",
+   "role": "TextArea",
+   "label": "First Text View",
+   "value": "",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "f0cab0b1",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "e7e81421": {
+   "id": "e7e81421",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "f0cab0b1",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "976ba463": {
+   "id": "976ba463",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "AXZoomWindow",
+    "AXShowMenu"
+   ],
+   "parent_id": "f0cab0b1",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "eed933b1": {
+   "id": "eed933b1",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "f0cab0b1",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "c68c53d8": {
+   "id": "c68c53d8",
+   "role": "MenuButton",
+   "label": "document actions",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "AXShowMenu"
+   ],
+   "parent_id": "f0cab0b1",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "59f40e77": {
+   "id": "59f40e77",
+   "role": "StaticText",
+   "label": "Untitled 2",
+   "value": "Untitled 2",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "f0cab0b1",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "a1a2f45e": {
+   "id": "a1a2f45e",
+   "role": "Window",
+   "label": "Untitled",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXRaise"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "window"
+  },
+  "2bbdc452": {
+   "id": "2bbdc452",
+   "role": "TextArea",
+   "label": "First Text View",
+   "value": "",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "a1a2f45e",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "18d3baf4": {
+   "id": "18d3baf4",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "a1a2f45e",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "96380104": {
+   "id": "96380104",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "AXZoomWindow",
+    "AXShowMenu"
+   ],
+   "parent_id": "a1a2f45e",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "7bf0b25a": {
+   "id": "7bf0b25a",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "a1a2f45e",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "ebfc754a": {
+   "id": "ebfc754a",
+   "role": "MenuButton",
+   "label": "document actions",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "AXShowMenu"
+   ],
+   "parent_id": "a1a2f45e",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "967e423c": {
+   "id": "967e423c",
+   "role": "StaticText",
+   "label": "Untitled",
+   "value": "Untitled",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "a1a2f45e",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "7d67e1cc": {
+   "id": "7d67e1cc",
+   "role": "MenuItem",
+   "label": "No Document",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "2b1d90ff",
+   "path_hint": "File > Revert To",
+   "kind": "menu"
+  },
+  "1d8abbe9": {
+   "id": "1d8abbe9",
+   "role": "MenuItem",
+   "label": "No Document",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "16b10791",
+   "path_hint": "File > Share",
+   "kind": "menu"
+  },
+  "0efb602c": {
+   "id": "0efb602c",
+   "role": "TextField",
+   "label": "line number",
+   "value": "",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXShowMenu",
+    "AXConfirm"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "1a6458c6": {
+   "id": "1a6458c6",
+   "role": "Button",
+   "label": "Select",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "60856d67": {
+   "id": "60856d67",
+   "role": "StaticText",
+   "label": "Select Line",
+   "value": "Select Line",
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [],
+   "parent_id": "6668b676",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "0f8b4f95": {
+   "id": "0f8b4f95",
+   "role": "Window",
+   "label": "Untitled",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXRaise"
+   ],
+   "parent_id": null,
+   "path_hint": "",
+   "kind": "window"
+  },
+  "4786cd02": {
+   "id": "4786cd02",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "0f8b4f95",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "ba7d5dff": {
+   "id": "ba7d5dff",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress",
+    "AXZoomWindow",
+    "AXShowMenu"
+   ],
+   "parent_id": "0f8b4f95",
+   "path_hint": "",
+   "kind": "window"
+  },
+  "af68934a": {
+   "id": "af68934a",
+   "role": "Button",
+   "label": "",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXPress"
+   ],
+   "parent_id": "0f8b4f95",
+   "path_hint": "",
+   "kind": "window"
+  }
+ },
+ "edges": [
+  {
+   "src": "23c642ea",
+   "dst": "1d42516e",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "92be3d40",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "163c6560",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "3a173a14",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "2f019ff9",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "5bb9670b",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "35e5d90a",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "c0c06cf5",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "ff4002e9",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "33918f18",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "fd791fff",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "1a5823e1",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "b5245724",
+   "kind": "reveal"
+  },
+  {
+   "src": "2f019ff9",
+   "dst": "04e33e98",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "e054a1c4",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "091222de",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "1b21e5ba",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "f9c6c483",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "1268ef44",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "aa47fff6",
+   "kind": "reveal"
+  },
+  {
+   "src": "23c642ea",
+   "dst": "2337a777",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "5711a5f2",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "c38a041e",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "f28e3870",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "3794d8c1",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "14572577",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "3f908de6",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "b493e523",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "bc3ddcb1",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "fd53a9eb",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "92de4d0d",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "d3049ef7",
+   "kind": "reveal"
+  },
+  {
+   "src": "f28e3870",
+   "dst": "54eec590",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "5eebad25",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "3c2de540",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "4030a860",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "6609d44f",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "e642d0ef",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "5240db03",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "5f97d8cd",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "d59cc025",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "2b1d90ff",
+   "kind": "reveal"
+  },
+  {
+   "src": "2b1d90ff",
+   "dst": "75629d87",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "8a0a1905",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "915aa68d",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "2a45222f",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "bb69c59d",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "70741c69",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "16b10791",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "b820ee59",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "c0890e31",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "464985a1",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "3c286847",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "fb190354",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "2f12f92d",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "dfca15ac",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "fef4a6fc",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "e738c0af",
+   "kind": "reveal"
+  },
+  {
+   "src": "16b10791",
+   "dst": "1d91e589",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "8f75362b",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "00ae476b",
+   "kind": "reveal"
+  },
+  {
+   "src": "2d7fb11a",
+   "dst": "f47c27af",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "ec30b32c",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "0b381db6",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "46126d30",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "b2493124",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "4823e29c",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "ff466620",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "16675bf9",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "1de354f0",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "48405e3f",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "e19bf631",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "9dd56e99",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "0f499220",
+   "kind": "reveal"
+  },
+  {
+   "src": "0f499220",
+   "dst": "899254f7",
+   "kind": "reveal"
+  },
+  {
+   "src": "0f499220",
+   "dst": "4ce80553",
+   "kind": "reveal"
+  },
+  {
+   "src": "0f499220",
+   "dst": "eca5cd67",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "a33d0e85",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "696be6a7",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "574ab4e4",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "f7d9cbcb",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "0d2e7518",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "1822f17e",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "90a27b5d",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "b954a4b3",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "21a6745b",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "d9395ede",
+   "kind": "reveal"
+  },
+  {
+   "src": "f7d9cbcb",
+   "dst": "994521c4",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "05bff49b",
+   "kind": "reveal"
+  },
+  {
+   "src": "05bff49b",
+   "dst": "9fd64568",
+   "kind": "reveal"
+  },
+  {
+   "src": "05bff49b",
+   "dst": "9855fbb6",
+   "kind": "reveal"
+  },
+  {
+   "src": "05bff49b",
+   "dst": "5bf3031d",
+   "kind": "reveal"
+  },
+  {
+   "src": "05bff49b",
+   "dst": "8b471f43",
+   "kind": "reveal"
+  },
+  {
+   "src": "05bff49b",
+   "dst": "6147f093",
+   "kind": "reveal"
+  },
+  {
+   "src": "05bff49b",
+   "dst": "957ef88e",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "6a49d6c1",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "d0c77ad3",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "14cd85f4",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "ac8b4c47",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "1870f9fb",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "2a2684f9",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "105f686d",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "b9ef5ce1",
+   "kind": "reveal"
+  },
+  {
+   "src": "6a49d6c1",
+   "dst": "219b6b3a",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "1b6830ba",
+   "kind": "reveal"
+  },
+  {
+   "src": "1b6830ba",
+   "dst": "e182b1ce",
+   "kind": "reveal"
+  },
+  {
+   "src": "1b6830ba",
+   "dst": "a29dcf2c",
+   "kind": "reveal"
+  },
+  {
+   "src": "1b6830ba",
+   "dst": "5815eefe",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "a5d0e754",
+   "kind": "reveal"
+  },
+  {
+   "src": "a5d0e754",
+   "dst": "84fd6330",
+   "kind": "reveal"
+  },
+  {
+   "src": "a5d0e754",
+   "dst": "67e62a9c",
+   "kind": "reveal"
+  },
+  {
+   "src": "a5d0e754",
+   "dst": "91cbe09f",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "16c70236",
+   "kind": "reveal"
+  },
+  {
+   "src": "16c70236",
+   "dst": "684803d9",
+   "kind": "reveal"
+  },
+  {
+   "src": "16c70236",
+   "dst": "ec7a8fd6",
+   "kind": "reveal"
+  },
+  {
+   "src": "16c70236",
+   "dst": "9f4c9081",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "f43c939a",
+   "kind": "reveal"
+  },
+  {
+   "src": "d2c48fd5",
+   "dst": "a30810dc",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "c9b4d3c7",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "52d36b9b",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "2ef18036",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "85ac9149",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "75808848",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "d3c2965e",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "f96b436c",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "b6cf2051",
+   "kind": "reveal"
+  },
+  {
+   "src": "b6cf2051",
+   "dst": "0dc144c9",
+   "kind": "reveal"
+  },
+  {
+   "src": "b6cf2051",
+   "dst": "86c7268c",
+   "kind": "reveal"
+  },
+  {
+   "src": "b6cf2051",
+   "dst": "e798c1da",
+   "kind": "reveal"
+  },
+  {
+   "src": "b6cf2051",
+   "dst": "349840f6",
+   "kind": "reveal"
+  },
+  {
+   "src": "b6cf2051",
+   "dst": "7b772086",
+   "kind": "reveal"
+  },
+  {
+   "src": "b6cf2051",
+   "dst": "a9bdb21c",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "3566811e",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "c2c5ea2e",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "d4b3614a",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "64f8378d",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "faede2fe",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "0730043c",
+   "kind": "reveal"
+  },
+  {
+   "src": "0730043c",
+   "dst": "8dafe0ab",
+   "kind": "reveal"
+  },
+  {
+   "src": "0730043c",
+   "dst": "1bdadf03",
+   "kind": "reveal"
+  },
+  {
+   "src": "0730043c",
+   "dst": "0d256af3",
+   "kind": "reveal"
+  },
+  {
+   "src": "0730043c",
+   "dst": "860a9b5d",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "4ce4d34c",
+   "kind": "reveal"
+  },
+  {
+   "src": "4ce4d34c",
+   "dst": "6f9cd341",
+   "kind": "reveal"
+  },
+  {
+   "src": "4ce4d34c",
+   "dst": "c61efe9f",
+   "kind": "reveal"
+  },
+  {
+   "src": "4ce4d34c",
+   "dst": "8fd7fd9f",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "9afc341c",
+   "kind": "reveal"
+  },
+  {
+   "src": "9afc341c",
+   "dst": "8c5401db",
+   "kind": "reveal"
+  },
+  {
+   "src": "9afc341c",
+   "dst": "9ef321fb",
+   "kind": "reveal"
+  },
+  {
+   "src": "9afc341c",
+   "dst": "b0f3fa50",
+   "kind": "reveal"
+  },
+  {
+   "src": "9afc341c",
+   "dst": "13b2d41c",
+   "kind": "reveal"
+  },
+  {
+   "src": "9afc341c",
+   "dst": "05da2d3c",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "4210ccb6",
+   "kind": "reveal"
+  },
+  {
+   "src": "4210ccb6",
+   "dst": "ced12fd8",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "fd8a72b6",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "5e08a8cb",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "d6c67720",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "e1c96b5a",
+   "kind": "reveal"
+  },
+  {
+   "src": "c9b4d3c7",
+   "dst": "0fb4ad96",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "8171e90a",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "413382ec",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "38546062",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "20c46582",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "26cfb9f2",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "0f38bf90",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "3119778f",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "4180d2ba",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "c29294df",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "74477814",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "7964181f",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "e6052e80",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "ca429976",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "5a98396a",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "e2c3563f",
+   "kind": "reveal"
+  },
+  {
+   "src": "3119778f",
+   "dst": "65c5cd4b",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "b6e35adf",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "56720a64",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "9855f159",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "43ef0b1f",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "fb3915e8",
+   "kind": "reveal"
+  },
+  {
+   "src": "8171e90a",
+   "dst": "bfcd4353",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "6eef3daf",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "ac74a5c1",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "5a9bd3bf",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "ada8fe52",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "407387ae",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "5d4fa0f0",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "f5015915",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "c85bf7de",
+   "kind": "reveal"
+  },
+  {
+   "src": "4750397a",
+   "dst": "d9c3f32f",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "898eff0b",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "a15488e5",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "5e01a7e6",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "488edf0b",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "5892cb15",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "60d02814",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "47f79ca5",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "240a12d9",
+   "kind": "reveal"
+  },
+  {
+   "src": "c5a1eca0",
+   "dst": "4438a846",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "d617bfce",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "d45d5ccb",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "d7db9496",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "ddefa092",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "fb94cf3d",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "1b1e14ed",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "134bdca1",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "af41d956",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "262eff2b",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "3a8c0c1d",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "5fb14f55",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "9f4f5fe5",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "09b95664",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "5aae66ff",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "45eb295f",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "07c786a7",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "b37863c2",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "c09c0338",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "91b06375",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "a0733729",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "75372a99",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "b0ffd3cf",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "d791b350",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "dc871333",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "ec360eb5",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "ff64f161",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "e66383e7",
+   "kind": "reveal"
+  },
+  {
+   "src": "134bdca1",
+   "dst": "02817f95",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "0b41497f",
+   "kind": "reveal"
+  },
+  {
+   "src": "0b41497f",
+   "dst": "7a821c9b",
+   "kind": "reveal"
+  },
+  {
+   "src": "0b41497f",
+   "dst": "681f4d83",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "2c0b0bc8",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "bb994f52",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "3a47589c",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "2ee163e0",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "93a8ce7b",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "74216591",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "7300691c",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "f35cb720",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "4fdd511a",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "816ddb37",
+   "kind": "reveal"
+  },
+  {
+   "src": "133a1ff7",
+   "dst": "f9ab48ba",
+   "kind": "reveal"
+  },
+  {
+   "src": "20916815",
+   "dst": "02d70844",
+   "kind": "reveal"
+  },
+  {
+   "src": "6668b676",
+   "dst": "4b25b1dc",
+   "kind": "contains"
+  },
+  {
+   "src": "f0cab0b1",
+   "dst": "3c14c4cf",
+   "kind": "contains"
+  },
+  {
+   "src": "f0cab0b1",
+   "dst": "e7e81421",
+   "kind": "contains"
+  },
+  {
+   "src": "f0cab0b1",
+   "dst": "976ba463",
+   "kind": "contains"
+  },
+  {
+   "src": "f0cab0b1",
+   "dst": "eed933b1",
+   "kind": "contains"
+  },
+  {
+   "src": "f0cab0b1",
+   "dst": "c68c53d8",
+   "kind": "contains"
+  },
+  {
+   "src": "f0cab0b1",
+   "dst": "59f40e77",
+   "kind": "contains"
+  },
+  {
+   "src": "a1a2f45e",
+   "dst": "2bbdc452",
+   "kind": "contains"
+  },
+  {
+   "src": "a1a2f45e",
+   "dst": "18d3baf4",
+   "kind": "contains"
+  },
+  {
+   "src": "a1a2f45e",
+   "dst": "96380104",
+   "kind": "contains"
+  },
+  {
+   "src": "a1a2f45e",
+   "dst": "7bf0b25a",
+   "kind": "contains"
+  },
+  {
+   "src": "a1a2f45e",
+   "dst": "ebfc754a",
+   "kind": "contains"
+  },
+  {
+   "src": "a1a2f45e",
+   "dst": "967e423c",
+   "kind": "contains"
+  },
+  {
+   "src": "163c6560",
+   "dst": "1d8abbe9",
+   "kind": "reveal"
+  },
+  {
+   "src": "163c6560",
+   "dst": "7d67e1cc",
+   "kind": "reveal"
+  },
+  {
+   "src": "0f8b4f95",
+   "dst": "4786cd02",
+   "kind": "contains"
+  },
+  {
+   "src": "0f8b4f95",
+   "dst": "ba7d5dff",
+   "kind": "contains"
+  },
+  {
+   "src": "0f8b4f95",
+   "dst": "af68934a",
+   "kind": "contains"
+  },
+  {
+   "src": "994521c4",
+   "dst": "0f8b4f95",
+   "kind": "reveal"
+  },
+  {
+   "src": "994521c4",
+   "dst": "0efb602c",
+   "kind": "reveal"
+  },
+  {
+   "src": "994521c4",
+   "dst": "60856d67",
+   "kind": "reveal"
+  },
+  {
+   "src": "994521c4",
+   "dst": "1a6458c6",
+   "kind": "reveal"
+  }
+ ],
+ "meta": {
+  "app": "com.apple.TextEdit",
+  "skipped": [
+   {
+    "id": "091222de",
+    "label": "Hide TextEdit",
+    "reason": "destructive"
+   },
+   {
+    "id": "1b21e5ba",
+    "label": "Hide Others",
+    "reason": "destructive"
+   },
+   {
+    "id": "aa47fff6",
+    "label": "Quit TextEdit",
+    "reason": "destructive"
+   },
+   {
+    "id": "2337a777",
+    "label": "Quit and Keep Windows",
+    "reason": "destructive"
+   },
+   {
+    "id": "c38a041e",
+    "label": "Open…",
+    "reason": "destructive"
+   },
+   {
+    "id": "f28e3870",
+    "label": "Open Recent",
+    "reason": "destructive"
+   },
+   {
+    "id": "54eec590",
+    "label": "Clear Menu",
+    "reason": "destructive"
+   },
+   {
+    "id": "3c2de540",
+    "label": "Close",
+    "reason": "destructive"
+   },
+   {
+    "id": "4030a860",
+    "label": "Close All",
+    "reason": "destructive"
+   },
+   {
+    "id": "6609d44f",
+    "label": "Save…",
+    "reason": "destructive"
+   },
+   {
+    "id": "e642d0ef",
+    "label": "Save As…",
+    "reason": "destructive"
+   },
+   {
+    "id": "5240db03",
+    "label": "Duplicate",
+    "reason": "destructive"
+   },
+   {
+    "id": "5f97d8cd",
+    "label": "Rename…",
+    "reason": "destructive"
+   },
+   {
+    "id": "d59cc025",
+    "label": "Move To…",
+    "reason": "destructive"
+   },
+   {
+    "id": "2b1d90ff",
+    "label": "Revert To",
+    "reason": "destructive"
+   },
+   {
+    "id": "8a0a1905",
+    "label": "Export as PDF…",
+    "reason": "destructive"
+   },
+   {
+    "id": "16b10791",
+    "label": "Share",
+    "reason": "destructive"
+   },
+   {
+    "id": "f47c27af",
+    "label": "Print…",
+    "reason": "destructive"
+   },
+   {
+    "id": "1de354f0",
+    "label": "Delete",
+    "reason": "destructive"
+   },
+   {
+    "id": "91cbe09f",
+    "label": "Open in Accessibility Reader",
+    "reason": "destructive"
+   },
+   {
+    "id": "d617bfce",
+    "label": "Minimize",
+    "reason": "destructive"
+   },
+   {
+    "id": "d45d5ccb",
+    "label": "Minimize All",
+    "reason": "destructive"
+   },
+   {
+    "id": "2c0b0bc8",
+    "label": "Move to Vpad",
+    "reason": "destructive"
+   }
+  ],
+  "errors": [
+   {
+    "opener": "More…",
+    "code": "DESTRUCTIVE_BLOCKED",
+    "message": "'Share' is blocked by the safety policy",
+    "step": 1
+   },
+   {
+    "opener": "Page Setup…",
+    "code": "NOT_ENABLED",
+    "message": "'Page Setup…' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   },
+   {
+    "opener": "Find…",
+    "code": "NOT_ENABLED",
+    "message": "'Find…' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   },
+   {
+    "opener": "Find and Replace…",
+    "code": "NOT_ENABLED",
+    "message": "'Find and Replace…' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   },
+   {
+    "opener": "Contact…",
+    "code": "NOT_ENABLED",
+    "message": "'Contact…' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   },
+   {
+    "opener": "Passwords…",
+    "code": "NOT_ENABLED",
+    "message": "'Passwords…' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   },
+   {
+    "opener": "Credit Card…",
+    "code": "NOT_ENABLED",
+    "message": "'Credit Card…' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   },
+   {
+    "opener": "Styles...",
+    "code": "NOT_ENABLED",
+    "message": "'Styles...' is disabled",
+    "hint": "a precondition (selection, open document) may be missing"
+   }
+  ],
+  "seconds": 22.7,
+  "nodes": 274,
+  "menu_items": 251,
+  "window_controls": 23,
+  "dialogs_explored": 11,
+  "forest_errors": []
+ }
+}
