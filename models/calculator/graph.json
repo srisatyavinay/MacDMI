@@ -54,138 +54,12 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "516bb578": {
-   "id": "516bb578",
+  "49ba338d": {
+   "id": "49ba338d",
    "role": "MenuItem",
-   "label": "Activity Monitor",
+   "label": "No Services Apply",
    "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "166560be": {
-   "id": "166560be",
-   "role": "MenuItem",
-   "label": "Allocations & Leaks",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "40d6249b": {
-   "id": "40d6249b",
-   "role": "MenuItem",
-   "label": "File Activity",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "e0d30cec": {
-   "id": "e0d30cec",
-   "role": "MenuItem",
-   "label": "System Trace",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "9640eae3": {
-   "id": "9640eae3",
-   "role": "MenuItem",
-   "label": "Time Profile Active Application",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "9eecad0f": {
-   "id": "9eecad0f",
-   "role": "MenuItem",
-   "label": "Time Profile App Under Mouse",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "920aa293": {
-   "id": "920aa293",
-   "role": "MenuItem",
-   "label": "Time Profile Entire System",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "1fc1b4ec",
-   "path_hint": "Calculator > Services",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "3af3f152": {
-   "id": "3af3f152",
-   "role": "MenuItem",
-   "label": "Toggle Instruments Recording",
-   "value": null,
-   "enabled": true,
+   "enabled": false,
    "mark": "",
    "selected": false,
    "actions": [
@@ -594,24 +468,6 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "39dcf8cd": {
-   "id": "39dcf8cd",
-   "role": "MenuItem",
-   "label": "Math Notes",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "943eb2e2",
-   "path_hint": "View",
-   "kind": "menu",
-   "in_tabs": false
-  },
   "da344e0b": {
    "id": "da344e0b",
    "role": "MenuItem",
@@ -634,6 +490,24 @@
    "id": "1b0a6e7a",
    "role": "MenuItem",
    "label": "RPN Mode",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "943eb2e2",
+   "path_hint": "View",
+   "kind": "menu",
+   "in_tabs": false
+  },
+  "ee244f05": {
+   "id": "ee244f05",
+   "role": "MenuItem",
+   "label": "Math Notes…",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1121,7 +995,7 @@
    "role": "MenuItem",
    "label": "Zoom All",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -1584,10 +1458,28 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "de5ec15d": {
-   "id": "de5ec15d",
+  "0c3e91aa": {
+   "id": "0c3e91aa",
    "role": "MenuItem",
-   "label": "Move to Vpad",
+   "label": "Remove Window from Set",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "80e21403",
+   "path_hint": "Window",
+   "kind": "menu",
+   "in_tabs": false
+  },
+  "b7c2bbd5": {
+   "id": "b7c2bbd5",
+   "role": "MenuItem",
+   "label": "Always on Top",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1624,42 +1516,6 @@
    "id": "6cf49435",
    "role": "MenuItem",
    "label": "Arrange in Front",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "80e21403",
-   "path_hint": "Window",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "0c3e91aa": {
-   "id": "0c3e91aa",
-   "role": "MenuItem",
-   "label": "Remove Window from Set",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "80e21403",
-   "path_hint": "Window",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "b7c2bbd5": {
-   "id": "b7c2bbd5",
-   "role": "MenuItem",
-   "label": "Always on Top",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1726,25 +1582,11 @@
    "kind": "window",
    "in_tabs": false
   },
-  "6029d84c": {
-   "id": "6029d84c",
+  "76d5a912": {
+   "id": "76d5a912",
    "role": "StaticText",
-   "label": "Last Expression",
-   "value": "44 + 6",
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [],
-   "parent_id": "8e820367",
-   "path_hint": "",
-   "kind": "window",
-   "in_tabs": false
-  },
-  "db098048": {
-   "id": "db098048",
-   "role": "StaticText",
-   "label": "Edit field",
-   "value": "50",
+   "label": "‎0",
+   "value": "‎0",
    "enabled": true,
    "mark": "",
    "selected": false,
@@ -2181,42 +2023,7 @@
   },
   {
    "src": "1fc1b4ec",
-   "dst": "516bb578",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "166560be",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "40d6249b",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "e0d30cec",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "9640eae3",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "9eecad0f",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "920aa293",
-   "kind": "reveal"
-  },
-  {
-   "src": "1fc1b4ec",
-   "dst": "3af3f152",
+   "dst": "49ba338d",
    "kind": "reveal"
   },
   {
@@ -2321,17 +2128,17 @@
   },
   {
    "src": "943eb2e2",
-   "dst": "39dcf8cd",
-   "kind": "reveal"
-  },
-  {
-   "src": "943eb2e2",
    "dst": "da344e0b",
    "kind": "reveal"
   },
   {
    "src": "943eb2e2",
    "dst": "1b0a6e7a",
+   "kind": "reveal"
+  },
+  {
+   "src": "943eb2e2",
+   "dst": "ee244f05",
    "kind": "reveal"
   },
   {
@@ -2591,7 +2398,12 @@
   },
   {
    "src": "80e21403",
-   "dst": "de5ec15d",
+   "dst": "0c3e91aa",
+   "kind": "reveal"
+  },
+  {
+   "src": "80e21403",
+   "dst": "b7c2bbd5",
    "kind": "reveal"
   },
   {
@@ -2605,28 +2417,13 @@
    "kind": "reveal"
   },
   {
-   "src": "80e21403",
-   "dst": "0c3e91aa",
-   "kind": "reveal"
-  },
-  {
-   "src": "80e21403",
-   "dst": "b7c2bbd5",
-   "kind": "reveal"
-  },
-  {
    "src": "a9fe1c84",
    "dst": "fc7ce71a",
    "kind": "reveal"
   },
   {
    "src": "8e820367",
-   "dst": "6029d84c",
-   "kind": "contains"
-  },
-  {
-   "src": "8e820367",
-   "dst": "db098048",
+   "dst": "76d5a912",
    "kind": "contains"
   },
   {
@@ -2807,19 +2604,14 @@
     "id": "30b51abb",
     "label": "Minimize All",
     "reason": "destructive"
-   },
-   {
-    "id": "de5ec15d",
-    "label": "Move to Vpad",
-    "reason": "destructive"
    }
   ],
   "errors": [],
-  "seconds": 0.8,
-  "nodes": 123,
-  "menu_items": 95,
-  "window_controls": 28,
-  "dialogs_explored": 0,
+  "seconds": 2.4,
+  "nodes": 114,
+  "menu_items": 87,
+  "window_controls": 27,
+  "dialogs_explored": 1,
   "forest_errors": []
  }
 }
