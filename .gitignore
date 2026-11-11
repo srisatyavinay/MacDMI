@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Third-party reference material (paper, proposal, upstream code dump)
+docs/reference/
+
+# Raw run outputs (summaries under results/summary/ are committed)
+results/*
+!results/summary/
+probe_out/
+
+# Task files fetched from upstream benchmarks
+tasks/*/files/
+
+# macOS
+.DS_Store

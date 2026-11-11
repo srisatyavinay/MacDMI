@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macdmi"
+version = "0.1.0"
+description = "Declarative Model Interface (DMI) for LLM computer-use agents on macOS Accessibility"
+requires-python = ">=3.14"
+dependencies = [
+    "pyobjc-framework-ApplicationServices",
+    "pyobjc-framework-Quartz",
+    "pyobjc-framework-Cocoa",
+    "openai",
+    "anthropic",
+    "python-dotenv",
+    "pyyaml",
+    "tiktoken",
+    "python-docx",
+    "openpyxl",
+    "python-pptx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not upstream'"
+markers = ["upstream: needs upstream Windows topologies (run scripts/extract_upstream_topologies.py, then pytest -m upstream)"]
