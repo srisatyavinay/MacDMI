@@ -36,6 +36,10 @@ def window_open(app, title, **_):
 
 def display_equals(app, value, **_):
     c = find(app, "StaticText", "Edit field")
+    if c is None:  # newer Calculator labels the display with its own value
+        from macdmi.extract import snapshot
+        texts = [x for x in snapshot(app).controls.values() if x.role == "StaticText"]
+        c = texts[-1] if texts else None  # after "=" the expression precedes the result
     return bool(c) and _num(c.value) == str(value)
 
 

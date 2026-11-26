@@ -504,24 +504,6 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "57baaebb": {
-   "id": "57baaebb",
-   "role": "MenuItem",
-   "label": "Credit Card…",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "4fcaf9bc",
-   "path_hint": "Edit > AutoFill",
-   "kind": "menu",
-   "in_tabs": false
-  },
   "943eb2e2": {
    "id": "943eb2e2",
    "role": "MenuBarItem",
@@ -594,28 +576,10 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "39dcf8cd": {
-   "id": "39dcf8cd",
+  "17631775": {
+   "id": "17631775",
    "role": "MenuItem",
-   "label": "Math Notes",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "943eb2e2",
-   "path_hint": "View",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "da344e0b": {
-   "id": "da344e0b",
-   "role": "MenuItem",
-   "label": "Convert",
+   "label": "Show Thousands Separator",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -648,10 +612,28 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "90c51545": {
-   "id": "90c51545",
+  "da344e0b": {
+   "id": "da344e0b",
    "role": "MenuItem",
-   "label": "Hide Thousands Separator",
+   "label": "Convert",
+   "value": null,
+   "enabled": true,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "943eb2e2",
+   "path_hint": "View",
+   "kind": "menu",
+   "in_tabs": false
+  },
+  "5de887c1": {
+   "id": "5de887c1",
+   "role": "MenuItem",
+   "label": "Maths Notes…",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1062,10 +1044,10 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "2734f089": {
-   "id": "2734f089",
+  "ad8fa4a7": {
+   "id": "ad8fa4a7",
    "role": "MenuItem",
-   "label": "Minimize",
+   "label": "Minimise",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1080,10 +1062,10 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "30b51abb": {
-   "id": "30b51abb",
+  "54c8060f": {
+   "id": "54c8060f",
    "role": "MenuItem",
-   "label": "Minimize All",
+   "label": "Minimise All",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1121,7 +1103,7 @@
    "role": "MenuItem",
    "label": "Zoom All",
    "value": null,
-   "enabled": false,
+   "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
@@ -1152,10 +1134,10 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "1b2e140e": {
-   "id": "1b2e140e",
+  "ad0a5047": {
+   "id": "ad0a5047",
    "role": "MenuItem",
-   "label": "Center",
+   "label": "Centre",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1566,10 +1548,10 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "5f7ec669": {
-   "id": "5f7ec669",
+  "690bb86b": {
+   "id": "690bb86b",
    "role": "MenuItem",
-   "label": "Full Screen Tile",
+   "label": "Full-Screen Tile",
    "value": null,
    "enabled": false,
    "mark": "",
@@ -1584,10 +1566,28 @@
    "kind": "menu",
    "in_tabs": false
   },
-  "de5ec15d": {
-   "id": "de5ec15d",
+  "0c3e91aa": {
+   "id": "0c3e91aa",
    "role": "MenuItem",
-   "label": "Move to Vpad",
+   "label": "Remove Window from Set",
+   "value": null,
+   "enabled": false,
+   "mark": "",
+   "selected": false,
+   "actions": [
+    "AXCancel",
+    "AXPress",
+    "AXPick"
+   ],
+   "parent_id": "80e21403",
+   "path_hint": "Window",
+   "kind": "menu",
+   "in_tabs": false
+  },
+  "b7c2bbd5": {
+   "id": "b7c2bbd5",
+   "role": "MenuItem",
+   "label": "Always on Top",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1624,42 +1624,6 @@
    "id": "6cf49435",
    "role": "MenuItem",
    "label": "Arrange in Front",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "80e21403",
-   "path_hint": "Window",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "0c3e91aa": {
-   "id": "0c3e91aa",
-   "role": "MenuItem",
-   "label": "Remove Window from Set",
-   "value": null,
-   "enabled": false,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXCancel",
-    "AXPress",
-    "AXPick"
-   ],
-   "parent_id": "80e21403",
-   "path_hint": "Window",
-   "kind": "menu",
-   "in_tabs": false
-  },
-  "b7c2bbd5": {
-   "id": "b7c2bbd5",
-   "role": "MenuItem",
-   "label": "Always on Top",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1726,25 +1690,11 @@
    "kind": "window",
    "in_tabs": false
   },
-  "6029d84c": {
-   "id": "6029d84c",
+  "58580209": {
+   "id": "58580209",
    "role": "StaticText",
-   "label": "Last Expression",
-   "value": "44 + 6",
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [],
-   "parent_id": "8e820367",
-   "path_hint": "",
-   "kind": "window",
-   "in_tabs": false
-  },
-  "db098048": {
-   "id": "db098048",
-   "role": "StaticText",
-   "label": "Edit field",
-   "value": "50",
+   "label": "‎6",
+   "value": "‎6",
    "enabled": true,
    "mark": "",
    "selected": false,
@@ -1770,10 +1720,10 @@
    "kind": "window",
    "in_tabs": false
   },
-  "91100e42": {
-   "id": "91100e42",
+  "73c6eaa4": {
+   "id": "73c6eaa4",
    "role": "Button",
-   "label": "All Clear",
+   "label": "Change Sign",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -1786,10 +1736,10 @@
    "kind": "window",
    "in_tabs": false
   },
-  "1157835f": {
-   "id": "1157835f",
+  "3f00fe91": {
+   "id": "3f00fe91",
    "role": "Button",
-   "label": "Percent",
+   "label": "Per cent",
    "value": null,
    "enabled": true,
    "mark": "",
@@ -2010,22 +1960,6 @@
    "kind": "window",
    "in_tabs": false
   },
-  "73c6eaa4": {
-   "id": "73c6eaa4",
-   "role": "Button",
-   "label": "Change Sign",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXPress"
-   ],
-   "parent_id": "8e820367",
-   "path_hint": "",
-   "kind": "window",
-   "in_tabs": false
-  },
   "e37d4008": {
    "id": "e37d4008",
    "role": "Button",
@@ -2074,49 +2008,21 @@
    "kind": "window",
    "in_tabs": false
   },
-  "57face38": {
-   "id": "57face38",
-   "role": "Button",
-   "label": "Show Sidebar",
+  "3f13971c": {
+   "id": "3f13971c",
+   "role": "MenuButton",
+   "label": "calculator.fill",
    "value": null,
    "enabled": true,
    "mark": "",
    "selected": false,
    "actions": [
-    "AXIncrement",
-    "AXDecrement",
-    "AXDelete",
-    "AXShowMenu",
-    "AXCancel",
-    "AXPress"
+    "AXShowMenu"
    ],
    "parent_id": "8e820367",
    "path_hint": "",
    "kind": "window",
-   "in_tabs": true
-  },
-  "c1d4eeea": {
-   "id": "c1d4eeea",
-   "role": "Button",
-   "label": "Mode",
-   "value": null,
-   "enabled": true,
-   "mark": "",
-   "selected": false,
-   "actions": [
-    "AXIncrement",
-    "AXDecrement",
-    "AXDelete",
-    "AXShowMenu",
-    "AXCancel",
-    "AXPress",
-    "Name:Move previous\nTarget:0x0\nSelector:(null)",
-    "Name:Remove from toolbar\nTarget:0x0\nSelector:(null)"
-   ],
-   "parent_id": "8e820367",
-   "path_hint": "",
-   "kind": "window",
-   "in_tabs": true
+   "in_tabs": false
   },
   "508af5f1": {
    "id": "508af5f1",
@@ -2300,11 +2206,6 @@
    "kind": "reveal"
   },
   {
-   "src": "4fcaf9bc",
-   "dst": "57baaebb",
-   "kind": "reveal"
-  },
-  {
    "src": "943eb2e2",
    "dst": "b99a4cb2",
    "kind": "reveal"
@@ -2321,12 +2222,7 @@
   },
   {
    "src": "943eb2e2",
-   "dst": "39dcf8cd",
-   "kind": "reveal"
-  },
-  {
-   "src": "943eb2e2",
-   "dst": "da344e0b",
+   "dst": "17631775",
    "kind": "reveal"
   },
   {
@@ -2336,7 +2232,12 @@
   },
   {
    "src": "943eb2e2",
-   "dst": "90c51545",
+   "dst": "da344e0b",
+   "kind": "reveal"
+  },
+  {
+   "src": "943eb2e2",
+   "dst": "5de887c1",
    "kind": "reveal"
   },
   {
@@ -2446,12 +2347,12 @@
   },
   {
    "src": "80e21403",
-   "dst": "2734f089",
+   "dst": "ad8fa4a7",
    "kind": "reveal"
   },
   {
    "src": "80e21403",
-   "dst": "30b51abb",
+   "dst": "54c8060f",
    "kind": "reveal"
   },
   {
@@ -2471,7 +2372,7 @@
   },
   {
    "src": "80e21403",
-   "dst": "1b2e140e",
+   "dst": "ad0a5047",
    "kind": "reveal"
   },
   {
@@ -2586,22 +2487,7 @@
   },
   {
    "src": "80e21403",
-   "dst": "5f7ec669",
-   "kind": "reveal"
-  },
-  {
-   "src": "80e21403",
-   "dst": "de5ec15d",
-   "kind": "reveal"
-  },
-  {
-   "src": "80e21403",
-   "dst": "8cea19a2",
-   "kind": "reveal"
-  },
-  {
-   "src": "80e21403",
-   "dst": "6cf49435",
+   "dst": "690bb86b",
    "kind": "reveal"
   },
   {
@@ -2615,18 +2501,23 @@
    "kind": "reveal"
   },
   {
+   "src": "80e21403",
+   "dst": "8cea19a2",
+   "kind": "reveal"
+  },
+  {
+   "src": "80e21403",
+   "dst": "6cf49435",
+   "kind": "reveal"
+  },
+  {
    "src": "a9fe1c84",
    "dst": "fc7ce71a",
    "kind": "reveal"
   },
   {
    "src": "8e820367",
-   "dst": "6029d84c",
-   "kind": "contains"
-  },
-  {
-   "src": "8e820367",
-   "dst": "db098048",
+   "dst": "58580209",
    "kind": "contains"
   },
   {
@@ -2636,12 +2527,12 @@
   },
   {
    "src": "8e820367",
-   "dst": "91100e42",
+   "dst": "73c6eaa4",
    "kind": "contains"
   },
   {
    "src": "8e820367",
-   "dst": "1157835f",
+   "dst": "3f00fe91",
    "kind": "contains"
   },
   {
@@ -2711,11 +2602,6 @@
   },
   {
    "src": "8e820367",
-   "dst": "73c6eaa4",
-   "kind": "contains"
-  },
-  {
-   "src": "8e820367",
    "dst": "e37d4008",
    "kind": "contains"
   },
@@ -2731,12 +2617,7 @@
   },
   {
    "src": "8e820367",
-   "dst": "57face38",
-   "kind": "contains"
-  },
-  {
-   "src": "8e820367",
-   "dst": "c1d4eeea",
+   "dst": "3f13971c",
    "kind": "contains"
   },
   {
@@ -2784,11 +2665,6 @@
     "reason": "destructive"
    },
    {
-    "id": "90c51545",
-    "label": "Hide Thousands Separator",
-    "reason": "destructive"
-   },
-   {
     "id": "824d3ab0",
     "label": "Close",
     "reason": "destructive"
@@ -2797,29 +2673,14 @@
     "id": "47105d89",
     "label": "Close All",
     "reason": "destructive"
-   },
-   {
-    "id": "2734f089",
-    "label": "Minimize",
-    "reason": "destructive"
-   },
-   {
-    "id": "30b51abb",
-    "label": "Minimize All",
-    "reason": "destructive"
-   },
-   {
-    "id": "de5ec15d",
-    "label": "Move to Vpad",
-    "reason": "destructive"
    }
   ],
   "errors": [],
-  "seconds": 0.8,
-  "nodes": 123,
-  "menu_items": 95,
-  "window_controls": 28,
-  "dialogs_explored": 0,
+  "seconds": 2.2,
+  "nodes": 118,
+  "menu_items": 93,
+  "window_controls": 25,
+  "dialogs_explored": 1,
   "forest_errors": []
  }
 }

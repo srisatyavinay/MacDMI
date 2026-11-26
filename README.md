@@ -42,5 +42,9 @@ Tasks live in `eval/tasks/*.yaml`; success is checked from real app state (`eval
 ## Status
 Verified live on macOS (TextEdit, Calculator): extraction with stable IDs, crawler, forest, resolver, and the declarative
 `access` / `set_state` / `observe` including the Settings-window path, plus the automatic success checks.
-Not yet run: the LLM eval (needs `ANTHROPIC_API_KEY`) and the MCP server against a real client.
+The MCP server was verified over a real MCP client (needs `mcp<2`). All 8 tasks x S1/S2/S3 were run once with a coding
+agent standing in for the LLM (24/24 succeeded; S3 needs the fewest tool calls): see [docs/RESULTS.md](docs/RESULTS.md),
+which also lists the proposal checklist and what is still missing.
+Not yet run: the LLM eval through the API (needs `ANTHROPIC_API_KEY`; gives tokens, latency, 3 repeats).
+`python -m eval.agent_cli begin|call|end` drives one run by hand without a key.
 See [docs/RUNNING.md](docs/RUNNING.md) and `.claude/skills/run-macdmi/SKILL.md`.
