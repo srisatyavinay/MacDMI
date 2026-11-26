@@ -155,6 +155,9 @@ class MacApp:
         if app:
             app.activateWithOptions_(AppKit.NSApplicationActivateIgnoringOtherApps)
             time.sleep(0.15)
+            if not app.isActive():  # activateWithOptions_ is ignored on recent macOS; `open` still foregrounds
+                subprocess.run(["open", "-b", self.bundle_id], check=False)
+                time.sleep(0.4)
 
     def wait(self, seconds: float):
         time.sleep(seconds)

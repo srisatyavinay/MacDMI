@@ -10,7 +10,7 @@ tasks:
   - id: te_center
     tier: single-step
     prompt: "Center-align the paragraph."
-    check: {name: menu_mark, hint: "Format > Text", label: Center}
+    check: {name: menu_mark, hint: "Format > Text", label: Centre}
   - id: te_show_fonts
     tier: deep-navigation
     prompt: "Open the Fonts panel (the font picker window)."
@@ -25,4 +25,4 @@ tasks:
     check:
       - {name: menu_mark, hint: "Format > Font", label: Bold}
       - {name: menu_mark, hint: "Format > Font", label: Italic}
-      - {name: menu_mark, hint: "Format > Text", label: Center}
+      - {name: menu_mark, hint: "Format > Text", label: Centre}
