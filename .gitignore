@@ -19,5 +19,8 @@ probe_out/
 # Task files fetched from upstream benchmarks
 tasks/*/files/
 
+# Stability experiment replay logs are large; result.json files are committed
+stability/*/*/replay.jsonl
+
 # macOS
 .DS_Store

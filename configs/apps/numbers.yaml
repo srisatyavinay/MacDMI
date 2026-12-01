@@ -1,0 +1,22 @@
+bundle: com.apple.Numbers
+name: Numbers
+version: "16.0"
+fixture: |
+  tell table 1 of sheet 1
+    set value of cell "A1" to "Item"
+    set value of cell "B1" to "Price"
+    set value of cell "C1" to "Qty"
+    set value of cell "A2" to "Pen"
+    set value of cell "B2" to 2.5
+    set value of cell "C2" to 4
+    set value of cell "A3" to "Book"
+    set value of cell "B3" to 12
+    set value of cell "C3" to 1
+  end tell
+  tell sheet 1 to make new shape with properties {position:{420, 300}, width:150, height:100}
+contexts:
+  - name: cell   # explicit, so the crawler can re-select it (Escape clears the selection)
+    steps: [{applescript: 'tell application "Numbers" to tell table 1 of sheet 1 of front document to set selection range to range "B2"'}]
+  - name: shape
+    steps: [{select: Rectangle}]
+collapse: [Font, Font Size, Cell Styles, Font family, Browse Content Hub, Colors window]

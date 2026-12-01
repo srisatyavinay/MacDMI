@@ -1,0 +1,17 @@
+bundle: com.apple.Keynote
+name: Keynote
+version: "16.0"
+# a rectangle on both slides: Keynote reopens on the last-viewed slide and the current slide cannot
+# be set by AppleScript
+fixture: |
+  set object text of default title item of slide 1 to "Project update"
+  tell slide 1 to make new shape with properties {position:{300, 420}, width:200, height:120}
+  set s2 to make new slide
+  set object text of default title item of s2 to "Timeline"
+  tell s2 to make new shape with properties {position:{300, 420}, width:200, height:120}
+contexts:
+  - name: slide
+    steps: []
+  - name: shape
+    steps: [{select: Rectangle}]
+collapse: [Font, Font Size, Choose Theme, Font family, Browse Content Hub, Colors window]

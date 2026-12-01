@@ -8,11 +8,19 @@ from ApplicationServices import (
     AXUIElementCopyAttributeNames,
     AXUIElementCopyAttributeValue,
     AXUIElementCopyParameterizedAttributeNames,
+    AXUIElementCopyParameterizedAttributeValue,
     AXUIElementCreateApplication,
+    AXUIElementGetPid,
     AXUIElementIsAttributeSettable,
+    AXUIElementPerformAction,
+    AXUIElementSetAttributeValue,
+    AXValueGetValue,
     kAXErrorAttributeUnsupported,
+    kAXErrorFailure,
     kAXErrorNoValue,
     kAXErrorSuccess,
+    kAXValueCGPointType,
+    kAXValueCGSizeType,
 )
 from CoreFoundation import CFEqual, CFHash
 
@@ -34,6 +42,15 @@ def require_trusted() -> None:
         )
 
 
+def _record(err: int, what: str, errors: dict | None) -> None:
+    """kAXErrorFailure on a read is recorded in ``errors`` when the caller passes one; every
+    other error (and kAXErrorFailure without ``errors``) raises. See docs/OS_DIFFERENCES.md §1."""
+    if err == kAXErrorFailure and errors is not None:
+        errors[what] = err
+        return
+    raise AXError(err, what)
+
+
 class Element:
     __slots__ = ("ref",)
 
@@ -53,14 +70,23 @@ class Element:
     def __hash__(self) -> int:
         return CFHash(self.ref)
 
-    def attr(self, name: str):
+    # ---- reads -------------------------------------------------------------
+    def attr(self, name: str, errors: dict | None = None):
         """Attribute value, or None when the element does not have it."""
         err, value = AXUIElementCopyAttributeValue(self.ref, name, None)
         if err == kAXErrorSuccess:
             return value
+        if err not in _ABSENT:
+            _record(err, name, errors)
+        return None
+
+    def param_attr(self, name: str, param):
+        err, value = AXUIElementCopyParameterizedAttributeValue(self.ref, name, param, None)
+        if err == kAXErrorSuccess:
+            return value
         if err in _ABSENT:
             return None
-        raise AXError(err, name)
+        raise AXError(err, f"{name}({param!r})")
 
     def attr_names(self) -> list[str]:
         return list(self._names(AXUIElementCopyAttributeNames, "attribute names"))
@@ -68,8 +94,8 @@ class Element:
     def param_attr_names(self) -> list[str]:
         return list(self._names(AXUIElementCopyParameterizedAttributeNames, "parameterized names"))
 
-    def actions(self) -> list[str]:
-        return list(self._names(AXUIElementCopyActionNames, "action names"))
+    def actions(self, errors: dict | None = None) -> list[str]:
+        return list(self._names(AXUIElementCopyActionNames, "action names", errors))
 
     def is_settable(self, name: str) -> bool:
         err, settable = AXUIElementIsAttributeSettable(self.ref, name, None)
@@ -79,11 +105,38 @@ class Element:
             return False
         raise AXError(err, f"settable {name}")
 
-    def children(self) -> list["Element"]:
-        return [Element(c) for c in (self.attr("AXChildren") or [])]
+    def children(self, errors: dict | None = None) -> list["Element"]:
+        return [Element(c) for c in (self.attr("AXChildren", errors) or [])]
 
-    def _names(self, fn, what):
-        err, names = fn(self.ref, None)
+    def frame(self) -> tuple[float, float, float, float] | None:
+        """(x, y, width, height) in screen points (top-left origin), or None if not exposed."""
+        pos, size = self.attr("AXPosition"), self.attr("AXSize")
+        if pos is None or size is None:
+            return None
+        _, p = AXValueGetValue(pos, kAXValueCGPointType, None)
+        _, s = AXValueGetValue(size, kAXValueCGSizeType, None)
+        return (p.x, p.y, s.width, s.height)
+
+    def pid(self) -> int:
+        err, pid = AXUIElementGetPid(self.ref, None)
         if err != kAXErrorSuccess:
-            raise AXError(err, what)
-        return names or []
+            raise AXError(err, "pid")
+        return pid
+
+    # ---- writes ------------------------------------------------------------
+    def perform(self, action: str = "AXPress") -> None:
+        err = AXUIElementPerformAction(self.ref, action)
+        if err != kAXErrorSuccess:
+            raise AXError(err, action)
+
+    def set_attr(self, name: str, value) -> None:
+        err = AXUIElementSetAttributeValue(self.ref, name, value)
+        if err != kAXErrorSuccess:
+            raise AXError(err, f"set {name}")
+
+    def _names(self, fn, what, errors=None):
+        err, names = fn(self.ref, None)
+        if err == kAXErrorSuccess:
+            return names or []
+        _record(err, what, errors)
+        return []

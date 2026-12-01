@@ -1,0 +1,10 @@
+bundle: com.apple.Pages
+name: Pages
+version: "16.0"
+# AppleScript body run inside `tell <new document>` to build the crawl fixture
+fixture: |
+  set body text to "Quarterly report" & return & "Sales grew in every region this quarter." & return & "Costs stayed flat." & return & "Next steps are listed below."
+contexts:
+  - name: text
+    steps: [{keys: "cmd+a"}]
+collapse: [Font, Font Size, Paragraph Styles, Character Styles, Font family, Browse Content Hub, Colors window]

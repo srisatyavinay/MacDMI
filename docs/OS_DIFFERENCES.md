@@ -1,55 +1,68 @@
 # Windows (UIA) → macOS (AX): what changes in MacDMI
 
-This is a living document. Each entry says what upstream DMI does on Windows, what MacDMI does instead, and why. Entries marked **(to verify)** are expected differences that haven't yet been confirmed by probing the apps (`scripts/probe_ax.py`).
+This is a living document. Each entry says what upstream DMI does on Windows, what MacDMI does instead, and why. Unless stated otherwise, findings were verified on macOS 27.2.1 with Pages, Numbers and Keynote 16.0 (2026-11-30).
 
 ## 1. Accessibility API
 
 | Concern | Windows DMI (upstream) | MacDMI | Status |
 |---|---|---|---|
 | Library | `pywinauto` + `comtypes` UIAutomationClient | `pyobjc` `ApplicationServices` (`AXUIElement*`) | done (`ax/element.py`) |
-| Permission | none needed | Terminal needs TCC **Accessibility** (+ **Screen Recording** for screenshots) | required |
-| Control type | UIA `ControlType` (41 types) | `AXRole` + `AXSubrole` | identifier uses role/subrole |
-| Interaction model | 34 control patterns (Invoke, Text, Scroll, SelectionItem, Toggle, …) | AX actions (`AXPress`, `AXShowMenu`, `AXIncrement`, …) + settable attributes (`AXValue`, `AXSelected`, …) + parameterized attributes (`AXRangeForLine`, `AXStringForRange`) | mapping in §4 |
-| Element equality | `IUIAutomationElement.Compare` → pid+handle → properties | `CFEqual` on `AXUIElementRef` | done |
+| Permission | none needed | The process's host app needs TCC **Accessibility**, **Screen Recording** (screenshots) and **Automation** (AppleScript fixtures and checkers) | required |
+| Control type | UIA `ControlType` (41 types) | `AXRole` (the `AX` prefix dropped, e.g. `Button`) | done |
+| Interaction model | 34 control patterns | AX actions (`AXPress`, `AXShowMenu`, `AXPick`, …), settable attributes (`AXValue`, `AXSelected`, `AXSelectedTextRange`), parameterized attributes (`AXRangeForLine`) | mapping in §4 |
+| Element equality | `IUIAutomationElement.Compare` | `CFEqual` on `AXUIElementRef` | done |
+| Failing reads | UIA raises `COMError` | About 0.1% of reads return `kAXErrorFailure` (-25200): `AXSubrole` on some buttons and menu buttons, `AXTitle` on a few menu items, and action names on splitters and links (7–10 elements per app). **User decision (2026-11-30): record, don't crash.** A read made with an `errors` dict records the failure there and returns "absent". Each node keeps its `ax_errors`, and crawls count them (`controls_with_ax_errors`). Every other AX error still raises. | done |
 
 ## 2. Identifiers and descriptions
 
-- **Primary id.** Upstream uses the UIA `AutomationId`, falling back to the name (`alt_id:(autoid)|Type|anc1/anc2/anc3`). MacDMI uses `AXIdentifier` in that slot. **(to verify)**: how much of Office for Mac sets `AXIdentifier`.
-- **Description.** Upstream uses UIA `FullDescription`. The macOS candidates are `AXHelp` and `AXDescription`. **(to verify)**: which one Office for Mac fills in.
-- **Name.** UIA `Name` maps onto `AXTitle` / `AXDescription`, and which one carries the label depends on the role. **(to verify)**
+- **Control identifier** (paper §4.1, upstream `get_control_identifier`): `primary|control_type|ancestors`, with the 3 nearest ancestors joined by `/`. Primary is `(AXIdentifier)` if present, else the name, else `[NoText]`. 80–94% of iWork controls carry an `AXIdentifier` (906/1024 in Pages, 802/974 in Numbers, 752/800 in Keynote).
+- **Selector identifiers (macOS only).** Many menu items expose their *action selector* as `AXIdentifier` (e.g. `fieldTypeSelectedWithMenuItem:`). It is shared by up to 16 items. An identifier ending in `:` is therefore not used, and the name takes its place. Without this rule, 845 controls collapsed into far fewer ids. With it, 832 of 845 are unique; the rest are true duplicates in Pages' menus.
+- **Content-derived names (macOS only).** Pages' `AXPage` has the description "page 1, summary: <first words of the document>". As an ancestor it would make ids depend on the document's text. Content containers (`AXPage`, `AXLayoutItem`, `AXCell`, `AXRow`, `AXStaticText`, `AXImage`) therefore contribute `[AXRole]` instead of their name.
+- **Not controls:** menu separators (unnamed `AXMenuItem`), window chrome (close/minimize/zoom/full-screen) and scroll-bar parts (`AXIncrementArrow`, `AXDecrementPage`, …). The scroll-bar parts alone made 33 duplicate ids.
+- **Name.** `AXTitle`, else `AXDescription` (iWork toolbar and inspector buttons are often description-only), else the value for static text and cells.
+- **Description** (the serializer's `desc`): `AXHelp` (the tooltip), else `AXDescription` when it differs from the name. iWork sets `AXHelp` on only 0–37 elements per app.
 
 ## 3. Windows, menus, dialogs
 
-- **Z-order.** Upstream uses `win32gui.EnumWindows`, `GetWindow(GW_HWNDPREV)` and `IsWindowVisible`. MacDMI uses `CGWindowListCopyWindowInfo` (front-to-back, filtered by owner pid) plus the app's `AXWindows` / `AXFocusedWindow`.
-- **App identity.** Upstream uses the exe name (`WINWORD.EXE`). MacDMI uses the bundle id (`com.microsoft.Word`).
-- **Menus.** Windows Office is ribbon-only. Mac apps also have the global `AXMenuBar`, so many functions are reachable from both the ribbon and the menu bar, which gives more merge nodes in the UNG. **(to verify)**: whether closed menus expose their items.
-- **Dialogs.** Windows dialogs are separate top-level windows, detected by z-order and modality. On macOS many dialogs are **sheets** (`AXSheet`, a child of the document window), not top-level windows. Modality comes from `AXModal`. The OK/Cancel buttons are exposed directly as `AXDefaultButton` / `AXCancelButton`. **(to verify)**: which ones Office for Mac uses.
-- **New-window detection.** Upstream registers a COM `UIA_Window_WindowOpenedEventId` handler on a thread. MacDMI uses an `AXObserver` (`AXWindowCreated`, `AXCreated` for sheets, `AXFocusedWindowChanged`) on a CFRunLoop.
+- **Surfaces instead of z-order.** Upstream ranks top-level windows with `win32gui`. MacDMI walks the whole app from the application element and tags each control with its surface: `menubar`, `menu`, `popover`, `sheet` or `window`. The topmost operable surface (paper §4.3) is then open menu > popover > sheet > focused window. The menu bar is always reachable. Snapshotting from the app root also keeps ids identical between the crawler and the executor.
+- **Menus.** Windows Office is ribbon-only. On macOS, **closed menus are enumerable**: menu items are AX children even while the menu is closed. The crawler therefore reads the whole menu tree without clicking. At run time a submenu is "on screen" only while its parent's `AXSelected` is true. Pressing a menu-bar item opens it, and Escape closes one level.
+- **Dialogs.** iWork's Settings, Fonts and similar panels are windows, and its confirmations are sheets (`AXSheet`). Closing priority follows the paper (OK > Done > Close > Cancel). The executor never closes the document window (`AXMain`).
+- **New-window detection.** Upstream uses a COM window-opened event. **MacDMI does not use an `AXObserver`:** the crawler diffs full snapshots before and after each click, which also catches sheets, popovers and inspector panes that are not windows. This is a deliberate simplification of the plan.
+- **App activation (macOS only).** `NSRunningApplication.activateWithOptions_` is ignored from a background process on recent macOS. `App.activate` uses an AppleScript `activate`, which is honoured. **`NSWorkspace.frontmostApplication` is cached and goes stale in a process without a run loop**: it reported Pages as frontmost after Pages had quit. Front-most is therefore read from `CGWindowListCopyWindowInfo` (the owner of the first on-screen layer-0 window).
+- **Launching (macOS only).** Launched without a document, iWork shows the Open panel. That panel runs in a separate system process and takes the front. A just-launched app also rejects `make new document` (-2710) for a few seconds. `env.fresh` therefore starts the app through AppleScript `launch`, waits until scripting answers, closes restored windows, builds the fixture document, and keeps it open.
+- **Fixture documents must not live in iCloud Drive.** The repo is in iCloud Drive. Each reset deletes the fixture package, saves it again, and reopens it. When those fixtures were saved inside the repo, iWork often showed "*X* can't be opened right now. The file format is invalid." The likely cause is that iCloud was still syncing the package. The alert is app-modal, and it blocks AppleScript until the 120 s timeout, which caused the first crawl's reset failures. Fixtures now live in `~/Library/Caches/macdmi/fixtures` (`env.FIXTURES`). The document that `build_fixture` leaves open is also no longer opened a second time.
+- **Window titles** include the file extension (`fx.pages`).
+- **Keynote** reopens on the last-viewed slide, and AppleScript cannot set the current slide.
 
 ## 4. Interactions (state / observation declarations)
 
 | Interface | UIA pattern (upstream) | AX mechanism | Status |
 |---|---|---|---|
-| `scroll_to_percent` | ScrollPattern `SetScrollPercent`, then RangeValue | settable `AXValue` (0–1) on `AXScrollBar` | (to verify) |
-| `select_line` | TextPattern `TextUnit_Line` | `AXRangeForLine` + set `AXSelectedTextRange` | (to verify) |
-| `select_paragraph` | TextPattern `TextUnit_Paragraph` | no AX paragraph unit; open decision | (to verify) |
-| `select_controls` | SelectionItemPattern | `AXSelected` / `AXSelectedChildren` | (to verify) |
-| `get_texts` | TextPattern, then ValuePattern | `AXValue` / `AXStringForRange` | (to verify) |
-| `set_toggle_state` | TogglePattern | `AXValue` on checkbox/radio + `AXPress` | (to verify) |
+| `set_scrollbar_pos` | ScrollPattern | settable `AXValue` (0–1) of the scroll area's `AXVerticalScrollBar` / `AXHorizontalScrollBar` | verified (Pages) |
+| `select_lines` | TextPattern line unit | `AXRangeForLine` → set `AXSelectedTextRange` (`AXValueCreate(kAXValueCFRangeType, …)`) | verified (Pages body) |
+| `select_paragraphs` | TextPattern paragraph unit | **No AX paragraph unit.** Paragraphs are the non-empty runs of `AXValue` split on line breaks (iWork uses `\r`), then `AXSelectedTextRange` is set. Upstream also skips empty paragraphs (`non_empty=True`). Resolves open decision 7. | verified (Pages body) |
+| `select_controls` | SelectionItemPattern | `AXSelected = true` (iWork canvas objects are `AXLayoutItem`s with a settable `AXSelected`) | verified (Keynote/Numbers shapes) |
+| `get_texts` | Text & Value patterns | `AXValue` / `AXTitle` / `AXDescription`, plus descendants for containers. Passive mode reads `AXTextArea` and `AXCell` values. | verified (Pages) |
+| `set_toggle_state` | TogglePattern | read `AXValue` 0/1, `AXPress` if different, read back | verified |
+| `set_texts` | ValuePattern | settable `AXValue`, read back. Pages' header text areas accept the write but keep the old value, so the result is VERIFY_FAILED. | verified |
+
+Each interface checks its AX capability first and returns `UNSUPPORTED` without acting when the capability is missing. The paper requires conservative execution.
 
 ## 5. Input
 
-- **Keys.** Upstream uses pywinauto `type_keys` (`{VK_CONTROL}` syntax). MacDMI uses Quartz `CGEvent`, and the shortcut grammar uses Cmd where Windows uses Ctrl.
-- **Text entry.** Upstream clicks the field, selects all through TextPattern or Ctrl+A, then types. On macOS, the settable `AXValue` on text fields is an option. **(to verify)**: whether it triggers the app's commit handlers.
+- **Keys.** Upstream uses pywinauto `type_keys` (`{VK_CONTROL}` syntax). MacDMI posts Quartz `CGEvent`s to the app's pid, with a `cmd+shift+n` grammar (Cmd where Windows uses Ctrl).
+- **Clicks.** Upstream's executor uses `click_input` (a real mouse click). MacDMI's executor uses the control's AX action (`AXPress`, then `AXPick` / `AXConfirm` / `AXShowMenu`). Only a control with no action is clicked at its centre. The GUI baseline's `click_input` uses real mouse clicks, as in UFO2.
+- **Text entry.** The field is focused (`AXFocused`), then Cmd+A, typing, and Return (text fields apply their value on Return). Setting `AXValue` directly is offered only as the `set_texts` interface.
 
-## 6. Labels and topologies
+## 6. Labels, topologies and tasks
 
-- Upstream ships Chinese/English label tables (`UI_LABEL_VARIANTS`) and `{APP_NAME}` placeholders for Windows Office. MacDMI uses the English labels of Mac Office.
 - The Windows topologies can't be reused. Each Mac app build gets its own, under `topologies/<app>/<version>/`.
+- The evaluation uses iWork, not Office (user decision 2026-11-30), so tasks are written for Pages, Numbers and Keynote (`tasks/iwork.yaml`). Checkers read document state through the apps' AppleScript dictionaries. Two facts mattered for task design: Numbers' default table has a bold header row *and* header column, and this Keynote theme defaults to 1024×768.
+- **Context-aware exploration** (paper §4.1). iWork's Format inspector changes with the selection, like PowerPoint's Picture Format tab. Contexts are set up by AppleScript plus AX selection (`configs/apps/*.yaml`). Pages word-processing documents cannot create shapes or tables through AppleScript (-2763), so Pages has only the text context.
 
 ## 7. Not in the upstream release (reimplemented from the paper)
 
-- The UNG crawler (§4.1), graph→forest with cost-based externalization (§3.2), core-topology pruning (§3.3), `further_query`, `get_texts`, `set_toggle_state`, the OSWorld-W runner and checkers.
+- The UNG crawler (§4.1), graph→forest with cost-based externalization (§3.2), core-topology pruning (§3.3), `further_query`, `get_texts`, `set_toggle_state`, the evaluation runner and checkers.
 
 ## 8. Deliberate deviations from the upstream code (not OS-driven)
 
@@ -64,33 +77,30 @@ These follow the "no fallbacks" rule. Each is a behaviour of the released upstre
 - **Clone naming** (`model/forest.py`):
   - A node that appears more than once is named `<id>_copyN`, as upstream does.
   - The executor uses `original_node_id` rather than removing suffixes from strings.
-- **Edit-type check** (upstream `convert_llm_output_to_structured_instructions`):
-  - Upstream: checks that `{"id","text"}` targets a UIA `Edit` before navigating.
-  - MacDMI: checks this in the executor instead, through the AX capability (a settable `AXValue`), because which roles accept text has to come from the probe.
+- **Edit-type check:** done in the executor through the control's role (`TextField`, `TextArea`, `ComboBox`, `DateField`); anything else returns `NOT_EDITABLE`.
+- **Fuzzy matching** (paper §3.4): candidates must have the same control type, and the score is 0.6 × name similarity + 0.4 × ancestor overlap, with a threshold of 0.75. Names are compared, never identifiers. A differing stable `AXIdentifier` vetoes a match; without that veto, `_NS:24` vs `_NS:26` once matched the wrong checkbox.
 - **`further_query`**: in the paper (§3.3) but not in the released code. MacDMI renders the full subtree under each requested id, with ids shared with the core topology, or the whole forest for `-1`.
 
-**Verified equivalence with upstream.** On upstream's Windows Excel, Word and PowerPoint forests:
-- `serialize` and `entry_ref_data` produce byte-identical output to upstream's `export_compact_paths` and `build_entry_ref_data` (checked once by running the extracted upstream functions);
+**Verified equivalence with upstream.** On upstream's Windows Excel, Word and PowerPoint forests (copied from the upstream repository by `scripts/extract_upstream_topologies.py`):
+- `serialize` and `entry_ref_data` produce byte-identical output to upstream's `export_compact_paths` and `build_entry_ref_data`;
 - the id map matches upstream's;
 - every node resolves to a path;
 - rebuilding each forest from its graph at any threshold keeps exactly the same set of click paths.
 
-The last three run as `pytest -m upstream`.
+The last three run as `pytest -m upstream` (15 passed on 2026-11-30).
 
-## Open decisions (ask before setting)
+## Open decisions
 
-1. Licence for the repo.
-2. Whether the S1 GUI-only baseline includes screenshots (UFO2 `VISUAL_MODE`).
-3. The externalization cost threshold and the core depth (the paper says "e.g. six levels").
-4. Model IDs and reasoning efforts (GPT-5 medium/minimal, GPT-5-mini, which Claude model).
-5. Approval to download the OSWorld-W tasks.
-6. API budget per full sweep.
-7. How to implement `select_paragraph`, since AX has no paragraph text unit.
-8. Serializer settings per app:
-   - which AX roles get a type marker (upstream: Edit, RadioButton, CheckBox);
-   - which roles count as containers that get descriptions (upstream: ComboBox, Group, Menu, TabItem, Pane, MenuBar, ToolBar, MenuItem, Button);
-   - the description length (upstream: 30 characters);
-   - the description whitelist (upstream: two Chinese PowerPoint words).
-
-   These need the probe results.
-9. The core-topology collapse list per app (the paper's "large enumerations (font lists) and manually identified nodes").
+1. Licence for the repo. **Open.**
+2. Screenshots in the S1 GUI-only baseline: **yes**, an annotated screenshot plus the labelled AX control list, as in UFO2 (user, 2026-11-30).
+3. Externalization threshold and core depth: **set to threshold 50, core depth 6** (the paper says "e.g. six levels") in `configs/apps/common.yaml`. Revisit once the crawled core sizes are known.
+4. Models: **`openai/gpt-6.1-terra` (medium) and `openai/gpt-6-luna` (medium) via OpenRouter**, with Terra at effort none optional (user, 2026-11-30).
+5. OSWorld-W download: **not needed.** The evaluation uses iWork tasks (user, 2026-11-30).
+6. API budget: **$30 hard limit** (user, 2026-11-30).
+7. `select_paragraph`: **implemented** as described in §4.
+8. Serializer settings: **set** in `configs/apps/common.yaml`:
+   - markers `TextField/TextArea/ComboBox → Edit`, `CheckBox`, `RadioButton`;
+   - container types `MenuBarItem, MenuItem, MenuButton, PopUpButton, RadioButton, Button, Tab, Group`;
+   - description length 30;
+   - no whitelist.
+9. Collapse lists: **set** per app (font and style lists) in `configs/apps/<app>.yaml`.

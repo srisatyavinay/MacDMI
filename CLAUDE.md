@@ -1,40 +1,98 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository. `AGENTS.md` points other coding agents here, so this file is the single source of agent guidance.
 
 ## Project
 
-MacDMI is a macOS port of DMI (Declarative Model Interface, EuroSys '26). An LLM agent declares which control to reach, what state to set, and what to observe. Deterministic code then does the GUI navigation through macOS Accessibility (`AXUIElement`), instead of Windows UI Automation. The evaluation replicates the paper on Office for Mac (OSWorld-W single-app tasks) and extends it to Pages, Numbers and Keynote. The repo will be published with a paper, so keep it clean.
+MacDMI is a macOS port of DMI (Declarative Model Interface, EuroSys '26). An LLM agent declares which control to reach, what state to set, and what to observe. Deterministic code then does the GUI navigation through macOS Accessibility (`AXUIElement`), instead of Windows UI Automation. The repo will be published with a paper, so keep it clean.
+
+**Current scope (user decision, 2026-11-30):**
+- **Apps:** Pages, Numbers and Keynote only (version 16.0; bundle IDs `com.apple.Pages`, `com.apple.Numbers`, `com.apple.Keynote`). No Microsoft apps.
+- **Evaluation:** a scaled-down version of the paper's §5 answering the proposal's RQ1–RQ3: 12 tasks (`tasks/iwork.yaml`), three interfaces (S1 GUI-only, S2 GUI + forest, S3 GUI+DMI).
+- **Models:** `openai/gpt-6.1-terra` (main, medium effort) and `openai/gpt-6-luna` (small), both through OpenRouter. Use the standard tier, pin the provider, and allow no fallbacks.
+- **Hard limits:** **$30** of API spend in total (OpenRouter key limit, plus the runner stops at $27), and **6 hours** of exclusive Mac time for crawls and runs. Never start a paid or long-running sweep without the user's go-ahead.
+
+## Project log (mandatory)
+
+**Everything that is done goes into `docs/PROJECT_LOG.md`**: code changes, findings, decisions, experiments, crawls and eval runs.
+- Add the entry before you finish a task or make a commit. Newest entries go at the bottom of the timeline.
+- Use the entry template at the top of the log: date, author, branch/commit, what was done, why, files touched, how it was verified, and open items.
+- Every decision the user makes goes into the log's **Decisions** list, with its date.
+- Every Windows→macOS difference also goes into `docs/OS_DIFFERENCES.md`.
+- Manual effort (blocklists, contexts, fixes to crawls) goes into `docs/results/manual_effort.csv`; it is RQ1 data.
+
+**Evaluation logging:** every number, table and figure in the report must be computed from logged data by `macdmi.eval.analysis`. Never type a result into the report by hand.
 
 ## Working rules (from the user)
 
 - **Ask, don't assume.** When anything is unclear (parameters the paper leaves open, app behaviour, evaluation choices), ask the user before deciding. Record open decisions in `docs/OS_DIFFERENCES.md`.
-- **No fallbacks or bypasses.** If an AX capability is missing, raise a structured error; don't silently degrade. The only exceptions are robustness behaviours the paper itself specifies (fuzzy matching, retries, the GUI slow path in the GUI+DMI setting).
+- **No fallbacks or bypasses.** If an AX capability is missing, raise a structured error; don't silently degrade. The only exceptions are robustness behaviours the paper itself specifies (fuzzy matching, retries, the GUI slow path in the GUI+DMI setting). Failed `kAXErrorFailure` reads are *recorded*, not hidden (user decision; see OS_DIFFERENCES §1).
 - Keep the code short, with no redundant code or unused imports. The upstream `dmi.py` is a notebook export; port its algorithms, not its leftovers.
-- Every Windows→macOS difference found while coding goes into `docs/OS_DIFFERENCES.md`.
 
 ## Commands
 
+Run from the repo root. **Prefix module commands with `PYTHONPATH=src`:** the repo lives in iCloud Drive, which re-sets the macOS `hidden` flag on the editable-install `.pth` file, and Python 3.13+ skips hidden `.pth` files. pytest sets the path itself.
+
 ```bash
-.venv/bin/pip install -e ".[dev]"     # install (Python 3.14 venv in .venv)
-.venv/bin/pytest                      # all tests
-.venv/bin/pytest tests/test_x.py::name  # single test
-.venv/bin/python scripts/extract_upstream_topologies.py && .venv/bin/pytest -m upstream  # conformance vs upstream Windows forests
+/opt/homebrew/bin/python3.14 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest                          # unit + fake-app tests (no permissions needed)
+.venv/bin/pytest tests/test_runtime.py::test_visit_navigates_hidden_control   # single test
+git clone --depth 1 https://github.com/dmi-interface/DMI docs/reference/DMI
+.venv/bin/python scripts/extract_upstream_topologies.py && .venv/bin/pytest -m upstream   # conformance vs upstream forests
+
+# live (takes over the Mac: quits/relaunches the app, sends keystrokes; don't touch the keyboard)
+PYTHONPATH=src .venv/bin/python -m macdmi.model.build pages [--budget 600]   # crawl -> topologies/pages/16.0/ (no --budget: no time cap)
+PYTHONPATH=src .venv/bin/python scripts/verify_checkers.py               # every checker fails on the fixture, passes when solved
+PYTHONPATH=src .venv/bin/python -m macdmi.model.stability pages           # RQ1 stability -> stability/pages/<cond>/
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.runner --plan pilot --sweep dry --dry-run   # whole pipeline, scripted LLM, $0
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.runner --plan smoke --sweep smoke1         # paid: needs OPENROUTER_API_KEY in .env
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.failures main1             # RQ3: judge proposes failure labels
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis main1             # all tables/figures -> results/report_main1/
+PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP server (stdio)
 ```
-The default `pytest` run excludes the `upstream` marker. Those tests need the gitignored fixtures that the extract script writes to `docs/reference/upstream_topologies/`.
-API keys go in `.env` (see `.env.example`). The terminal needs macOS Accessibility and Screen Recording permission for anything that touches apps.
+
+- Plans in `eval/runner.py`: `smoke` (2 runs), `pilot` (6), `main` (72), `terra_none` (12, optional). Sweeps resume: finished `run_id`s are skipped.
+- Live work needs Accessibility, Screen Recording and Automation permission for the host app. Screenshots fail inside the Claude Code Bash sandbox (`screencapture` "could not create image"); run them with the sandbox disabled.
+- `.claude/skills/run-macdmi/driver.py` is a stateless CLI for poking a live app (tree, find, press, set, ss).
 
 ## Layout and architecture
 
-- `src/macdmi/ax/`: thin AX layer (element wrapper, windows/z-order, AXObserver, CGEvent input). It replaces pywinauto/comtypes/win32gui.
-- `src/macdmi/model/`: offline phase. The crawler (DFS differential capture) builds the UI Navigation Graph; then back-edge removal, cost-based externalization into a forest (main tree + shared `__SUB__` subtrees reached through `__REF__` stubs), core-depth pruning, and serialization to `name(type)(desc)_id[children]`.
-- `src/macdmi/runtime/`: online phase. `commands.py` is the app-independent half of `visit`: parsing, leaf-only filtering, and strict entry-ref path resolution. The executor will do navigation and retries, plus the state/observation interactions.
-- The forest schema (`nodes`/`edges` with `navigation_path`, `tree_root_id`, `is_ref`/`ref_to`, `subtree_root`/`defines`) and the id-map order match upstream exactly, so upstream Windows forests serve as test fixtures. The executor matches controls by `original_node_id`, not by unique id.
-- `src/macdmi/agent/`: UFO2-style HostAgent + AppAgent, keeping UFO2's fixed 3-step overhead so step counts compare directly with the paper's Table 3. Three settings: S1 GUI-only (labelled AX tree), S2 GUI + forest in the prompt, S3 GUI+DMI.
-- `src/macdmi/eval/`: task loading, programmatic checkers (ported OSWorld metrics), LLM judge, runner, analysis.
-- `configs/apps/*.yaml`: per-app bundle id, crawl blocklist, contexts, prune rules. `topologies/<app>/<version>/`: published crawl outputs.
+- `src/macdmi/ax/`: the AX layer, replacing pywinauto/comtypes/win32gui.
+  - `element.py`: wrapper; reads take an optional `errors` dict that records `kAXErrorFailure`.
+  - `app.py`: launch/quit/activate; front-most is read from CGWindowList.
+  - `input.py`: CGEvent keys and mouse, screenshots.
+  - `snapshot.py`: controls with the paper's identifiers, tagged by surface; `topmost()`.
+- `src/macdmi/env.py` + `apple.py`: per-run reset. AppleScript builds the fixture document; setup steps include keys, press, select a canvas object, select paragraphs, resize, and AppleScript.
+- `src/macdmi/model/`: offline phase.
+  - `crawl.py`: DFS differential capture with blocklist, contexts, undo-based state restore and full resets.
+  - Then `forest.py` (back-edge removal and cost-based externalization into a main tree plus `__SUB__`/`__REF__` shared subtrees), `prune.py` (core depth plus collapse list) and `serialize.py`.
+  - `build.py` runs the pipeline and writes topologies plus RQ1 metrics; `stability.py` runs the RQ1 stability experiment.
+- `src/macdmi/runtime/`: online phase.
+  - `commands.py` parses `visit` and resolves paths.
+  - `executor.py`: reverse search on the topmost surface, closing surfaces, forward walk with retries and fuzzy matching, structured errors, blocklist refusal.
+  - `interfaces.py`: the state/observation declarations.
+- The forest schema (`nodes`/`edges` with `navigation_path`, `tree_root_id`, `is_ref`/`ref_to`, `subtree_root`/`defines`) and the id-map order match upstream exactly. The executor matches controls by `original_node_id` (= the control identifier).
+- `src/macdmi/agent/`: UFO2-style HostAgent + AppAgent (`agents.py`).
+  - Fixed 3-step overhead: core steps = LLM calls − 3. The cap is 30 calls.
+  - `observation.py`: the labelled screenshot (clean | annotated) and control list, plus passive `get_texts` in S3.
+  - `actions.py`: GUI primitives; S3 adds `visit`, `further_query` and interfaces; `visit` can't be mixed with other APIs in one turn.
+  - `prompts.py` (adapted from upstream `ufo/prompts`) and `llm.py` (OpenRouter via the `openai` SDK; `Budget`; `ScriptedLLM` for tests and dry runs).
+- `src/macdmi/eval/`:
+  - `tasks.py`, `checks.py`: AppleScript checkers;
+  - `runner.py`: sweeps, `env.json` / `runs.jsonl` / `calls.jsonl` / `actions.jsonl`;
+  - `failures.py`: the RQ3 judge writes `failure_labels.csv` for human confirmation;
+  - `analysis.py`: T1–T7, F1–F3, S1, E1, D1.
+- `src/macdmi/server.py`: MCP server (mcp 1.x).
+- `configs/apps/`: `common.yaml` (blocklist regexes, excluded submenus, forest/serializer parameters) plus a per-app fixture, contexts and collapse list.
+- Outputs: `topologies/<app>/16.0/` (published crawl outputs), `stability/`, `results/<sweep>/` (gitignored).
 
-## Reference material (gitignored, `docs/reference/`)
+## Reference material
 
-- `DMI.pdf`: the paper. `CSE585_Project_Proposal.pdf`: the course proposal (RQ1–RQ3).
-- `repomix-output-dmi-interface-DMI.md`: a ~7 MB dump of the upstream Windows code. Don't read it whole; `grep -n "^## File: <path>"` and read that range. The DMI logic is in `ufo/automator/ui_control/dmi.py`, and the prompts are in `ufo/prompts/share/base/` and `ufo/prompts/apps/*/api.yaml`. The upstream release has **no** crawler, forest builder, pruning or OSWorld runner; those are reimplemented from the paper (§3.2, §3.3, §4.1, §4.2).
+- The paper is at `docs/Windows_DMI.pdf` (currently untracked). The course proposal is on the `feature/dev` branch at `docs/CSE585_Project_Proposal.pdf`.
+- `docs/reference/` (gitignored) holds the upstream clone `docs/reference/DMI` and the extracted `upstream_topologies/`.
+  - DMI logic: `ufo/automator/ui_control/dmi.py` (a 5,900-line notebook export; grep for function names).
+  - Prompts: `ufo/prompts/share/base/` and `ufo/prompts/apps/*/api.yaml`.
+  - The upstream release has **no** crawler, forest builder, pruning or OSWorld runner; those are reimplemented from the paper (§3.2, §3.3, §4.1, §4.2).
+- Other branches:
+  - `feature/dev` is a separate, working but simplified MacDMI (TextEdit/Calculator) with its own `PROJECT_LOG.md`. Port from it only deliberately, and log what was ported.
+  - `main` holds only the initial README.

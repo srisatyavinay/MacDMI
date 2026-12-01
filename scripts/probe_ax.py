@@ -16,24 +16,28 @@ TEXT_ATTRS = ("AXTitle", "AXDescription", "AXHelp", "AXIdentifier", "AXRoleDescr
 
 def dump(el: Element, depth: int, budget: list[int], max_depth: int) -> dict:
     budget[0] -= 1
-    node = {"role": el.attr("AXRole"), "subrole": el.attr("AXSubrole")}
+    errors: dict = {}  # kAXErrorFailure reads are recorded per node, not fatal (OS_DIFFERENCES §1)
+    node = {"role": el.attr("AXRole", errors), "subrole": el.attr("AXSubrole", errors)}
     for a in TEXT_ATTRS:
-        v = el.attr(a)
+        v = el.attr(a, errors)
         if v:
             node[a] = str(v)
-    value = el.attr("AXValue")
+    value = el.attr("AXValue", errors)
     if value is not None:
         node["AXValue"] = str(value)[:80]
         node["value_settable"] = el.is_settable("AXValue")
-    node["enabled"] = el.attr("AXEnabled")
-    node["actions"] = el.actions()
+    node["enabled"] = el.attr("AXEnabled", errors)
+    node["actions"] = el.actions(errors)
     params = el.param_attr_names()
     if params:
         node["param_attrs"] = params
+    children = el.children(errors)
     if depth < max_depth and budget[0] > 0:
-        node["children"] = [dump(c, depth + 1, budget, max_depth) for c in el.children() if budget[0] > 0]
-    elif el.children():
+        node["children"] = [dump(c, depth + 1, budget, max_depth) for c in children if budget[0] > 0]
+    elif children:
         node["truncated"] = True
+    if errors:
+        node["ax_errors"] = errors
     return node
 
 
@@ -53,6 +57,7 @@ def summarize(app: Element, tree: dict) -> dict:
     return {
         "nodes": n,
         "truncated_nodes": has("truncated"),
+        "nodes_with_ax_errors": has("ax_errors"),
         "with_AXIdentifier": has("AXIdentifier"),
         "with_AXTitle": has("AXTitle"),
         "with_AXDescription": has("AXDescription"),

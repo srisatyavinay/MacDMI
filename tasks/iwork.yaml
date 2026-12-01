@@ -1,0 +1,127 @@
+# Evaluation tasks: 4 per app, one per tier (paper §5: single-step, deep navigation, stateful, multi-step).
+# Wording follows OSWorld-W single-app tasks where iWork has the same feature.
+# fixture: AppleScript body run inside `tell <new document>`; setup: env.apply_step steps after opening;
+# check: AppleScript expressions evaluated inside `tell application <app> / tell front document`,
+#        all must hold (ops: equals, contains, all_contain, num_eq, red).
+apps:
+  pages:
+    fixture: |
+      set body text to "Quarterly report" & return & "Sales grew in every region this quarter." & return & "Costs stayed flat." & return & "Next steps are listed below."
+  numbers:
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 3
+        set column count to 3
+        set value of cell "A1" to "Item"
+        set value of cell "B1" to "Price"
+        set value of cell "C1" to "Qty"
+        set value of cell "A2" to "Pen"
+        set value of cell "B2" to 2.5
+        set value of cell "C2" to 4
+        set value of cell "A3" to "Book"
+        set value of cell "B3" to 12
+        set value of cell "C3" to 1
+      end tell
+  keynote:
+    fixture: |
+      set object text of default title item of slide 1 to "Project update"
+      set s2 to make new slide
+      set object text of default title item of s2 to "Timeline"
+
+tasks:
+  - id: pages_bold_title
+    app: pages
+    tier: single-step
+    prompt: "Make the selected text bold."
+    setup: [{select_paragraphs: Body, start: 1, end: 1}]
+    check:
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Bold}
+  - id: pages_font_courier
+    app: pages
+    tier: deep-navigation
+    prompt: "Change the font of all the text in the document to Courier."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Courier}
+  - id: pages_size_24
+    app: pages
+    tier: stateful
+    prompt: "Set the font size of the second paragraph ('Sales grew in every region this quarter.') to 24 pt."
+    setup: []
+    check:
+      - {script: "size of paragraph 2 of body text", op: num_eq, expect: 24}
+      - {script: "size of paragraph 1 of body text", op: num_eq, expect: 11}
+  - id: pages_title_style
+    app: pages
+    tier: multi-step
+    prompt: "Make the first line, 'Quarterly report', 20 pt, bold and red."
+    setup: []
+    check:
+      - {script: "size of paragraph 1 of body text", op: num_eq, expect: 20}
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Bold}
+      - {script: "color of paragraph 1 of body text", op: red}
+
+  - id: numbers_bold_cell
+    app: numbers
+    tier: single-step
+    prompt: "Make the text in the selected cell bold."
+    # column A is a bold header column in Numbers' default table, so the task uses C2
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "C2:C2" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cell \"C2\" of table 1 of sheet 1", op: contains, expect: Bold}
+  - id: numbers_currency
+    app: numbers
+    tier: deep-navigation
+    prompt: "Format the prices in column B (cells B2 and B3) as currency."
+    setup: []
+    check:
+      - {script: "format of cell \"B2\" of table 1 of sheet 1", op: equals, expect: currency}
+      - {script: "format of cell \"B3\" of table 1 of sheet 1", op: equals, expect: currency}
+  - id: numbers_sort
+    app: numbers
+    tier: stateful
+    prompt: "Sort the rows of the table by Price, from highest to lowest."
+    setup: []
+    check:
+      - {script: "value of cell \"A2\" of table 1 of sheet 1", op: equals, expect: Book}
+      - {script: "value of cell \"A3\" of table 1 of sheet 1", op: equals, expect: Pen}
+  - id: numbers_total
+    app: numbers
+    tier: multi-step
+    prompt: "Add a new row at the bottom of the table with 'Total' in column A and, in column B, a formula that sums the prices above it."
+    setup: []
+    check:
+      - {script: "value of cell 1 of last row of table 1 of sheet 1", op: equals, expect: Total}
+      - {script: "value of cell 2 of last row of table 1 of sheet 1", op: num_eq, expect: 14.5}
+      - {script: "formula of cell 2 of last row of table 1 of sheet 1", op: contains, expect: SUM}
+
+  - id: keynote_new_slide
+    app: keynote
+    tier: single-step
+    prompt: "Add a new slide at the end of the presentation."
+    setup: []
+    check:
+      - {script: "count of slides", op: num_eq, expect: 3}
+  - id: keynote_dissolve
+    app: keynote
+    tier: deep-navigation
+    prompt: "Apply the Dissolve transition to the first slide."
+    setup: []
+    check:
+      - {script: "transition properties of slide 1", op: contains, expect: "transition effect:dissolve"}
+  - id: keynote_widescreen
+    app: keynote
+    tier: stateful
+    prompt: "Change the slide size of the presentation to Wide (16:9)."
+    setup: []
+    check:
+      - {script: "width", op: num_eq, expect: 1920}
+      - {script: "height", op: num_eq, expect: 1080}
+  - id: keynote_title_style
+    app: keynote
+    tier: multi-step
+    prompt: "On the second slide, make the title 'Timeline' italic and 60 pt."
+    setup: []
+    check:
+      - {script: "size of object text of default title item of slide 2", op: num_eq, expect: 60}
+      - {script: "font of object text of default title item of slide 2", op: contains, expect: Italic}

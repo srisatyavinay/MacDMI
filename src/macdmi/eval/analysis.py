@@ -1,0 +1,458 @@
+"""Every report table and figure, computed from logged data only (never typed by hand).
+
+    python -m macdmi.eval.analysis main1 [more sweeps...] [--out results/report]
+
+Inputs: results/<sweep>/{runs,calls,actions}.jsonl and failure_labels.csv, topologies/*/16.0/crawl_meta.json,
+stability/<app>/<cond>/result.json, docs/results/manual_effort.csv.
+Outputs: report.md (T1-T7, S1, E1, D1) and F1_success.png, F2_core_steps.png, F3_failures.png.
+Definitions follow the paper (§5.3): SR over all runs; Steps, Time, tokens and $ over successful runs;
+core steps = steps - 3; normalized core steps over the tasks every compared interface solved.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import statistics as st
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[3]
+SETTING_NAMES = {"s1": "GUI-only", "s2": "GUI-only + Nav.forest", "s3": "GUI+DMI"}
+MODEL_NAMES = {"terra": "GPT-6.1 Terra (medium)", "terra_none": "GPT-6.1 Terra (none)", "luna": "GPT-6 Luna (medium)"}
+# validated categorical slots 1-3 of the dataviz reference palette (all-pairs CVD-safe in light mode)
+COLORS = {"s1": "#257de0", "s2": "#f47230", "s3": "#00b894"}
+INK, INK2, GRID = "#1f1f1f", "#5c5c5c", "#e4e4e4"
+APPS = ("pages", "numbers", "keynote")
+GUI_FUNCS = {"click_input", "click_on_coordinates", "drag_on_coordinates", "set_edit_text", "keyboard_input",
+             "type_text", "wheel_mouse_input"}
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
+
+
+def mean(xs) -> float | None:
+    xs = [x for x in xs if x is not None]
+    return float(st.mean(xs)) if xs else None
+
+
+def sd(xs) -> float | None:
+    xs = [x for x in xs if x is not None]
+    return st.stdev(xs) if len(xs) > 1 else None
+
+
+def fmt(x, nd=2, pct=False) -> str:
+    if x is None:
+        return "–"
+    return f"{100 * x:.1f}%" if pct else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
+
+
+def table(headers: list[str], rows: list[list]) -> str:
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+class Data:
+    def __init__(self, sweeps: list[str], topo_root: Path):
+        self.runs, self.calls, self.actions, self.labels = [], [], [], []
+        for s in sweeps:
+            d = ROOT_DIR / "results" / s
+            self.runs += jsonl(d / "runs.jsonl")
+            self.calls += jsonl(d / "calls.jsonl")
+            self.actions += jsonl(d / "actions.jsonl")
+            if (d / "failure_labels.csv").exists():
+                self.labels += list(csv.DictReader((d / "failure_labels.csv").open()))
+        self.topo_root = topo_root
+        self.groups = defaultdict(list)  # (model_key, setting) -> runs
+        for r in self.runs:
+            self.groups[(r["model_key"], r["setting"])].append(r)
+
+    def configs(self):
+        order = {"terra": 0, "terra_none": 1, "luna": 2}
+        return sorted(self.groups, key=lambda k: (order.get(k[0], 9), k[1]))
+
+
+# ---- RQ1 -----------------------------------------------------------------------------------------
+def t1_build(d: Data) -> str:
+    effort = defaultdict(float)
+    path = ROOT_DIR / "docs" / "results" / "manual_effort.csv"
+    if path.exists():
+        for row in csv.DictReader(path.open()):
+            effort[row["app"].lower()] += float(row["minutes"]) / 60
+    rows = []
+    for app in APPS:
+        p = d.topo_root / app / "16.0" / "crawl_meta.json"
+        if not p.exists():
+            rows.append([app, *["not crawled"] + ["–"] * 13])
+            continue
+        m = json.loads(p.read_text())
+        x = m["metrics"]
+        rows.append([app, x["ung_nodes"], x["ung_edges"], x["merge_nodes"], x["back_edges_removed"], x["forest_nodes"],
+                     x["clones"], x["shared_subtrees"], x["core_nodes"], x["core_tokens"], x["tokens_per_control"],
+                     f"{m['crawl_seconds'] / 60:.1f}", len(m["contexts"]), fmt(x["coverage"], pct=True),
+                     f"{effort[app]:.1f}"])
+    return table(["App", "UNG nodes", "UNG edges", "Merge nodes", "Back edges removed", "Forest nodes", "Clones",
+                  "Shared subtrees", "Core nodes", "Core tokens", "Tokens/control", "Crawl min", "Contexts",
+                  "Coverage", "Manual h"], rows)
+
+
+def t1_crawl_detail(d: Data) -> str:
+    rows = []
+    for app in APPS:
+        p = d.topo_root / app / "16.0" / "crawl_meta.json"
+        if p.exists():
+            m = json.loads(p.read_text())
+            x = m["metrics"]
+            rows.append([app, x["observed_controls"], x["blocked_controls"], x["candidates"], x["unexplored_candidates"],
+                         x["resets"], x["controls_with_ax_errors"], x["unreachable_dropped"]])
+    return table(["App", "Controls observed", "Blocked", "Click candidates", "Unexplored (budget)", "Full resets",
+                  "Controls with AX errors", "Unreachable dropped"], rows)
+
+
+def t2_stability(d: Data) -> str:
+    rows = []
+    for p in sorted((ROOT_DIR / "stability").glob("*/*/result.json")):
+        r = json.loads(p.read_text())
+        rows.append([r["app"], r["condition"], fmt(r["ids_unchanged"], pct=True), r["added"], r["removed"],
+                     f"{r['replay_ok']}/{r['replay_n']}", fmt(r["replay_ok"] / r["replay_n"] if r["replay_n"] else None, pct=True)])
+    return table(["App", "Condition", "IDs unchanged", "Nodes added", "Nodes removed", "Replay reached", "Replay rate"],
+                 rows) if rows else "_No stability experiment results yet (`python -m macdmi.model.stability`)._"
+
+
+# ---- RQ2 -----------------------------------------------------------------------------------------
+def summary(runs: list[dict]) -> dict:
+    ok = [r for r in runs if r.get("success")]
+    tok = lambda r: (r.get("prompt_tokens") or 0) + (r.get("completion_tokens") or 0)
+    return {"n": len(runs), "succ": len(ok), "sr": len(ok) / len(runs) if runs else None,
+            "steps": mean([r.get("steps") for r in ok]), "steps_sd": sd([r.get("steps") for r in ok]),
+            "time": mean([r.get("agent_seconds") for r in ok]), "tokens": mean([tok(r) for r in ok]),
+            "cost": mean([r.get("cost") for r in ok]), "cost_all": mean([r.get("cost") for r in runs]),
+            "harness_errors": sum(1 for r in runs if r.get("end_status") == "HARNESS_ERROR")}
+
+
+def t3_main(d: Data) -> str:
+    rows = []
+    for mk, s in d.configs():
+        x = summary(d.groups[(mk, s)])
+        rows.append([SETTING_NAMES[s], "Nav.forest" if s != "s1" else "/", MODEL_NAMES.get(mk, mk),
+                     f"{fmt(x['sr'], pct=True)} ({x['succ']}/{x['n']})", fmt(x["steps"]), fmt(x["time"], 1),
+                     fmt(x["tokens"], 0), fmt(x["cost"], 4), fmt(x["cost_all"], 4), x["harness_errors"]])
+    return table(["Interface", "Knowledge", "Model", "SR", "Steps", "Time (s)", "Tokens/task", "$/task (succ.)",
+                  "$/run (all)", "Harness errors"], rows)
+
+
+def normalized_core_steps(d: Data) -> dict:
+    """model -> setting -> mean core steps over the tasks every setting of that model solved."""
+    out = {}
+    for mk in sorted({k[0] for k in d.groups}):
+        settings = sorted(s for m, s in d.groups if m == mk)
+        solved = [{r["task"] for r in d.groups[(mk, s)] if r.get("success")} for s in settings]
+        common = set.intersection(*solved) if solved else set()
+        out[mk] = {"tasks": sorted(common)}
+        for s in settings:
+            per_task = [mean([r["core_steps"] for r in d.groups[(mk, s)] if r["task"] == t and r.get("success")])
+                        for t in common]
+            out[mk][s] = mean(per_task)
+    return out
+
+
+def s1_one_shot(d: Data) -> str:
+    rows = []
+    for mk, s in d.configs():
+        if s != "s3":
+            continue
+        ok = [r for r in d.groups[(mk, s)] if r.get("success")]
+        one = sum(1 for r in ok if r.get("steps") == 4)
+        rows.append([MODEL_NAMES.get(mk, mk), f"{one}/{len(ok)}", fmt(one / len(ok) if ok else None, pct=True)])
+    return table(["Model", "Successful GUI+DMI runs in 4 calls", "Share"], rows)
+
+
+def t4_overhead(d: Data) -> str:
+    by = defaultdict(list)
+    run_cfg = {r["run_id"]: (r["model_key"], r["setting"]) for r in d.runs}
+    for c in d.calls:
+        if c.get("agent") == "app" and c["run_id"] in run_cfg:
+            by[run_cfg[c["run_id"]]].append(c)
+    rows, prompt_mean = [], {}
+    for key in d.configs():
+        cs = by.get(key, [])
+        if not cs:
+            continue
+        sec = lambda name: mean([c["sections"].get(name, 0) for c in cs])
+        pm = mean([c.get("prompt_tokens") for c in cs])
+        prompt_mean[key] = pm
+        rows.append([MODEL_NAMES.get(key[0], key[0]), SETTING_NAMES[key[1]], len(cs), fmt(pm, 0), fmt(sec("system"), 0),
+                     fmt(sec("topology"), 0), fmt(sec("user:Control items on the current screen"), 0),
+                     fmt(mean([c.get("image_tokens_est") for c in cs]), 0), fmt(sec("user:Step history"), 0),
+                     fmt(sec("user:Texts of data items (passive get_texts)"), 0),
+                     fmt(mean([(c.get("cached_tokens") or 0) / c["prompt_tokens"] for c in cs if c.get("prompt_tokens")]), pct=True),
+                     fmt(mean([c.get("latency_s") for c in cs]), 1)])
+    share = []
+    for mk in {k[0] for k in prompt_mean}:
+        if (mk, "s1") in prompt_mean and (mk, "s3") in prompt_mean:
+            extra = prompt_mean[(mk, "s3")] - prompt_mean[(mk, "s1")]
+            topo = mean([c["sections"].get("topology", 0) for c in by[(mk, "s3")]])
+            share.append(f"- {MODEL_NAMES.get(mk, mk)}: GUI+DMI adds {extra:.0f} prompt tokens per AppAgent call over "
+                         f"GUI-only; {fmt(topo / extra if extra else None, pct=True)} of that is the navigation topology.")
+    return table(["Model", "Interface", "AppAgent calls", "Prompt tok/call", "Instructions", "Topology", "Control list",
+                  "Screenshot (est.)", "History", "Passive texts", "Cache hit", "Latency/call (s)"], rows) + \
+        ("\n\n" + "\n".join(share) if share else "")
+
+
+def t6_executor(d: Data) -> str:
+    run_cfg = {r["run_id"]: (r["model_key"], r["setting"]) for r in d.runs}
+    visits = [a for a in d.actions if a.get("function") == "visit"]
+    cmds = [c for a in visits for c in (a.get("result") or {}).get("results", [])]
+    codes = Counter((c.get("error") or {}).get("code") for c in cmds if not c.get("ok"))
+    parse = Counter((a.get("result") or {}).get("error", {}).get("code") for a in visits
+                    if (a.get("result") or {}).get("error"))
+    s3 = [a for a in d.actions if run_cfg.get(a["run_id"], ("", ""))[1] == "s3" and a.get("function")]
+    gui = sum(1 for a in s3 if a["function"] in GUI_FUNCS)
+    ifaces = Counter((a["function"], "ok" if a.get("ok") else (a.get("error") or {}).get("code"))
+                     for a in s3 if a["function"] not in GUI_FUNCS | {"visit", "further_query"})
+    lines = [table(["visit calls", "commands executed", "commands ok", "retries (mean)", "fuzzy rescues", "surfaces closed",
+                    "path length (mean)", "seconds/command (mean)"],
+                   [[len(visits), len(cmds), sum(1 for c in cmds if c.get("ok")), fmt(mean([c.get("retries") for c in cmds])),
+                     sum(c.get("fuzzy", 0) for c in cmds), sum(c.get("closed", 0) for c in cmds),
+                     fmt(mean([len(c.get("path", [])) for c in cmds])), fmt(mean([c.get("seconds") for c in cmds]))]]),
+             "", "Command failures by code: " + (", ".join(f"{k}: {v}" for k, v in codes.most_common()) or "none"),
+             "Rejected visit calls: " + (", ".join(f"{k}: {v}" for k, v in parse.most_common()) or "none"),
+             f"GUI (slow-path) actions in GUI+DMI runs: {gui} of {len(s3)} ({fmt(gui / len(s3) if s3 else None, pct=True)})",
+             "State/observation interface calls: " + (", ".join(f"{f} {o}: {n}" for (f, o), n in ifaces.most_common()) or "none")]
+    return "\n".join(lines)
+
+
+def t7_per_task(d: Data) -> str:
+    keys = d.configs()
+    tasks = sorted({r["task"] for r in d.runs}, key=lambda t: (t.split("_")[0], t))
+    rows = []
+    for t in tasks:
+        row = [t, next((r["tier"] for r in d.runs if r["task"] == t), "")]
+        for k in keys:
+            rs = [r for r in d.groups[k] if r["task"] == t]
+            ok = [r for r in rs if r.get("success")]
+            row.append(f"{len(ok)}/{len(rs)}" + (f" ({fmt(mean([r['steps'] for r in ok]), 1)})" if ok else "") if rs else "–")
+        rows.append(row)
+    return table(["Task", "Tier", *[f"{MODEL_NAMES.get(m, m)} {SETTING_NAMES[s]}" for m, s in keys]], rows)
+
+
+# ---- RQ3 -----------------------------------------------------------------------------------------
+def failure_rows(d: Data) -> list[dict]:
+    out = []
+    for row in d.labels:
+        final_cat = row.get("human_category") or row.get("judge_category")
+        final_sub = row.get("human_subcategory") or row.get("judge_subcategory")
+        out.append({**row, "category": final_cat, "subcategory": final_sub, "confirmed": bool(row.get("human_category"))})
+    return out
+
+
+def t5_failures(d: Data) -> str:
+    rows_ = failure_rows(d)
+    if not rows_:
+        return "_No failure labels yet (`python -m macdmi.eval.failures <sweep>`)._"
+    rows = []
+    for s in ("s1", "s2", "s3"):
+        rs = [r for r in rows_ if r["setting"] == s]
+        if not rs:
+            continue
+        cats = Counter(r["category"] for r in rs)
+        subs = Counter((r["category"], r["subcategory"]) for r in rs)
+        for (cat, sub), n in subs.most_common():
+            rows.append([SETTING_NAMES[s], cat, sub, n, fmt(n / len(rs), pct=True), f"{cats[cat]}/{len(rs)}",
+                         ", ".join(r["run_id"] for r in rs if r["subcategory"] == sub)[:120]])
+    unconf = sum(1 for r in rows_ if not r["confirmed"])
+    return table(["Interface", "Category", "Subcategory", "Failures", "Share", "Category total", "Example runs"], rows) + \
+        (f"\n\n**{unconf} of {len(rows_)} labels are judge proposals not yet confirmed by a person.**" if unconf else "")
+
+
+# ---- examples & mapping ----------------------------------------------------------------------------
+def e1_example(d: Data) -> str:
+    for t in sorted({r["task"] for r in d.runs}):
+        pair = {}
+        for s in ("s1", "s3"):
+            pair[s] = next((r for r in d.runs if r["task"] == t and r["setting"] == s and r.get("success")), None)
+        if all(pair.values()):
+            lines = [f"Task `{t}`"]
+            for s, r in pair.items():
+                acts = [a for a in d.actions if a["run_id"] == r["run_id"] and a.get("function")]
+                desc = []
+                for a in acts:
+                    if a["function"] == "visit":
+                        desc.append("visit(" + json.dumps(a.get("args", {}).get("target_funcs"), ensure_ascii=False) + ")")
+                    else:
+                        desc.append(f"{a['function']}({a.get('label', '')}{', ' + json.dumps(a.get('args'), ensure_ascii=False) if a.get('args') else ''})")
+                lines.append(f"- **{SETTING_NAMES[s]}** ({r['steps']} LLM calls): " + " → ".join(desc))
+            return "\n".join(lines)
+    return "_No task solved by both GUI-only and GUI+DMI yet._"
+
+
+def d1_mapping(d: Data) -> str:
+    from ..runtime import interfaces
+    doc = interfaces.__doc__.split("\n\n", 2)[-1].strip()
+    used = Counter((a["function"], "ok" if a.get("ok") else (a.get("error") or {}).get("code"))
+                   for a in d.actions if a.get("function") in interfaces.INTERFACES)
+    return doc + "\n\nObserved outcomes: " + (", ".join(f"{f} {o}: {n}" for (f, o), n in used.most_common()) or "none yet")
+
+
+# ---- figures ---------------------------------------------------------------------------------------
+def _axes(ax, ylabel: str):
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(INK2)
+    ax.tick_params(colors=INK2, length=0)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.set_ylabel(ylabel, color=INK2)
+
+
+def _grouped(path: Path, title: str, ylabel: str, data: dict, value_fmt):
+    """data: model_key -> setting -> value (None skipped)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    models = list(data)
+    settings = [s for s in ("s1", "s2", "s3") if any(data[m].get(s) is not None for m in models)]
+    if not models or not settings:
+        return
+    fig, ax = plt.subplots(figsize=(1.9 * len(models) + 2.4, 3.6), dpi=200)
+    width = 0.8 / len(settings)
+    for i, s in enumerate(settings):
+        xs = [j + (i - (len(settings) - 1) / 2) * width for j in range(len(models))]
+        vals = [data[m].get(s) for m in models]
+        for x, v in zip(xs, vals):
+            if v is None:
+                continue
+            ax.bar(x, v, width * 0.92, color=COLORS[s], label=SETTING_NAMES[s] if x == xs[0] or vals[0] is None else None)
+            ax.text(x, v, value_fmt(v), ha="center", va="bottom", fontsize=7, color=INK)
+    ax.set_xticks(range(len(models)), [MODEL_NAMES.get(m, m) for m in models], fontsize=8, color=INK)
+    _axes(ax, ylabel)
+    ax.set_title(title, loc="left", fontsize=10, color=INK)
+    handles, labels = ax.get_legend_handles_labels()
+    uniq = dict(zip(labels, handles))
+    ax.legend(uniq.values(), uniq.keys(), frameon=False, fontsize=7, loc="upper left", bbox_to_anchor=(1, 1))
+    fig.tight_layout()
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+
+
+def f1_success(d: Data, out: Path):
+    data = defaultdict(dict)
+    for mk, s in d.configs():
+        data[mk][s] = summary(d.groups[(mk, s)])["sr"]
+    _grouped(out / "F1_success.png", "Success rate by interface and model", "Success rate (%)",
+             {m: {s: (v * 100 if v is not None else None) for s, v in ss.items()} for m, ss in data.items()},
+             lambda v: f"{v:.0f}%")
+
+
+def f2_core_steps(d: Data, out: Path):
+    ncs = normalized_core_steps(d)
+    _grouped(out / "F2_core_steps.png", "Normalized core steps (tasks solved by every interface)", "Core LLM calls",
+             {m: {s: v for s, v in x.items() if s in ("s1", "s2", "s3")} for m, x in ncs.items()}, lambda v: f"{v:.2f}")
+
+
+def f3_failures(d: Data, out: Path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows_ = failure_rows(d)
+    settings = [s for s in ("s3", "s1") if any(r["setting"] == s for r in rows_)]
+    if not settings:
+        return
+    fig, ax = plt.subplots(figsize=(6.4, 1.2 + 0.5 * len(settings)), dpi=200)
+    for i, s in enumerate(settings):
+        rs = [r for r in rows_ if r["setting"] == s]
+        n_pol = sum(1 for r in rs if r["category"] == "policy")
+        pol = n_pol / len(rs)
+        ax.barh(i, pol, 0.6, color=COLORS["s1"], label="Policy-level" if i == 0 else None)
+        ax.barh(i, 1 - pol, 0.6, left=pol, color=COLORS["s2"], label="Mechanism-level" if i == 0 else None)
+        if pol >= 0.12:  # label a segment only when it is wide enough to hold the text
+            ax.text(pol / 2, i, f"{pol:.0%} ({n_pol}/{len(rs)})", ha="center", va="center", fontsize=7, color="white")
+        if 1 - pol >= 0.12:
+            ax.text(pol + (1 - pol) / 2, i, f"{1 - pol:.0%} ({len(rs) - n_pol}/{len(rs)})", ha="center", va="center",
+                    fontsize=7, color=INK)
+    ax.set_yticks(range(len(settings)), [SETTING_NAMES[s] for s in settings], fontsize=8, color=INK)
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=INK2, length=0)
+    ax.set_title("Failure causes (paper Fig. 6)", loc="left", fontsize=10, color=INK)
+    ax.legend(frameon=False, fontsize=7, loc="upper left", bbox_to_anchor=(1, 1))
+    fig.tight_layout()
+    fig.savefig(out / "F3_failures.png", facecolor="white")
+    plt.close(fig)
+
+
+def report(sweeps: list[str], out: Path, topo_root: Path) -> Path:
+    d = Data(sweeps, topo_root)
+    out.mkdir(parents=True, exist_ok=True)
+    f1_success(d, out)
+    f2_core_steps(d, out)
+    f3_failures(d, out)
+    ncs = normalized_core_steps(d)
+    ncs_rows = [[MODEL_NAMES.get(m, m), len(x["tasks"]), *[fmt(x.get(s)) for s in ("s1", "s2", "s3")]] for m, x in ncs.items()]
+    md = f"""# MacDMI results (sweeps: {', '.join(sweeps)}; {len(d.runs)} runs)
+
+## RQ1 · T1 Build cost and size
+{t1_build(d)}
+
+{t1_crawl_detail(d)}
+
+## RQ1 · T2 Stability
+{t2_stability(d)}
+
+## RQ2 · T3 Results across interfaces and models (paper Table 3)
+SR over all runs; Steps, Time, Tokens and $/task over successful runs only.
+
+{t3_main(d)}
+
+## RQ2 · F2 Normalized core steps (paper Fig. 5b)
+Core steps = LLM calls − 3; averaged per task, then over the tasks solved by every interface of that model.
+
+{table(["Model", "Common tasks", "GUI-only", "GUI-only + Nav.forest", "GUI+DMI"], ncs_rows)}
+
+![F1](F1_success.png) ![F2](F2_core_steps.png)
+
+## RQ2 · S1 One-shot completion (paper §5.3)
+{s1_one_shot(d)}
+
+## RQ2 · T4 Token and latency overhead (paper §5.4)
+Per AppAgent call; text sections counted with o200k_base, screenshot = API prompt tokens − text sections.
+
+{t4_overhead(d)}
+
+## RQ3 · T5 Failure causes (paper §5.6, Fig. 6)
+{t5_failures(d)}
+
+![F3](F3_failures.png)
+
+## RQ3 · T6 Executor reliability
+{t6_executor(d)}
+
+## T7 Per-task results (successes/runs, mean steps of successful runs)
+{t7_per_task(d)}
+
+## E1 Example trajectory (paper Table 1)
+{e1_example(d)}
+
+## D1 State and observation interfaces on macOS AX (paper Table 2)
+{d1_mapping(d)}
+"""
+    (out / "report.md").write_text(md)
+    return out / "report.md"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sweeps", nargs="+")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--topologies", default=str(ROOT_DIR / "topologies"))
+    a = ap.parse_args()
+    out = Path(a.out) if a.out else ROOT_DIR / "results" / ("report_" + "_".join(a.sweeps))
+    print(report(a.sweeps, out, Path(a.topologies)))
+
+
+if __name__ == "__main__":
+    main()
