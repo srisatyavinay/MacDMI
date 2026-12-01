@@ -4,7 +4,8 @@
 
 Inputs: results/<sweep>/{runs,calls,actions}.jsonl and failure_labels.csv, topologies/<app>/<version>/crawl_meta.json,
 stability/<app>/<cond>/result.json, docs/results/manual_effort.csv.
-Outputs: report.md (T1-T7, S1, E1, D1) and F1_success.png, F2_core_steps.png, F3_failures.png.
+Outputs: report.md (T1-T7, S1, E1, D1) and F1_success.png, F2_core_steps.png, F3_failures.png;
+with --paper DIR also the paper's figures, tables and number macros (paper_outputs.py).
 Definitions follow the paper (§5.3): SR over all runs; Steps, Time, tokens and $ over successful runs;
 core steps = steps - 3; normalized core steps over the tasks every compared interface solved.
 """
@@ -525,6 +526,7 @@ def main():
     ap.add_argument("--crawl-only", action="store_true", help="write docs/results/crawl_summary.md and stop")
     ap.add_argument("--out", default=None)
     ap.add_argument("--topologies", default=str(ROOT_DIR / "topologies"))
+    ap.add_argument("--paper", default=None, help="also write paper figures, LaTeX tables and number macros here")
     a = ap.parse_args()
     if a.crawl_only:
         text = crawl_report(Path(a.topologies))
@@ -533,6 +535,9 @@ def main():
         return
     out = Path(a.out) if a.out else ROOT_DIR / "results" / ("report_" + "_".join(a.sweeps))
     print(report(a.sweeps, out, Path(a.topologies)))
+    if a.paper:
+        from .paper_outputs import write
+        print(write(Data(a.sweeps, Path(a.topologies)), Path(a.paper)))
 
 
 if __name__ == "__main__":

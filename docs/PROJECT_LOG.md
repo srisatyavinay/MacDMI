@@ -615,6 +615,87 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - Commit when asked.
   - Optional: Calculator crawl; a Keynote document-inspector context so P7 gets a `visit` route; menu-item state (checkmarks) in the forest or the `visit` result.
 
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Related macOS benchmarks: iWork tasks, start states, checkers (Claude Code)
+- **Why:** Sri Satya Vinay Venneti asked whether our 20 tasks can be called a mini iWork benchmark, and how they compare with macOSWorld, MacArena and MacAgentBench.
+- **Method:** shallow clones of `showlab/macosworld`, `MacPaw/MacArena` and `JetAstra/MacAgentBench` (scratchpad, not in the repo). Each task was classified by the app its grading command or evaluator reads.
+- **Findings:**
+  - **macOSWorld** (NeurIPS 2025, 202 tasks, 5 languages): 19 single-app iWork tasks in `productivity` (Pages 5, Numbers 9, Keynote 5), plus 14 multi-app and 3 safety tasks that touch iWork.
+    - Start state: VM snapshot (AMI) plus a `pre_command` that quits the apps and opens a built-in template by AppleScript (`make new document with properties {document template:template "Essay"}`), sometimes setting text. No starter files.
+    - Checking: deterministic `osascript`/shell `grading_command`s (e.g. body text, a cell value, `count of slides`, width/height for 4:3, file existence for save tasks); no model judge.
+    - Task kinds: fill template fields, fix a cell value, name a table, create tables, header rows, slides, 4:3 aspect ratio, zoom, save-as.
+  - **MacArena** (ICML 2026, 421 tasks): its iWork tasks are the macOSWorld ones (ported) plus 4 native ones (Pages 1, Numbers 1, Keynote 2) that start from a blank desktop and are checked by file existence, `strings`/unzip-and-grep and `osascript`; no LLM judge.
+  - **MacAgentBench** (676 tasks, 25 apps): single-app folders `tasks/pages` (28), `tasks/numbers` (20), `tasks/keynote` (32), i.e. 7, 5 and 8 task kinds × 4 variants.
+    - Start state: launch the app, sometimes create content programmatically (`pages_init_content`, `numbers_init_table`); no starter files.
+    - Checking: rule-based Python evaluators that run `osascript` over SSH (`evaluators/getter/{pages,numbers,keynote}.py`).
+    - Task kinds: create from a template, font colour, font, tables, find and replace, shapes (position and size), a page break, merge cells, cell background colour, image and text-box insertion, skip a slide.
+- **Assessment:**
+  - Our design (AppleScript-built start document, `osascript` state checkers, each verified to fail before and pass after) is the same methodology as macOSWorld and MacAgentBench, so the 20 tasks can be presented as a small iWork task suite / mini benchmark, with its limits (20 tasks, near-ceiling success, host Mac rather than a VM snapshot, English only).
+  - Our task content overlaps with theirs in kind (font changes, page break, new slide, slide size, cell values, header rows). Ours checks more formatting state (font, size, colour, number format, sort order, header freeze, pop-up format, transition, slide size).
+  - **Not "inspired by":** the tasks were designed from OSWorld-W (the DMI paper's benchmark) and by hand, before these benchmarks were consulted. The accurate framing is that they follow the same methodology and overlap in coverage, cited as related work.
+- **Files:** none in the repo (research only).
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Project report as a research paper (Claude Code, academic-paper skill)
+- **What:** a 6-page research paper, `paper/macdmi.tex` → `paper/macdmi.pdf` (acmart `sigconf`, IEEE-style references, compiled with tectonic), written with the academic-paper skill in `full` mode.
+  - **Paper Configuration Record,** confirmed by Sri Satya Vinay Venneti: IMRaD systems paper; IEEE citations; LaTeX and PDF; English, English-only abstract; authors Dsouza, Singh, Khanna, Venneti; no funding; strict citation verification; **under 8 pages** (the user's change).
+  - **Outline** approved: Introduction, Background, Design, iWork-20, Methodology, Results (RQ1–RQ3), Discussion, Related work, Conclusion, Statements.
+- **Generated outputs:** `src/macdmi/eval/paper_outputs.py` (`analysis ... --paper DIR`) writes the paper's 4 vector figures (stability, steps and cost, tokens by prompt section, per-task core steps), 4 booktabs tables (tasks, build, main results, overhead) and `numbers.tex` (macros for every number quoted in the text, including ranges, standard deviations and the cost premium). The paper `\input`s them; no result is typed by hand.
+- **References:** 17 entries, each checked against its arXiv abstract page or the DMI paper's published reference list. The NeurIPS volume number in the DMI bibliography (38 for 2024) was dropped as doubtful. All citations resolve and all entries are cited.
+- **Self-review (skill Phase 6):**
+  - unsupported "within run-to-run variation" replaced by the step standard deviations, with differences called indicative;
+  - a claim about DMI's advantage reworded as our expectation;
+  - typed numeric ranges replaced by generated macros;
+  - layout fixed (task and main tables legible, mapping table within the column).
+- **Content choices (Claude Code):**
+  - Statements give CRediT roles only where the log supports them (A. Dsouza: initial scaffold and DMI core; S. S. V. Venneti: the rest); the roles of A. Singh and S. Khanna are marked "to be completed by the authors".
+  - The AI-use statement names Claude Code.
+  - The failure labels are stated as not yet confirmed by a second person.
+- **Verified:** `tectonic macdmi.tex` builds without undefined references (6 pages); `pytest` passes.
+- **Open:**
+  - authors to fill in the CRediT roles of Singh and Khanna, and to confirm the two failure labels;
+  - commit when asked.
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Course poster, 30 × 40 in (Claude Code, pptx skill)
+- **What:** `paper/poster/macdmi_poster.pptx`, with a PDF export `macdmi_poster.pdf`, built by `paper/poster/build_poster.py` from the course template.
+  - The template is `paper/poster/template.pptx`, from `github.com/mosharaf/cse585` `Resources/poster.pptx`. It is already 30 × 40 in (27,432,000 × 36,576,000 EMU), the easel size.
+  - The template's header band, U-M logo and footer bar are kept. Title, team and footer are replaced; the footer now reads "CSE 585: Advanced Scalable Systems for Agentic AI · Fall 2026", the course name in the repository README (the template said EECS 598 004).
+  - Eight numbered panels: Abstract, Problem, Motivation (DMI's Office results with RQ1–RQ3), iWork-20 benchmark, Solution: MacDMI (offline and online pipeline diagram plus macOS engineering), Results RQ2 (stat callouts and the steps/cost figure), RQ1 topology and RQ3 failures (stability figure and executor stats), Next steps with a one-line takeaway. A reference line for DMI sits at the bottom.
+- **Data:** every number is read from `paper/generated/numbers.tex` and every plot is a 4,200-px PNG of `paper/generated/figures/*.pdf`, the paper's log-generated outputs. The plots are therefore images rather than native PowerPoint charts, so poster and paper cannot disagree.
+- **Design:** the template's Gill Sans, Michigan blue (`00274C`) and maize (`FFCB05`); white rounded panels on the template's grey; body text 24–28 pt, headings 44 pt.
+- **QA:**
+  - rendered through Keynote → PDF → PNG (LibreOffice is not installed), across four iterations: title clear of the logo, team names on one line, enlarged body text, rebalanced panels, no clipped text;
+  - structural check with the standard library: all XML well-formed, all relationship targets present, 92 unique shape ids, no leftover placeholder text. The pptx skill's `validate.py` needs `defusedxml`, which is not installed, and installing packages was refused earlier.
+- **Files:** `paper/poster/{build_poster.py,template.pptx,macdmi_poster.pptx,macdmi_poster.pdf}`, `CLAUDE.md` (build command).
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Paper and poster revised against the project proposal (Claude Code, academic-paper revision mode)
+- **Why:** Sri Satya Vinay Venneti asked whether the report covers every aspect of `docs/CSE585_Project_Proposal.pdf`, to revise it in revision mode, to update the poster accordingly, and to put the authors in the order Venneti, Dsouza, Khanna, Singh.
+- **Coverage check:** each proposal item compared with the paper and the poster.
+  - **Already covered:** RQ1–RQ3 as worded; the coverage and build-cost measurement; the controlled comparison with failure analysis; stable identifiers, the offline crawler and structured failures; tiered tasks with automatic checks, drawn from benchmarks and repeated; every metric listed.
+  - **Gaps fixed:**
+    1. The proposal's first contribution, an open-source declarative interface exposed over MCP, was missing.
+    2. DMI's exact results (success 44.4% → 74.1% on 27 Office tasks, steps 8.16 → 4.61; the forest-only ablation did not help) were missing.
+    3. The macOS gap (screenshot-based benchmarks, imperative macOS MCP servers) and the proposal's references GUIrilla, mcp-server-macos-use and the MCP specification were missing.
+    4. That one `visit` can declare several targets was not stated.
+    5. Deviations from the proposal were not stated: the S1 baseline is screenshot plus tree (UFO2) rather than tree-only; the optional S0 was not run; crawls ran on the evaluation Mac rather than an isolated environment (safety from the blocklist and rebuilt fixtures); the scope narrowed to iWork; manual effort is reported as configuration counts.
+- **MCP server verified** before claiming it: an MCP stdio client against `python -m macdmi.server pages` listed 11 tools (`get_topology`, `further_query`, `visit`, `observe`, seven declarations), and `get_topology` returned the core topology (54,017 characters). `visit` over MCP needs a live app and was not exercised; the paper says the evaluation used the same executor in-process.
+- **DMI figures** checked in `docs/Windows_DMI.pdf` (§5): success 44.4% → 74.1%, steps 8.16 → 4.61 (−43.5%), normalized steps GUI-only 7.94 vs. forest-only ablation 8.58.
+- **New references,** verified on arXiv and GitHub:
+  - GUIrilla (Garkot, Shamrai, Synytsia, Hirna; arXiv:2510.16051; 3rd DATA-FM Workshop at ICLR 2026);
+  - `mediar-ai/mcp-server-macos-use` (Swift MCP server; coordinate clicks, typing and key presses over accessibility);
+  - the MCP specification (2026-07-28, cited as such; the page itself names no document title).
+- **Paper (`paper/macdmi.tex`):** 11 targeted edits; text outside them is unchanged.
+  - Author order Venneti, Dsouza, Khanna, Singh, each with the University of Michigan affiliation and the proposal's e-mail address.
+  - MCP added to the abstract, contribution (1), a design paragraph and the data statement.
+  - DMI's figures, the macOS gap, multi-target `visit`, a "Relation to the proposal" paragraph in Methodology, GUIrilla and the MCP servers in related work, and CRediT names in the new order.
+  - The abstract's numbers are unchanged. 20 citations, all resolved; 7 pages (limit 8).
+- **Poster (`paper/poster/`):**
+  - author order changed;
+  - Problem gains "macOS MCP servers still expose only imperative clicks, typing and key presses";
+  - the abstract and Solution panel mention the MCP release (11 tools);
+  - Motivation shows 44→74% success and −43.5% steps with "the forest alone did not help".
+  - Re-rendered through Keynote: no overflow.
+- **Note:** "slides" in the request was taken to mean the report; the project has no slide deck.
+- **Verified:** `tectonic` build clean; all citations resolve; poster renders; `pytest` unaffected (no code changes).
+
 ---
 
 ## Decisions
@@ -648,6 +729,8 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-01 | (Claude Code, under the above) Use the original OSWorld-W instructions word for word; Luna subset = 8 tasks listed in the 2026-12-01 "Mixed task set" entry; W9 starts in page view; P7 keeps its forest gap (no Keynote re-crawl) | Claude Code |
 | 2026-12-01 | (Claude Code) Add a third Terra S1+S3 repeat as the last block (pilot: <1 min per run); close menus and popovers before checking (not sheets); report config items instead of untimed manual hours | Claude Code |
 | 2026-12-01 | **Cancel the Calculator crawl for now** (support code and `configs/apps/calculator.yaml` stay; crawl later with `build calculator`) | Sri Satya Vinay Venneti |
+| 2026-12-01 | Project report: academic-paper skill, IMRaD systems paper, IEEE citations, LaTeX/PDF, English-only abstract, **under 8 pages**; outline approved | Sri Satya Vinay Venneti |
+| 2026-12-01 | Author order on the report and poster: Sri Satya Vinay Venneti, Aiden Dsouza, Samir Khanna, Arshdeep Singh; revise both to cover every aspect of the project proposal | Sri Satya Vinay Venneti |
 
 ---
 
@@ -707,10 +790,34 @@ Pilots must produce every file above, and `analysis.py` must render every output
 ---
 
 ## Next steps
-(Updated 2026-12-01 after the main sweep.)
-1. **Confirm the 2 failure labels** (a person): `docs/results/main1/failure_labels.csv`, then re-run `python -m macdmi.eval.analysis main1` and copy the report into `docs/results/main1/`.
-2. Commit the branch (when asked).
-3. Optional, if time allows:
-   - the Calculator crawl (`python -m macdmi.model.build calculator`, then `analysis --crawl-only`);
-   - a Keynote document-inspector crawl context (the slide-size popup, for P7);
-   - record menu-item checkmark state so that `visit` does not toggle blindly.
+(Updated 2026-12-01 after the proposal review; Sri Satya Vinay Venneti: "we will see later".)
+
+**Pending (action needed):**
+1. Confirm the 2 failure labels (`numbers_freeze_ab`, S3, Terra and Luna; reviewed as policy/control_semantics) in `docs/results/main1/failure_labels.csv` (`human_category`, `labeller`), then re-run `analysis main1 --paper paper/generated` and rebuild the paper.
+2. CRediT roles of Samir Khanna and Arshdeep Singh (the paper says "to be completed by the authors").
+3. Commit the work (nothing is committed). Decide whether `stability/` (not gitignored) and `paper/poster/template.pptx` (course material) belong in the repo.
+4. Lower the OpenRouter key limit from $50 to the agreed $30 (about $7.22 spent).
+5. Optional: exercise `visit` through the MCP server against a live app (only tool listing and `get_topology` were verified; the evaluation used the executor in-process).
+6. Optional: the Calculator crawl (cancelled; code and config ready).
+7. Optional: a Keynote document-inspector crawl context, so the slide-size pop-up (P7) enters the forest.
+
+**Different from the proposal** (all disclosed in the paper's "Relation to the proposal" paragraph unless noted):
+- Changed or narrowed:
+  1. Title: proposal "Taking Navigation Out of the LLM: Declarative Interfaces for Reliable macOS Agents"; paper "MacDMI: Porting Declarative GUI Interfaces for LLM Agents to macOS" (can be switched back).
+  2. S1 baseline is a labelled screenshot plus the AX tree (UFO2-style, user decision 2026-11-30), not tree-only "AX-Imp".
+  3. The optional S0 (screenshot-only) was not run.
+  4. Crawls and runs used the evaluation Mac, not an isolated environment; safety came from the blocklist and rebuilt fixtures.
+  5. Scope: Pages, Numbers and Keynote only; Calculator was dropped from the evaluation.
+  6. Tasks: 12 hand-written plus 8 OSWorld-W; macOSWorld is compared in related work, not used as a task source.
+  7. Manual effort is reported as configuration counts, not person-hours.
+  8. Failure labels: judge plus one reviewer; human confirmation pending.
+  9. The MCP server exists and is verified for listing and topology queries; the evaluation did not go through MCP.
+- Weaker than planned:
+  10. Success is near the ceiling (98–100%), so RQ2's "failures" dimension cannot be measured; the comparison rests on steps, tokens, time and cost.
+  11. Repeats are uneven: Terra S1/S3 ×3, S2 ×1, Luna ×1 on 8 tasks.
+- Beyond the proposal:
+  12. A second model (GPT-6 Luna).
+  13. A French-UI stability condition.
+  14. The iWork-20 suite with verified checkers.
+  15. The replay-from-clean finding (only 60–75% of core paths replay) and the stateful menu-item toggle finding.
+- Limits held: about $7.22 of $30 spent; Mac time well under 6 h.

@@ -1,0 +1,208 @@
+% MacDMI project report. Build: cd paper && tectonic macdmi.tex
+% Every result number comes from generated/numbers.tex and every results table/figure from generated/,
+% written by `python -m macdmi.eval.analysis main1 --paper paper/generated` from the logged runs.
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xspace}
+\input{generated/numbers.tex}
+\newcommand{\sone}{S1\xspace}
+\newcommand{\stwo}{S2\xspace}
+\newcommand{\sthree}{S3\xspace}
+\newcommand{\visit}{\texttt{visit}\xspace}
+
+\begin{document}
+
+\title{MacDMI: Porting Declarative GUI Interfaces for LLM Agents to macOS}
+\subtitle{A replication of DMI on Apple iWork, with a deterministic 20-task suite}
+
+\author{Sri Satya Vinay Venneti}
+\affiliation{\institution{University of Michigan}\city{Ann Arbor}\state{MI}\country{USA}}
+\email{srisatya@umich.edu}
+\author{Aiden Dsouza}
+\affiliation{\institution{University of Michigan}\city{Ann Arbor}\state{MI}\country{USA}}
+\email{aidenrds@umich.edu}
+\author{Samir Khanna}
+\affiliation{\institution{University of Michigan}\city{Ann Arbor}\state{MI}\country{USA}}
+\email{samirkh@umich.edu}
+\author{Arshdeep Singh}
+\affiliation{\institution{University of Michigan}\city{Ann Arbor}\state{MI}\country{USA}}
+\email{arshsb@umich.edu}
+\renewcommand{\shortauthors}{Venneti, Dsouza, Khanna, and Singh}
+
+\begin{abstract}
+Computer-use agents that drive applications through screenshots and clicks spend many model calls on navigation. The Declarative Model Interface (DMI) replaces this imperative navigation with three declarative primitives (access, state and observation) backed by an offline map of the application's interface, and reported large gains for Microsoft Office on Windows. We port DMI to macOS, where the Accessibility API replaces Windows UI Automation, release it as an open-source Model Context Protocol (MCP) server, and evaluate it on Apple Pages, Numbers and Keynote. MacDMI crawls each application into a navigation topology in \RangeCrawlMin{} minutes with \RangeConfig{} hand-written configuration items per application, and executes \visit declarations against the live interface. We also build iWork-20, a suite of 20 tasks (8 taken word for word from OSWorld-W) with AppleScript-built starting documents and AppleScript checkers that we verify to fail before and pass after a solution. In \Runs{} runs with two GPT-6 models, all three interfaces solve nearly every task (\SRTerraGui{}, \SRTerraForest{} and \SRTerraDmi{} for the larger model), so the comparison rests on efficiency: DMI reduces core steps from \CoreTerraGui{} to \CoreTerraDmi{} for the larger model and from \CoreLunaGui{} to \CoreLunaDmi{} for the smaller one, at \ExtraTokensTerra{} extra prompt tokens per call that prompt caching makes affordable. Two findings matter for the design of declarative interfaces. First, control identifiers are fully stable across relaunches, yet only \RangeReplayRelaunch\% of sampled topology paths can be replayed from a clean start, because differential crawling records paths through transient states. Second, the only agent failures came from \visit toggling a checkmarked menu item whose current state the topology does not carry.
+\end{abstract}
+
+\keywords{computer-use agents, LLM, GUI automation, accessibility, macOS, OS interfaces}
+
+\maketitle
+
+\section{Introduction}
+Agents built on large language models (LLMs) now operate desktop applications through their graphical user interfaces (GUIs)~\cite{ufo,ufo2,agents,uitars}. A GUI is imperative: to change a font, the agent must open a panel, find a list, scroll it and click an entry, one model call per screen. Wang et al.\ observe that this mismatch, not model capability alone, explains much of the low success and high call count of such agents, and propose the Declarative Model Interface (DMI)~\cite{dmi}. DMI separates \emph{policy} from \emph{mechanism}: the model declares \emph{what} control to reach or what state to set, and deterministic code performs the navigation, using a topology of the application's interface that is built offline. On 27 Microsoft Office tasks with Windows UI Automation (UIA)~\cite{uia}, DMI raised success from 44.4\% to 74.1\% and cut steps from 8.16 to 4.61 against a UFO2 baseline; giving the model the navigation forest without the declarative interface did not help, so the interface carries the gain~\cite{dmi}.
+
+macOS agents have no such interface. macOS benchmarks evaluate screenshot-based agents~\cite{macosworld}, and open-source macOS MCP servers expose only imperative clicks, typing and key presses over the accessibility tree~\cite{macosuse}. DMI's authors argue that the approach generalizes to other operating systems, naming macOS's accessibility hierarchy as a natural match for UIA~\cite{dmi}. This report tests that claim. We port DMI to macOS's Accessibility API (AX)~\cite{axapi} and evaluate it on Pages, Numbers and Keynote 16.0, applications with no Windows counterpart, whose inspectors change with the selection and whose menus are large. We ask three questions: what it costs to build and maintain the topology on macOS and how stable it is (RQ1); whether declarative access makes agents more efficient than GUI-only operation (RQ2); and where the approach fails (RQ3).
+
+\textbf{Contributions.} (1) MacDMI, an open-source implementation of DMI's offline crawler, forest construction, pruning, serializer and online executor on macOS AX, exposed as an MCP server~\cite{mcp}, with a catalogue of the Windows-to-macOS differences that shaped it (\S\ref{sec:design}). (2) iWork-20, 20 tasks with deterministic AppleScript setup and checkers, eight of them OSWorld-W~\cite{osworld,waa} instructions taken word for word (\S\ref{sec:tasks}). (3) An evaluation of \Runs{} runs across three interfaces and two models, logged at the level of every model call and action (\S\ref{sec:method}, \S\ref{sec:results}). (4) Two design lessons for declarative OS interfaces: topologies need a replay-from-clean validation pass, and toggleable menu items need their state exposed (\S\ref{sec:discussion}).
+
+\section{Background}
+\label{sec:background}
+\textbf{DMI.} DMI first crawls an application into a \emph{UI navigation graph} (UNG): starting from the initial screen, it activates each control and records an edge to every control that appears (differential capture). Because a control can be reached along many paths, the graph is turned into a \emph{forest}: back edges are removed and subgraphs reached from several parents are either cloned or externalized as shared subtrees, by a cost rule. The forest is pruned to a \emph{core} of limited depth, with long data lists (fonts, swatches) collapsed, and serialized into the agent's prompt. At run time the agent can call \visit with forest ids; the executor finds the deepest node of the path that is on screen, closes surfaces that are in the way and presses the remaining path, with retries and fuzzy name matching. \texttt{further\_query} expands a collapsed node. State and observation declarations (select lines, set toggles, set texts, read texts) act on labelled controls of the current screen. GUI actions remain available as a slow path.
+
+\textbf{UFO2 baseline.} DMI is evaluated inside UFO2~\cite{ufo2}, whose HostAgent picks the application and whose AppAgent acts on it, seeing a screenshot annotated with control labels in the style of Set-of-Mark prompting~\cite{som} and a list of the labelled controls. A run has a fixed overhead of three calls (host assignment, the AppAgent's final report, host confirmation); \emph{core steps} are calls minus three.
+
+\textbf{macOS Accessibility.} AX exposes each application as a tree of \texttt{AXUIElement}s with a role and subrole, attributes such as \texttt{AXTitle}, \texttt{AXValue} and \texttt{AXIdentifier}, actions such as \texttt{AXPress}, and parameterized attributes for text ranges~\cite{axapi}. Unlike UIA, menus of the menu bar can be enumerated without opening them, and inspectors are ordinary subtrees of the document window.
+
+\section{Design and implementation}
+\label{sec:design}
+MacDMI is about 4,700 lines of Python using PyObjC. The crawler, forest construction and pruning reimplement the paper's algorithms (the public DMI release contains neither the crawler nor the forest builder) and produce the upstream forest schema; a conformance test rebuilds the released Windows forests from their graphs and checks every navigation path.
+
+\begin{table}[t]
+\caption{State and observation declarations: Windows UIA patterns used by DMI and the macOS AX mechanism in MacDMI. Every write is read back and verified; a control without the capability returns \texttt{UNSUPPORTED}.}
+\label{tab:mapping}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Declaration & UIA pattern & AX mechanism \\
+\midrule
+\texttt{set\_scrollbar\_pos} & Scroll & \texttt{AXValue} (0..1) of a scroll bar \\
+\texttt{select\_lines} & Text (line) & \texttt{AXRangeForLine}, \texttt{AXSelectedTextRange} \\
+\texttt{select\_paragraphs} & Text (paragraph) & \texttt{AXValue} split, \texttt{AXSelectedTextRange} \\
+\texttt{select\_controls} & SelectionItem & \texttt{AXSelected}\,=\,true \\
+\texttt{get\_texts} & Text, Value & \texttt{AXValue}/\texttt{AXTitle}/\texttt{AXDescription} \\
+\texttt{set\_toggle\_state} & Toggle & read \texttt{AXValue}, \texttt{AXPress} if different \\
+\texttt{set\_texts} & Value & settable \texttt{AXValue} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Control identity.} Following DMI, a control is identified by its primary identifier, its type and the path of its ancestors. On macOS the primary identifier is \texttt{AXIdentifier} when the application sets one (AppKit assigns \texttt{\_NS:}\emph{n} identifiers to many controls), otherwise the title or description. Table~\ref{tab:mapping} maps DMI's declarations to AX.
+
+\textbf{Context-aware crawling.} iWork's Format inspector changes with the selection, much like PowerPoint's contextual tabs. Each application therefore has \emph{contexts}, each defined by setup steps: Pages has a text context; Numbers a selected cell and a selected shape; Keynote an empty slide and a selected shape. A fixture document is built by AppleScript, the context is set up, and a depth-first differential crawl probes every clickable control once per context. Restoring the baseline after a probe proved to be the hardest part on macOS. MacDMI escalates through Escape, closing extra windows, pressing the probe's prefix again (a tab, a checkbox), re-applying the context (Escape clears iWork's selection), up to four Cmd+Z (many inspector probes edit the document), and finally a relaunch with a rebuilt fixture. Rules keep the crawl finite and safe: a blocklist of regular-expression rules (Save, Print, Export, sharing, account and window-layout commands), excluded dynamic submenus, ``leaf'' system panels (Colors, Fonts) whose items are recorded but not probed, and insert galleries whose thumbnails are recorded but not opened. Each node is tagged with the contexts in which it is reachable, so the executor can say which selection a control needs.
+
+\textbf{Executor.} One \visit call may declare several targets, executed in order. \visit resolves forest ids to full paths, entering shared subtrees through the declared or lowest-numbered reference, refuses blocklisted targets, and returns structured errors (\texttt{NOT\_FOUND}, \texttt{TIMEOUT}, \texttt{NOT\_ENABLED}) with a hint naming the required context. Checkboxes are valid targets even when they have children.
+
+\textbf{MCP server.} The executor and declarations are exposed over MCP~\cite{mcp} as 11 tools: \texttt{get\_topology}, \texttt{further\_query}, \visit, \texttt{observe} and the seven state and observation declarations of Table~\ref{tab:mapping}, so any MCP client can drive an iWork application declaratively. We verified tool listing and topology queries through an MCP client; the evaluation calls the same executor in-process.
+
+\textbf{Agent and observation.} We reimplement UFO2's HostAgent and AppAgent with prompts adapted from the upstream release. The observation follows UFO2: a screenshot of the window region (including any open menu or popover) shown clean and annotated, with labels coloured by control type; a list of the labelled controls with their current values; and, from the AppAgent's second call, the previous screenshot with the acted-on controls boxed. Only controls that are actually visible (inside every enclosing scroll area and the screen) are labelled. Actions are returned as JSON matching a strict schema. Runs are capped at 30 calls and two HostAgent reassignments.
+
+\textbf{Windows-to-macOS differences.} Beyond the API mapping, several macOS behaviours required engineering and are recorded in our project documentation: closed menus report stale \texttt{AXEnabled} values until opened; iWork restores and re-opens documents across launches, and documents in iCloud Drive can fail to open while syncing (fixtures live on local disk); reads fail with \texttt{kAXErrorFailure} for about 0.1\% of attributes (we record rather than hide them); Pages opens new documents in Screen View, a page-less view; and iWork's recently used fonts persist in the sandbox container and must be cleared before each run so that no run sees fonts applied by an earlier one.
+
+\section{The iWork-20 task suite}
+\label{sec:tasks}
+No iWork counterpart of OSWorld-W exists, and its Office files and evaluators do not transfer, so we built a suite with the same discipline: deterministic starting state and checks of the document's real state, never the agent's claim (Table~\ref{tab:tasks}).
+
+\textbf{Tasks.} Twelve hand-written tasks cover four tiers per application (single step, deep navigation, stateful, multi-step). Eight tasks are OSWorld-W single-application instructions~\cite{waa,dmi}, kept word for word including their typos, whose target property can be read by AppleScript: changing the font throughout (W3), inserting a blank page (W9), freezing columns (E2), sorting by amount (E3), extracting unique names (E9), drop-down cells (E11), duplicating the last two slides (P5) and portrait slides (P7). OSWorld-W tasks that need properties AppleScript does not expose (line spacing, alignment, subscript, hidden rows, slide backgrounds) or the system Save panel were left out.
+
+\textbf{Setup and checking.} Each task builds its starting document with an AppleScript body (a four-paragraph report, a small table of orders, a four-slide deck), saves it to local disk, opens it, and applies setup steps (e.g., selecting a paragraph, or leaving Screen View for W9). After the agent stops, the harness closes any menu or popover the agent left open, which would block AppleScript, and evaluates checker expressions such as the header column count and freeze flag, cell formats, the multiset of slide titles, or \texttt{width < height}. Every checker was verified to fail on the untouched document and pass after a scripted solution.
+
+\textbf{Relation to macOS benchmarks.} macOSWorld~\cite{macosworld} contains 19 single-application iWork tasks (Pages 5, Numbers 9, Keynote 5) that start from built-in templates and are graded by \texttt{osascript}; MacArena~\cite{macarena} adopts these and adds four; MacAgentBench~\cite{macagentbench} contains 80 iWork tasks graded by AppleScript rules. iWork-20 follows the same method. Its checks target formatting state (fonts, number formats, sort order, header freezing, pop-up cells, transitions, slide size) more than text and file existence, and it was designed from OSWorld-W rather than from these benchmarks.
+
+\begin{table}[t]
+\caption{iWork-20 and GPT-6.1 Terra results: successes/runs (mean core steps of successful runs) per interface. OSW: the OSWorld-W task adapted (W: Word, E: Excel, P: PowerPoint); -- = hand-written.}
+\label{tab:tasks}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\input{generated/tab_tasks.tex}
+\end{table}
+
+\section{Methodology}
+\label{sec:method}
+\textbf{Interfaces.} \sone (GUI-only) is the UFO2-style agent with GUI actions. \stwo (GUI-only + navigation forest) adds the core topology to the prompt as knowledge but no \visit; it is DMI's ablation separating the map from the interface. \sthree (GUI+DMI) adds the forest, \visit, \texttt{further\_query}, the state and observation declarations, and a passive summary of the document's text. All three see the same observation and use the same output schema.
+
+\textbf{Models and protocol.} GPT-6.1 Terra and GPT-6 Luna, both at medium reasoning effort, are called through OpenRouter with the provider pinned and no fallbacks. Terra runs \sone and \sthree three times on all 20 tasks and \stwo once; Luna runs \sone and \sthree once on eight tasks spanning the three applications. That gives \Runs{} runs, executed in priority blocks on one Mac (macOS 27, Apple silicon) in \SweepMinutes{} minutes. Before every run the harness quits the application, clears its recent fonts, rebuilds the fixture and applies setup steps. Attempts disturbed by the harness (an API response that failed to parse, a checker blocked before menus were closed, a run interrupted by a harness patch; \Excluded{} in total) are kept on record, excluded and re-run.
+
+\textbf{Relation to the proposal.} The evaluation follows our proposal (interfaces, metrics and research questions) with four deviations. The \sone baseline sees a labelled screenshot as well as the accessibility tree, matching DMI's UFO2 baseline rather than a tree-only agent, and the optional screenshot-only setting was not run. Crawls ran on the evaluation Mac, not in an isolated environment; safety came from the blocklist, which keeps destructive and system-level controls out of the crawl, and from fixture documents rebuilt on local disk before every probe sequence. The scope was narrowed to the three iWork applications, which expose rich accessibility trees. Manual effort is reported as configuration counts, since person-hours were not timed.
+
+\textbf{Metrics.} As in DMI, success rate (SR) is over all runs; steps, time, tokens and cost are averaged over successful runs; normalized core steps average per-task means over the tasks every compared interface solved. Prompt tokens are counted per prompt section (o200k tokenizer); screenshot tokens are the API's prompt count minus the text sections. Failed runs are labelled policy-level or mechanism-level~\cite{dmi} by an LLM judge and then reviewed. For RQ1 we report crawl cost, graph and forest sizes, coverage (actionable controls in the forest over controls observed) and a stability experiment: after a relaunch, a window resize and a French UI, we compare the exploration-free control identifiers with a baseline and replay 20 sampled core leaves per application, each in its own context, checking that the executor reaches them.
+
+\section{Results}
+\label{sec:results}
+\subsection{RQ1: building and maintaining topologies}
+\begin{table*}[t]
+\caption{Topology construction per application. Min: crawl minutes; Ctx: contexts; Observed/Blocked: controls seen and controls excluded by rules; Shared: externalized subtrees; Core tok.: tokens of the serialized core in the prompt; Cov.: coverage after rules; Config: per-application configuration items (contexts, setup steps, collapse entries), in addition to the shared blocklist and crawl rules.}
+\label{tab:build}
+\small
+\input{generated/tab_build.tex}
+\end{table*}
+
+\textbf{Cost and size.} Table~\ref{tab:build} summarizes the crawls. Crawls took \CrawlMinPages{}, \CrawlMinNumbers{} and \CrawlMinKeynote{} minutes and needed \RelaunchPages{}, \RelaunchNumbers{} and \RelaunchKeynote{} relaunches, mostly for probes that edited the document in ways four undos could not revert. Manual configuration was small (\RangeConfig{} items per application plus \SharedRules{} shared rules), but each rule came from an observed crawl problem, and the rules were refined over several crawls. The serialized cores are \CoreTokPages{}, \CoreTokNumbers{} and \CoreTokKeynote{} tokens. Coverage is \CovPages{}, \CovNumbers{} and \CovKeynote{}: the rules deliberately leave out data-like controls (row and column tabs, swatches, fonts, gallery thumbnails). Before them, coverage was \CovPagesUnfiltered{} and \CovNumbersUnfiltered{} at \CoreTokPagesUnfiltered{} and \CoreTokNumbersUnfiltered{} core tokens, too large for a prompt. Coverage is also uneven in places that matter: Keynote's slide-size pop-up was observed but never probed, so the ``Custom Slide Size'' needed by P7 is absent and \sthree must use the GUI there.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{generated/figures/fig_stability.pdf}
+\caption{Topology stability. (a) Share of exploration-free control identifiers (menu tree and start screen) that survive the condition. (b) Share of 20 sampled core leaves per application that the executor reaches from a clean start in the leaf's own context.}
+\label{fig:stability}
+\end{figure*}
+
+\textbf{Stability.} Identifiers are fully stable under relaunch and resize, and \RangeIdsLanguage\% survive a French UI, where identifiers derived from names change but \texttt{\_NS:} identifiers do not (Fig.~\ref{fig:stability}a). Replay is the weaker result: even after a plain relaunch, only \ReplayPagesRelaunch{}, \ReplayNumbersRelaunch{} and \ReplayKeynoteRelaunch{} sampled leaves are reached (Fig.~\ref{fig:stability}b). The misses are not caused by identifier drift. They are paths the crawler recorded through \emph{incidental reveals}: a control that appeared during a probe only because of a transient state, such as a page thumbnail reached ``through'' a drop-cap preset, or a fill picker reached through the Find bar. Under the French UI, replay falls to \RangeReplayLanguage\% because the executor matches names along the path.
+
+\subsection{RQ2: efficiency}
+\begin{table*}[t]
+\caption{Results per interface and model (cf.\ DMI Table~3). SR over all runs; steps (LLM calls, including the fixed 3), time, total tokens and cost over successful runs.}
+\label{tab:main}
+\small
+\input{generated/tab_main.tex}
+\end{table*}
+
+\textbf{Success.} All interfaces solve nearly every task (Table~\ref{tab:main}): Terra succeeds in \SuccTerraGui{} \sone, \SuccTerraForest{} \stwo and \SuccTerraDmi{} \sthree runs; Luna in \SuccLunaGui{} and \SuccLunaDmi{}. iWork-20 is therefore at the ceiling for success rate and cannot show DMI's reported success gains; differences appear in efficiency.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{generated/figures/fig_steps_cost.pdf}
+\caption{(a) Normalized core steps over the tasks every interface of a model solved (Terra: \CommonTasksTerra{} tasks, Luna: \CommonTasksLuna{}). (b) Mean cost per successful run.}
+\label{fig:steps}
+\end{figure*}
+
+\textbf{Steps.} DMI reduces core steps, modestly for Terra (\CoreTerraGui{} to \CoreTerraDmi{}) and more for Luna (\CoreLunaGui{} to \CoreLunaDmi{}; Fig.~\ref{fig:steps}a). The forest alone (\stwo, \CoreTerraForest{}) gives about half of Terra's reduction. Per task (Fig.~\ref{fig:pertask}), the gains concentrate where the target sits deep in an inspector or menu: freezing header columns, cell formats, pop-up cells, the slide size and a three-part title style. DMI costs steps where the agent must first select objects with the GUI and then declare (duplicating slides) and where the target is inside a collapsed font list, which needs a \texttt{further\_query} call before \visit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{generated/figures/fig_per_task.pdf}
+\caption{Mean core steps per task for successful Terra runs, GUI-only vs.\ GUI+DMI, sorted by the difference (DMI better at the bottom).}
+\label{fig:pertask}
+\end{figure}
+
+\textbf{How agents used DMI.} One-shot completion (one core step) was rare: \OneShotPctTerra{} of Terra's successful \sthree runs (\OneShotTerra{}) against more than 61\% in DMI's evaluation. Terra called \visit in \VisitRunsTerra{} of its \sthree runs, Luna in \VisitRunsLuna{}, and \GuiShareDmi{} of all \sthree actions were GUI actions: agents typically selected a paragraph, cell or slide with the GUI and then declared the formatting. Many iWork-20 tasks require such a selection, which DMI's access primitive does not provide.
+
+\textbf{Time, tokens and cost.} Time per successful run is unchanged (\TimeTerraGui{}\,s vs.\ \TimeTerraDmi{}\,s for Terra), because model latency dominates and per-call latency is similar (\LatencyTerraGui{}\,s vs.\ \LatencyTerraDmi{}\,s). \sthree adds \ExtraTokensTerra{} prompt tokens per AppAgent call, \TopoShareTerra{} of them the navigation forest (Fig.~\ref{fig:tokens}). Because the forest is a stable prefix, \CacheTerraDmi{} of \sthree prompt tokens are served from the provider's cache, against \CacheTerraGui{} for \sone, so a successful \sthree run costs \$\CostTerraDmi{} against \$\CostTerraGui{} for \sone (Fig.~\ref{fig:steps}b).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{generated/figures/fig_tokens.pdf}
+\caption{Mean prompt tokens per AppAgent call by section, and the share served from the prompt cache.}
+\label{fig:tokens}
+\end{figure*}
+
+\subsection{RQ3: failures and executor reliability}
+\textbf{Failures.} The sweep produced \Failures{} agent failures, both in \sthree on the freeze-columns task (E2), one per model. Both agents set two header columns correctly and then \visit{}ed ``Freeze Header Columns''. That menu item is a toggle and is on by default in Numbers, so the declaration turned freezing off. The judge labelled both failures as navigation errors; on review we label them policy-level, control semantics: the agent misjudged the control's effect because the forest records no on/off state for menu items. \sone agents, who see the checkmark in the screenshot, never made this error. These labels have not yet been confirmed by a second person.
+
+\textbf{Executor.} Of \VisitCmds{} \visit commands, \VisitCmdsOk{} succeeded; one target was not on screen. Retries were never needed and fuzzy matching rescued one command. \texttt{select\_controls} on Keynote's slide navigator failed verification because the selection does not read back through AX; agents fell back to clicking.
+
+\section{Discussion}
+\label{sec:discussion}
+\textbf{Why the gains are smaller than on Office.} iWork-20 tasks are short: GUI-only agents need about three core steps, leaving little navigation to remove, and frontier models rarely fail them. We expect DMI's advantage to grow with navigation depth and as models get weaker, and our data agree in direction: the deepest tasks and the smaller model gain most. A harder suite (longer documents, multi-part edits) is needed to measure success-rate effects.
+
+\textbf{Topologies need a replay-from-clean pass.} Identifier stability is not enough. \RangeReplayFailRelaunch\% of sampled core paths could not be replayed from a clean start because differential capture records whatever appeared after a click, including controls revealed by a transient state. A builder should replay every candidate path from the context's start state and keep only those that reproduce, or record the state a path depends on. This also bounds the core's size.
+
+\textbf{Declarations need state.} DMI's state primitive covers toggles that are controls on screen; menu items with checkmarks are reached through \visit, which presses blindly. Exposing the current mark (\texttt{AXMenuItemMarkChar}) in the forest or making \visit idempotent for stateful targets (``ensure on'') would have prevented every failure we observed.
+
+\textbf{Caching changes the cost argument.} DMI's prompt overhead is large in tokens but stable, so with prompt caching a successful \sthree run costs only \CostPremiumTerra{} more than an \sone run for Terra (\CostPremiumLuna{} for Luna). Prefix stability should be a design goal for agent-facing topologies.
+
+\textbf{Threats to validity.} Results come from one machine, one application version, synthetic documents and 20 tasks near the success ceiling; Luna ran once on eight tasks and \stwo once. The standard deviation of steps across successful runs (\SdTerraGui{} for \sone, \SdTerraDmi{} for \sthree with Terra) is large relative to the step differences; it mixes task difficulty with run-to-run variation, so we report the differences as indicative, not statistically significant. Model outputs are not deterministic. Coverage gaps (P7) bias against \sthree on affected tasks. Failure labels were reviewed by one reviewer. The implementation and much of this analysis were produced with an AI coding assistant under the authors' direction; all numbers are generated from logged data.
+
+\section{Related work}
+GUI agents perceive screens through screenshots and accessibility trees~\cite{ufo,ufo2,som,agents} or through trained grounding models~\cite{uitars}. API-first designs avoid GUIs where APIs exist~\cite{axis}, and agent-computer interfaces improved software-engineering agents~\cite{sweagent}; DMI~\cite{dmi} brings this idea to existing GUIs. Graph-based mobile agents~\cite{autodroid}, GUI ripping for testing~\cite{guitar} and GUIrilla, which explores macOS applications through accessibility to collect UI data~\cite{guirilla}, also model navigation, but leave the policy imperative; macOS MCP servers likewise expose imperative actions~\cite{macosuse}. Benchmarks for Windows~\cite{osworld,waa} and macOS~\cite{macosworld,macarena,macagentbench} provide tasks and evaluators; iWork-20 complements the macOS benchmarks with formatting-state checks.
+
+\section{Conclusion}
+DMI carries over to macOS: AX provides everything its declarations need, topologies can be built in about an hour per application with modest configuration, and agents use \visit when it is offered. On a suite of short iWork tasks, the benefit is a modest reduction in steps at low cost thanks to prompt caching. The port exposed two issues that the Windows evaluation did not report: topology paths that depend on transient states, and stateless access to stateful controls. Both have direct fixes in how topologies are validated and how declarations treat state.
+
+\section*{Statements}
+\textbf{Data and code availability.} Code (including the MCP server), task suite, configurations, published topologies and the generated tables and figures are in the project repository; raw run logs (prompts, screenshots, responses; about 0.9\,GB) are available from the authors. \textbf{Ethics.} No human participants or personal data; agents operated only on synthetic documents on the authors' machine. \textbf{Author contributions (CRediT).} S.~S.~V.~Venneti: conceptualization, software, investigation, data curation, formal analysis, writing. A.~Dsouza: software (initial scaffold and DMI core: forest, pruning, serialization, command parsing). Contributions of S.~Khanna and A.~Singh to be completed by the authors. \textbf{Competing interests.} None. \textbf{Funding.} None; API costs were paid by the authors. \textbf{Use of AI tools.} Claude Code (Anthropic) assisted with implementation, experiment execution, analysis and drafting under the authors' supervision; GPT-6.1 Terra and GPT-6 Luna are the evaluated agents and served as the failure judge (Luna).
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

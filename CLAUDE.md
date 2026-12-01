@@ -52,6 +52,9 @@ PYTHONPATH=src .venv/bin/python -m macdmi.eval.failures main1             # RQ3:
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis main1             # all tables/figures -> results/report_main1/
 PYTHONPATH=src .venv/bin/python scripts/walkthrough.py smoke1             # every prompt, image, reply, action of a sweep -> results/smoke1/WALKTHROUGH.md
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis --crawl-only      # RQ1 crawl tables -> docs/results/crawl_summary.md
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis main1 --paper paper/generated   # paper figures, tables, number macros
+cd paper && tectonic macdmi.tex                                          # project report PDF (acmart, IEEE refs)
+.venv/bin/python paper/poster/build_poster.py                            # 30x40 in poster from the course template -> paper/poster/macdmi_poster.pptx
 PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP server (stdio)
 ```
 
