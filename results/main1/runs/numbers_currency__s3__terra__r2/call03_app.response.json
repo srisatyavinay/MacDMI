@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2 and B3 are selected.",
+ "Thought": "Apply the Currency data format to the selected cells.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1953,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that both prices display as currency.",
+ "Comment": "Applying currency formatting to B2:B3."
+}

@@ -1,8 +1,11 @@
-# Evaluation tasks: 4 per app, one per tier (paper §5: single-step, deep navigation, stateful, multi-step).
-# Wording follows OSWorld-W single-app tasks where iWork has the same feature.
-# fixture: AppleScript body run inside `tell <new document>`; setup: env.apply_step steps after opening;
+# Evaluation tasks (20; decision 2026-12-01 "mixed set"): the 12 hand-written ones (4 per app, one per tier:
+# single-step, deep navigation, stateful, multi-step) plus 8 adapted from OSWorld-W (paper §5.1), marked
+# `osworld: <OSWorld-W id>`, with the original instruction word for word (typos included) and a
+# synthetic AppleScript starting document instead of the original Office file.
+# fixture: AppleScript body run inside `tell <new document>` (a task's own `fixture` replaces its app's);
+# setup: env.apply_step steps after opening;
 # check: AppleScript expressions evaluated inside `tell application <app> / tell front document`,
-#        all must hold (ops: equals, contains, all_contain, num_eq, red).
+#        all must hold (ops: equals, contains, all_contain, same_items, num_eq, red).
 apps:
   pages:
     fixture: |
@@ -125,6 +128,136 @@ tasks:
     check:
       - {script: "size of object text of default title item of slide 2", op: num_eq, expect: 60}
       - {script: "font of object text of default title item of slide 2", op: contains, expect: Italic}
+
+  # ---- adapted from OSWorld-W (8) ----------------------------------------------------------------
+  - id: pages_font_times
+    app: pages
+    tier: deep-navigation
+    osworld: 0e763496-b6bb-4508-a427-fad0b6c3e195
+    prompt: 'Change the font to "Times New Roman" throughout the text.'
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: TimesNewRoman}
+  - id: pages_blank_page
+    app: pages
+    tier: stateful
+    osworld: ecc2413d-8a48-416e-a3a2-d30106ca36cb
+    prompt: "Hey, can you throw in a blank page right after this one?"
+    # new Pages documents open in Screen View here (a reflowing view without pages, where Page Break is
+    # disabled and `pages` is empty), so the task starts in page view
+    setup: [{press: Exit Screen View, role: AXMenuItem, menu: true, wait: 1.5}]
+    check:
+      - {script: "count of pages", op: num_eq, expect: 2}
+      - {script: "body text of page 2", op: equals, expect: ""}
+      - {script: "body text of page 1", op: contains, expect: "Next steps are listed below."}
+
+  - id: numbers_freeze_ab
+    app: numbers
+    tier: deep-navigation
+    osworld: 4188d3a4-077d-46b7-9c86-23e1a036f6c1
+    # Numbers freezes header columns only (frozen by default), so columns A and B must become header columns
+    prompt: "Help me freeze the columns A1 and B1 on this sheet to keep the headers always visible"
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 6
+        set column count to 6
+        set hdr to {"Name", "Region", "Q1", "Q2", "Q3", "Q4"}
+        set rows_ to {{"Ava", "North", 120, 135, 150, 160}, {"Ben", "South", 90, 95, 110, 105}, {"Cara", "East", 200, 210, 190, 220}, {"Dan", "West", 75, 80, 85, 90}, {"Eve", "North", 130, 125, 140, 150}}
+        repeat with c from 1 to 6
+          set value of cell c of row 1 to item c of hdr
+          repeat with r from 1 to 5
+            set value of cell c of row (r + 1) to item c of item r of rows_
+          end repeat
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "header column count of table 1 of sheet 1", op: num_eq, expect: 2}
+      - {script: "header columns frozen of table 1 of sheet 1", op: equals, expect: "true"}
+  - id: numbers_sort_amount
+    app: numbers
+    tier: stateful
+    osworld: 51b11269-2ca8-4b2a-9163-f21758420e78
+    prompt: "Could you help me to sort the records according to the amounts ascendingly?"
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 6
+        set column count to 3
+        set data_ to {{"Order", "Customer", "Amount"}, {1001, "Ava", 250}, {1002, "Ben", 75}, {1003, "Cara", 410}, {1004, "Dan", 120}, {1005, "Eve", 75.5}}
+        repeat with r from 1 to 6
+          repeat with c from 1 to 3
+            set value of cell c of row r to item c of item r of data_
+          end repeat
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "value of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: equals, expect: "Ben, Eve, Dan, Ava, Cara"}
+  - id: numbers_unique_names
+    app: numbers
+    tier: multi-step
+    osworld: abed40dc-063f-4598-8ba5-9fe749c0615d
+    prompt: 'Check the names in column "Names with duplicates" and put the unique ones in column "Unique Names". Keep the original order.'
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 7
+        set column count to 2
+        set value of cell "A1" to "Names with duplicates"
+        set value of cell "B1" to "Unique Names"
+        set names_ to {"Alice", "Bob", "Alice", "Carol", "Bob", "Dave"}
+        repeat with r from 1 to 6
+          set value of cell 1 of row (r + 1) to item r of names_
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "value of cells 2 thru 7 of column 2 of table 1 of sheet 1", op: equals,
+         expect: "Alice, Bob, Carol, Dave, missing value, missing value"}
+  - id: numbers_popup
+    app: numbers
+    tier: deep-navigation
+    osworld: ecb0df7a-4e8d-4a03-b162-053391d3afaf
+    prompt: 'Enable each cell in the column"Pass/Fail/Held" is a drop down list'
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 5
+        set column count to 3
+        set data_ to {{"Student", "Score", "Pass/Fail/Held"}, {"Ann", 82, "Pass"}, {"Raj", 45, "Fail"}, {"Li", 60, "Held"}, {"Tom", 91, "Pass"}}
+        repeat with r from 1 to 5
+          repeat with c from 1 to 3
+            set value of cell c of row r to item c of item r of data_
+          end repeat
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "format of cells 2 thru 5 of column 3 of table 1 of sheet 1", op: all_contain, expect: pop up menu}
+      - {script: "value of cells 2 thru 5 of column 3 of table 1 of sheet 1", op: equals, expect: "Pass, Fail, Held, Pass"}
+
+  - id: keynote_duplicate_last2
+    app: keynote
+    tier: multi-step
+    osworld: 9ec204e4-f0a3-42f8-8458-b772a6797cab
+    prompt: "Make a duplicate of the last two slides for me, please."
+    fixture: |
+      set object text of default title item of slide 1 to "Intro"
+      repeat with t in {"Plan", "Results", "Thanks"}
+        set s to make new slide
+        set object text of default title item of s to (t as text)
+      end repeat
+    setup: []
+    check:
+      - {script: "count of slides", op: num_eq, expect: 6}
+      - {script: "object text of default title item of every slide", op: same_items,
+         expect: [Intro, Plan, Results, Thanks, Results, Thanks]}
+  - id: keynote_portrait
+    app: keynote
+    tier: stateful
+    osworld: ce88f674-ab7a-43da-9201-468d38539e4a
+    prompt: "Please set my slides upright instead of sideways."
+    setup: []
+    check:
+      - {script: "(width < height)", op: equals, expect: "true"}
 
   # Smoke-only tasks (extra: true; not in the main plan unless named with --tasks). One font per setting,
   # none used before, so no run finds its target among the font menu's recently used fonts.

@@ -1,0 +1,7 @@
+{
+ "Observation": "The document contains four lines of text. The Text sidebar shows Helvetica Neue for the current insertion point.",
+ "Thought": "All document text needs to be changed to PT Sans.",
+ "CurrentSubtask": "Change the font of all text in the document to PT Sans.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

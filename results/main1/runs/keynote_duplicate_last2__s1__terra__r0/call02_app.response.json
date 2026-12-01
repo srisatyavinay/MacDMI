@@ -1,0 +1,24 @@
+{
+ "Observation": "The slide navigator shows four slides, with Results third and Thanks fourth.",
+ "Thought": "Select the two consecutive slides in the navigator and duplicate them together to preserve their order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+d\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Results and Thanks were duplicated in order.",
+ "Comment": "Duplicating the last two slides together."
+}

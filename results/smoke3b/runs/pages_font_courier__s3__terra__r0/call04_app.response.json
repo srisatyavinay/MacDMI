@@ -1,0 +1,14 @@
+{
+ "Observation": "The document text was selected, and Courier New is available in the font-family menu.",
+ "Thought": "Apply Courier New to the selected text without changing other formatting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected text uses Courier New.",
+ "Comment": "Applying Courier New to the document text."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column is selected, but the records are not yet sorted.",
+ "Thought": "Use the Organize menu to sort the selected column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "CS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the records.",
+ "Comment": "Selected the Amount column."
+}

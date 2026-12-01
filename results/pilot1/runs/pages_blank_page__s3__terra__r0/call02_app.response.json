@@ -1,0 +1,14 @@
+{
+ "Observation": "The current document has one page of text, with the insertion point at the end.",
+ "Thought": "The Add Page control should insert a blank page after the current page without changing its text.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":612}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a blank page was added after the existing content.",
+ "Comment": "Adding a page after the current page."
+}

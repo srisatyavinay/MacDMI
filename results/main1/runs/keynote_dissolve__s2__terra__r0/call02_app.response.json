@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide is selected; the first slide is visible in the navigator.",
+ "Thought": "Select the first slide and open its animation controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Dissolve transition and verify it is applied.",
+ "Comment": "Selecting the first slide and opening Animate."
+}

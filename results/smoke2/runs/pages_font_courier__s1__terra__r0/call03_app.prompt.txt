@@ -1,0 +1,302 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get a screenshot of the current application window: the left half is the clean window, the right half the same window with every control item boxed and labelled with letters.
+- You get the list of control items on the current screen: {label, control_text, control_type}. Labels are letters and change every step.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the window's width and height (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the window.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Change the font of all the text in the document to Courier.
+
+## Sub-task
+Change the font of all text in the document to Courier.
+
+## Step history
+Step 2: Thought: Select all document text, then choose Courier from the font family menu. | Actions: keyboard_input(, {"keys": "cmd+a"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Selecting all text and opening the font family menu.
+
+## Control items on the current screen
+{label: "A", control_text: "﻿Helvetica Neue", control_type: "MenuItem"}
+{label: "B", control_text: "﻿Verdana", control_type: "MenuItem"}
+{label: "C", control_text: "﻿Tiro Devanagari Sanskrit", control_type: "MenuItem"}
+{label: "D", control_text: "﻿Times", control_type: "MenuItem"}
+{label: "E", control_text: "Academy Engraved LET", control_type: "MenuItem"}
+{label: "F", control_text: "Adelle Sans Devanagari", control_type: "MenuItem"}
+{label: "G", control_text: "AkayaKanadaka", control_type: "MenuItem"}
+{label: "H", control_text: "AkayaTelivigala", control_type: "MenuItem"}
+{label: "I", control_text: "Al Bayan", control_type: "MenuItem"}
+{label: "J", control_text: "Al Nile", control_type: "MenuItem"}
+{label: "K", control_text: "Al Tarikh", control_type: "MenuItem"}
+{label: "L", control_text: "American Typewriter", control_type: "MenuItem"}
+{label: "M", control_text: "Andale Mono", control_type: "MenuItem"}
+{label: "N", control_text: "Annai MN", control_type: "MenuItem"}
+{label: "O", control_text: "Apple Braille", control_type: "MenuItem"}
+{label: "P", control_text: "Apple Chancery", control_type: "MenuItem"}
+{label: "Q", control_text: "Apple Color Emoji", control_type: "MenuItem"}
+{label: "R", control_text: "Apple SD Gothic Neo", control_type: "MenuItem"}
+{label: "S", control_text: "Apple Symbols", control_type: "MenuItem"}
+{label: "T", control_text: "AppleGothic", control_type: "MenuItem"}
+{label: "U", control_text: "AppleMyungjo", control_type: "MenuItem"}
+{label: "V", control_text: "Arial", control_type: "MenuItem"}
+{label: "W", control_text: "Arial Black", control_type: "MenuItem"}
+{label: "X", control_text: "Arial Hebrew", control_type: "MenuItem"}
+{label: "Y", control_text: "Arial Hebrew Scholar", control_type: "MenuItem"}
+{label: "Z", control_text: "Arial Narrow", control_type: "MenuItem"}
+{label: "AA", control_text: "Arial Rounded MT Bold", control_type: "MenuItem"}
+{label: "AB", control_text: "Arial Unicode MS", control_type: "MenuItem"}
+{label: "AC", control_text: "Arima Koshi", control_type: "MenuItem"}
+{label: "AD", control_text: "Arima Madurai", control_type: "MenuItem"}
+{label: "AE", control_text: "Avenir", control_type: "MenuItem"}
+{label: "AF", control_text: "Avenir Next", control_type: "MenuItem"}
+{label: "AG", control_text: "Avenir Next Condensed", control_type: "MenuItem"}
+{label: "AH", control_text: "Ayuthaya", control_type: "MenuItem"}
+{label: "AI", control_text: "Baghdad", control_type: "MenuItem"}
+{label: "AJ", control_text: "Baloo 2", control_type: "MenuItem"}
+{label: "AK", control_text: "Baloo Bhai 2", control_type: "MenuItem"}
+{label: "AL", control_text: "Baloo Bhaijaan", control_type: "MenuItem"}
+{label: "AM", control_text: "Baloo Bhaina 2", control_type: "MenuItem"}
+{label: "AN", control_text: "Baloo Chettan 2", control_type: "MenuItem"}
+{label: "AO", control_text: "Baloo Da 2", control_type: "MenuItem"}
+{label: "AP", control_text: "Baloo Paaji 2", control_type: "MenuItem"}
+{label: "AQ", control_text: "Baloo Tamma 2", control_type: "MenuItem"}
+{label: "AR", control_text: "Baloo Tammudu 2", control_type: "MenuItem"}
+{label: "AS", control_text: "Baloo Thambi 2", control_type: "MenuItem"}
+{label: "AT", control_text: "Bangla MN", control_type: "MenuItem"}
+{label: "AU", control_text: "Bangla Sangam MN", control_type: "MenuItem"}
+{label: "AV", control_text: "Baskerville", control_type: "MenuItem"}
+{label: "AW", control_text: "Beirut", control_type: "MenuItem"}
+{label: "AX", control_text: "Big Caslon", control_type: "MenuItem"}
+{label: "AY", control_text: "Bodoni 72", control_type: "MenuItem"}
+{label: "AZ", control_text: "Bodoni 72 Oldstyle", control_type: "MenuItem"}
+{label: "BA", control_text: "Bodoni 72 Smallcaps", control_type: "MenuItem"}
+{label: "BB", control_text: "Bodoni Ornaments", control_type: "MenuItem"}
+{label: "BC", control_text: "Bradley Hand", control_type: "MenuItem"}
+{label: "BD", control_text: "Brush Script MT", control_type: "MenuItem"}
+{label: "BE", control_text: "Calibri", control_type: "MenuItem"}
+{label: "BF", control_text: "Cambay Devanagari", control_type: "MenuItem"}
+{label: "BG", control_text: "Cambria", control_type: "MenuItem"}
+{label: "BH", control_text: "Canela Text", control_type: "MenuItem"}
+{label: "BI", control_text: "Chalkboard", control_type: "MenuItem"}
+{label: "BJ", control_text: "Chalkboard SE", control_type: "MenuItem"}
+{label: "BK", control_text: "Chalkduster", control_type: "MenuItem"}
+{label: "BL", control_text: "Charter", control_type: "MenuItem"}
+{label: "BM", control_text: "Cochin", control_type: "MenuItem"}
+{label: "BN", control_text: "Comic Sans MS", control_type: "MenuItem"}
+{label: "BO", control_text: "Copperplate", control_type: "MenuItem"}
+{label: "BP", control_text: "Corsiva Hebrew", control_type: "MenuItem"}
+{label: "BQ", control_text: "Courier New", control_type: "MenuItem"}
+{label: "BR", control_text: "Damascus", control_type: "MenuItem"}
+{label: "BS", control_text: "DecoType Naskh", control_type: "MenuItem"}
+{label: "BT", control_text: "Devanagari MT", control_type: "MenuItem"}
+{label: "BU", control_text: "Devanagari Sangam MN", control_type: "MenuItem"}
+{label: "BV", control_text: "Didot", control_type: "MenuItem"}
+{label: "BW", control_text: "DIN Alternate", control_type: "MenuItem"}
+{label: "BX", control_text: "DIN Condensed", control_type: "MenuItem"}
+{label: "BY", control_text: "Diwan Kufi", control_type: "MenuItem"}
+{label: "BZ", control_text: "Diwan Thuluth", control_type: "MenuItem"}
+{label: "CA", control_text: "Euphemia UCAS", control_type: "MenuItem"}
+{label: "CB", control_text: "Farah", control_type: "MenuItem"}
+{label: "CC", control_text: "Farisi", control_type: "MenuItem"}
+{label: "CD", control_text: "Futura", control_type: "MenuItem"}
+{label: "CE", control_text: "Galvji", control_type: "MenuItem"}
+{label: "CF", control_text: "GB18030 Bitmap", control_type: "MenuItem"}
+{label: "CG", control_text: "Geeza Pro", control_type: "MenuItem"}
+{label: "CH", control_text: "Geneva", control_type: "MenuItem"}
+{label: "CI", control_text: "Georgia", control_type: "MenuItem"}
+{label: "CJ", control_text: "Gill Sans", control_type: "MenuItem"}
+{label: "CK", control_text: "Gotu", control_type: "MenuItem"}
+{label: "CL", control_text: "Grantha Sangam MN", control_type: "MenuItem"}
+{label: "CM", control_text: "Gujarati MT", control_type: "MenuItem"}
+{label: "CN", control_text: "Gujarati Sangam MN", control_type: "MenuItem"}
+{label: "CO", control_text: "Gurmukhi MN", control_type: "MenuItem"}
+{label: "CP", control_text: "Gurmukhi MT", control_type: "MenuItem"}
+{label: "CQ", control_text: "Gurmukhi Sangam MN", control_type: "MenuItem"}
+{label: "CR", control_text: "Heiti SC", control_type: "MenuItem"}
+{label: "CS", control_text: "Heiti TC", control_type: "MenuItem"}
+{label: "CT", control_text: "Helvetica", control_type: "MenuItem"}
+{label: "CU", control_text: "Helvetica Neue", control_type: "MenuItem"}
+{label: "CV", control_text: "Herculanum", control_type: "MenuItem"}
+{label: "CW", control_text: "Hiragino Maru Gothic ProN", control_type: "MenuItem"}
+{label: "CX", control_text: "Hiragino Mincho ProN", control_type: "MenuItem"}
+{label: "CY", control_text: "Hiragino Sans", control_type: "MenuItem"}
+{label: "CZ", control_text: "Hiragino Sans GB", control_type: "MenuItem"}
+{label: "DA", control_text: "Hoefler Text", control_type: "MenuItem"}
+{label: "DB", control_text: "Hubballi", control_type: "MenuItem"}
+{label: "DC", control_text: "Impact", control_type: "MenuItem"}
+{label: "DD", control_text: "InaiMathi", control_type: "MenuItem"}
+{label: "DE", control_text: "ITF Devanagari", control_type: "MenuItem"}
+{label: "DF", control_text: "ITF Devanagari Marathi", control_type: "MenuItem"}
+{label: "DG", control_text: "Jaini", control_type: "MenuItem"}
+{label: "DH", control_text: "Jaini Purva", control_type: "MenuItem"}
+{label: "DI", control_text: "Kailasa", control_type: "MenuItem"}
+{label: "DJ", control_text: "Kannada MN", control_type: "MenuItem"}
+{label: "DK", control_text: "Kannada Sangam MN", control_type: "MenuItem"}
+{label: "DL", control_text: "Katari", control_type: "MenuItem"}
+{label: "DM", control_text: "Kavivanar", control_type: "MenuItem"}
+{label: "DN", control_text: "Kefa III", control_type: "MenuItem"}
+{label: "DO", control_text: "Khmer MN", control_type: "MenuItem"}
+{label: "DP", control_text: "Khmer Sangam MN", control_type: "MenuItem"}
+{label: "DQ", control_text: "Kohinoor Bangla", control_type: "MenuItem"}
+{label: "DR", control_text: "Kohinoor Devanagari", control_type: "MenuItem"}
+{label: "DS", control_text: "Kohinoor Gujarati", control_type: "MenuItem"}
+{label: "DT", control_text: "Kohinoor Telugu", control_type: "MenuItem"}
+{label: "DU", control_text: "Kokonor", control_type: "MenuItem"}
+{label: "DV", control_text: "Krungthep", control_type: "MenuItem"}
+{label: "DW", control_text: "KufiStandardGK", control_type: "MenuItem"}
+{label: "DX", control_text: "Lahore Gurmukhi", control_type: "MenuItem"}
+{label: "DY", control_text: "Lao MN", control_type: "MenuItem"}
+{label: "DZ", control_text: "Lao Sangam MN", control_type: "MenuItem"}
+{label: "EA", control_text: "Lava Devanagari", control_type: "MenuItem"}
+{label: "EB", control_text: "Lava Kannada", control_type: "MenuItem"}
+{label: "EC", control_text: "Lava Telugu", control_type: "MenuItem"}
+{label: "ED", control_text: "Lucida Grande", control_type: "MenuItem"}
+{label: "EE", control_text: "Luminari", control_type: "MenuItem"}
+{label: "EF", control_text: "Maku", control_type: "MenuItem"}
+{label: "EG", control_text: "Malayalam MN", control_type: "MenuItem"}
+{label: "EH", control_text: "Malayalam Sangam MN", control_type: "MenuItem"}
+{label: "EI", control_text: "Marker Felt", control_type: "MenuItem"}
+{label: "EJ", control_text: "Menlo", control_type: "MenuItem"}
+{label: "EK", control_text: "Microsoft Sans Serif", control_type: "MenuItem"}
+{label: "EL", control_text: "Mishafi", control_type: "MenuItem"}
+{label: "EM", control_text: "Mishafi Gold", control_type: "MenuItem"}
+{label: "EN", control_text: "Modak", control_type: "MenuItem"}
+{label: "EO", control_text: "Monaco", control_type: "MenuItem"}
+{label: "EP", control_text: "Mshtakan", control_type: "MenuItem"}
+{label: "EQ", control_text: "Mukta", control_type: "MenuItem"}
+{label: "ER", control_text: "Mukta Mahee", control_type: "MenuItem"}
+{label: "ES", control_text: "Mukta Malar", control_type: "MenuItem"}
+{label: "ET", control_text: "Mukta Vaani", control_type: "MenuItem"}
+{label: "EU", control_text: "Muna", control_type: "MenuItem"}
+{label: "EV", control_text: "Myanmar MN", control_type: "MenuItem"}
+{label: "EW", control_text: "Myanmar Sangam MN", control_type: "MenuItem"}
+{label: "EX", control_text: "Nadeem", control_type: "MenuItem"}
+{label: "EY", control_text: "New Peninim MT", control_type: "MenuItem"}
+{label: "EZ", control_text: "Noteworthy", control_type: "MenuItem"}
+{label: "FA", control_text: "Noto Nastaliq Urdu", control_type: "MenuItem"}
+{label: "FB", control_text: "Noto Sans Batak", control_type: "MenuItem"}
+{label: "FC", control_text: "Noto Sans Kannada", control_type: "MenuItem"}
+{label: "FD", control_text: "Noto Sans NKo", control_type: "MenuItem"}
+{label: "FE", control_text: "Noto Sans Oriya", control_type: "MenuItem"}
+{label: "FF", control_text: "Noto Sans Sunuwar", control_type: "MenuItem"}
+{label: "FG", control_text: "Noto Sans Syriac", control_type: "MenuItem"}
+{label: "FH", control_text: "Noto Sans Tagalog", control_type: "MenuItem"}
+{label: "FI", control_text: "Noto Serif Kannada", control_type: "MenuItem"}
+{label: "FJ", control_text: "Noto Serif Myanmar", control_type: "MenuItem"}
+{label: "FK", control_text: "November Bangla Traditional", control_type: "MenuItem"}
+{label: "FL", control_text: "October Compressed Devanagari", control_type: "MenuItem"}
+{label: "FM", control_text: "October Compressed Tamil", control_type: "MenuItem"}
+{label: "FN", control_text: "October Compressed Telugu", control_type: "MenuItem"}
+{label: "FO", control_text: "October Condensed Devanagari", control_type: "MenuItem"}
+{label: "FP", control_text: "October Condensed Tamil", control_type: "MenuItem"}
+{label: "FQ", control_text: "October Condensed Telugu", control_type: "MenuItem"}
+{label: "FR", control_text: "October Devanagari", control_type: "MenuItem"}
+{label: "FS", control_text: "October Meetei Mayek", control_type: "MenuItem"}
+{label: "FT", control_text: "October Tamil", control_type: "MenuItem"}
+{label: "FU", control_text: "October Telugu", control_type: "MenuItem"}
+{label: "FV", control_text: "Optima", control_type: "MenuItem"}
+{label: "FW", control_text: "Oriya MN", control_type: "MenuItem"}
+{label: "FX", control_text: "Oriya Sangam MN", control_type: "MenuItem"}
+{label: "FY", control_text: "Padyakke Expanded One", control_type: "MenuItem"}
+{label: "FZ", control_text: "Palatino", control_type: "MenuItem"}
+{label: "GA", control_text: "Papyrus", control_type: "MenuItem"}
+{label: "GB", control_text: "Party LET", control_type: "MenuItem"}
+{label: "GC", control_text: "Phosphate", control_type: "MenuItem"}
+{label: "GD", control_text: "PingFang HK", control_type: "MenuItem"}
+{label: "GE", control_text: "PingFang MO", control_type: "MenuItem"}
+{label: "GF", control_text: "PingFang SC", control_type: "MenuItem"}
+{label: "GG", control_text: "PingFang TC", control_type: "MenuItem"}
+{label: "GH", control_text: "Plantagenet Cherokee", control_type: "MenuItem"}
+{label: "GI", control_text: "Proxima Nova", control_type: "MenuItem"}
+{label: "GJ", control_text: "PT Mono", control_type: "MenuItem"}
+{label: "GK", control_text: "PT Sans", control_type: "MenuItem"}
+{label: "GL", control_text: "PT Sans Caption", control_type: "MenuItem"}
+{label: "GM", control_text: "PT Sans Narrow", control_type: "MenuItem"}
+{label: "GN", control_text: "PT Serif", control_type: "MenuItem"}
+{label: "GO", control_text: "PT Serif Caption", control_type: "MenuItem"}
+{label: "GP", control_text: "Publico Text", control_type: "MenuItem"}
+{label: "GQ", control_text: "Raanana", control_type: "MenuItem"}
+{label: "GR", control_text: "Sama Devanagari", control_type: "MenuItem"}
+{label: "GS", control_text: "Sama Gujarati", control_type: "MenuItem"}
+{label: "GT", control_text: "Sama Gurmukhi", control_type: "MenuItem"}
+{label: "GU", control_text: "Sama Kannada", control_type: "MenuItem"}
+{label: "GV", control_text: "Sama Malayalam", control_type: "MenuItem"}
+{label: "GW", control_text: "Sama Tamil", control_type: "MenuItem"}
+{label: "GX", control_text: "Sana", control_type: "MenuItem"}
+{label: "GY", control_text: "Sathu", control_type: "MenuItem"}
+{label: "GZ", control_text: "Savoye LET", control_type: "MenuItem"}
+{label: "HA", control_text: "Shobhika", control_type: "MenuItem"}
+{label: "HB", control_text: "Shree Devanagari 714", control_type: "MenuItem"}
+{label: "HC", control_text: "SignPainter", control_type: "MenuItem"}
+{label: "HD", control_text: "Silom", control_type: "MenuItem"}
+{label: "HE", control_text: "Sinhala MN", control_type: "MenuItem"}
+{label: "HF", control_text: "Sinhala Sangam MN", control_type: "MenuItem"}
+{label: "HG", control_text: "Skia", control_type: "MenuItem"}
+{label: "HH", control_text: "Snell Roundhand", control_type: "MenuItem"}
+{label: "HI", control_text: "Songti SC", control_type: "MenuItem"}
+{label: "HJ", control_text: "Songti TC", control_type: "MenuItem"}
+{label: "HK", control_text: "STIX Two Math", control_type: "MenuItem"}
+{label: "HL", control_text: "STIX Two Text", control_type: "MenuItem"}
+{label: "HM", control_text: "STSong", control_type: "MenuItem"}
+{label: "HN", control_text: "Sukhumvit Set", control_type: "MenuItem"}
+{label: "HO", control_text: "Symbol", control_type: "MenuItem"}
+{label: "HP", control_text: "Tahoma", control_type: "MenuItem"}
+{label: "HQ", control_text: "Tamil MN", control_type: "MenuItem"}
+{label: "HR", control_text: "Tamil Sangam MN", control_type: "MenuItem"}
+{label: "HS", control_text: "Telugu MN", control_type: "MenuItem"}
+{label: "HT", control_text: "Telugu Sangam MN", control_type: "MenuItem"}
+{label: "HU", control_text: "Thonburi", control_type: "MenuItem"}
+{label: "HV", control_text: "Times New Roman", control_type: "MenuItem"}
+{label: "HW", control_text: "Tiro Bangla", control_type: "MenuItem"}
+{label: "HX", control_text: "Tiro Devanagari Hindi", control_type: "MenuItem"}
+{label: "HY", control_text: "Tiro Devanagari Marathi", control_type: "MenuItem"}
+{label: "HZ", control_text: "Tiro Devanagari Sanskrit", control_type: "MenuItem"}
+{label: "IA", control_text: "Tiro Gurmukhi", control_type: "MenuItem"}
+{label: "IB", control_text: "Tiro Kannada", control_type: "MenuItem"}
+{label: "IC", control_text: "Tiro Tamil", control_type: "MenuItem"}
+{label: "ID", control_text: "Tiro Telugu", control_type: "MenuItem"}
+{label: "IE", control_text: "Trattatello", control_type: "MenuItem"}
+{label: "IF", control_text: "Trebuchet MS", control_type: "MenuItem"}
+{label: "IG", control_text: "Verdana", control_type: "MenuItem"}
+{label: "IH", control_text: "Waseem", control_type: "MenuItem"}
+{label: "II", control_text: "Webdings", control_type: "MenuItem"}
+{label: "IJ", control_text: "Wingdings", control_type: "MenuItem"}
+{label: "IK", control_text: "Wingdings 2", control_type: "MenuItem"}
+{label: "IL", control_text: "Wingdings 3", control_type: "MenuItem"}
+{label: "IM", control_text: "Zapf Dingbats", control_type: "MenuItem"}
+{label: "IN", control_text: "Zapfino", control_type: "MenuItem"}
+{label: "IO", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "IP", control_text: "File", control_type: "MenuBarItem"}
+{label: "IQ", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "IR", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "IS", control_text: "Format", control_type: "MenuBarItem"}
+{label: "IT", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "IU", control_text: "View", control_type: "MenuBarItem"}
+{label: "IV", control_text: "Window", control_type: "MenuBarItem"}
+{label: "IW", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGE === attached (see screenshots)

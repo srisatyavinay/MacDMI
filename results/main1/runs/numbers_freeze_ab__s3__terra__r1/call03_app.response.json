@@ -1,0 +1,14 @@
+{
+ "Observation": "The table now has two header columns and one header row; its data remains intact.",
+ "Thought": "Check the header-column menu before enabling freezing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Freeze Header Columns and verify it is checked.",
+ "Comment": "Columns A and B are set as header columns."
+}

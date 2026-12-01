@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has two header columns and one header row; the header row freeze setting was checked.",
+ "Thought": "Check whether freezing is enabled for the header columns as well.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify or enable Freeze Header Columns, then finish.",
+ "Comment": "Verifying the column freeze setting."
+}

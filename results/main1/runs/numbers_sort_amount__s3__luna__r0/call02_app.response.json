@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has an Amount column and five records; the current order is not ascending by amount.",
+ "Thought": "Select the Amount header, then open the Organize panel to access sorting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "CL",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the sorting controls and sort the records by Amount ascending.",
+ "Comment": "Selected the Amount header and opened the Organize panel."
+}

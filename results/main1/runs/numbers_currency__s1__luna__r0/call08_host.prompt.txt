@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the prices in column B (cells B2 and B3) as currency.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select the contiguous price range B2:B3, then use the Cell formatting controls to set its data format to Currency. | Actions: click_input(E, {"button": "left"}) -> ok; click_input(H, {"button": "left"}) -> ok | Comment: Selecting the two price cells.
+Step 3: Thought: Select B2:B3 as a contiguous range, then open cell formatting controls to change the data format to Currency. | Actions: click_input(H, {"button": "left"}) -> ok; keyboard_input(, {"keys": "shift+up"}) -> ok; click_input(U, {"button": "left"}) -> ok | Comment: Selecting B2:B3 and opening the Cell formatting tab.
+Step 4: Thought: Commit the current B3 edit first, then select B2:B3 and change their data format to Currency. | Actions: keyboard_input(, {"keys": "return"}) -> ok | Comment: Committing the active cell edit before selecting the price range.
+Step 5: Thought: Select B2, extend the selection down to B3, then open the Data Format menu to choose Currency. | Actions: click_input(E, {"button": "left"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; click_input(X, {"button": "left"}) -> ok | Comment: Selecting the two price cells and opening their format options.
+Step 6: Thought: Choose Currency for the selected price cells, then verify the values display with currency formatting. | Actions: click_input(C, {"button": "left"}) -> ok | Comment: Applying the Currency format to B2:B3.
+Step 7: Thought: Both price cells are visibly formatted as US dollar currency, so the sub-task is complete. | Actions: (no action) | Comment: Formatted B2 and B3 as US dollar currency.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

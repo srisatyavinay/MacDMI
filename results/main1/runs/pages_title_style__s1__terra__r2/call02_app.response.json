@@ -1,0 +1,39 @@
+{
+ "Observation": "The document contains the requested first line in 11 pt regular text.",
+ "Thought": "Select only the first line, then apply the requested formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+right\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "P",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"20\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text color to red and verify the formatting.",
+ "Comment": "Selected the first line and applied bold and 20 pt."
+}

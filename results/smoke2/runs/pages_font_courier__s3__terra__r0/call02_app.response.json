@@ -1,0 +1,14 @@
+{
+ "Observation": "The document contains four paragraphs, and the text cursor is active in the body.",
+ "Thought": "Select all body text before changing its font.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier for the selected text and verify the change.",
+ "Comment": "Selecting all document text."
+}

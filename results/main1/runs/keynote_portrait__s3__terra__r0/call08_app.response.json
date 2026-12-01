@@ -1,0 +1,19 @@
+{
+ "Observation": "The custom slide size dialog shows width 768 and height 768; the height field is selected.",
+ "Thought": "Set the height to 1024 and commit the field before applying the dialog.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "D",
+   "Args": "{\"text\":\"1024\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"tab\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the entered height, then apply and verify the portrait size.",
+ "Comment": "Correcting the slide height while retaining the original aspect ratio."
+}

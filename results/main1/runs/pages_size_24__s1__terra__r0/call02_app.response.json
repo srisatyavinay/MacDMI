@@ -1,0 +1,24 @@
+{
+ "Observation": "The second paragraph is visible and currently uses 11 pt text.",
+ "Thought": "Select the full second paragraph without selecting the other paragraphs, then set its font size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 24 pt and verify.",
+ "Comment": "Selecting the second paragraph."
+}

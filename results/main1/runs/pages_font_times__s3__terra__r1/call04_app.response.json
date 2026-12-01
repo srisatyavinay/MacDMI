@@ -1,0 +1,14 @@
+{
+ "Observation": "All four paragraphs are selected; the font is currently Helvetica Neue.",
+ "Thought": "Apply Times New Roman to the selection without altering other formatting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":312}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Times New Roman is applied.",
+ "Comment": "Changing the selected text’s font."
+}

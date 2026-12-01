@@ -1,0 +1,8 @@
+{
+ "Observation": "The All Fonts collection shows Courier New as the only match for Courier.",
+ "Thought": "Courier New is a different font from the requested Courier, so I should not substitute it.",
+ "Actions": [],
+ "Status": "FAIL",
+ "Plan": "<FINISH>",
+ "Comment": "Could not apply Courier because it does not appear to be installed."
+}

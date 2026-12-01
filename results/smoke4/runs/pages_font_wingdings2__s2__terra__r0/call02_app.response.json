@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four paragraphs, with the insertion point in the body text.",
+ "Thought": "Select all body text, then choose the requested font.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wingdings 2 from the font menu and verify the result.",
+ "Comment": "Selecting the document text and opening the font menu."
+}

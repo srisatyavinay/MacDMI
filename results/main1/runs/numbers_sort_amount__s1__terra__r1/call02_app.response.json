@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has an Amount column with five unsorted records.",
+ "Thought": "Use the Amount column menu to sort the table by that column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the row order.",
+ "Comment": "Opening the Amount column menu."
+}

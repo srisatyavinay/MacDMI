@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four lines of text, with the insertion point in the last line. The current font is Helvetica Neue.",
+ "Thought": "Select all document text, then choose the requested font family.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman and verify the change.",
+ "Comment": "Selecting all text and opening the font menu."
+}

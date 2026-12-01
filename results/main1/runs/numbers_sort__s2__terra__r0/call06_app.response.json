@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price sort rule is set to ascending for the entire table.",
+ "Thought": "Change the sort direction to descending.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending, apply the sort, and verify the row order.",
+ "Comment": "Price is selected as the sort column."
+}

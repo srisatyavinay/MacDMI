@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort rule is set to sort the entire table by Amount in ascending order. The visible rows already appear in ascending Amount order, but Sort Now is available to apply the rule.",
+ "Thought": "Apply the configured sort, then verify the resulting row order on the next screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the table records are ordered by Amount ascending.",
+ "Comment": "Applied the configured ascending sort by Amount."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected and the font list is open near the S fonts.",
+ "Thought": "Scroll down to Times New Roman.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-30}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman and verify the result.",
+ "Comment": "Navigating to the requested font."
+}

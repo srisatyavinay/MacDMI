@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2 is selected, and bold is off.",
+ "Thought": "Turn on bold for the selected cell.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1567,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that bold is on.",
+ "Comment": "Applying bold formatting to the selected cell."
+}

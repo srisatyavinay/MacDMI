@@ -1,0 +1,14 @@
+{
+ "Observation": "The transition effect picker is open for the selected first slide. Dissolve is available under Recent Effects and in the effect list; no transition is currently applied.",
+ "Thought": "Choose the recent Dissolve entry, then verify that the transition is applied.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the first slide's transition shows Dissolve.",
+ "Comment": "Selecting Dissolve for the first slide."
+}

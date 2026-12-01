@@ -1,0 +1,19 @@
+{
+ "Observation": "The document shows four paragraphs, and the target sentence is the second paragraph. The text formatting inspector is open with the font size currently at 11 pt.",
+ "Thought": "Select paragraph 2 in the document, then set its font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "B",
+   "Args": "{\"start\":2,\"end\":2}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"24\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraph's font size is 24 pt.",
+ "Comment": "Selected the second paragraph and entered 24 pt in the font-size field."
+}

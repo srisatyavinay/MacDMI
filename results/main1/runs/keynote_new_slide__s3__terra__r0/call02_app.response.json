@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, with slide 2 at the end currently displayed.",
+ "Thought": "Select the last slide in the navigator before adding a new one.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Add a new slide after slide 2 and verify it appears at the end.",
+ "Comment": "Selecting the current last slide."
+}

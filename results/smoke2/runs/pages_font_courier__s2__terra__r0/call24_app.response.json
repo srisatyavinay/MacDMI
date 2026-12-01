@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected, and the Format menu is open. The font shown is Helvetica Neue.",
+ "Thought": "Inspect the Font submenu to determine whether the system Fonts panel is available.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the system Fonts panel, search for Courier, and apply it if available.",
+ "Comment": "Checking the Font submenu."
+}

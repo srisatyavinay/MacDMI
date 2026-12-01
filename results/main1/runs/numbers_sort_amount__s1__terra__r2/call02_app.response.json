@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has five records, and Amount is column C.",
+ "Thought": "Open the Amount column menu to sort the whole table by that column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the reordered rows.",
+ "Comment": "Opening the Amount column options."
+}

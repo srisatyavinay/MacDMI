@@ -1,0 +1,14 @@
+{
+ "Observation": "The document has four paragraphs, and the second is the requested sentence.",
+ "Thought": "Select the second paragraph before changing its font size.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "B",
+   "Args": "{\"start\":2,\"end\":2}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected paragraph to 24 pt and verify.",
+ "Comment": "Selecting the requested paragraph."
+}

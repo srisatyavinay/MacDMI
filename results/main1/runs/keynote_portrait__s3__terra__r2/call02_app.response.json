@@ -1,0 +1,14 @@
+{
+ "Observation": "The slides are currently landscape, and the Document inspector is closed.",
+ "Thought": "Open the Document inspector to inspect the current slide dimensions.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find the current slide size and swap its width and height.",
+ "Comment": "Opening presentation settings."
+}

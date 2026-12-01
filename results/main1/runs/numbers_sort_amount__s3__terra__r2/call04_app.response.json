@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column’s context menu is open, showing Sort Ascending.",
+ "Thought": "Sort using the column menu to keep each record together and the header in place.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.337,\"y\":0.181}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the sorted records.",
+ "Comment": "Applying ascending sort to Amount."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote shows slide 2 selected; slide 1 (“Project update”) is visible in the navigator, and the Format inspector is open.",
+ "Thought": "Select the first slide, then open the Animate inspector to configure its transition.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open Animate for the selected first slide and choose Dissolve as its slide transition; verify the setting.",
+ "Comment": "Selecting the first slide."
+}

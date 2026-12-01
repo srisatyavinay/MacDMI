@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 2 is selected, and the insertion point is in the title “Timeline”.",
+ "Thought": "Select the entire title before formatting it.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply italic and set the font size to 60 pt, then verify.",
+ "Comment": "Selecting the full title."
+}

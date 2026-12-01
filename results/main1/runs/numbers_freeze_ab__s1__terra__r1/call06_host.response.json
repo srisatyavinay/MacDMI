@@ -1,0 +1,7 @@
+{
+ "Observation": "The table has two header columns, A and B, and “Freeze Header Columns” is checked.",
+ "Thought": "The requested columns are frozen.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

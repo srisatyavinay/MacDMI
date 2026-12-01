@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected, and the font inspector shows Helvetica Neue. The Window menu lists only the document, not a Fonts panel.",
+ "Thought": "Try entering the exact font family directly in the font control rather than selecting Courier New.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.825,\"y\":0.295,\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the font control and try entering Courier directly; verify the result.",
+ "Comment": "The document text remains selected and unchanged."
+}

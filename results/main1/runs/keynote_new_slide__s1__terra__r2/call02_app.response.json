@@ -1,0 +1,19 @@
+{
+ "Observation": "The presentation has two slides, with slide 2 at the end.",
+ "Thought": "Select the last slide and add a new one after it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a new slide appears at the end.",
+ "Comment": "Adding a slide after slide 2."
+}

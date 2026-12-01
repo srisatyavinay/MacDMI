@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has one header row and five records. Amounts are currently unsorted.",
+ "Thought": "Use the Amount column’s menu to sort whole rows in ascending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the records.",
+ "Comment": "Preparing to sort by Amount."
+}

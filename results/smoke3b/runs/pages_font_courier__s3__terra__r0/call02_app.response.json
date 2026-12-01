@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four paragraphs, and the font inspector currently shows Helvetica Neue.",
+ "Thought": "Select the document text before changing only its font family.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New for the selection and verify the result.",
+ "Comment": "Selecting all document text."
+}

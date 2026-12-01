@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected; it is currently 11 pt and regular.",
+ "Thought": "Apply the size and bold formatting to the selected line first.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"20\"},{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply a red text color and verify the result.",
+ "Comment": "Formatting the selected first line."
+}

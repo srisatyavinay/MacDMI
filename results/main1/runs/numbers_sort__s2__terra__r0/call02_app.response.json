@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has Price values 2.5 and 12, currently in ascending order.",
+ "Thought": "Open the Organize sidebar to sort the table by Price.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BZ",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Configure a descending sort on Price and verify the row order.",
+ "Comment": "Opening sort controls."
+}

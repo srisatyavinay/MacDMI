@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide is currently in a 4:3 layout, and the Document inspector is closed.",
+ "Thought": "Open the presentation’s slide-size control in Document settings.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1412,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) and verify the setting.",
+ "Comment": "Opening the slide-size menu."
+}

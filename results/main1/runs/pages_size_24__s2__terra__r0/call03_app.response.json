@@ -1,0 +1,19 @@
+{
+ "Observation": "The entire second paragraph is selected, and its current font size is 11 pt.",
+ "Thought": "Set the selected text's font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraph is 24 pt and the other paragraphs remain unchanged.",
+ "Comment": "Changing the selected paragraph to 24 pt."
+}

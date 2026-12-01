@@ -1,0 +1,8 @@
+{
+ "Observation": "The table has two header columns, and “Freeze Header Columns” is checked.",
+ "Thought": "Columns A and B are frozen, and the table data remains intact.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Froze columns A and B by setting two header columns and confirming header-column freezing is enabled."
+}

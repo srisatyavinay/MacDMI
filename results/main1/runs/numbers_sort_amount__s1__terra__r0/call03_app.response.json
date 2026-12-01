@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column is selected, but no menu is open. The records remain unsorted.",
+ "Thought": "Use the Organize sidebar to set a table-wide ascending sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "CM",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Configure the sort by Amount in ascending order and verify the records.",
+ "Comment": "Opened the Organize controls."
+}

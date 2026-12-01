@@ -1,0 +1,19 @@
+{
+ "Observation": "The deck has four slides, ending with Results and Thanks. The Thanks title is currently being edited.",
+ "Thought": "Select the final two slides together, then duplicate them as a group so the copies follow in the same order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Duplicate the selected slides and verify their order.",
+ "Comment": "Selecting the last two slides."
+}

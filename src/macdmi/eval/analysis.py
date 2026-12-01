@@ -2,7 +2,7 @@
 
     python -m macdmi.eval.analysis main1 [more sweeps...] [--out results/report]
 
-Inputs: results/<sweep>/{runs,calls,actions}.jsonl and failure_labels.csv, topologies/*/16.0/crawl_meta.json,
+Inputs: results/<sweep>/{runs,calls,actions}.jsonl and failure_labels.csv, topologies/<app>/<version>/crawl_meta.json,
 stability/<app>/<cond>/result.json, docs/results/manual_effort.csv.
 Outputs: report.md (T1-T7, S1, E1, D1) and F1_success.png, F2_core_steps.png, F3_failures.png.
 Definitions follow the paper (§5.3): SR over all runs; Steps, Time, tokens and $ over successful runs;
@@ -17,6 +17,8 @@ import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from ..model.build import load_config
+
 ROOT_DIR = Path(__file__).resolve().parents[3]
 SETTING_NAMES = {"s1": "GUI-only", "s2": "GUI-only + Nav.forest", "s3": "GUI+DMI"}
 MODEL_NAMES = {"terra": "GPT-6.1 Terra (medium)", "terra_none": "GPT-6.1 Terra (none)", "luna": "GPT-6 Luna (medium)"}
@@ -24,6 +26,7 @@ MODEL_NAMES = {"terra": "GPT-6.1 Terra (medium)", "terra_none": "GPT-6.1 Terra (
 COLORS = {"s1": "#257de0", "s2": "#f47230", "s3": "#00b894"}
 INK, INK2, GRID = "#1f1f1f", "#5c5c5c", "#e4e4e4"
 APPS = ("pages", "numbers", "keynote")
+CRAWL_APPS = APPS + ("calculator",)  # Calculator: crawled for RQ1 only, no tasks
 GUI_FUNCS = {"click_input", "click_on_coordinates", "drag_on_coordinates", "set_edit_text", "keyboard_input",
              "type_text", "wheel_mouse_input"}
 
@@ -76,42 +79,52 @@ class Data:
 
 # ---- RQ1 -----------------------------------------------------------------------------------------
 def t1_build(d: Data) -> str:
-    effort = defaultdict(float)
+    effort = {}
     path = ROOT_DIR / "docs" / "results" / "manual_effort.csv"
     if path.exists():
         for row in csv.DictReader(path.open()):
-            effort[row["app"].lower()] += float(row["minutes"]) / 60
+            effort[row["app"].lower()] = effort.get(row["app"].lower(), 0.0) + float(row["minutes"]) / 60
     rows = []
     for app, label, p in _variants(d):
         if not p.exists():
-            rows.append([label, *["not crawled"] + ["–"] * 13])
+            rows.append([label, *["not crawled"] + ["–"] * 14])
             continue
         m = json.loads(p.read_text())
         x = m["metrics"]
         rows.append([label, x["ung_nodes"], x["ung_edges"], x["merge_nodes"], x["back_edges_removed"], x["forest_nodes"],
                      x["clones"], x["shared_subtrees"], x["core_nodes"], x["core_tokens"], x["tokens_per_control"],
                      f"{m['crawl_seconds'] / 60:.1f}", len(m["contexts"]), fmt(x["coverage"], pct=True),
-                     f"{effort[app]:.1f}"])
+                     config_items(app), f"{effort[app]:.1f}" if app in effort else "not timed"])
     return table(["App", "UNG nodes", "UNG edges", "Merge nodes", "Back edges removed", "Forest nodes", "Clones",
                   "Shared subtrees", "Core nodes", "Core tokens", "Tokens/control", "Crawl min", "Contexts",
-                  "Coverage", "Manual h"], rows)
+                  "Coverage", "Config items", "Manual h"], rows)
+
+
+def config_items(app: str) -> str:
+    """Hand-written crawl configuration (RQ1 manual effort, countable): the app's contexts, their setup
+    steps and collapse entries, plus the shared blocklist/excluded-submenu/leaf-window/gallery rules."""
+    cfg = load_config(app)
+    own = len(cfg["contexts"]) + sum(len(c["steps"]) for c in cfg["contexts"]) + len(cfg.get("collapse", []))
+    shared = sum(len(cfg.get(k, [])) for k in ("blocklist", "excluded_submenus", "leaf_windows", "galleries"))
+    return f"{own} + {shared} shared"
 
 
 def _variants(d) -> list[tuple[str, str, Path]]:
     """(app, label, crawl_meta path): the published topology, plus the pre-rule one where kept."""
     out = []
-    for app in APPS:
-        out.append((app, app, d.topo_root / app / "16.0" / "crawl_meta.json"))
-        if (d.topo_root / app / "16.0_unfiltered").exists():
-            out.append((app, f"{app} (unfiltered)", d.topo_root / app / "16.0_unfiltered" / "crawl_meta.json"))
+    for app in CRAWL_APPS:
+        v = load_config(app)["version"]
+        out.append((app, app, d.topo_root / app / v / "crawl_meta.json"))
+        if (d.topo_root / app / f"{v}_unfiltered").exists():
+            out.append((app, f"{app} (unfiltered)", d.topo_root / app / f"{v}_unfiltered" / "crawl_meta.json"))
     return out
 
 
 def t1_contexts(d) -> str:
     """Per crawl context: effort and how probes were restored (RQ1 build cost)."""
     rows = []
-    for app in APPS:
-        p = d.topo_root / app / "16.0" / "crawl_meta.json"
+    for app in CRAWL_APPS:
+        p = d.topo_root / app / load_config(app)["version"] / "crawl_meta.json"
         if not p.exists():
             continue
         for c in json.loads(p.read_text())["contexts"]:
@@ -161,7 +174,7 @@ def t3_main(d: Data) -> str:
     rows = []
     for mk, s in d.configs():
         x = summary(d.groups[(mk, s)])
-        rows.append([SETTING_NAMES[s], "Nav.forest" if s != "s1" else "/", MODEL_NAMES.get(mk, mk),
+        rows.append([SETTING_NAMES["s3" if s == "s3" else "s1"], "Nav.forest" if s != "s1" else "/", MODEL_NAMES.get(mk, mk),
                      f"{fmt(x['sr'], pct=True)} ({x['succ']}/{x['n']})", fmt(x["steps"]), fmt(x["time"], 1),
                      fmt(x["tokens"], 0), fmt(x["cost"], 4), fmt(x["cost_all"], 4), x["harness_errors"]])
     return table(["Interface", "Knowledge", "Model", "SR", "Steps", "Time (s)", "Tokens/task", "$/task (succ.)",
@@ -246,6 +259,12 @@ def t6_executor(d: Data) -> str:
              "Rejected visit calls: " + (", ".join(f"{k}: {v}" for k, v in parse.most_common()) or "none"),
              f"GUI (slow-path) actions in GUI+DMI runs: {gui} of {len(s3)} ({fmt(gui / len(s3) if s3 else None, pct=True)})",
              "State/observation interface calls: " + (", ".join(f"{f} {o}: {n}" for (f, o), n in ifaces.most_common()) or "none")]
+    used = {a["run_id"] for a in visits}
+    for mk in sorted({mk for mk, st in run_cfg.values() if st == "s3"}):
+        rs = [r for r, (m, st) in run_cfg.items() if m == mk and st == "s3"]
+        n = sum(r in used for r in rs)
+        lines.append(f"GUI+DMI runs that called `visit` ({MODEL_NAMES.get(mk, mk)}): {n} of {len(rs)} "
+                     f"({fmt(n / len(rs) if rs else None, pct=True)})")
     return "\n".join(lines)
 
 
@@ -264,12 +283,18 @@ def t7_per_task(d: Data) -> str:
 
 
 # ---- RQ3 -----------------------------------------------------------------------------------------
-def failure_rows(d: Data) -> list[dict]:
+def failure_rows(d: Data, harness: bool = False) -> list[dict]:
+    """Final label per failed run (the reviewer's where given, else the judge's). Harness rows (excluded,
+    re-run attempts) are not agent failures and are left out unless `harness`. A label counts as confirmed
+    when a reviewer filled it in and did not mark it pending."""
     out = []
     for row in d.labels:
         final_cat = row.get("human_category") or row.get("judge_category")
         final_sub = row.get("human_subcategory") or row.get("judge_subcategory")
-        out.append({**row, "category": final_cat, "subcategory": final_sub, "confirmed": bool(row.get("human_category"))})
+        if (final_cat == "harness") != harness:
+            continue
+        out.append({**row, "category": final_cat, "subcategory": final_sub,
+                    "confirmed": bool(row.get("human_category")) and "pending" not in (row.get("labeller") or "")})
     return out
 
 
@@ -288,28 +313,42 @@ def t5_failures(d: Data) -> str:
             rows.append([SETTING_NAMES[s], cat, sub, n, fmt(n / len(rs), pct=True), f"{cats[cat]}/{len(rs)}",
                          ", ".join(r["run_id"] for r in rs if r["subcategory"] == sub)[:120]])
     unconf = sum(1 for r in rows_ if not r["confirmed"])
+    harness = failure_rows(d, harness=True)
     return table(["Interface", "Category", "Subcategory", "Failures", "Share", "Category total", "Example runs"], rows) + \
-        (f"\n\n**{unconf} of {len(rows_)} labels are judge proposals not yet confirmed by a person.**" if unconf else "")
+        (f"\n\n**{unconf} of {len(rows_)} labels are not yet confirmed by a person** (judge proposal, or reviewed by "
+         "Claude Code with human confirmation pending; see `labeller` in failure_labels.csv)." if unconf else "") + \
+        (f"\n\nNot agent failures (excluded attempts that were re-run): {len(harness)} "
+         f"({', '.join(sorted(r['run_id'] for r in harness))})." if harness else "")
 
 
 # ---- examples & mapping ----------------------------------------------------------------------------
 def e1_example(d: Data) -> str:
+    """One task as a GUI-only run next to a GUI+DMI run that used `visit` (same model), choosing the pair with the
+    largest step saving (ties: task name); falls back to any pair solved by both."""
+    visits = {a["run_id"] for a in d.actions if a.get("function") == "visit" and a.get("ok")}
+    pairs = []
     for t in sorted({r["task"] for r in d.runs}):
-        pair = {}
-        for s in ("s1", "s3"):
-            pair[s] = next((r for r in d.runs if r["task"] == t and r["setting"] == s and r.get("success")), None)
-        if all(pair.values()):
-            lines = [f"Task `{t}`"]
-            for s, r in pair.items():
-                acts = [a for a in d.actions if a["run_id"] == r["run_id"] and a.get("function")]
-                desc = []
-                for a in acts:
-                    if a["function"] == "visit":
-                        desc.append("visit(" + json.dumps(a.get("args", {}).get("target_funcs"), ensure_ascii=False) + ")")
-                    else:
-                        desc.append(f"{a['function']}({a.get('label', '')}{', ' + json.dumps(a.get('args'), ensure_ascii=False) if a.get('args') else ''})")
-                lines.append(f"- **{SETTING_NAMES[s]}** ({r['steps']} LLM calls): " + " → ".join(desc))
-            return "\n".join(lines)
+        for mk in sorted({r["model_key"] for r in d.runs}):
+            ok = lambda s, need=False: [r for r in d.runs if r["task"] == t and r["model_key"] == mk and r["setting"] == s
+                                        and r.get("success") and (not need or r["run_id"] in visits)]
+            s1, s3 = ok("s1"), ok("s3", True) or ok("s3")
+            if s1 and s3:
+                a1, a3 = min(s1, key=lambda r: r["run_id"]), min(s3, key=lambda r: (r["steps"], r["run_id"]))
+                pairs.append((a3["run_id"] not in visits, a3["steps"] - a1["steps"], t, a1, a3))
+    if pairs:
+        _, _, t, a1, a3 = min(pairs, key=lambda x: x[:3])
+        pair = {"s1": a1, "s3": a3}
+        lines = [f"Task `{t}` ({MODEL_NAMES.get(a1['model_key'], a1['model_key'])}; runs `{a1['run_id']}`, `{a3['run_id']}`)"]
+        for s, r in pair.items():
+            acts = [a for a in d.actions if a["run_id"] == r["run_id"] and a.get("function")]
+            desc = []
+            for a in acts:
+                if a["function"] == "visit":
+                    desc.append("visit(" + json.dumps(a.get("args", {}).get("target_funcs"), ensure_ascii=False) + ")")
+                else:
+                    desc.append(f"{a['function']}({a.get('label', '')}{', ' + json.dumps(a.get('args'), ensure_ascii=False) if a.get('args') else ''})")
+            lines.append(f"- **{SETTING_NAMES[s]}** ({r['steps']} LLM calls): " + " → ".join(desc))
+        return "\n".join(lines)
     return "_No task solved by both GUI-only and GUI+DMI yet._"
 
 
@@ -475,7 +514,7 @@ def crawl_report(topo_root: Path) -> str:
     """RQ1 build tables alone (no sweep needed)."""
     d = argparse.Namespace(topo_root=topo_root)
     return (f"# Crawl summary\n\nGenerated by `python -m macdmi.eval.analysis --crawl-only` from "
-            f"`topologies/*/16.0*/crawl_meta.json` and `docs/results/manual_effort.csv`. \"(unfiltered)\" rows are "
+            f"`topologies/<app>/<version>*/crawl_meta.json` and `docs/results/manual_effort.csv`. \"(unfiltered)\" rows are "
             f"the crawl before the 2026-12-01 rule exclusions.\n\n## T1. Build\n\n{t1_build(d)}\n\n"
             f"## T1b. Crawl detail\n\n{t1_crawl_detail(d)}\n\n## T1c. Per context\n\n{t1_contexts(d)}\n")
 

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has 2 header columns and 1 header row. The previous step confirmed Freeze Header Rows is enabled; the header-column freeze option still needs checking.",
+ "Thought": "Open the header-column count menu and enable its freeze option if it is not already checked.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the open header-column menu and enable Freeze Header Columns if needed, then verify the setting.",
+ "Comment": "Opening the header-column count control."
+}

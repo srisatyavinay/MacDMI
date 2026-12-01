@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has four slides; Results and Thanks are slides 3 and 4.",
+ "Thought": "Select both slide rows before duplicating them together.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"C\",\"D\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Duplicate the selected slides and verify their order.",
+ "Comment": "Selecting Results and Thanks."
+}

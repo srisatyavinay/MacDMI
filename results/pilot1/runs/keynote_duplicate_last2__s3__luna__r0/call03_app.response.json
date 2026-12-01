@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide navigator shows four slides: Intro, Plan, Results, and Thanks. Results and Thanks are the last two slides, and the current view is on Thanks.",
+ "Thought": "Select the Results and Thanks slide rows together, then duplicate them.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"C\",\"D\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "If both slides are selected, duplicate the selection and verify that two copies were appended.",
+ "Comment": "Selecting Results and Thanks together."
+}

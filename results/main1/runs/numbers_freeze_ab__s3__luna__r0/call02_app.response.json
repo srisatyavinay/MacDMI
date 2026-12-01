@@ -1,0 +1,14 @@
+{
+ "Observation": "The sheet has a table with one header row and currently one header column. The Table menu includes options to freeze header rows and columns.",
+ "Thought": "Set the table to have two header columns, then freeze the header row and header columns so A and B remain visible while scrolling.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":769},{\"id\":765},{\"id\":774}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the header row and first two columns are frozen.",
+ "Comment": "Setting two header columns and applying the freeze options."
+}

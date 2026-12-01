@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected and the font menu is open near the D–I fonts.",
+ "Thought": "Courier New is just above the currently visible fonts, so scroll upward.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "J",
+   "Args": "{\"wheel_dist\": 12}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New and verify the change.",
+ "Comment": "Navigating to Courier New in the font menu."
+}

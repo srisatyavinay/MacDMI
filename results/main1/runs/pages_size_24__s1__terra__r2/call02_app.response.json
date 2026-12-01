@@ -1,0 +1,34 @@
+{
+ "Observation": "The second paragraph is visible and currently appears in 11 pt.",
+ "Thought": "Select the text of the second paragraph, then change its font size without affecting the other paragraphs.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+right\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that only the second paragraph is 24 pt.",
+ "Comment": "Selecting the second paragraph and setting its font size."
+}

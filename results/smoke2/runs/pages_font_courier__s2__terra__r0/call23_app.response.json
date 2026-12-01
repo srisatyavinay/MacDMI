@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text remains selected. The Pages font menu lists Courier New but not Courier.",
+ "Thought": "The Pages menu does not contain the exact family. Check the system Fonts panel separately before concluding it is unavailable.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "IS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the system Fonts panel and search for Courier.",
+ "Comment": "The selected text has not been changed."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column is selected, but its menu is not open. The records remain unsorted.",
+ "Thought": "Open the selected column’s menu to choose the ascending sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Sort Ascending and verify the records remain together.",
+ "Comment": "Selected the Amount column."
+}

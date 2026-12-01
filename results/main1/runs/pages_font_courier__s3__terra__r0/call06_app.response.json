@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected and the font menu is open at Helvetica Neue.",
+ "Thought": "Courier New appears earlier alphabetically, so scroll up in the font menu.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "I",
+   "Args": "{\"wheel_dist\": 5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and select Courier New, then verify the applied font.",
+ "Comment": "Locating Courier New in the font list."
+}

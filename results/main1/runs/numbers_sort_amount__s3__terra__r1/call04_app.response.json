@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is unsorted and the Amount column is selected.",
+ "Thought": "Open the column’s contextual menu to find the ascending sort command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the rows remain together.",
+ "Comment": "Opening the Amount column’s sort options."
+}

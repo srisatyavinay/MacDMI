@@ -1,0 +1,29 @@
+{
+ "Observation": "The Pass/Fail/Held column has four data cells containing Pass, Fail, Held, and Pass.",
+ "Thought": "Select only the four data cells, leaving the header unchanged.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply the pop-up menu cell format and verify its options and existing values.",
+ "Comment": "Selecting C2 through C5."
+}

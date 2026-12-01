@@ -1,0 +1,279 @@
+Pages: context text
+    23:56:49 probe 1 d1 'AXPopUpButton': 5 new, restore=escape
+    23:56:51 probe 2 d1 'Text': 0 new, restore=none
+    23:56:53 probe 3 d1 'Body': 1 new, restore=escape
+    23:56:57 probe 4 d2 'New style': 14 new, restore=escape
+    23:56:59 probe 5 d1 'Style': 0 new, restore=none
+    23:57:02 probe 6 d1 'Layout': 24 new, restore=undo
+    23:57:07 probe 7 d2 'AXDisclosureTriangle': 0 new, restore=undo
+    23:57:11 probe 8 d2 '#': 0 new, restore=undo
+    23:57:14 probe 9 d2 'Column': 0 new, restore=undo
+    23:57:18 probe 10 d2 'Gutter': 0 new, restore=undo
+    23:57:23 probe 11 d2 'Equal column width': 0 new, restore=undo
+    23:57:28 probe 12 d2 'AXDisclosureTriangle': 6 new, restore=undo
+    23:57:32 probe 13 d2 'Stroke pattern': 12 new, restore=undo
+    23:57:39 probe 16 d1 'More': 7 new, restore=undo
+    23:57:44 probe 17 d2 'Keep lines on same page': 1 new, restore=undo
+    23:57:52 probe 18 d3 'Update': 0 new, restore=cmdz
+    23:57:56 probe 19 d2 'Keep with next paragraph': 1 new, restore=undo
+    23:58:01 probe 20 d2 'Start paragraph on a new page': 1 new, restore=undo
+    23:58:06 probe 21 d2 'Prevent widow & orphan lines': 1 new, restore=undo
+    23:58:10 probe 22 d2 'AXPopUpButton': 14 new, restore=undo
+    23:58:12 probe 23 d1 'Font family': 248 new, restore=escape
+    23:58:14 probe 24 d1 'Font typeface': 14 new, restore=escape
+    23:58:17 probe 25 d1 'bold': 1 new, restore=undo
+    23:58:19 probe 26 d1 'italic': 1 new, restore=undo
+    23:58:22 probe 27 d1 'underline': 1 new, restore=undo
+    23:58:25 probe 28 d1 'strikethrough': 1 new, restore=undo
+    23:58:28 probe 29 d1 'AXButton': 11 new, restore=reselect
+    23:58:32 probe 30 d2 'AXPopUpButton': 3 new, restore=reselect
+    23:58:37 probe 31 d2 'AXPopUpButton': 5 new, restore=reselect
+    23:58:41 probe 32 d2 'AXPopUpButton': 3 new, restore=reselect
+    23:58:47 probe 33 d2 'Outline': 4 new, restore=cmdz
+    23:58:54 probe 34 d3 'AXPopUpButton': 10 new, restore=cmdz
+    23:59:00 probe 35 d2 'Shadow': 10 new, restore=cmdz
+    23:59:05 probe 36 d2 'Colors window': 11 new, restore=reselect
+    23:59:08 probe 37 d2 'Fill preset picker': 0 new, restore=escape
+    23:59:11 probe 38 d1 'None': 1 new, restore=escape
+    23:59:13 probe 39 d1 'AXPopUpButton': 18 new, restore=escape
+    23:59:15 probe 40 d1 'Colors window': 11 new, restore=close
+    23:59:17 probe 41 d1 'Fill preset picker': 29 new, restore=escape
+    23:59:22 probe 42 d2 'cyan blue 69': 14 new, restore=cmdz
+    23:59:27 probe 43 d2 'light cyan 87': 14 new, restore=cmdz
+    23:59:32 probe 44 d2 'green 84': 14 new, restore=cmdz
+    23:59:37 probe 45 d2 'light yellow 91': 14 new, restore=cmdz
+    23:59:41 probe 46 d2 'red 67': 14 new, restore=cmdz
+    23:59:46 probe 47 d2 'magenta pink 69': 14 new, restore=cmdz
+    23:59:51 probe 48 d2 'cyan blue 53': 14 new, restore=cmdz
+    23:59:56 probe 49 d2 'vibrant cyan 72': 14 new, restore=cmdz
+    00:00:01 probe 50 d2 'green 70': 14 new, restore=cmdz
+    00:00:06 probe 51 d2 'yellow 84': 14 new, restore=cmdz
+    00:00:11 probe 52 d2 'red 51': 14 new, restore=cmdz
+    00:00:16 probe 53 d2 'magenta pink 44': 14 new, restore=cmdz
+    00:00:21 probe 54 d2 'cyan blue 38': 14 new, restore=cmdz
+    00:00:25 probe 55 d2 'cyan 52': 14 new, restore=cmdz
+    00:00:30 probe 56 d2 'green 52': 14 new, restore=cmdz
+    00:00:35 probe 57 d2 'yellow orange 70': 14 new, restore=cmdz
+    00:00:40 probe 58 d2 'dark red 30': 14 new, restore=cmdz
+    00:00:45 probe 59 d2 'dark magenta pink 28': 14 new, restore=cmdz
+    00:00:50 probe 60 d2 'dark cyan blue 25': 14 new, restore=cmdz
+    00:00:55 probe 61 d2 'dark cyan 33': 14 new, restore=cmdz
+    00:01:00 probe 62 d2 'dark green 32': 14 new, restore=cmdz
+    00:01:05 probe 63 d2 'orange 52': 14 new, restore=cmdz
+    00:01:09 probe 64 d2 'dark red 22': 14 new, restore=cmdz
+    00:01:14 probe 65 d2 'dark magenta pink 19': 14 new, restore=cmdz
+    00:01:19 probe 66 d2 'White 100': 14 new, restore=cmdz
+    00:01:24 probe 67 d2 'Gray 84': 14 new, restore=cmdz
+    00:01:29 probe 68 d2 'Gray 57': 14 new, restore=cmdz
+    00:01:34 probe 69 d2 'Gray 37': 14 new, restore=cmdz
+    00:01:36 probe 70 d2 'selected Black 0': 13 new, restore=none
+    00:01:38 probe 71 d1 'left': 0 new, restore=none
+    00:01:43 probe 72 d1 'centered': 1 new, restore=cmdz
+    00:01:48 probe 73 d1 'right': 1 new, restore=cmdz
+    00:01:53 probe 74 d1 'justified': 1 new, restore=cmdz
+    00:01:55 probe 75 d1 'Increase Indent': 0 new, restore=none
+    00:01:57 probe 76 d1 'AXDisclosureTriangle': 7 new, restore=undo
+    00:02:02 probe 77 d2 'Line spacing': 4 new, restore=undo
+    00:02:04 probe 78 d1 'AXPopUpButton': 4 new, restore=escape
+    00:02:07 probe 79 d1 'AXDisclosureTriangle': 0 new, restore=undo
+    00:02:09 probe 80 d1 'None': 1 new, restore=escape
+    00:02:13 probe 81 d2 'New style': 13 new, restore=escape
+    00:02:15 probe 82 d1 'AXPopUpButton': 4 new, restore=escape
+    00:02:17 probe 83 d1 'AXCheckBox': 5 new, restore=undo
+    00:02:22 probe 84 d2 'Drop Cap Options': 12 new, restore=undo
+    00:02:27 probe 85 d3 'Straight': 0 new, restore=undo
+    00:02:35 probe 86 d3 'Contour': 0 new, restore=cmdz
+    00:02:44 probe 87 d3 'Background Shape': 7 new, restore=cmdz
+    00:02:46 probe 88 d1 'Drop Cap Preset': 6 new, restore=escape
+    00:02:52 probe 89 d2 '3 lines, 1 character': 8 new, restore=cmdz
+    00:03:00 probe 90 d3 'selected 3 lines, 1 character': 0 new, restore=cmdz
+    00:03:07 probe 91 d3 'Page 1': 0 new, restore=cmdz
+    00:03:13 probe 92 d3 'Page 2': 6 new, restore=cmdz
+    00:03:19 probe 93 d2 '2 lines, 1 character, 1 raised line': 8 new, restore=cmdz
+    00:03:27 probe 94 d3 'selected 2 lines, 1 character, 1 raised line': 0 new, restore=cmdz
+    00:03:33 probe 95 d2 '4 lines, 1 character, contour text wrapping': 8 new, restore=cmdz
+    00:03:41 probe 96 d3 'selected 4 lines, 1 character, contour text wrapping': 0 new, restore=cmdz
+    00:03:47 probe 97 d2 '3 lines, 1 character, 1 raised line': 8 new, restore=cmdz
+    00:03:55 probe 98 d3 'selected 3 lines, 1 character, 1 raised line': 0 new, restore=cmdz
+    00:04:01 probe 99 d2 '3 lines, 1 character, 1 raised line, 50 percent outdent': 8 new, restore=cmdz
+    00:04:09 probe 100 d3 'selected 3 lines, 1 character, 1 raised line, 50 percent outdent': 0 new, restore=cmdz
+    00:04:15 probe 101 d2 '3 lines, 1 character, background shape, 80 percent character scale, 20 percent corner radius': 8 new, restore=cmdz
+    00:04:23 probe 102 d3 'selected 3 lines, 1 character, background shape, 80 percent character scale, 20 percent corner radius': 0 new, restore=cmdz
+    00:04:25 probe 103 d1 'View': 11 new, restore=escape
+    00:04:26 probe 104 d1 'Add Page': 0 new, restore=none
+    00:04:29 probe 105 d1 'Insert': 16 new, restore=escape
+    00:04:31 probe 106 d1 'Table': 10 new, restore=escape
+    00:04:36 probe 107 d2 'Headers table, Gray column headers, light Gray row headers, Empty body cells': 52 new, restore=cmdz
+    00:04:42 probe 108 d3 'Column A reference tab': 30 new, restore=cmdz
+    00:04:48 probe 109 d3 'Column B reference tab': 30 new, restore=cmdz
+    00:05:00 probe 110 d3 'Column C reference tab': 0 new, restore=reset
+    00:05:13 probe 111 d3 'Column D reference tab': 3 new, restore=reset
+    00:05:19 probe 112 d3 'Row 1 reference tab': 0 new, restore=cmdz
+    00:05:25 probe 113 d3 'Row 2 reference tab': 0 new, restore=cmdz
+    00:05:30 probe 114 d3 'Row 3 reference tab': 0 new, restore=cmdz
+    00:05:36 probe 115 d3 'Row 4 reference tab': 0 new, restore=cmdz
+    00:05:42 probe 116 d3 'Row 5 reference tab': 0 new, restore=cmdz
+    00:05:48 probe 117 d3 'Table': 0 new, restore=cmdz
+    00:05:55 probe 118 d3 'Cell': 19 new, restore=cmdz
+    00:06:02 probe 119 d3 'Arrange': 33 new, restore=cmdz
+    00:06:10 probe 120 d3 'Gray column headers, light Gray row headers, Empty body cells, Empty row footers': 0 new, restore=cmdz
+    00:06:17 probe 121 d3 'cyan blue column headers, Empty row headers, Empty body cells, light Gray row footers': 0 new, restore=cmdz
+    00:06:25 probe 122 d3 'green column headers, Empty row headers, Empty body cells, light Gray row footers': 0 new, restore=cmdz
+    00:06:33 probe 123 d3 'dark red column headers, Empty row headers, Empty body cells, light Gray row footers': 0 new, restore=cmdz
+    00:06:40 probe 124 d3 'yellow orange column headers, Empty row headers, Empty body cells, light Gray row footers': 0 new, restore=cmdz
+    00:06:48 probe 125 d3 'Empty column headers, Empty row headers, Empty body cells, Empty row footers': 0 new, restore=cmdz
+    00:06:54 probe 126 d3 'Page 1': 0 new, restore=cmdz
+    00:07:01 probe 127 d3 'Page 2': 6 new, restore=cmdz
+    00:07:14 probe 128 d3 'Caption': 9 new, restore=reset
+    00:07:28 probe 129 d3 'Title': 0 new, restore=reset
+    00:07:35 probe 130 d3 'Header column count': 6 new, restore=cmdz
+    00:07:47 probe 131 d3 'Header row count': 3 new, restore=reset
+    00:07:54 probe 132 d3 'Footer row count': 6 new, restore=cmdz
+    00:08:06 probe 133 d3 'Decrease font size': 0 new, restore=reset
+    00:08:19 probe 134 d3 'Increase font size': 3 new, restore=reset
+    00:08:31 probe 135 d3 'Line type': 3 new, restore=reset
+    00:08:44 probe 136 d3 'Colors window': 0 new, restore=reset
+    00:08:51 probe 137 d3 'Fill preset picker': 29 new, restore=cmdz
+    00:09:04 probe 138 d3 'Outline Table Title': 0 new, restore=reset
+    00:09:18 probe 139 d3 'Show horizontal gridlines in body columns': 0 new, restore=reset
+    00:09:31 probe 140 d3 'Show horizontal gridlines in header columns': 0 new, restore=reset
+    00:09:45 probe 141 d3 'Show vertical gridlines in body rows': 0 new, restore=reset
+    00:09:58 probe 142 d3 'Show vertical gridlines in header rows': 0 new, restore=reset
+    00:10:12 probe 143 d3 'Alternating Row Color': 0 new, restore=reset
+    00:10:20 probe 144 d3 'Fit': 0 new, restore=cmdz
+    00:10:25 probe 145 d2 'Basic table, light Gray row headers, Empty body cells': 53 new, restore=cmdz
+    00:10:30 probe 146 d2 'Plain table, Empty body cells': 53 new, restore=cmdz
+    00:10:35 probe 147 d2 'Headers and footers table, Gray column headers, light Gray row headers, Empty body cells, Empty row footers': 53 new, restore=cmdz
+    00:10:48 probe 148 d3 'Show vertical gridlines in footer rows': 0 new, restore=reset
+    00:10:51 probe 149 d2 'Page 1 of 6': 0 new, restore=escape
+    00:10:54 probe 150 d2 'Page 2 of 6': 0 new, restore=escape
+    00:10:58 probe 151 d2 'Page 3 of 6': 0 new, restore=escape
+    00:11:01 probe 152 d2 'Page 4 of 6': 0 new, restore=escape
+    00:11:04 probe 153 d2 'Page 5 of 6': 0 new, restore=escape
+    00:11:07 probe 154 d2 'Page 6 of 6': 0 new, restore=escape
+    00:11:09 probe 155 d1 'Chart': 23 new, restore=escape
+    00:11:12 probe 156 d2 '2D Charts': 0 new, restore=escape
+    00:11:15 probe 157 d2 '3D Charts': 8 new, restore=escape
+    00:11:20 probe 158 d3 '3D Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 25 new, restore=reselect
+    00:11:25 probe 159 d3 '3D Stacked Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:11:29 probe 160 d3 '3D Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:11:33 probe 161 d3 '3D Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:11:37 probe 162 d3 '3D Stacked Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:11:42 probe 163 d3 '3D Stacked Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 23 new, restore=reselect
+    00:11:46 probe 164 d3 '3D Pie Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 21 new, restore=reselect
+    00:11:51 probe 165 d3 '3D Line Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:11:54 probe 166 d2 'Interactive': 4 new, restore=escape
+    00:12:00 probe 167 d3 'Interactive Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 33 new, restore=cmdz
+    00:12:06 probe 168 d3 'Interactive Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 33 new, restore=cmdz
+    00:12:12 probe 169 d3 'Interactive Bubble Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 27 new, restore=cmdz
+    00:12:18 probe 170 d3 'Interactive Scatter Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 26 new, restore=cmdz
+    00:12:22 probe 171 d2 '2D Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 30 new, restore=reselect
+    00:12:26 probe 172 d3 'Chart': 0 new, restore=reselect
+    00:12:32 probe 173 d3 'Axis': 26 new, restore=reselect
+    00:12:38 probe 174 d3 'Series': 6 new, restore=reselect
+    00:12:42 probe 175 d3 'Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 0 new, restore=reselect
+    00:12:47 probe 176 d3 'Series 1 cyan blue 69, Series 2 cyan blue 53, Series 3 cyan blue 38, Series 4 dark cyan blue 25, Series 5 dark cyan blue 17, Series 6 dark cyan blue 8': 0 new, restore=reselect
+    00:12:51 probe 177 d3 'Series 1 green 70, Series 2 cyan 38, Series 3 green 52, Series 4 vibrant cyan 72, Series 5 dark green 32, Series 6 cyan 52': 0 new, restore=reselect
+    00:12:56 probe 178 d3 'Series 1 vibrant yellow orange 73, Series 2 orange 63, Series 3 red orange 45, Series 4 dark red 30, Series 5 dark red 22, Series 6 dark red 16': 0 new, restore=reselect
+    00:13:00 probe 179 d3 'Series 1 dark magenta pink 32, Series 2 dark magenta 33, Series 3 magenta pink 51, Series 4 purple 50, Series 5 dark magenta pink 22, Series 6 purple 65': 0 new, restore=reselect
+    00:13:05 probe 180 d3 'Series 1 dark grayish cyan blue 34, Series 2 grayish cyan blue 50, Series 3 Gray 67, Series 4 dark Gray 11, Series 5 grayish cyan blue 58, Series 6 dark Gray 20': 0 new, restore=reselect
+    00:13:11 probe 181 d3 'Border': 0 new, restore=reselect
+    00:13:16 probe 182 d3 'Title': 0 new, restore=reselect
+    00:13:22 probe 183 d3 'Legend': 0 new, restore=reselect
+    00:13:28 probe 184 d3 'Caption': 1 new, restore=reselect
+    00:13:34 probe 185 d3 'Font family': 248 new, restore=reselect
+    00:13:39 probe 186 d3 'Font typeface': 14 new, restore=reselect
+    00:13:44 probe 187 d3 'Decrease font size': 0 new, restore=reselect
+    00:13:49 probe 188 d3 'Increase font size': 0 new, restore=reselect
+    00:13:54 probe 189 d3 'Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 11 new, restore=reselect
+    00:14:00 probe 190 d3 'AXDisclosureTriangle': 0 new, restore=reselect
+    00:14:06 probe 191 d3 'Outside Corners Only': 0 new, restore=reselect
+    00:14:12 probe 192 d3 'AXPopUpButton': 26 new, restore=reselect
+    00:14:16 probe 193 d2 '2D Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 30 new, restore=reselect
+    00:14:20 probe 194 d2 '2D Pie Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 22 new, restore=reselect
+    00:14:26 probe 195 d3 'Wedges': 17 new, restore=reselect
+    00:14:30 probe 196 d2 '2D Stacked Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 30 new, restore=reselect
+    00:14:34 probe 197 d2 '2D Stacked Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 30 new, restore=reselect
+    00:14:38 probe 198 d2 '2D Donut Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 23 new, restore=reselect
+    00:14:44 probe 199 d3 'Segments': 22 new, restore=reselect
+    00:14:50 probe 200 d3 'Title': 0 new, restore=reselect
+    00:14:57 probe 201 d3 'Legend': 0 new, restore=reselect
+    00:15:01 probe 202 d2 '2D Mixed Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 30 new, restore=reselect
+    00:15:05 probe 203 d2 '2D Stacked Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:15:09 probe 204 d2 '2D Radar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 32 new, restore=reselect
+    00:15:15 probe 205 d3 'AXPopUpButton': 2 new, restore=reselect
+    00:15:21 probe 206 d3 'AXRadioButton': 0 new, restore=reselect
+    00:15:25 probe 207 d2 '2D 2-Axis Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 30 new, restore=reselect
+    00:15:29 probe 208 d2 '2D Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:15:33 probe 209 d2 '2D Bubble Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 24 new, restore=reselect
+    00:15:38 probe 210 d2 '2D Line Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 23 new, restore=reselect
+    00:15:42 probe 211 d2 '2D Scatter Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28': 23 new, restore=reselect
+    00:15:48 probe 212 d1 'Text': 5 new, restore=cmdz
+    00:15:55 probe 213 d2 'top': 0 new, restore=cmdz
+    00:16:04 probe 214 d2 'middle': 0 new, restore=cmdz
+    00:16:14 probe 215 d2 'bottom': 0 new, restore=cmdz
+    00:16:17 probe 216 d1 'Shape': 15 new, restore=escape
+    00:16:23 probe 217 d2 'Text Box': 5 new, restore=cmdz
+    00:16:29 probe 218 d2 'Line': 18 new, restore=cmdz
+    00:16:38 probe 219 d3 'Solid stroke, 2.00 points, Black 0': 0 new, restore=cmdz
+    00:16:47 probe 220 d3 'Solid stroke, 2.00 points, cyan 55': 0 new, restore=cmdz
+    00:16:56 probe 221 d3 'Chalk, 3.00 points, dark red 30': 0 new, restore=cmdz
+    00:17:05 probe 222 d3 'Chalk, 3.00 points, Black 0': 0 new, restore=cmdz
+    00:17:13 probe 223 d3 'Solid stroke, 2.00 points, grayish cyan 55': 0 new, restore=cmdz
+    00:17:22 probe 224 d3 'Rounded dash stroke, 3.00 points, Black 0': 0 new, restore=cmdz
+    00:17:31 probe 225 d3 'AXDisclosureTriangle': 8 new, restore=cmdz
+    00:17:39 probe 226 d3 'Solid stroke, 2.00 points, Black 0': 7 new, restore=cmdz
+    00:17:56 probe 227 d3 'AXCheckBox': 3 new, restore=reset
+    00:17:59 probe 228 d2 'Connection Line': 18 new, restore=reselect
+    00:18:04 probe 229 d2 'Rounded Rectangle': 23 new, restore=cmdz
+    00:18:12 probe 230 d3 'Black 0, No stroke': 0 new, restore=cmdz
+    00:18:19 probe 231 d3 'cyan blue 53, No stroke': 0 new, restore=cmdz
+    00:18:27 probe 232 d3 'green 70, No stroke': 0 new, restore=cmdz
+    00:18:34 probe 233 d3 'dark red 30, No stroke': 0 new, restore=cmdz
+    00:18:42 probe 234 d3 'yellow orange 70, No stroke': 0 new, restore=cmdz
+    00:18:49 probe 235 d3 'magenta pink 44, No stroke': 0 new, restore=cmdz
+    00:19:02 probe 236 d3 'Title': 1 new, restore=reset
+    00:19:16 probe 237 d3 'Caption': 1 new, restore=reset
+    00:19:21 probe 238 d2 'Circle': 24 new, restore=cmdz
+    00:19:33 probe 239 d2 'Equilateral triangle': 26 new, restore=reset
+    00:19:38 probe 240 d2 'Pentagon': 24 new, restore=cmdz
+    00:19:43 probe 241 d2 'Square': 24 new, restore=cmdz
+    00:19:48 probe 242 d2 'Diamond': 24 new, restore=cmdz
+    00:19:53 probe 243 d2 'Terminator': 24 new, restore=cmdz
+    00:19:58 probe 244 d2 'Parallelogram': 24 new, restore=cmdz
+    00:20:03 probe 245 d2 'Arrow': 24 new, restore=cmdz
+    00:20:08 probe 246 d2 'Draw with Pen': 1 new, restore=cmdz
+    00:20:12 probe 247 d2 'Browse Content Hub': 83 new, restore=close
+    00:20:16 probe 248 d3 'AXButton': 8 new, restore=close
+    00:20:20 probe 249 d3 'Shapes': 0 new, restore=close
+    00:20:25 probe 250 d3 'Suggestions': 0 new, restore=close
+    00:20:29 probe 251 d3 'Basic': 17 new, restore=close
+    00:20:33 probe 252 d3 'Geometry': 27 new, restore=close
+    00:20:38 probe 253 d3 'Objects': 18 new, restore=close
+    00:20:42 probe 254 d3 'Animals': 3 new, restore=close
+  context text: 276 probes, 164 reveals, 20 resets, 1 errors, 1500.8s
+{
+ "crawl_seconds": 1500.9,
+ "ung_nodes": 1894,
+ "ung_edges": 2977,
+ "merge_nodes": 146,
+ "back_edges_removed": 0,
+ "unreachable_dropped": 0,
+ "forest_nodes": 3332,
+ "clones": 1384,
+ "shared_subtrees": 19,
+ "ref_stubs": 288,
+ "core_nodes": 3304,
+ "core_tokens": 59992,
+ "full_tokens": 60511,
+ "tokens_per_control": 18.16,
+ "observed_controls": 2077,
+ "blocked_controls": 184,
+ "coverage": 0.9119,
+ "controls_with_ax_errors": 27,
+ "candidates": 50,
+ "unexplored_candidates": 14,
+ "resets": 20,
+ "crawl_errors": 1,
+ "failed_contexts": 0
+}

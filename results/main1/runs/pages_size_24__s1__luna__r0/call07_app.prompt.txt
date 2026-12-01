@@ -1,0 +1,124 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Set the font size of the second paragraph ('Sales grew in every region this quarter.') to 24 pt.
+
+## Sub-task
+Set the font size of the second paragraph, “Sales grew in every region this quarter.”, to 24 pt.
+
+## Tips from the HostAgent
+Select only the second paragraph before changing the font size; leave the other paragraphs unchanged.
+
+## Step history
+Step 2: Thought: Select only the second paragraph by dragging across its sentence, then set the font size to 24 pt. | Actions: drag_on_coordinates(, {"start_x": 0.304, "start_y": 0.156, "end_x": 0.046, "end_y": 0.156}) -> ok; set_edit_text(N, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Selected the target sentence and applied 24 pt; verify the result.
+Step 3: Thought: The previous action may have changed the insertion point rather than the full sentence. Select the second paragraph using keyboard navigation, then inspect the selection and font size. | Actions: click_on_coordinates(, {"x": 0.17, "y": 0.156, "button": "left"}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Reselecting the target sentence to verify the formatting.
+Step 4: Thought: Select only the second paragraph by dragging across its sentence, then verify the selection before applying the size. | Actions: drag_on_coordinates(, {"start_x": 0.312, "start_y": 0.156, "end_x": 0.045, "end_y": 0.156}) -> ok | Comment: Reselecting just the target sentence.
+Step 5: Thought: The prior drag did not leave the target text selected. Place the insertion point in the second paragraph, then select only that line with Home and Shift+End before changing its size. | Actions: click_on_coordinates(, {"x": 0.17, "y": 0.156, "button": "left"}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Reselecting only the second paragraph before applying formatting.
+Step 6: Thought: Reselect just the target line with a precise forward drag from its start to its end, then inspect the selection before changing its size. | Actions: drag_on_coordinates(, {"start_x": 0.046, "start_y": 0.156, "end_x": 0.312, "end_y": 0.156}) -> ok | Comment: Reselecting only the second paragraph.
+
+## Control items on the current screen
+{label: "A", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "B", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "C", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "D", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "E", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "F", control_text: "", control_type: "PopUpButton", datavalue: "17 words"}
+{label: "G", control_text: "Text", control_type: "RadioButton", datavalue: "on"}
+{label: "H", control_text: "Body", control_type: "PopUpButton"}
+{label: "I", control_text: "Style", control_type: "RadioButton", datavalue: "on"}
+{label: "J", control_text: "Layout", control_type: "RadioButton", datavalue: "off"}
+{label: "K", control_text: "More", control_type: "RadioButton", datavalue: "off"}
+{label: "L", control_text: "Font family", control_type: "PopUpButton", datavalue: "Helvetica Neue"}
+{label: "M", control_text: "Font typeface", control_type: "PopUpButton", datavalue: "Regular"}
+{label: "N", control_text: "Font size", control_type: "TextField", datavalue: "11 pt"}
+{label: "O", control_text: "Font size", control_type: "Incrementor", datavalue: "11.0"}
+{label: "P", control_text: "bold", control_type: "CheckBox", datavalue: "off"}
+{label: "Q", control_text: "italic", control_type: "CheckBox", datavalue: "off"}
+{label: "R", control_text: "underline", control_type: "CheckBox", datavalue: "off"}
+{label: "S", control_text: "strikethrough", control_type: "CheckBox", datavalue: "off"}
+{label: "T", control_text: "Show more text options.", control_type: "Button"}
+{label: "U", control_text: "None", control_type: "PopUpButton"}
+{label: "V", control_text: "Choose a text color, gradient, or image fill.", control_type: "PopUpButton", datavalue: "Text Color"}
+{label: "W", control_text: "Colors window", control_type: "Button"}
+{label: "X", control_text: "Fill preset picker", control_type: "Button"}
+{label: "Y", control_text: "left", control_type: "CheckBox", datavalue: "on"}
+{label: "Z", control_text: "centered", control_type: "CheckBox", datavalue: "off"}
+{label: "AA", control_text: "right", control_type: "CheckBox", datavalue: "off"}
+{label: "AB", control_text: "justified", control_type: "CheckBox", datavalue: "off"}
+{label: "AC", control_text: "Decrease Indent", control_type: "CheckBox", datavalue: "off"}
+{label: "AD", control_text: "Increase Indent", control_type: "CheckBox", datavalue: "off"}
+{label: "AE", control_text: "", control_type: "DisclosureTriangle", datavalue: "off"}
+{label: "AF", control_text: "Choose the line spacing.", control_type: "PopUpButton", datavalue: "1.0 - Single"}
+{label: "AG", control_text: "", control_type: "DisclosureTriangle", datavalue: "on"}
+{label: "AH", control_text: "None", control_type: "PopUpButton"}
+{label: "AI", control_text: "Choose a bullet or numbering style for the selected text.", control_type: "PopUpButton", datavalue: "No Bullets"}
+{label: "AJ", control_text: "Indent:", control_type: "TextField", datavalue: "0 cm"}
+{label: "AK", control_text: "Indent:", control_type: "Incrementor", datavalue: "0.0"}
+{label: "AL", control_text: "Indent:", control_type: "TextField", datavalue: "0 cm"}
+{label: "AM", control_text: "Indent:", control_type: "Incrementor", datavalue: "0.0"}
+{label: "AN", control_text: "Select to make the first character in the paragraph span multiple lines.", control_type: "CheckBox", datavalue: "off"}
+{label: "AO", control_text: "Drop Cap Preset", control_type: "Button"}
+{label: "AP", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AQ", control_text: "View", control_type: "MenuButton"}
+{label: "AR", control_text: "Add Page", control_type: "Button"}
+{label: "AS", control_text: "Insert", control_type: "MenuButton"}
+{label: "AT", control_text: "Assistant", control_type: "Button"}
+{label: "AU", control_text: "Generate Image", control_type: "Button"}
+{label: "AV", control_text: "Super Resolution", control_type: "Button"}
+{label: "AW", control_text: "Content Hub", control_type: "Button"}
+{label: "AX", control_text: "Table", control_type: "Button"}
+{label: "AY", control_text: "Chart", control_type: "Button"}
+{label: "AZ", control_text: "Text", control_type: "Button"}
+{label: "BA", control_text: "Shape", control_type: "Button"}
+{label: "BB", control_text: "Media", control_type: "MenuButton"}
+{label: "BC", control_text: "Comment", control_type: "Button"}
+{label: "BD", control_text: "Zoom", control_type: "MenuButton"}
+{label: "BE", control_text: "Share", control_type: "Button"}
+{label: "BF", control_text: "Format", control_type: "RadioButton", datavalue: "on"}
+{label: "BG", control_text: "Document", control_type: "RadioButton", datavalue: "off"}
+{label: "BH", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "BI", control_text: "File", control_type: "MenuBarItem"}
+{label: "BJ", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "BK", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "BL", control_text: "Format", control_type: "MenuBarItem"}
+{label: "BM", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "BN", control_text: "View", control_type: "MenuBarItem"}
+{label: "BO", control_text: "Window", control_type: "MenuBarItem"}
+{label: "BP", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

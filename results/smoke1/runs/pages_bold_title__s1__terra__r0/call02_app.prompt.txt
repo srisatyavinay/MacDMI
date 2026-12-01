@@ -1,0 +1,111 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get a screenshot of the current application window: the left half is the clean window, the right half the same window with every control item boxed and labelled with letters.
+- You get the list of control items on the current screen: {label, control_text, control_type}. Labels are letters and change every step.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the window's width and height (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the window.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Make the selected text bold.
+
+## Sub-task
+Make the selected text bold.
+
+## Step history
+(no previous steps)
+
+## Control items on the current screen
+{label: "A", control_text: "", control_type: "TextArea"}
+{label: "B", control_text: "", control_type: "TextArea"}
+{label: "C", control_text: "", control_type: "TextArea"}
+{label: "D", control_text: "", control_type: "TextArea"}
+{label: "E", control_text: "", control_type: "PopUpButton"}
+{label: "F", control_text: "Text", control_type: "RadioButton"}
+{label: "G", control_text: "Body", control_type: "PopUpButton"}
+{label: "H", control_text: "Style", control_type: "RadioButton"}
+{label: "I", control_text: "Layout", control_type: "RadioButton"}
+{label: "J", control_text: "More", control_type: "RadioButton"}
+{label: "K", control_text: "Font family", control_type: "PopUpButton"}
+{label: "L", control_text: "Font typeface", control_type: "PopUpButton"}
+{label: "M", control_text: "Font size", control_type: "TextField"}
+{label: "N", control_text: "Font size", control_type: "Incrementor"}
+{label: "O", control_text: "bold", control_type: "CheckBox"}
+{label: "P", control_text: "italic", control_type: "CheckBox"}
+{label: "Q", control_text: "underline", control_type: "CheckBox"}
+{label: "R", control_text: "strikethrough", control_type: "CheckBox"}
+{label: "S", control_text: "Show more text options.", control_type: "Button"}
+{label: "T", control_text: "None", control_type: "PopUpButton"}
+{label: "U", control_text: "Choose a text color, gradient, or image fill.", control_type: "PopUpButton"}
+{label: "V", control_text: "Colors window", control_type: "Button"}
+{label: "W", control_text: "Fill preset picker", control_type: "Button"}
+{label: "X", control_text: "left", control_type: "CheckBox"}
+{label: "Y", control_text: "centered", control_type: "CheckBox"}
+{label: "Z", control_text: "right", control_type: "CheckBox"}
+{label: "AA", control_text: "justified", control_type: "CheckBox"}
+{label: "AB", control_text: "Decrease Indent", control_type: "CheckBox"}
+{label: "AC", control_text: "Increase Indent", control_type: "CheckBox"}
+{label: "AD", control_text: "", control_type: "DisclosureTriangle"}
+{label: "AE", control_text: "Choose the line spacing.", control_type: "PopUpButton"}
+{label: "AF", control_text: "", control_type: "DisclosureTriangle"}
+{label: "AG", control_text: "None", control_type: "PopUpButton"}
+{label: "AH", control_text: "Choose a bullet or numbering style for the selected text.", control_type: "PopUpButton"}
+{label: "AI", control_text: "Indent:", control_type: "TextField"}
+{label: "AJ", control_text: "Indent:", control_type: "Incrementor"}
+{label: "AK", control_text: "Indent:", control_type: "TextField"}
+{label: "AL", control_text: "Indent:", control_type: "Incrementor"}
+{label: "AM", control_text: "Select to make the first character in the paragraph span multiple lines.", control_type: "CheckBox"}
+{label: "AN", control_text: "Drop Cap Preset", control_type: "Button"}
+{label: "AO", control_text: "View", control_type: "MenuButton"}
+{label: "AP", control_text: "Add Page", control_type: "Button"}
+{label: "AQ", control_text: "Insert", control_type: "MenuButton"}
+{label: "AR", control_text: "Assistant", control_type: "Button"}
+{label: "AS", control_text: "Generate Image", control_type: "Button"}
+{label: "AT", control_text: "Super Resolution", control_type: "Button"}
+{label: "AU", control_text: "Content Hub", control_type: "Button"}
+{label: "AV", control_text: "Table", control_type: "Button"}
+{label: "AW", control_text: "Chart", control_type: "Button"}
+{label: "AX", control_text: "Text", control_type: "Button"}
+{label: "AY", control_text: "Shape", control_type: "Button"}
+{label: "AZ", control_text: "Media", control_type: "MenuButton"}
+{label: "BA", control_text: "Comment", control_type: "Button"}
+{label: "BB", control_text: "Zoom", control_type: "MenuButton"}
+{label: "BC", control_text: "Share", control_type: "Button"}
+{label: "BD", control_text: "Format", control_type: "RadioButton"}
+{label: "BE", control_text: "Document", control_type: "RadioButton"}
+{label: "BF", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "BG", control_text: "File", control_type: "MenuBarItem"}
+{label: "BH", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "BI", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "BJ", control_text: "Format", control_type: "MenuBarItem"}
+{label: "BK", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "BL", control_text: "View", control_type: "MenuBarItem"}
+{label: "BM", control_text: "Window", control_type: "MenuBarItem"}
+{label: "BN", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGE === attached (see screenshots)

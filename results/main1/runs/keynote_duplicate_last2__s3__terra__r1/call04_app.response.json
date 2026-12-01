@@ -1,0 +1,14 @@
+{
+ "Observation": "Slides 3 “Results” and 4 “Thanks” are selected in the navigator.",
+ "Thought": "Duplicate the selected slides together to preserve their order.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":287}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the copies appear after the originals in the correct order.",
+ "Comment": "Duplicating both selected slides."
+}

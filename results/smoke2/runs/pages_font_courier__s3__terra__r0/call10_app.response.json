@@ -1,0 +1,8 @@
+{
+ "Observation": "The macOS Fonts panel search for “Courier” shows only Courier New, not Courier.",
+ "Thought": "Courier New is a different font, so the exact requested font cannot be applied.",
+ "Actions": [],
+ "Status": "FAIL",
+ "Plan": "<FINISH>",
+ "Comment": "Checked the macOS Fonts panel; Courier is unavailable and no font change was made."
+}

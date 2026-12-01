@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has five records and an Amount column in C.",
+ "Thought": "Use the Amount column menu to sort whole rows in ascending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the record order.",
+ "Comment": "Opening the Amount column controls."
+}

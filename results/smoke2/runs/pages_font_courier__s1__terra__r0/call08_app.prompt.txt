@@ -1,0 +1,70 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get a screenshot of the current application window: the left half is the clean window, the right half the same window with every control item boxed and labelled with letters.
+- You get the list of control items on the current screen: {label, control_text, control_type}. Labels are letters and change every step.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the window's width and height (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the window.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Change the font of all the text in the document to Courier.
+
+## Sub-task
+Change the font of all text in the document to Courier.
+
+## Step history
+Step 2: Thought: Select all document text, then choose Courier from the font family menu. | Actions: keyboard_input(, {"keys": "cmd+a"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Selecting all text and opening the font family menu.
+Step 3: Thought: Courier New is a different font, so I will check the system font panel for Courier. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; keyboard_input(, {"keys": "cmd+t"}) -> ok | Comment: Checking whether Courier is available through the system font panel.
+Step 4: Thought: Search the installed fonts for Courier. | Actions: click_input(E, {"button": "left"}) -> ok; type_text(, {"text": "Courier"}) -> ok | Comment: Searching the font panel for Courier.
+Step 5: Thought: Check the All Fonts collection for the exact Courier font. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Checking other font collections.
+Step 6: Thought: Choose All Fonts to check whether the exact Courier family is installed. | Actions: click_on_coordinates(, {"x": 0.234, "y": 0.221}) -> ok | Comment: Checking all font collections for Courier.
+Step 7: Thought: Check the available font collections before concluding whether Courier is installed. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Checking the available font collections.
+
+## Control items on the current screen
+{label: "A", control_text: "All Fonts", control_type: "MenuItem"}
+{label: "B", control_text: "Preferred Languages", control_type: "MenuItem"}
+{label: "C", control_text: "Favorites", control_type: "MenuItem"}
+{label: "D", control_text: "Recently Used", control_type: "MenuItem"}
+{label: "E", control_text: "Fixed Width", control_type: "MenuItem"}
+{label: "F", control_text: "Fun", control_type: "MenuItem"}
+{label: "G", control_text: "Modern", control_type: "MenuItem"}
+{label: "H", control_text: "PDF", control_type: "MenuItem"}
+{label: "I", control_text: "Traditional", control_type: "MenuItem"}
+{label: "J", control_text: "Web", control_type: "MenuItem"}
+{label: "K", control_text: "Manage Fonts…", control_type: "MenuItem"}
+{label: "L", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "M", control_text: "File", control_type: "MenuBarItem"}
+{label: "N", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "O", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "P", control_text: "Format", control_type: "MenuBarItem"}
+{label: "Q", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "R", control_text: "View", control_type: "MenuBarItem"}
+{label: "S", control_text: "Window", control_type: "MenuBarItem"}
+{label: "T", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGE === attached (see screenshots)

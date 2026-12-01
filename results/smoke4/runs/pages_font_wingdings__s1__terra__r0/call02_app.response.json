@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four lines of text, and the text formatting sidebar shows Helvetica Neue.",
+ "Thought": "Select all document text, then choose the requested font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wingdings from the font menu and verify the selection.",
+ "Comment": "Selecting all text and opening the font menu."
+}

@@ -17,7 +17,7 @@ from macdmi.agent import prompts
 from macdmi.agent.agents import CURRENT, PREVIOUS
 from macdmi.model.build import load_config
 from macdmi.model.prune import core_topology
-from macdmi.eval.tasks import ROOT_DIR, load_tasks
+from macdmi.eval.tasks import ROOT_DIR, fixture_of, load_tasks
 
 FENCE = "~~~~"
 
@@ -106,9 +106,9 @@ def main(sweep: str) -> Path:
                f"### {n + 1}.1 Task and setup (no LLM)\n",
                "Task entry from `tasks/iwork.yaml`:\n", jblock(task),
                "The harness force-quits the app, launches it through AppleScript, closes any restored windows, then "
-               "builds the fixture document with this AppleScript (`env.build_fixture`; the `tell d` body comes from "
-               f"`configs/apps/{task['app']}.yaml`):\n",
-               block(env.fixture_script(app_cfg["bundle"], app_cfg["fixture"].rstrip(),
+               "builds the fixture document with this AppleScript (`env.build_fixture`; the `tell d` body is the "
+               "task's own `fixture`, else its app's, in `tasks/iwork.yaml`):\n",
+               block(env.fixture_script(app_cfg["bundle"], fixture_of(task, apps[task["app"]]).rstrip(),
                                         env.FIXTURES / f"{task['id']}{env.DOC_EXT[app_cfg['bundle']]}"), "applescript"),
                "It then waits for the document window, dismisses stray windows, and applies the task's setup steps "
                f"(`env.apply_step`): `{json.dumps(task.get('setup') or [])}`. "

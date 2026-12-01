@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2 containing 4 is selected and appears unbolded.",
+ "Thought": "Apply bold formatting to the selected cell using the Text inspector.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1567,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that bold is enabled for the selected cell.",
+ "Comment": "Applying bold to C2."
+}

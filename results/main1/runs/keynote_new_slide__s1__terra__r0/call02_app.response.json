@@ -1,0 +1,19 @@
+{
+ "Observation": "The presentation has two slides, with slide 2 currently selected and its title being edited.",
+ "Thought": "Select the last slide in the navigator, then add a slide after it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a third slide was added at the end.",
+ "Comment": "Adding a slide after slide 2."
+}

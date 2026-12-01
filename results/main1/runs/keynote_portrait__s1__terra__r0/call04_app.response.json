@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation currently uses Standard (4:3), and no portrait preset is available.",
+ "Thought": "Open custom slide size to swap the existing dimensions.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the width and height to the corresponding portrait dimensions and verify the result.",
+ "Comment": "Opening custom slide size."
+}

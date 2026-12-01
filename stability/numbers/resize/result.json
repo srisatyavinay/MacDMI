@@ -1,0 +1,25 @@
+{
+ "app": "numbers",
+ "condition": "resize",
+ "baseline_ids": 664,
+ "condition_ids": 664,
+ "ids_unchanged": 1.0,
+ "added": 0,
+ "removed": 0,
+ "replay_n": 20,
+ "replay_ok": 14,
+ "replay_by_context": {
+  "cell": [
+   5,
+   10
+  ],
+  "shape": [
+   9,
+   10
+  ]
+ },
+ "replay_errors": [
+  "NOT_FOUND",
+  "TIMEOUT"
+ ]
+}

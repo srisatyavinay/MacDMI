@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected. The Pages font list contains Courier New but not Courier.",
+ "Thought": "Check the system font chooser through the Format menu before concluding that Courier is unavailable.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "IS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the system font chooser and look for the exact Courier family.",
+ "Comment": "Checking the system font chooser without substituting Courier New."
+}

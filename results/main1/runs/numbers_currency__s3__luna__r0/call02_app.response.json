@@ -1,0 +1,14 @@
+{
+ "Observation": "The table shows the prices 2.5 in B2 and 12 in B3. The Table inspector is open; the Cell inspector tab is available.",
+ "Thought": "Select both price cells together, then use the Cell inspector’s data format control to apply currency to the selection.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"E\",\"H\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Cell inspector, choose Currency as the data format, and verify both selected prices display as currency.",
+ "Comment": "Selected B2 and B3 together."
+}

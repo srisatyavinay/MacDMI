@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation uses Standard (4:3) slide size.",
+ "Thought": "Open the slide-size menu to choose a custom portrait size with the dimensions reversed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a custom size and reverse the current dimensions.",
+ "Comment": "Opening the presentation-wide slide-size menu."
+}

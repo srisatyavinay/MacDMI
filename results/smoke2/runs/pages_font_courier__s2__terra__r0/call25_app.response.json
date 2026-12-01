@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text remains selected in Helvetica Neue. The Font menu says “Hide Fonts,” indicating the system Fonts panel is already open.",
+ "Thought": "The panel may be behind the document window. Check the Window menu to bring it forward.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Bring the Fonts panel forward, look for Courier, and verify the selected text.",
+ "Comment": "Checking for the already-open system Fonts panel."
+}

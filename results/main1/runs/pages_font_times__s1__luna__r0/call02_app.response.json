@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four lines of text, and the Format sidebar shows the current font as Helvetica Neue.",
+ "Thought": "Select all document text before changing the font so the change applies throughout.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.14,\"y\":0.132,\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman in the font-family control, then verify the font change.",
+ "Comment": "Selected the document text and opened the font-family control."
+}

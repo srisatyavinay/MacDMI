@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and the Format menu is open. The current font is Helvetica Neue.",
+ "Thought": "Inspect the Font submenu for the system font chooser.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the system font chooser and check for Courier.",
+ "Comment": "Checking the Format font options."
+}

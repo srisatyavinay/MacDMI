@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a Price column with 2.5 above 12.",
+ "Thought": "Open the Price column menu to find the descending sort command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the descending sort command and verify the row order.",
+ "Comment": "Opening the Price column menu."
+}

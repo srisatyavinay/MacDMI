@@ -1,0 +1,24 @@
+{
+ "Observation": "The custom slide size is 1024 points wide by 768 points high.",
+ "Thought": "Swap the dimensions to retain the existing aspect ratio in portrait orientation.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "C",
+   "Args": "{\"text\":\"768\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "D",
+   "Args": "{\"text\":\"1024\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slides are portrait.",
+ "Comment": "Applying a custom 768 × 1024 point slide size."
+}

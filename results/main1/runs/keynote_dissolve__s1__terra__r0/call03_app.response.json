@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected, and the Transitions panel shows no transition effect.",
+ "Thought": "Open the effect chooser to select Dissolve.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Dissolve and verify it is applied.",
+ "Comment": "Opening the transition effect chooser."
+}

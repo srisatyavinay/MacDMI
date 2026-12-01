@@ -1,0 +1,14 @@
+{
+ "Observation": "Only “Quarterly report” is selected; it is currently 11 pt and not bold.",
+ "Thought": "Apply the requested size and bold formatting to the selected title.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"20\"},{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply red and verify the title formatting.",
+ "Comment": "Setting the selected title to 20 pt and bold."
+}

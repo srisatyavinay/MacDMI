@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open with the Format sidebar visible.",
+ "Thought": "Slide size is controlled in the Document sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide size control and select Wide (16:9).",
+ "Comment": "Opening presentation settings."
+}

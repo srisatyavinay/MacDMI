@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected and its Transitions inspector shows no transition effect.",
+ "Thought": "Find the Dissolve effect in the transition effect controls.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[1419]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Dissolve and verify the transition.",
+ "Comment": "The first slide is selected."
+}

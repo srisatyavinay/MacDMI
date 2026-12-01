@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open and set to Sort Entire Table, with no sort column selected.",
+ "Thought": "Add Amount as the sort column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AL",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Amount, ensure ascending order, and verify the sorted records.",
+ "Comment": "Opening the sort-column menu."
+}

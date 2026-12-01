@@ -1,0 +1,8 @@
+{
+ "Observation": "All document text is selected. The font list contains Courier New but not Courier.",
+ "Thought": "Courier is not available in the font picker, and Courier New is a different font.",
+ "Actions": [],
+ "Status": "FAIL",
+ "Plan": "<FINISH>",
+ "Comment": "Could not apply Courier because it is not available in Pages."
+}

@@ -1,0 +1,7 @@
+{
+ "Observation": "Columns A and B are configured as header columns, and Freeze Header Columns is checked. The step history also reports that the header row is frozen.",
+ "Thought": "The requested headers will remain visible while scrolling.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

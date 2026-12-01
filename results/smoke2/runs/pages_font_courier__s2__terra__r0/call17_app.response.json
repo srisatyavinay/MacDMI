@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected. The Pages font list contains Courier New but not Courier.",
+ "Thought": "Check the macOS Fonts panel directly for the exact Courier family.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the system Fonts panel for Courier and apply it if available.",
+ "Comment": "Checking the system font chooser."
+}

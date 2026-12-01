@@ -1,0 +1,14 @@
+{
+ "Observation": "The Format inspector is open; the Document inspector is available in the toolbar.",
+ "Thought": "Slide size is controlled in the Document inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide size menu and select Wide (16:9).",
+ "Comment": "Opening presentation settings."
+}

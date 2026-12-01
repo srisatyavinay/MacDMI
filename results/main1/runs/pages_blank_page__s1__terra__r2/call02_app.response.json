@@ -1,0 +1,24 @@
+{
+ "Observation": "The current page contains a short quarterly report. The toolbar has an Add Page button.",
+ "Thought": "Place the insertion point at the end of the existing text before adding a page, so the text remains on the current page.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+down\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a blank page was added after the report.",
+ "Comment": "Adding a page after the existing text."
+}

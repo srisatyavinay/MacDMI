@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 2 is currently selected, and the Format inspector is open. The first slide is visible in the navigator.",
+ "Thought": "Select the first slide, then open Animate to apply its transition.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Animate inspector and choose the Dissolve transition for the selected first slide.",
+ "Comment": "Selecting slide 1."
+}

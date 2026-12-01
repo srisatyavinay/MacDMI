@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select only the first line, then apply the requested formatting. | Actions: click_input(A, {"button": "left"}) -> ok; keyboard_input(, {"keys": "cmd+up"}) -> ok; keyboard_input(, {"keys": "cmd+shift+right"}) -> ok; set_edit_text(N, {"text": "20"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(P, {"button": "left"}) -> ok; click_input(X, {"button": "left"}) -> ok | Comment: Selected the title and applied size and bold; opening the color picker.
+Step 3: Thought: Apply the red swatch to the selected title. | Actions: click_input(K, {"button": "left"}) -> ok | Comment: Applying red to the selected title.
+Step 4: Thought: Choose the stronger red swatch from the palette. | Actions: click_input(Y, {"button": "left"}) -> ok | Comment: Size and bold are applied to the title only.
+Step 5: Thought: The requested formatting is applied only to the title. | Actions: (no action) | Comment: Formatted “Quarterly report” as 20 pt, bold, and red.
+Step 7: Thought: Choose the stronger red swatch while leaving the selected text and its other formatting unchanged. | Actions: click_input(P, {"button": "left"}) -> ok | Comment: Applying the stronger red swatch.
+Step 8: Thought: The stronger red swatch has been applied without changing the other formatting. | Actions: (no action) | Comment: Changed “Quarterly report” to the stronger red swatch while keeping it 20 pt and bold.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

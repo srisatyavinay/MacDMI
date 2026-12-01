@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four lines of text, with the insertion point in the body.",
+ "Thought": "Select all document text, then choose the requested font.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the selection.",
+ "Comment": "Selecting all text and opening the font menu."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The navigator shows four slides, with “Results” and “Thanks” as slides 3 and 4.",
+ "Thought": "Select the two adjacent slides using the navigator and keyboard.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Duplicate the selected slides and verify their order.",
+ "Comment": "Selecting Results and Thanks."
+}

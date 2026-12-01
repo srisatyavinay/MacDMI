@@ -1,0 +1,24 @@
+{
+ "Observation": "The second slide is selected and displays the title “Timeline.”",
+ "Thought": "Select all title text, then use the text formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":true}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply italic and set the font size to 60 pt, then verify.",
+ "Comment": "Selecting the title text for formatting."
+}

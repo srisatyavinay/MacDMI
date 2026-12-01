@@ -1,0 +1,14 @@
+{
+ "Observation": "The document contains four paragraphs, and the insertion point is in the body text.",
+ "Thought": "Select all document text before changing its font.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman for the selected text and verify.",
+ "Comment": "Selecting the full document text."
+}

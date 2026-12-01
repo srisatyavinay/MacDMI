@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four paragraphs, and the text insertion point is in the body. The current font is Helvetica Neue.",
+ "Thought": "Select all body text, then choose Courier New from the font menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the selection.",
+ "Comment": "Selecting all document text and opening the font menu."
+}

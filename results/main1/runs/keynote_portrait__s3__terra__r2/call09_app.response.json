@@ -1,0 +1,14 @@
+{
+ "Observation": "The custom slide size dialog now shows width 768 and height 1024 points.",
+ "Thought": "The portrait dimensions preserve the original 4:3 proportions. Confirm the change.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the portrait slide size was applied.",
+ "Comment": "Applying 768 × 1024-point portrait dimensions."
+}

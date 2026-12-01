@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and the font menu is open near Courier New.",
+ "Thought": "Courier New is at the bottom edge of the menu; scroll slightly to expose it fully.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-3}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New and verify the font change.",
+ "Comment": "Scrolling to expose Courier New."
+}

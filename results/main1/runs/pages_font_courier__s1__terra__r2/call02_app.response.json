@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four lines of text, with the insertion point in the body. The current font is Helvetica Neue.",
+ "Thought": "Select all document text and open the font family menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the selection.",
+ "Comment": "Selecting the document text and opening the font menu."
+}

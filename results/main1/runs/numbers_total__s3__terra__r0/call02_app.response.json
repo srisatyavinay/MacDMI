@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has three rows; prices are in B2 and B3.",
+ "Thought": "Increase the table to four rows, then enter the label and sum formula.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":73,\"text\":\"4\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter Total and the sum formula in the new row.",
+ "Comment": "Adding a bottom row."
+}

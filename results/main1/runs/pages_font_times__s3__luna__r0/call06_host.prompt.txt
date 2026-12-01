@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the font to "Times New Roman" throughout the text.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select all document text first, then change the font using the Font family control. | Actions: click_input(A, {"button": "left"}) -> ok; keyboard_input(, {"keys": "cmd+a"}) -> ok | Comment: Selected the document text in preparation for changing its font.
+Step 3: Thought: The selection is ready. I’ll inspect the font-family options so I can choose Times New Roman for the selected text. | Actions: further_query(, {"ids": [82]}) -> ok {"ok": true, "structure": "Fontfamily(desc:Choose the font family.)_82[AcademyEngravedLET(desc:Academy Engraved LET|MenuItem|...)_87,AdelleSansDevanagari(desc:Adelle Sans Devanagari|MenuIte...)_88,AkayaKanadaka(desc:AkayaKanadaka|MenuItem|(_NS:45...)_89,AkayaTelivigala(desc:AkayaTelivigala|MenuItem|(_NS:...)_90,AlBayan(desc:Al Bayan|MenuItem|(_NS:45)/(_N...)_91,AlNile(desc:Al Nile|MenuItem|(_NS:45 | Comment: Document text is selected; locating the requested font option.
+Step 4: Thought: Choose Times New Roman from the Font family control to apply it to the selected text. | Actions: visit(, {"target_funcs": [{"id": 312}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 312, "name": "Times New Roman", "pressed": ["Font family", "Times New Roman"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font family", "Times New Roman"], "ok": true, "seconds": 2.05}], "dropped": [], "seconds": 2.05} | Comment: Selected Times New Roman for the selected document text.
+Step 5: Thought: The requested font change is visible in the Font family control and on the document text. | Actions: (no action) | Comment: Changed the document text to Times New Roman.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

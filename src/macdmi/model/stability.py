@@ -64,9 +64,9 @@ def run(app_key: str, n: int, conditions: list[str]) -> list[dict]:
     cfg = load_config(app_key)
     app = App(cfg["bundle"])
     topo = Topology.load(ROOT_DIR / "topologies" / app_key / cfg["version"], cfg["blocklist"])
-    fixture = env.FIXTURES / f"stability_{app_key}{env.DOC_EXT[cfg['bundle']]}"
+    fixture = env.FIXTURES / f"stability_{app_key}{env.DOC_EXT.get(cfg['bundle'], '')}"
     first = cfg["contexts"][0]["steps"]
-    env.fresh(app, cfg["fixture"], fixture, first)
+    env.fresh(app, cfg.get("fixture"), fixture, first)
     base = static_ids(app)
     sample = sample_leaves(topo, cfg, n)
     results = []
@@ -76,7 +76,7 @@ def run(app_key: str, n: int, conditions: list[str]) -> list[dict]:
         out.mkdir(parents=True, exist_ok=True)
         replays, now = [], None
         for ctx in cfg["contexts"]:  # each leaf is replayed in the context it belongs to
-            env.fresh(app, cfg["fixture"], fixture, ctx["steps"] + spec["steps"], launch_args=spec["args"])
+            env.fresh(app, cfg.get("fixture"), fixture, ctx["steps"] + spec["steps"], launch_args=spec["args"])
             if now is None:
                 now = static_ids(app)
             ex = Executor(app, topo)
@@ -88,7 +88,7 @@ def run(app_key: str, n: int, conditions: list[str]) -> list[dict]:
                     for step in ctx["steps"]:
                         env.apply_step(app, step)
                 except (LookupError, RuntimeError):
-                    env.fresh(app, cfg["fixture"], fixture, ctx["steps"] + spec["steps"], launch_args=spec["args"])
+                    env.fresh(app, cfg.get("fixture"), fixture, ctx["steps"] + spec["steps"], launch_args=spec["args"])
         (out / "replay.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in replays))
         res = {"app": app_key, "condition": cond, "baseline_ids": len(base), "condition_ids": len(now),
                "ids_unchanged": round(len(base & now) / len(base), 4) if base else None,
@@ -106,7 +106,7 @@ def run(app_key: str, n: int, conditions: list[str]) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("app", choices=["pages", "numbers", "keynote"])
+    ap.add_argument("app", choices=["pages", "numbers", "keynote", "calculator"])
     ap.add_argument("--sample", type=int, default=20)
     ap.add_argument("--conditions", nargs="*", default=list(CONDITIONS))
     a = ap.parse_args()

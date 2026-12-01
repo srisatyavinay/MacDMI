@@ -1,0 +1,34 @@
+{
+ "Observation": "The table has four data cells in column C containing Pass, Fail, Held, and Pass.",
+ "Thought": "Select only the data cells, then change their cell format to a pop-up menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected cells to Pop-Up Menu and verify the choices and existing values.",
+ "Comment": "Selecting C2:C5 without the header."
+}

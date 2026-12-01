@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Could you help me to sort the records according to the amounts ascendingly?
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select the Amount header, then open the Organize panel to access sorting controls. | Actions: click_input(C, {"button": "left"}) -> ok; click_input(CL, {"button": "left"}) -> ok | Comment: Selected the Amount header and opened the Organize panel.
+Step 3: Thought: Open the Sort tab to configure sorting by the selected Amount column, then choose ascending order. | Actions: click_input(AG, {"button": "left"}) -> ok | Comment: Opening the Sort pane.
+Step 4: Thought: Add Amount as the sort column, then inspect the resulting sort options before applying the sort. | Actions: click_input(AK, {"button": "left"}) -> ok | Comment: Opened the sort-column chooser.
+Step 5: Thought: Choose Amount as the sort column, then inspect the sort direction controls before applying. | Actions: click_input(C, {"button": "left"}) -> ok | Comment: Selected Amount from the sort-column menu.
+Step 6: Thought: Apply the configured sort, then verify the resulting row order on the next screen. | Actions: click_input(AI, {"button": "left"}) -> ok | Comment: Applied the configured ascending sort by Amount.
+Step 7: Thought: Apply the configured sort again and verify the row order on the next screen. | Actions: click_input(AI, {"button": "left"}) -> ok | Comment: Reapplying the Amount ascending sort.
+Step 8: Thought: The table is already visibly sorted by Amount in ascending order, and the sort rule is set to Amount with ascending direction. | Actions: (no action) | Comment: Verified the records are sorted by Amount ascending.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

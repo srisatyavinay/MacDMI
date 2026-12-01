@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open with the Add a Column menu expanded; Amount is available as a sort key. The table still shows its original row order.",
+ "Thought": "Choose Amount as the sort column, then inspect the resulting sort controls to ensure ascending order and apply the sort to the entire table.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set or confirm ascending order for Amount, apply Sort Now, and verify all rows are reordered together.",
+ "Comment": "Selecting Amount as the sort key."
+}

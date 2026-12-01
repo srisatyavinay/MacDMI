@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected and currently has one header column.",
+ "Thought": "Set the header column count to two, then check the freeze setting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":53}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Freeze the two header columns and verify the setting.",
+ "Comment": "Changing Table 1 to two header columns."
+}

@@ -1,0 +1,9 @@
+{
+ "Observation": "The table has Order, Customer, and Amount columns, with five records currently unsorted by Amount.",
+ "Thought": "Sort the entire table by Amount in ascending order while keeping each record together.",
+ "CurrentSubtask": "Sort the table records by the Amount column in ascending order.",
+ "Message": [
+  "Keep the header row in place and preserve the association between each order, customer, and amount."
+ ],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,7 @@
+{
+ "Observation": "Columns A and B are configured as header columns, and “Freeze Header Columns” is checked.",
+ "Thought": "The requested columns are frozen.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

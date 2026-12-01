@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected. The font menu lists Courier New but not Courier.",
+ "Thought": "Courier New is a different font, so I will check the system font panel for Courier.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and apply Courier in the font panel.",
+ "Comment": "Checking whether Courier is available through the system font panel."
+}

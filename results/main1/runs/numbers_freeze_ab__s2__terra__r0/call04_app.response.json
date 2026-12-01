@@ -1,0 +1,14 @@
+{
+ "Observation": "The header column count is now 2, and columns A and B are styled as headers. Freeze Header Columns was enabled before the count changed.",
+ "Thought": "Verify that freezing remained enabled after changing the header count.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Freeze Header Columns setting and finish.",
+ "Comment": "Both columns are now header columns."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The document shows four separate paragraphs; the target second paragraph, “Sales grew in every region this quarter.”, is visible near the top of the page. The font size control currently reads 11 pt.",
+ "Thought": "Select the full text of the second paragraph, then change the selected text’s font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.045,\"start_y\":0.156,\"end_x\":0.305,\"end_y\":0.156}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size field to 24 pt and verify the result.",
+ "Comment": "Selecting the target paragraph."
+}

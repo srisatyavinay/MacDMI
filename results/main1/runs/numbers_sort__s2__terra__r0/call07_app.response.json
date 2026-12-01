@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort direction menu is open for Price, currently set to ascending.",
+ "Thought": "Select descending, then apply the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply the sort and verify the rows.",
+ "Comment": "Setting Price to descending."
+}

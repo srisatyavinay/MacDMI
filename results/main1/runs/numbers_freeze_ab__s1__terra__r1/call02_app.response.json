@@ -1,0 +1,14 @@
+{
+ "Observation": "The table currently has one header column and one header row.",
+ "Thought": "Set the header column count to two, then freeze the header columns.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set two header columns and enable freezing.",
+ "Comment": "Inspecting the header column options."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows the slide size is Standard (4:3).",
+ "Thought": "Check the available slide sizes for a portrait option or custom size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a portrait preset or set a custom size with swapped dimensions.",
+ "Comment": "Opening slide size options."
+}

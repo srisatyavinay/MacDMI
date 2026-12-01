@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has Price values 2.5 and 12, currently in ascending order.",
+ "Thought": "Use the Price column’s menu to sort the table descending.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the descending sort option and verify the row order.",
+ "Comment": "Opening the Price column menu."
+}

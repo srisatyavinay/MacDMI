@@ -162,7 +162,7 @@ def crawl_app(app_key: str, budget: float | None, out_root: Path, log=print, res
         done = {c["name"]: Counter((p["name"], p["role"]) for p in c.get("probe_log", []) if p["depth"] == 1)
                 for c in old["contexts"]}
     app = App(cfg["bundle"])
-    fixture = env.FIXTURES / f"crawl_{app_key}{env.DOC_EXT[cfg['bundle']]}"
+    fixture = env.FIXTURES / f"crawl_{app_key}{env.DOC_EXT.get(cfg['bundle'], '')}"
     fixture.parent.mkdir(parents=True, exist_ok=True)
     total = budget or cfg.get("budget_s")  # None: every context runs until no candidate is left
     ccfg = crawl_config(cfg, total / len(cfg["contexts"]) if total else None)
@@ -170,7 +170,7 @@ def crawl_app(app_key: str, budget: float | None, out_root: Path, log=print, res
     crawler = None
     for ctx in cfg["contexts"]:
         def reset(steps=ctx["steps"]):
-            env.fresh(app, cfg["fixture"], fixture, steps, diag_dir=ROOT_DIR / "results" / "logs" / f"crawl_diag_{app_key}")
+            env.fresh(app, cfg.get("fixture"), fixture, steps, diag_dir=ROOT_DIR / "results" / "logs" / f"crawl_diag_{app_key}")
 
         def reselect(steps=ctx["steps"]):
             for s in steps:
@@ -235,9 +235,9 @@ def capture_baselines(app_key: str, out_root: Path) -> None:
     app = App(cfg["bundle"])
     d = out_root / app_key / cfg["version"]
     meta = json.loads((d / "crawl_meta.json").read_text())
-    fixture = env.FIXTURES / f"crawl_{app_key}{env.DOC_EXT[cfg['bundle']]}"
+    fixture = env.FIXTURES / f"crawl_{app_key}{env.DOC_EXT.get(cfg['bundle'], '')}"
     for ctx in cfg["contexts"]:
-        env.fresh(app, cfg["fixture"], fixture, ctx["steps"])
+        env.fresh(app, cfg.get("fixture"), fixture, ctx["steps"])
         base = sorted(c.uid for c in snapshot(app.element()) if c.surface == "window" and c.focused_window)
         for c in meta["contexts"]:
             if c["name"] == ctx["name"]:
@@ -250,7 +250,7 @@ def capture_baselines(app_key: str, out_root: Path) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("app", choices=["pages", "numbers", "keynote"])
+    ap.add_argument("app", choices=["pages", "numbers", "keynote", "calculator"])
     ap.add_argument("--budget", type=float, help="total crawl seconds (default: no cap)")
     ap.add_argument("--out", default=str(ROOT_DIR / "topologies"))
     ap.add_argument("--republish", action="store_true", help="re-apply the config to the stored crawl (no app)")

@@ -1,0 +1,90 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Change the font to "Times New Roman" throughout the text.
+
+## Sub-task
+Change the font throughout the document text to Times New Roman.
+
+## Step history
+Step 2: Thought: Select the document text and choose the requested font family. | Actions: click_input(D, {"button": "left"}) -> ok; keyboard_input(, {"keys": "cmd+a"}) -> ok; click_input(L, {"button": "left"}) -> ok | Comment: Selecting all document text and opening the font menu.
+
+## Control items on the current screen
+{label: "A", control_text: "Grantha Sangam MN", control_type: "MenuItem"}
+{label: "B", control_text: "Gujarati MT", control_type: "MenuItem"}
+{label: "C", control_text: "Gujarati Sangam MN", control_type: "MenuItem"}
+{label: "D", control_text: "Gurmukhi MN", control_type: "MenuItem"}
+{label: "E", control_text: "Gurmukhi MT", control_type: "MenuItem"}
+{label: "F", control_text: "Gurmukhi Sangam MN", control_type: "MenuItem"}
+{label: "G", control_text: "Heiti SC", control_type: "MenuItem"}
+{label: "H", control_text: "Heiti TC", control_type: "MenuItem"}
+{label: "I", control_text: "Helvetica", control_type: "MenuItem"}
+{label: "J", control_text: "Helvetica Neue", control_type: "MenuItem"}
+{label: "K", control_text: "Herculanum", control_type: "MenuItem"}
+{label: "L", control_text: "Hiragino Maru Gothic ProN", control_type: "MenuItem"}
+{label: "M", control_text: "Hiragino Mincho ProN", control_type: "MenuItem"}
+{label: "N", control_text: "Hiragino Sans", control_type: "MenuItem"}
+{label: "O", control_text: "Hiragino Sans GB", control_type: "MenuItem"}
+{label: "P", control_text: "Hoefler Text", control_type: "MenuItem"}
+{label: "Q", control_text: "Hubballi", control_type: "MenuItem"}
+{label: "R", control_text: "Impact", control_type: "MenuItem"}
+{label: "S", control_text: "InaiMathi", control_type: "MenuItem"}
+{label: "T", control_text: "ITF Devanagari", control_type: "MenuItem"}
+{label: "U", control_text: "ITF Devanagari Marathi", control_type: "MenuItem"}
+{label: "V", control_text: "Jaini", control_type: "MenuItem"}
+{label: "W", control_text: "Jaini Purva", control_type: "MenuItem"}
+{label: "X", control_text: "Kailasa", control_type: "MenuItem"}
+{label: "Y", control_text: "Kannada MN", control_type: "MenuItem"}
+{label: "Z", control_text: "Kannada Sangam MN", control_type: "MenuItem"}
+{label: "AA", control_text: "Katari", control_type: "MenuItem"}
+{label: "AB", control_text: "Kavivanar", control_type: "MenuItem"}
+{label: "AC", control_text: "Kefa III", control_type: "MenuItem"}
+{label: "AD", control_text: "Khmer MN", control_type: "MenuItem"}
+{label: "AE", control_text: "Khmer Sangam MN", control_type: "MenuItem"}
+{label: "AF", control_text: "Kohinoor Bangla", control_type: "MenuItem"}
+{label: "AG", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "AH", control_text: "File", control_type: "MenuBarItem"}
+{label: "AI", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "AJ", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "AK", control_text: "Format", control_type: "MenuBarItem"}
+{label: "AL", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "AM", control_text: "View", control_type: "MenuBarItem"}
+{label: "AN", control_text: "Window", control_type: "MenuBarItem"}
+{label: "AO", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected and still uses Helvetica Neue. The Font submenu offers Show Fonts.",
+ "Thought": "Open the system Fonts panel to search for the exact Courier family.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the system Fonts panel for Courier and apply it if available.",
+ "Comment": "Opening the system Fonts panel."
+}

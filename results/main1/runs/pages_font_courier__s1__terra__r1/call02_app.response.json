@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four visible lines of text, and the font family control currently shows Helvetica Neue.",
+ "Thought": "Select all document text, then open the font family menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the change.",
+ "Comment": "Selecting all text and opening the font menu."
+}

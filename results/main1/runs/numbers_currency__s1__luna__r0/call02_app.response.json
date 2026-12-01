@@ -1,0 +1,19 @@
+{
+ "Observation": "The table shows prices 2.5 in B2 and 12 in B3. The Table formatting sidebar is open, and neither price cell is selected.",
+ "Thought": "Select the contiguous price range B2:B3, then use the Cell formatting controls to set its data format to Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Cell formatting sidebar and choose Currency for the selected range; verify the prices display as currency.",
+ "Comment": "Selecting the two price cells."
+}

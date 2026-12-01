@@ -1,0 +1,24 @@
+{
+ "Observation": "The custom slide size is 1024 × 768 points, in landscape orientation.",
+ "Thought": "Swap the dimensions to make the slides portrait while preserving their proportions.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "C",
+   "Args": "{\"text\":\"768\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "D",
+   "Args": "{\"text\":\"1024\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the slides are portrait.",
+ "Comment": "Setting the slide size to 768 × 1024 points."
+}

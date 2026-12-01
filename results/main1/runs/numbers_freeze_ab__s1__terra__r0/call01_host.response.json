@@ -1,0 +1,9 @@
+{
+ "Observation": "Table 1 has a header row and currently one header column. Columns A and B are Name and Region.",
+ "Thought": "To keep A1 and B1 visible while scrolling in either direction, freeze the first two columns and the header row.",
+ "CurrentSubtask": "Freeze columns A and B and the header row in Table 1 so the Name and Region headers remain visible while scrolling.",
+ "Message": [
+  "Numbers may require setting two header columns before enabling frozen header columns. Preserve the table data."
+ ],
+ "Status": "ASSIGN"
+}

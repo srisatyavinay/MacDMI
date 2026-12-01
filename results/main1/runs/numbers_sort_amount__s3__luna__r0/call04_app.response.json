@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort pane is open and the table is still in its original order. The sort criteria dropdown currently offers “Add a Column…”; no sort column has been chosen yet.",
+ "Thought": "Add Amount as the sort column, then inspect the resulting sort options before applying the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Amount as the sort column, set ascending order if needed, and apply the sort.",
+ "Comment": "Opened the sort-column chooser."
+}

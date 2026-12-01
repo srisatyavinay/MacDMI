@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected and currently has no transition effect.",
+ "Thought": "Open the transition effect chooser.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Dissolve and verify it is applied.",
+ "Comment": "Opening the transition chooser."
+}

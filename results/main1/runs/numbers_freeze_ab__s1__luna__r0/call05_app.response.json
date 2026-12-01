@@ -1,0 +1,14 @@
+{
+ "Observation": "The header-row menu is open, and “Freeze Header Rows” is already checked. The header-column count was set to 2 in the previous steps.",
+ "Thought": "Dismiss the row menu and inspect the header-column control for its freeze option, then enable it if needed.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the header-column count control, verify it is set to 2, and enable Freeze Header Columns if it is not already checked.",
+ "Comment": "Confirmed the header row is frozen; checking the column freeze setting next."
+}

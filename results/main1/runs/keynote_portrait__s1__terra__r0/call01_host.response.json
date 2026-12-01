@@ -1,0 +1,9 @@
+{
+ "Observation": "The presentation has two slides in landscape orientation.",
+ "Thought": "The user wants the entire presentation changed to portrait orientation.",
+ "CurrentSubtask": "Change the presentation’s slide size to portrait orientation so the slides are upright rather than sideways.",
+ "Message": [
+  "Preserve the existing slide content and use the corresponding portrait dimensions if a portrait preset is unavailable."
+ ],
+ "Status": "ASSIGN"
+}

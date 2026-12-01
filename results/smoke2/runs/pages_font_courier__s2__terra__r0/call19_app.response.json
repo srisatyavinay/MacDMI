@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected. The Pages font list includes Courier New but does not list Courier.",
+ "Thought": "The system Fonts panel should be checked separately from the Pages font menu.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "IS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the system Fonts panel from the Format menu and search for Courier.",
+ "Comment": "Checking the system font chooser for the exact font."
+}

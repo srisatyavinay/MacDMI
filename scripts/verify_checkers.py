@@ -4,8 +4,10 @@ solved directly through AppleScript (no agent). Run before any sweep.
     python scripts/verify_checkers.py [task_id ...]
 """
 import sys
+import time
 
-from macdmi import apple
+from macdmi import apple, env
+from macdmi.ax import input as inp
 from macdmi.eval.checks import APP_NAMES, run_checks
 from macdmi.eval.tasks import load_tasks, prepare
 
@@ -28,7 +30,30 @@ SOLUTIONS = {
     "keynote_widescreen": "set width to 1920\nset height to 1080",
     "keynote_title_style": "set size of object text of default title item of slide 2 to 60\n"
                            'set font of object text of default title item of slide 2 to "HelveticaNeue-MediumItalic"',
+    "pages_font_times": 'set font of every paragraph of body text to "TimesNewRomanPSMT"',
+    "pages_blank_page": "gui",  # see blank_page(): an AppleScript-typed page-break character makes no page
+    "numbers_freeze_ab": "set header column count of table 1 of sheet 1 to 2",
+    "numbers_sort_amount": "tell table 1 of sheet 1 to sort by column 3 direction ascending",
+    "numbers_unique_names": 'tell table 1 of sheet 1\nrepeat with p in {{"B2", "Alice"}, {"B3", "Bob"}, {"B4", "Carol"}, '
+                            '{"B5", "Dave"}}\nset value of cell (item 1 of p) to item 2 of p\nend repeat\nend tell',
+    "numbers_popup": "tell table 1 of sheet 1\nrepeat with r from 2 to 5\nset format of cell 3 of row r to pop up menu\n"
+                     "end repeat\nend tell",
+    "keynote_duplicate_last2": "duplicate slide 3\nduplicate slide 4",  # a copy goes to the end
+    "keynote_portrait": "set width to 1080\nset height to 1920",
 }
+
+
+def blank_page(app) -> None:
+    """Insertion point at the end of the body, then Insert > Page Break (its menu opened first, so the
+    item is validated and enabled)."""
+    body = env.body_text_area(app)
+    body.el.set_attr("AXFocused", True)
+    inp.press_keys(app.pid, "cmd+down")
+    time.sleep(0.4)
+    env.find(app, "Insert", "AXMenuBarItem").el.perform("AXPress")
+    time.sleep(0.8)
+    env.find(app, "Page Break", "AXMenuItem").el.perform("AXPress")
+    time.sleep(1.5)
 
 
 def main(ids):
@@ -37,9 +62,12 @@ def main(ids):
     for t in tasks:
         if ids and t["id"] not in ids:
             continue
-        prepare(t, apps[t["app"]])
+        app = prepare(t, apps[t["app"]])
         before = run_checks(t["app"], t["check"])
-        apple.run(f'tell application "{APP_NAMES[t["app"]]}" to tell front document\n{SOLUTIONS[t["id"]]}\nend tell')
+        if SOLUTIONS[t["id"]] == "gui":
+            blank_page(app)
+        else:
+            apple.run(f'tell application "{APP_NAMES[t["app"]]}" to tell front document\n{SOLUTIONS[t["id"]]}\nend tell')
         after = run_checks(t["app"], t["check"])
         ok = not before["success"] and after["success"]
         bad += not ok

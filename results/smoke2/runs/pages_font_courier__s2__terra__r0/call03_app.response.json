@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected. The font family menu lists Courier New, but not Courier.",
+ "Thought": "Check the system Fonts panel for the exact Courier family before considering the font unavailable.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Fonts panel for Courier and apply it if available.",
+ "Comment": "Checking for the exact Courier font."
+}

@@ -1,0 +1,8 @@
+{
+ "Observation": "All document text remains selected. The font list contains Courier New but no exact Courier family between Corsiva Hebrew and Damascus.",
+ "Thought": "Courier New is not the requested font, and exact Courier is unavailable in the listed families. Previous attempts to access an alternative chooser did not succeed.",
+ "Actions": [],
+ "Status": "FAIL",
+ "Plan": "<FINISH>",
+ "Comment": "Could not apply or verify exact Courier; the document text remains unchanged."
+}

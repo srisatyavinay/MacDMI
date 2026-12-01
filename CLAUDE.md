@@ -8,7 +8,7 @@ MacDMI is a macOS port of DMI (Declarative Model Interface, EuroSys '26). An LLM
 
 **Current scope (user decision, 2026-11-30):**
 - **Apps:** Pages, Numbers and Keynote only (version 16.0; bundle IDs `com.apple.Pages`, `com.apple.Numbers`, `com.apple.Keynote`). No Microsoft apps.
-- **Evaluation:** a scaled-down version of the paper's §5 answering the proposal's RQ1–RQ3: 12 tasks (`tasks/iwork.yaml`), three interfaces (S1 GUI-only, S2 GUI + forest, S3 GUI+DMI).
+- **Evaluation:** a scaled-down version of the paper's §5 answering the proposal's RQ1–RQ3: 20 tasks (`tasks/iwork.yaml`: 12 hand-written plus 8 OSWorld-W instructions, word for word), three interfaces (S1 GUI-only, S2 GUI + forest, S3 GUI+DMI). Done on 2026-12-01: sweep `main1` (156 runs); results in `docs/RESULTS.md`.
 - **Models:** `openai/gpt-6.1-terra` (main, medium effort) and `openai/gpt-6-luna` (small), both through OpenRouter. Use the standard tier, pin the provider, and allow no fallbacks.
 - **Hard limits:** **$30** of API spend in total (OpenRouter key limit, plus the runner stops at $27), and **6 hours** of exclusive Mac time for crawls and runs. Never start a paid or long-running sweep without the user's go-ahead.
 
@@ -55,7 +55,8 @@ PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis --crawl-only      # RQ1 
 PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP server (stdio)
 ```
 
-- Plans in `eval/runner.py`: `smoke` (3 runs: one task in S1, S2, S3 with Terra), `pilot` (6), `main` (72), `terra_none` (12, optional). Sweeps resume: finished `run_id`s are skipped.
+- Plans in `eval/runner.py`: `smoke` (3 runs: one task in S1, S2, S3 with Terra), `pilot` (6), `main` (156, in priority blocks), `terra_none` (optional). Sweeps resume: finished `run_id`s are skipped. Excluded attempts (`excluded: true`, e.g. `__harness1`) are kept but left out of the analysis.
+- Every reset clears the iWork recent-fonts list (`env.clear_recent_fonts`; needs Full Disk Access for the host app). Before checking, the runner closes menus and popovers the agent left open.
 - Live work needs Accessibility, Screen Recording and Automation permission for the host app. Screenshots fail inside the Claude Code Bash sandbox (`screencapture` "could not create image"); run them with the sandbox disabled.
 - `.claude/skills/run-macdmi/driver.py` is a stateless CLI for poking a live app (tree, find, press, set, ss).
 

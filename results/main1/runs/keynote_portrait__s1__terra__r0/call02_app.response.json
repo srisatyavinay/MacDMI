@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two landscape slides, and the Format inspector is open.",
+ "Thought": "Slide dimensions are configured in the Document inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the slide-size options and set portrait dimensions.",
+ "Comment": "Opening document settings."
+}

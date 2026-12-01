@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide-size menu is open, with Standard (4:3) currently selected.",
+ "Thought": "Select Widescreen (16:9).",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the slide size changes to Widescreen (16:9).",
+ "Comment": "Selecting the requested slide size."
+}

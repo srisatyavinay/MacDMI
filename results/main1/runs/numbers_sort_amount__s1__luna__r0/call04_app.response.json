@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open with “Sort Entire Table” selected, so the complete records will stay together. No sort column has been added yet; the Amount column is available as the key.",
+ "Thought": "Add Amount as the sort key, set it to ascending if needed, then apply Sort Now and verify the rows reorder.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Amount as the sort column, confirm ascending order, then run the sort and verify the records.",
+ "Comment": "Opening the sort-column selector."
+}

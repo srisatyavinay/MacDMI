@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide size menu offers standard, widescreen, and custom sizes; no portrait preset is shown.",
+ "Thought": "Use custom dimensions to swap the current standard slide width and height.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set portrait dimensions and inspect both slides.",
+ "Comment": "Opening custom slide size."
+}

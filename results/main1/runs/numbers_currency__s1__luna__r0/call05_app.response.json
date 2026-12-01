@@ -1,0 +1,24 @@
+{
+ "Observation": "B3 is currently selected, and the Cell format inspector shows Data Format set to Automatic. B2 and B3 are both visible.",
+ "Thought": "Select B2, extend the selection down to B3, then open the Data Format menu to choose Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "X",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency from the open Data Format menu and verify both selected cells display as currency.",
+ "Comment": "Selecting the two price cells and opening their format options."
+}

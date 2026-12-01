@@ -1,0 +1,14 @@
+{
+ "Observation": "The navigator shows four slides; the last two are Results and Thanks.",
+ "Thought": "Select both final slides, then duplicate them together to preserve their order.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"C\",\"D\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Duplicate the selected slides and verify their order.",
+ "Comment": "Selecting Results and Thanks."
+}

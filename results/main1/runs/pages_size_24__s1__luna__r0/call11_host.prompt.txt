@@ -1,0 +1,34 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the font size of the second paragraph ('Sales grew in every region this quarter.') to 24 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select only the second paragraph by dragging across its sentence, then set the font size to 24 pt. | Actions: drag_on_coordinates(, {"start_x": 0.304, "start_y": 0.156, "end_x": 0.046, "end_y": 0.156}) -> ok; set_edit_text(N, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Selected the target sentence and applied 24 pt; verify the result.
+Step 3: Thought: The previous action may have changed the insertion point rather than the full sentence. Select the second paragraph using keyboard navigation, then inspect the selection and font size. | Actions: click_on_coordinates(, {"x": 0.17, "y": 0.156, "button": "left"}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Reselecting the target sentence to verify the formatting.
+Step 4: Thought: Select only the second paragraph by dragging across its sentence, then verify the selection before applying the size. | Actions: drag_on_coordinates(, {"start_x": 0.312, "start_y": 0.156, "end_x": 0.045, "end_y": 0.156}) -> ok | Comment: Reselecting just the target sentence.
+Step 5: Thought: The prior drag did not leave the target text selected. Place the insertion point in the second paragraph, then select only that line with Home and Shift+End before changing its size. | Actions: click_on_coordinates(, {"x": 0.17, "y": 0.156, "button": "left"}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Reselecting only the second paragraph before applying formatting.
+Step 6: Thought: Reselect just the target line with a precise forward drag from its start to its end, then inspect the selection before changing its size. | Actions: drag_on_coordinates(, {"start_x": 0.046, "start_y": 0.156, "end_x": 0.312, "end_y": 0.156}) -> ok | Comment: Reselecting only the second paragraph.
+Step 7: Thought: Select just the current paragraph from the caret with Shift+Home, then inspect whether the selection and font size reflect the target sentence before applying any change. | Actions: keyboard_input(, {"keys": "shift+home"}) -> ok | Comment: Selecting the second paragraph from its end.
+Step 8: Thought: Use Pages’ Find function to select the exact sentence rather than risk changing the adjacent paragraph. Then inspect the selection before applying the size. | Actions: keyboard_input(, {"keys": "cmd+f"}) -> ok; type_text(, {"text": "Sales grew in every region this quarter."}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; keyboard_input(, {"keys": "escape"}) -> ok | Comment: Finding the exact target sentence to isolate its selection.
+Step 9: Thought: The target sentence appears isolated as a 7-word selection. Set its font size to 24 pt, then verify the result. | Actions: set_edit_text(N, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying 24 pt to the highlighted target paragraph.
+Step 10: Thought: The requested size is applied to the selected target paragraph; the current screen confirms the 24 pt value. | Actions: (no action) | Comment: Set the second paragraph to 24 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The text “Quarterly report” is selected, and the Bold checkbox is currently off.",
+ "Thought": "Turn on bold for the selected text using the Bold control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "P",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Bold is on for the selected text.",
+ "Comment": "Applied the Bold control to the selected text."
+}

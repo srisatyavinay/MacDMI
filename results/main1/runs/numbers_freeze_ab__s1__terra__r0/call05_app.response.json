@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has two header columns and one header row. Freeze Header Rows is already checked.",
+ "Thought": "Check whether freezing the two header columns is enabled.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the header-column menu and enable freezing if necessary.",
+ "Comment": "The header row is already frozen."
+}

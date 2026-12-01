@@ -1,0 +1,19 @@
+{
+ "Observation": "The entire title is selected and italic is on; its size is 80 pt.",
+ "Thought": "Set the selected title’s font size to 60 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"60\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the title is italic and 60 pt.",
+ "Comment": "Italic is applied; changing the font size."
+}

@@ -1,0 +1,17 @@
+bundle: com.apple.calculator
+name: Calculator
+version: "12.0"
+# no documents: a reset relaunches the app and re-applies the context's mode (env.fresh with no fixture).
+# Crawled for the RQ1 build table only (decision 2026-12-01); there are no Calculator tasks.
+fixture: null
+contexts:
+  - name: basic
+    description: the Basic calculator is shown
+    steps: [{press: Basic, role: AXMenuItem, menu: true, wait: 1.0}]
+  - name: scientific
+    description: the Scientific calculator is shown
+    steps: [{press: Scientific, role: AXMenuItem, menu: true, wait: 1.0}]
+  - name: programmer
+    description: the Programmer calculator is shown
+    steps: [{press: Programmer, role: AXMenuItem, menu: true, wait: 1.0}]
+collapse: [Decimal Places]

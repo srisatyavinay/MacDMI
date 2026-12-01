@@ -1,0 +1,19 @@
+{
+ "Observation": "All four paragraphs are selected, and the font is Helvetica Neue.",
+ "Thought": "Choose Courier New from the font-family menu for the selected text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"c\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New from the menu and verify the change.",
+ "Comment": "Opening the font-family menu."
+}

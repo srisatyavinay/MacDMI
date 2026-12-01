@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has five records, and Amount is in column C.",
+ "Thought": "The column reference menu should offer an ascending sort that keeps each row together.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the ascending sort and verify the records.",
+ "Comment": "Opening the Amount column menu."
+}

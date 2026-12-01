@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four paragraphs, currently in Helvetica Neue.",
+ "Thought": "Select all document text before changing its font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New for the selected text and verify the result.",
+ "Comment": "Selecting all text."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The system font panel is open, with Helvetica Neue selected and a Search button available.",
+ "Thought": "Search the installed fonts for Courier.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Courier\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier from the search results and verify it applies to the selected document text.",
+ "Comment": "Searching the font panel for Courier."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 2 is selected, and the Add a Slide layout picker is open.",
+ "Thought": "Choose a blank layout to add a new slide after the current last slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the new slide appears at the end.",
+ "Comment": "Adding a blank slide after slide 2."
+}

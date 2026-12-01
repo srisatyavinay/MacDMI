@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has three rows, with prices in B2 and B3.",
+ "Thought": "Add a fourth row using the table’s row count.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":73,\"text\":\"4\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter Total in A4 and the sum formula in B4.",
+ "Comment": "Adding a row to Table 1."
+}

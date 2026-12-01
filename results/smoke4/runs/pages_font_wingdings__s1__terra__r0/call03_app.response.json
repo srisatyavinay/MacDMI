@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and the font menu is open with Wingdings visible.",
+ "Thought": "Apply Wingdings to the selected text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font change, then finish.",
+ "Comment": "Applying Wingdings to all selected text."
+}

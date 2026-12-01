@@ -1,0 +1,29 @@
+{
+ "Observation": "Column C has four data cells containing Pass, Fail, Held, and Pass; C1 is the header.",
+ "Thought": "Select only the data cells, then convert them together to a pop-up menu so existing values become menu choices.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Convert selected cells to pop-up menus and verify options and values.",
+ "Comment": "Selecting C2:C5 without the header."
+}

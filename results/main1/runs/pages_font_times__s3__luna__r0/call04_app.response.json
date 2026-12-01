@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and the Text sidebar shows Helvetica Neue as the current font.",
+ "Thought": "Choose Times New Roman from the Font family control to apply it to the selected text.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":312}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the font family changed to Times New Roman.",
+ "Comment": "Selected Times New Roman for the selected document text."
+}

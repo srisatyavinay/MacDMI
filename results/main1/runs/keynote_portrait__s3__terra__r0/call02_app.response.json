@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation currently has landscape slides, and the Format inspector is open.",
+ "Thought": "The document inspector contains the presentation-wide slide-size setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide-size menu and set a portrait size with the existing aspect ratio.",
+ "Comment": "Opening presentation settings."
+}

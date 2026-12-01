@@ -1,0 +1,14 @@
+{
+ "Observation": "The header-column count menu is open. The current count is 1, and “Freeze Header Columns” is already checked.",
+ "Thought": "Set the header-column count to 2 so both Name and Region are header columns. Then verify the column freeze setting and header-row freeze state.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the header-column count is 2 and ensure header rows are frozen as well.",
+ "Comment": "Selected 2 header columns."
+}

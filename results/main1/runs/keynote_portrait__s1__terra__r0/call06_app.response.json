@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide size is Custom (768 × 768), so the slides are square, not portrait.",
+ "Thought": "Reopen custom size and set the height to 1024, ensuring the edit is committed before applying.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open custom size, correct and commit the height, then verify the dimensions.",
+ "Comment": "Correcting the slide height."
+}

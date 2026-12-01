@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make a duplicate of the last two slides for me, please.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select both final slides, then duplicate them together to preserve their order. | Actions: select_controls(, {}) -> ERROR {"code": "VERIFY_FAILED", "message": "controls [0] not selected"} | Comment: Selecting Results and Thanks.
+Step 3: Thought: Focus the Thanks slide and extend the selection upward to include Results. | Actions: click_input(D, {"button": "left"}) -> ok; keyboard_input(, {"keys": "shift+up"}) -> ok | Comment: Selecting the last two slides in the navigator.
+Step 4: Thought: Duplicate the selected slides together to preserve their order. | Actions: visit(, {"target_funcs": [{"id": 287}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 287, "name": "Duplicate Selection", "pressed": ["Edit", "Duplicate Selection"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Edit", "Duplicate Selection"], "ok": true, "seconds": 1.96}], "dropped": [], "seconds": 1.96} | Comment: Duplicating the two selected slides.
+Step 5: Thought: Both final slides have been duplicated in the requested order. | Actions: (no action) | Comment: Duplicated Results and Thanks, preserving their order.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

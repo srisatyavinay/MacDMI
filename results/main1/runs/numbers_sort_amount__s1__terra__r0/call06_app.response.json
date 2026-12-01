@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-column menu is open, and Sort Entire Table is selected.",
+ "Thought": "Choose Amount as the sort key.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm ascending order and apply the sort.",
+ "Comment": "Selecting Amount as the sort column."
+}

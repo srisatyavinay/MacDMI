@@ -73,6 +73,14 @@ Aligned with upstream UFO2 as configured in the DMI repo (`ufo/config/config_dev
 - The Windows topologies can't be reused. Each Mac app build gets its own, under `topologies/<app>/<version>/`.
 - The evaluation uses iWork, not Office (user decision 2026-11-30), so tasks are written for Pages, Numbers and Keynote (`tasks/iwork.yaml`). Checkers read document state through the apps' AppleScript dictionaries. Two facts mattered for task design: Numbers' default table has a bold header row *and* header column, and this Keynote theme defaults to 1024×768.
 - **Context-aware exploration** (paper §4.1). iWork's Format inspector changes with the selection, like PowerPoint's Picture Format tab. Contexts are set up by AppleScript plus AX selection (`configs/apps/*.yaml`). Pages word-processing documents cannot create shapes or tables through AppleScript (-2763), so Pages has only the text context.
+- **OSWorld-W adaptation (mixed set, 2026-12-01).** Office tasks start from real `.docx`/`.xlsx`/`.pptx` files and are checked against gold files; here 8 OSWorld-W instructions are kept word for word, with synthetic AppleScript starting documents and AppleScript checkers. Facts that shaped them:
+  - Pages exposes no paragraph alignment, line spacing, baseline or strike-through to AppleScript; Numbers has no hidden-row flag; Keynote has no slide background. Tasks needing those were left out (no export-based checkers).
+  - **Pages opens new documents in Screen View** on this Mac (`TPOpenNewBasicDocumentsInScreenView`). Screen View has no pages: Page Break and Add Page are disabled, AppleScript `pages` is empty. Word has no equivalent default. The blank-page task (W9) starts by exiting Screen View.
+  - Insert › Page Break types character id 5 into the body text; typing that character through AppleScript does not make a page.
+  - Numbers can only freeze *header* columns (frozen by default), so "freeze columns A and B" means making A and B header columns.
+  - Edit › Duplicate is named "Duplicate Selection" in AX (Office: "Duplicate Slide"); AppleScript `duplicate` appends the copy at the end.
+  - **Recently used fonts** are listed at the top of iWork's font menus (Office has a similar list) and persist in the sandbox container (`com.apple.<App>.plist`, key `TSWPFontRecentFontNames`). Every reset deletes the key while the app is quit, so no run sees fonts applied by earlier runs; this needs Full Disk Access for the host app.
+- **Calculator** (crawled for RQ1 only): no documents and no scripting dictionary, so a reset relaunches the app and selects the mode (Basic, Scientific, Programmer) through the View menu.
 
 ## 7. Not in the upstream release (reimplemented from the paper)
 

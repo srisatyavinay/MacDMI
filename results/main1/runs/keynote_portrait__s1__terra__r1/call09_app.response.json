@@ -1,0 +1,14 @@
+{
+ "Observation": "The custom size dialog shows width 768 and height 1024 points.",
+ "Thought": "Apply the portrait dimensions, then inspect both slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slide size and inspect both slides.",
+ "Comment": "Applying the 3:4 portrait size."
+}

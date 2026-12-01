@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and the font menu is open.",
+ "Thought": "Jump to the requested font in the open menu.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Times New Roman\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman and verify the change.",
+ "Comment": "The entire document text is selected."
+}

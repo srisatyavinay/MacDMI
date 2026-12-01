@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount header is selected and the Organize sidebar is open on Categories. The table rows are still in their original order.",
+ "Thought": "Open the Sort tab to configure sorting by the selected Amount column, then choose ascending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Sort controls and apply ascending sort by Amount.",
+ "Comment": "Opening the Sort pane."
+}

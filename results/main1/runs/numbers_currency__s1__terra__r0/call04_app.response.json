@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B3 are selected and the Data Format menu is open.",
+ "Thought": "Select Currency for the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the currency format was applied.",
+ "Comment": "Applying currency formatting to B2:B3."
+}

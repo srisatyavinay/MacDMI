@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four lines of text, currently shown in Helvetica Neue.",
+ "Thought": "Select all document text, then choose the requested font family.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the selected text’s font.",
+ "Comment": "Selecting all text and opening the font menu."
+}

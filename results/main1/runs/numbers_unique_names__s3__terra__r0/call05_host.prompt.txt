@@ -1,0 +1,28 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Check the names in column "Names with duplicates" and put the unique ones in column "Unique Names". Keep the original order.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enter the four unique names in their original order, starting at B2. | Actions: click_input(D, {"button": "left"}) -> ok; type_text(, {"text": "Alice\nBob\nCarol\nDave"}) -> ok | Comment: Entering the unique names in column B.
+Step 3: Thought: Commit the final entry before verifying it. | Actions: keyboard_input(, {"keys": "return"}) -> ok | Comment: Committing Dave in B5.
+Step 4: Thought: The requested unique names have been entered and verified. | Actions: (no action) | Comment: Filled the Unique Names column while preserving the original source.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

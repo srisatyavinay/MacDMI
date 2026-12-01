@@ -1,0 +1,139 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Numbers.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Enable each cell in the column"Pass/Fail/Held" is a drop down list
+
+## Sub-task
+Convert each data cell in the Pass/Fail/Held column to a drop-down list with Pass, Fail, and Held as the choices. Preserve the existing values and leave the header unchanged.
+
+## Step history
+Step 2: Thought: Select the data cells without the header, then change their cell format. | Actions: click_input(F, {"button": "left"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; click_input(AC, {"button": "left"}) -> ok | Comment: Selecting the four data cells.
+Step 3: Thought: Change the selected cells' data format to Pop-Up Menu. | Actions: click_input(AG, {"button": "left"}) -> ok | Comment: Selected the data cells without the header.
+Step 4: Thought: Apply Pop-Up Menu to the selected cells, then inspect the choices. | Actions: click_input(O, {"button": "left"}) -> ok | Comment: Applying pop-up menus to the data cells.
+
+## Control items on the current screen
+{label: "A", control_text: "A1", control_type: "Cell", datavalue: "Student"}
+{label: "B", control_text: "B1", control_type: "Cell", datavalue: "Score"}
+{label: "C", control_text: "C1", control_type: "Cell", datavalue: "Pass/Fail/Held"}
+{label: "D", control_text: "A2", control_type: "Cell", datavalue: "Ann"}
+{label: "E", control_text: "B2", control_type: "Cell", datavalue: "82"}
+{label: "F", control_text: "C2", control_type: "Cell", datavalue: "Pass"}
+{label: "G", control_text: "A3", control_type: "Cell", datavalue: "Raj"}
+{label: "H", control_text: "B3", control_type: "Cell", datavalue: "45"}
+{label: "I", control_text: "C3", control_type: "Cell", datavalue: "Fail"}
+{label: "J", control_text: "A4", control_type: "Cell", datavalue: "Li"}
+{label: "K", control_text: "B4", control_type: "Cell", datavalue: "60"}
+{label: "L", control_text: "C4", control_type: "Cell", datavalue: "Held"}
+{label: "M", control_text: "A5", control_type: "Cell", datavalue: "Tom"}
+{label: "N", control_text: "B5", control_type: "Cell", datavalue: "91"}
+{label: "O", control_text: "C5", control_type: "Cell", datavalue: "Pass"}
+{label: "P", control_text: "Column A reference tab", control_type: "MenuButton"}
+{label: "Q", control_text: "Column B reference tab", control_type: "MenuButton"}
+{label: "R", control_text: "Column C reference tab", control_type: "MenuButton"}
+{label: "S", control_text: "Row 1 reference tab", control_type: "MenuButton"}
+{label: "T", control_text: "Row 2 reference tab", control_type: "MenuButton"}
+{label: "U", control_text: "Row 3 reference tab", control_type: "MenuButton"}
+{label: "V", control_text: "Row 4 reference tab", control_type: "MenuButton"}
+{label: "W", control_text: "Row 5 reference tab", control_type: "MenuButton"}
+{label: "X", control_text: "horizontal scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "Y", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "Z", control_text: "Choose which functions to show.", control_type: "MenuButton"}
+{label: "AA", control_text: "New sheet", control_type: "Button"}
+{label: "AB", control_text: "Sheet 1", control_type: "RadioButton", datavalue: "on"}
+{label: "AC", control_text: "Table", control_type: "RadioButton", datavalue: "off"}
+{label: "AD", control_text: "Cell", control_type: "RadioButton", datavalue: "on"}
+{label: "AE", control_text: "Text", control_type: "RadioButton", datavalue: "off"}
+{label: "AF", control_text: "Arrange", control_type: "RadioButton", datavalue: "off"}
+{label: "AG", control_text: "Choose how to display values in the selected cells.", control_type: "PopUpButton", datavalue: "Pop-Up Menu"}
+{label: "AH", control_text: "Pass", control_type: "Row"}
+{label: "AI", control_text: "Fail", control_type: "Row"}
+{label: "AJ", control_text: "Held", control_type: "Row"}
+{label: "AK", control_text: "Initial selection", control_type: "PopUpButton", datavalue: "Start with First Item"}
+{label: "AL", control_text: "Add option", control_type: "Button"}
+{label: "AM", control_text: "Remove selected option", control_type: "Button"}
+{label: "AN", control_text: "", control_type: "DisclosureTriangle", datavalue: "on"}
+{label: "AO", control_text: "This button opens a popover containing various style presets that may be applied to your selection.", control_type: "Button"}
+{label: "AP", control_text: "Choose a fill type.", control_type: "PopUpButton", datavalue: "No Fill"}
+{label: "AQ", control_text: "Outline", control_type: "Button"}
+{label: "AR", control_text: "Inside", control_type: "Button"}
+{label: "AS", control_text: "All", control_type: "Button"}
+{label: "AT", control_text: "Left", control_type: "Button"}
+{label: "AU", control_text: "Center", control_type: "Button"}
+{label: "AV", control_text: "Right", control_type: "Button"}
+{label: "AW", control_text: "Top", control_type: "Button"}
+{label: "AX", control_text: "Middle", control_type: "Button"}
+{label: "AY", control_text: "Bottom", control_type: "Button"}
+{label: "AZ", control_text: "Colors window", control_type: "Button"}
+{label: "BA", control_text: "Fill preset picker", control_type: "Button"}
+{label: "BB", control_text: "Stroke width", control_type: "TextField", datavalue: "0.35 pt"}
+{label: "BC", control_text: "", control_type: "Incrementor", datavalue: "0.3499999940395355"}
+{label: "BD", control_text: "Stroke pattern", control_type: "PopUpButton", datavalue: "Solid stroke"}
+{label: "BE", control_text: "Border Styles", control_type: "MenuButton"}
+{label: "BF", control_text: "Conditional Highlighting…", control_type: "Button"}
+{label: "BG", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "BH", control_text: "View", control_type: "MenuButton"}
+{label: "BI", control_text: "Insert", control_type: "MenuButton"}
+{label: "BJ", control_text: "Add Category", control_type: "MenuButton"}
+{label: "BK", control_text: "Pivot Table", control_type: "Button"}
+{label: "BL", control_text: "Assistant", control_type: "Button"}
+{label: "BM", control_text: "Generate Image", control_type: "Button"}
+{label: "BN", control_text: "Super Resolution", control_type: "Button"}
+{label: "BO", control_text: "Content Hub", control_type: "Button"}
+{label: "BP", control_text: "Table", control_type: "Button"}
+{label: "BQ", control_text: "Chart", control_type: "Button"}
+{label: "BR", control_text: "Text", control_type: "Button"}
+{label: "BS", control_text: "Shape", control_type: "Button"}
+{label: "BT", control_text: "Media", control_type: "MenuButton"}
+{label: "BU", control_text: "Comment", control_type: "Button"}
+{label: "BV", control_text: "Zoom", control_type: "MenuButton"}
+{label: "BW", control_text: "Share", control_type: "Button"}
+{label: "BX", control_text: "Format", control_type: "RadioButton", datavalue: "on"}
+{label: "BY", control_text: "Organize", control_type: "RadioButton", datavalue: "off"}
+{label: "BZ", control_text: "Numbers", control_type: "MenuBarItem"}
+{label: "CA", control_text: "File", control_type: "MenuBarItem"}
+{label: "CB", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "CC", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "CD", control_text: "Table", control_type: "MenuBarItem"}
+{label: "CE", control_text: "Organize", control_type: "MenuBarItem"}
+{label: "CF", control_text: "Format", control_type: "MenuBarItem"}
+{label: "CG", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "CH", control_text: "View", control_type: "MenuBarItem"}
+{label: "CI", control_text: "Window", control_type: "MenuBarItem"}
+{label: "CJ", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

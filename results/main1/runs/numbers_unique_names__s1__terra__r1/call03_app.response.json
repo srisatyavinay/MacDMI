@@ -1,0 +1,14 @@
+{
+ "Observation": "B2–B4 contain Alice, Bob, and Carol; Dave is being edited in B5.",
+ "Thought": "Commit the final entry before verifying the column.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the committed values, then finish.",
+ "Comment": "The unique names are entered in first-appearance order."
+}

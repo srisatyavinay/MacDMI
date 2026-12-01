@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two landscape slides; slide 2 is selected.",
+ "Thought": "Open document settings to inspect the current slide size.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1372,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a portrait slide size with swapped dimensions and inspect both slides.",
+ "Comment": "Opening document settings."
+}

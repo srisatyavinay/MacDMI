@@ -16,6 +16,9 @@ DOC_EXT = {"com.apple.Pages": ".pages", "com.apple.Numbers": ".numbers", "com.ap
 # Fixture documents live on local disk: the repo is in iCloud Drive, and a document package that
 # iCloud is still syncing fails to open ("The file format is invalid"), and the alert blocks AppleScript.
 FIXTURES = Path.home() / "Library" / "Caches" / "macdmi" / "fixtures"
+# iWork lists recently used fonts at the top of the font menus; a run (or a checker verification) that
+# applies a font would put it there for every later run. Cleared at each reset while the app is quit.
+RECENT_FONTS_KEY = "TSWPFontRecentFontNames"
 
 
 def build_fixture(bundle: str, body: str, path: Path) -> None:
@@ -30,7 +33,9 @@ def build_fixture(bundle: str, body: str, path: Path) -> None:
 
 def fixture_script(bundle: str, body: str, path: Path) -> str:
     name = APP_NAMES[bundle]
-    new = 'make new document with properties {document theme:theme "White"}' if name == "Keynote" else "make new document"
+    # the theme by id: its name is localized ("Blanc" in French), which broke the language condition
+    new = ('make new document with properties {document theme:theme id "Application/White/Standard"}'
+           if name == "Keynote" else "make new document")
     return f'''tell application "{name}"
   set d to {new}
   tell d
@@ -61,7 +66,15 @@ def close_all(bundle: str) -> None:
     apple.run(f'tell application "{APP_NAMES[bundle]}" to close every document saving no', timeout=30)
 
 
-def fresh(app: App, fixture_body: str, path: Path, steps: list[dict] | None = None,
+def clear_recent_fonts(bundle: str) -> None:
+    """Delete the app's recent-fonts list (in its sandbox container; needs Full Disk Access). A missing
+    key is fine; any other failure is raised, since a stale list would hand later runs their target font."""
+    r = subprocess.run(["defaults", "delete", bundle, RECENT_FONTS_KEY], capture_output=True, text=True)
+    if r.returncode and "does not exist" not in r.stderr and "Could not find" not in r.stderr:
+        raise RuntimeError(f"clearing {bundle} recent fonts failed: {r.stderr.strip()}")
+
+
+def fresh(app: App, fixture_body: str | None, path: Path | None, steps: list[dict] | None = None,
           launch_args: list[str] | None = None, diag_dir: Path | None = None) -> None:
     """`_fresh`, retried once after a failure. The failed attempt's screen and window list are
     saved to `diag_dir` (when given) so the cause can be diagnosed afterwards."""
@@ -86,12 +99,21 @@ def diagnose(out: Path, reason: str) -> Path:
     return stem
 
 
-def _fresh(app: App, fixture_body: str, path: Path, steps: list[dict] | None, launch_args: list[str] | None) -> None:
+def _fresh(app: App, fixture_body: str | None, path: Path | None, steps: list[dict] | None,
+           launch_args: list[str] | None) -> None:
     """Quit the app, rebuild the fixture, open it alone, dismiss stray windows, apply steps.
-    `launch_args` (e.g. ["-AppleLanguages", "(fr)"]) start the app with those arguments."""
+    `launch_args` (e.g. ["-AppleLanguages", "(fr)"]) start the app with those arguments. An app without
+    documents (fixture_body None, e.g. Calculator) is just relaunched with its window."""
     app.quit(force=True)
+    if app.bundle_id in APP_NAMES:
+        clear_recent_fonts(app.bundle_id)
     if launch_args:
         subprocess.run(["open", "-b", app.bundle_id, "--args", *launch_args], check=True)
+    if fixture_body is None:
+        app.launch()
+        for s in steps or []:
+            apply_step(app, s)
+        return
     start_scripting(app.bundle_id)
     close_all(app.bundle_id)  # windows restored from an earlier session
     build_fixture(app.bundle_id, fixture_body, path)
@@ -148,7 +170,7 @@ def find_layout_item(app: App, description: str):
 
 
 def apply_step(app: App, step: dict) -> None:
-    """Setup vocabulary: {"keys": "cmd+a"}, {"type": "text"}, {"press": "Name", "role": "AXButton"},
+    """Setup vocabulary: {"keys": "cmd+a"}, {"type": "text"}, {"press": "Name", "role": "AXButton", "menu": false},
     {"select": "Rectangle"} (canvas object by description), {"select_paragraphs": "body", "start": 1, "end": 1}
     ("body" = the document body text area), {"wait": 1.0}, {"applescript": "..."}."""
     if "resize" in step:  # [width, height] of the focused window, in points
@@ -174,8 +196,8 @@ def apply_step(app: App, step: dict) -> None:
         inp.press_keys(app.pid, step["keys"])
     elif "type" in step:
         inp.type_text(app.pid, step["type"])
-    elif "press" in step:
-        c = find(app, step["press"], step.get("role"))
+    elif "press" in step:  # menu: true finds a menu-bar menu item without opening its menu
+        c = find(app, step["press"], step.get("role"), closed_menus=step.get("menu", False))
         if c is None:
             raise LookupError(f"setup: control {step['press']!r} not found")
         c.el.perform("AXPress")

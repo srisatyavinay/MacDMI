@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make a duplicate of the last two slides for me, please.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select the Results and Thanks slides together, then duplicate the selection so the copies are appended after the originals. | Actions: select_controls(, {}) -> ERROR {"code": "VERIFY_FAILED", "message": "controls [0] not selected"} | Comment: Selecting the last two slides.
+Step 3: Thought: Select the Results and Thanks slide rows together, then duplicate them. | Actions: select_controls(, {}) -> ERROR {"code": "VERIFY_FAILED", "message": "controls [0] not selected"} | Comment: Selecting Results and Thanks together.
+Step 4: Thought: The earlier select_controls attempts failed on the row items. I'll select Results, extend the selection to the following Thanks slide with Shift+Down, then duplicate the selected slides. | Actions: click_input(C, {"button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok | Comment: Selecting the final two slides in the navigator.
+Step 5: Thought: Use Keynote’s Duplicate Selection command on the current multi-selection, then inspect the navigator to verify the copies were added. | Actions: visit(, {"target_funcs": [{"id": 287}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 287, "name": "Duplicate Selection", "pressed": ["Edit", "Duplicate Selection"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Edit", "Duplicate Selection"], "ok": true, "seconds": 1.95}], "dropped": [], "seconds": 1.95} | Comment: Duplicating the selected Results and Thanks slides.
+Step 6: Thought: The duplicate command succeeded, and the navigator visibly confirms both copies were appended after the originals. | Actions: (no action) | Comment: Duplicated the Results and Thanks slides; the copies appear as slides 5 and 6.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

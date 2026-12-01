@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected and the font menu is open around the N fonts.",
+ "Thought": "PT Sans is farther down the font list.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AC",
+   "Args": "{\"wheel_dist\": -24}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select PT Sans and verify the change.",
+ "Comment": "Scrolling toward PT Sans."
+}

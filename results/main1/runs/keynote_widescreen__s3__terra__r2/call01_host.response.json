@@ -1,0 +1,9 @@
+{
+ "Observation": "The presentation is open in Keynote, with the Format sidebar showing for a selected text box.",
+ "Thought": "The slide size can be changed in the presentation’s document settings.",
+ "CurrentSubtask": "Change the presentation’s slide size to Wide (16:9).",
+ "Message": [
+  "Use the document settings to change the slide size for the entire presentation."
+ ],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "“Results” and “Thanks” are both selected in the slide navigator.",
+ "Thought": "Duplicate the selected slides together to preserve their order.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+d\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the two copies follow the originals.",
+ "Comment": "Duplicating the selected slides."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "All four paragraphs are selected, and the current font is Helvetica Neue.",
+ "Thought": "Find Courier New in the font family control.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Courier New to the selection and verify.",
+ "Comment": "All document text is selected."
+}

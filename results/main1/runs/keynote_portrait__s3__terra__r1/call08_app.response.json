@@ -1,0 +1,19 @@
+{
+ "Observation": "The custom slide size dialog shows 768 × 768, with the height selected.",
+ "Thought": "Enter 1024 for the height and commit the field before confirming.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"1024\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"tab\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the size and inspect both slides.",
+ "Comment": "Correcting the height to preserve the 4:3 aspect ratio."
+}

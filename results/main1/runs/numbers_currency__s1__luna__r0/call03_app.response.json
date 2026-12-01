@@ -1,0 +1,24 @@
+{
+ "Observation": "B3 is currently the active cell; the previous step clicked B2 and then B3, leaving only B3 visibly selected. The Format sidebar is on the Table tab.",
+ "Thought": "Select B2:B3 as a contiguous range, then open cell formatting controls to change the data format to Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+up\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected cells' data format to Currency and verify the result.",
+ "Comment": "Selecting B2:B3 and opening the Cell formatting tab."
+}

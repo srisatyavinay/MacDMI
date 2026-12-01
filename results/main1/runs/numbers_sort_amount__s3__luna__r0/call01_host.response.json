@@ -1,0 +1,7 @@
+{
+ "Observation": "Numbers shows a table with columns Order, Customer, and Amount. The five records are currently not sorted by Amount.",
+ "Thought": "The request is to sort the complete records by the Amount column in ascending order, keeping each row's values together.",
+ "CurrentSubtask": "Sort the table records by Amount in ascending order.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

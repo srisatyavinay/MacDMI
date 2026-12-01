@@ -1,0 +1,8 @@
+{
+ "Observation": "Columns A and B are configured as the two header columns. Freeze Header Columns was enabled in the previous step.",
+ "Thought": "The requested freeze setting has been applied.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Configured columns A and B as header columns and enabled freezing for them."
+}

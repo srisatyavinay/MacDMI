@@ -1,0 +1,7 @@
+{
+ "Observation": "Columns A and B are set as the two header columns, and “Freeze Header Columns” is checked.",
+ "Thought": "The requested columns will remain visible when scrolling horizontally.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

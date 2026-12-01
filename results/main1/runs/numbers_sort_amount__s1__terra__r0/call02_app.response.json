@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has five records, and the Amount values are not sorted.",
+ "Thought": "Open the Amount column menu to sort the whole table ascending.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the ascending sort option and verify the records.",
+ "Comment": "Opening the Amount column menu."
+}

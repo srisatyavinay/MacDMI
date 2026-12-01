@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected. The font menu’s C section lists Courier New, but not Courier.",
+ "Thought": "Check the macOS Fonts panel for the exact Courier family before concluding it is unavailable.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Fonts panel and apply Courier if present, then verify.",
+ "Comment": "Checking the macOS Fonts panel for Courier."
+}

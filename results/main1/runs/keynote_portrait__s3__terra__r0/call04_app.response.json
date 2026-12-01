@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation uses Standard (4:3) slide size, and the slide-size menu is open.",
+ "Thought": "A custom size can reverse the dimensions while preserving the aspect ratio.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Reverse the current width and height in the custom size dialog and apply the change.",
+ "Comment": "Opening custom slide size."
+}

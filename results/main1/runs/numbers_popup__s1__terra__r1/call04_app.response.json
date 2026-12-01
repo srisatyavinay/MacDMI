@@ -1,0 +1,14 @@
+{
+ "Observation": "The four data cells C2:C5 are selected, and the data format menu is open.",
+ "Thought": "Applying Pop-Up Menu to the selection should create options from the existing values while preserving them.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the resulting options and values, and adjust if necessary.",
+ "Comment": "Applying pop-up menu format to the data cells."
+}

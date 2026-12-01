@@ -1,0 +1,14 @@
+{
+ "Observation": "The table now has two header columns, and the previous menu showed Freeze Header Columns checked. The data remains intact.",
+ "Thought": "Verify that freezing is still enabled after changing the header column count.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm Freeze Header Columns is checked, then finish.",
+ "Comment": "Columns A and B are now header columns."
+}

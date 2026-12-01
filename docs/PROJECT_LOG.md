@@ -488,6 +488,132 @@ Team: Aiden Dsouza, Arshdeep Singh, Samir Khanna, Sri Satya Vinay Venneti.
   | S3, PT Sans Narrow | **6 (3)** | **37.4** | **$0.054** | Cmd+A; `further_query [82]`; **`visit [{"id": 277}]`**; FINISH |
 
   - The checkers read `PTMono-Regular`, `PTSans-Regular` and `PTSans-Narrow` on all 4 paragraphs. Walkthrough: `results/smoke5/WALKTHROUGH.md`.
+- **Task set review** (Sri Satya Vinay Venneti: "go through OSWorld-W tasks and create similar ones"; 3 h of runs allowed; tasks to be reviewed before deciding):
+  - The paper used **27 OSWorld-W single-app tasks** (9 Word, 11 Excel, 7 PowerPoint), each **run 3 times**, with a 30-step cap; it left out the multi-app subset.
+  - Fetched the 27 task definitions from `nice-mee/WindowsAgentArena` (branch `osworld`) into `docs/reference/osworld_w/` (gitignored). Each opens a real `.docx` / `.xlsx` / `.pptx` from a public Google Drive link, and most evaluators compare against a gold file.
+  - The iWork scripting dictionaries cannot read paragraph alignment, line spacing, subscript, strike-through, hidden rows or slide backgrounds. **Proposed:** check by exporting a copy to an Office format after the run, as OSWorld's evaluators do.
+  - **Proposal written:** `docs/TASKS_OSWORLD_W.md`. 23 of the 27 tasks are kept (4 Save/Export-panel tasks excluded: the panel is a separate system process, the paper's reason for excluding multi-app tasks). It gives a per-task mapping, a checker for each, and a run plan in priority blocks for about 3 h: pilot, Terra S1+S3 ×2, Terra S2, Luna on 8 tasks; about $12–17. It lists 6 decisions.
+  - **Nothing is implemented; awaiting review.**
+- **Side-by-side feasibility review** (Sri Satya Vinay Venneti asked how feasible each task is under our code): `docs/TASKS_COMPARISON.md`, checked against the published forests.
+  - **Current 12:** all feasible (8 easy and 4 moderate for S3); 3 tested end to end.
+  - **Proposed 23:** 9 are hard (W2 single-character subscript, W6 train dedup, E7 exact-hex weekend fill, E8/E10 many-cell edits, P4 image geometry, …), and **5 have no `visit` route today**:
+    - E4 Hide Row: in the row-tab menus our rules drop;
+    - E5 column reorder;
+    - P1 slide background: not crawled;
+    - P4 image size fields: no image context crawled;
+    - P5 Edit › Duplicate: blocklisted by the `Duplicate` rule meant for File › Duplicate.
+  - **Proposed coverage fixes before adoption:** narrow the Duplicate rule; add Keynote image and slide-background contexts; crawl Table › Hide Row in a row-selected context; open the OSWorld inputs in iWork to check import quality.
+- **Verification limits** (iWork scripting dictionaries): text exposes only font, size and colour (no alignment, line spacing, baseline, strike-through or capitalization); Numbers has no hidden-row flag; Keynote has no slide background. So 8 of the 23 (W1, W2, W4, W7, W8, E4, P1, P3) would need export-based checks. Installing `python-docx` / `openpyxl` / `python-pptx` was denied by the permission system; the Office files can be read as zip+XML with the standard library instead. The export probe was not run (interrupted).
+- **Decision** (Sri Satya Vinay Venneti): take the **faster mixed set**. Synthetic AppleScript starting documents, as before (no OSWorld downloads). Keep the 12 tested tasks and add the OSWorld-W tasks that need no export checker and no new crawl context: W3 Times New Roman, W9 blank page, E2 freeze columns A–B, E3 sort ascending, E9 unique names, E11 drop-down list, P5 duplicate the last two slides, P7 portrait slides. **20 tasks: Pages 6, Numbers 8, Keynote 6.**
+- **Decision** (Sri Satya Vinay Venneti): also **crawl Calculator**, at the very end, after everything else.
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Discussion record: smoke findings, measurements, task-set choice (Sri Satya Vinay Venneti with Claude Code)
+Points from the review discussion that are not in the entries above.
+- **How the pipeline works** (explained on request):
+  - Per run: HostAgent assigns → AppAgent acts → AppAgent reports FINISH with no action → HostAgent verifies → AppleScript checker. Ideally 4 calls (1 core step); cap 30. A screenshot goes with every call.
+  - HostAgent vs AppAgent: the HostAgent plans and verifies, has no actions, gets a small prompt, and is nearly identical across settings. The AppAgent acts and is where S1, S2 and S3 differ.
+  - The navigation forest is only in the **AppAgent system prompt** of S2 and S3 (heading `## Navigation forest of <app>`), never for the HostAgent.
+  - **The output schema is the same in all three settings by design** (UFO2's AppAgent JSON). The settings differ only in prompt content and in which `Function` values are allowed; S1 and S2 get `TURN_REJECTED` for DMI functions.
+  - **The screenshots are labelled by our code** from the Accessibility tree (no person or model), as in the paper §5.1 ("labels are alphabetic").
+- **Whether the agents use the forest:**
+  - In S3, yes: `visit` names forest ids, and the executor presses the controls through AX, not by label or coordinates. Examples: smoke1 `visit [348]` (Bold), smoke3 `visit [1567, entry_ref 7]`, smoke3b/5 `further_query [82]` → `visit`.
+  - S2's forest is reference knowledge only; its actions are always label clicks.
+  - Single-step tasks with the target on screen cannot show the difference, so deep-navigation tasks are needed.
+- **Measured per-run cost and time** (10 final-harness smoke runs: smoke3, smoke3b, smoke5):
+
+  | | Calls | Input tokens (cached) | Output (reasoning) | Cost | Wall time |
+  |---|---|---|---|---|---|
+  | S1 | 7.3 | 42K (5K) | 689 (79) | $0.051 | ~50 s |
+  | S2 | 6.3 | 126K (81K) | 548 (40) | $0.063 | ~44 s |
+  | S3 | 7.2 | 149K (95K) | 758 (161) | $0.076 | ~44 s |
+
+  - Mean wall time 44 s per run (max 70 s), about 90% of it LLM latency; setup about 4 s. The plan had assumed about 3 min.
+  - At "medium" effort, Terra used very little reasoning (about 0–170 reasoning tokens per run).
+- **Smoke3 per-setting averages** (2 tasks; n=1 per cell; not results, shown on request):
+
+  | | Success | Calls | Core | Agent time | Cost |
+  |---|---|---|---|---|---|
+  | S1 | 2/2 | 6.5 | 3.5 | 43.9 s | $0.044 |
+  | S2 | 2/2 | 5.0 | 2.0 | 32.9 s | $0.060 |
+  | S3 | 2/2 | 6.5 | 3.5 | 31.2 s | $0.079 |
+
+  - S3's Courier run in smoke3 was handicapped by the `further_query` truncation bug, fixed since.
+  - In smoke5, with unused fonts, S3 took 3 core steps against 6 for S1 and S2.
+- **The paper's protocol:** 27 OSWorld-W single-app tasks (9 Word, 11 Excel, 7 PowerPoint), each run 3 times per configuration, 30-step cap; the multi-app tasks are excluded because they exercise OS controls.
+- **Task-set options considered:**
+  1. All 23 OSWorld-W adaptations. Needs export-based checkers, real-file fixtures and 3 new crawl contexts; about half a day of code and 1.5 h of Mac time. **Not chosen.**
+  2. Synthetic AppleScript fixtures for the 23. 8 tasks still need export-based verification. **Not chosen.**
+  3. **Mixed set** (chosen): the 12 tested tasks plus 8 OSWorld-W tasks checkable with AppleScript.
+- **Mac-time allowance:** 4 h from the smoke tests on (Sri Satya Vinay Venneti); later, about **3 h for the evaluation runs** ("we can increase some numbers").
+- **API key:** the second key works, with a credit limit of **$50**. Lowering it to the agreed $30 is suggested; the runner still stops at $27. Spent so far: about $1.2 (smoke1–5; smoke4's partial spend is not itemized).
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Mixed task set of 20, recent-fonts reset, Calculator support (Sri Satya Vinay Venneti with Claude Code)
+Sri Satya Vinay Venneti asked to do everything without further questions, logging every choice here; added $25 of OpenRouter credit and granted Full Disk Access to VS Code.
+- **What:**
+  - **8 tasks adapted from OSWorld-W** (`tasks/iwork.yaml`, marked `osworld: <id>`), with the original instruction word for word (ids and wording checked against `docs/reference/osworld_w/*.json`) and a synthetic AppleScript starting document. The task set is now 20 (Pages 6, Numbers 8, Keynote 6):
+
+    | Task | OSWorld-W | Start document | Checker (AppleScript) |
+    |---|---|---|---|
+    | `pages_font_times` | W3 `0e763496` | the Pages fixture (4 paragraphs) | every paragraph's font contains `TimesNewRoman` |
+    | `pages_blank_page` | W9 `ecc2413d` | the Pages fixture, setup exits Screen View | `count of pages` = 2, page 2's body text is empty, page 1 keeps the text |
+    | `numbers_freeze_ab` | E2 `4188d3a4` | 5 people × Name, Region, Q1–Q4 | header column count = 2, header columns frozen |
+    | `numbers_sort_amount` | E3 `51b11269` | Order, Customer, Amount (5 records) | customers in ascending amount order |
+    | `numbers_unique_names` | E9 `abed40dc` | "Names with duplicates" (6 names), empty "Unique Names" | B2:B7 = Alice, Bob, Carol, Dave, empty, empty |
+    | `numbers_popup` | E11 `ecb0df7a` | Student, Score, Pass/Fail/Held (4 rows) | C2:C5 format = pop up menu, values kept |
+    | `keynote_duplicate_last2` | P5 `9ec204e4` | 4 slides: Intro, Plan, Results, Thanks | 6 slides; titles are the same multiset as the gold (any order of the copies) |
+    | `keynote_portrait` | P7 `ce88f674` | the Keynote fixture (1024×768) | width < height |
+  - **A task can have its own `fixture`**, which replaces its app's (`tasks.fixture_of`); the walkthrough now prints the task's fixture (it showed the crawl fixture before). New check op `same_items`.
+  - **Recent fonts are cleared at every reset** (`env.clear_recent_fonts`, run while the app is quit): `defaults delete <bundle> TSWPFontRecentFontNames`. The list lives in `~/Library/Containers/com.apple.<App>/Data/Library/Preferences/com.apple.<App>.plist` (Pages 16 held PT Sans Narrow, PT Sans, PT Mono, … from the smoke tests). A failure other than "key not found" raises.
+  - **Setup step `press` with `menu: true`** finds a menu-bar item without opening its menu.
+  - **Runner plans:** `main` is now 116 runs in priority blocks: Terra S1+S3 rep 0 (40) → rep 1 (40) → Terra S2 (20) → Luna S1+S3 on 8 tasks (16). `SMALL_TASKS` (Luna) = pages_bold_title, pages_size_24, pages_font_times, numbers_currency, numbers_freeze_ab, numbers_sort_amount, keynote_dissolve, keynote_duplicate_last2. `pilot` = one new task per app: `pages_blank_page` and `numbers_popup` (Terra S1, S3), `keynote_duplicate_last2` (Luna S1, S3).
+  - **Calculator support** (RQ1 crawl only): `configs/apps/calculator.yaml` (Calculator 12.0, `com.apple.calculator`; contexts basic, scientific, programmer, each selected through the View menu; collapse Decimal Places); `env.fresh` with no fixture just relaunches the app and applies the context steps; `build`/`stability` accept `calculator`; the analysis crawl tables read each app's version from its config and include Calculator once crawled.
+- **Findings:**
+  - **Correction (my earlier claim):** P5 did *not* need a path-aware Duplicate rule or a menu refresh. In all three apps, Edit › Duplicate is exposed as **"Duplicate Selection"**, which the `Duplicate` rule never matched; it is in every core forest (Keynote id 287). Only File › Duplicate is blocked, as intended. No rule change was made.
+  - **Pages opens new documents in Screen View** (`TPOpenNewBasicDocumentsInScreenView = true` in the user's Pages preferences; the View menu shows "Exit Screen View"). Screen View has no pages: Insert › Page Break and Add Page are disabled and AppleScript's `pages` is empty. All crawls and smoke runs so far ran in Screen View; the forest still holds Page Break and Add Page (both in the core). W9's setup therefore exits Screen View; the other Pages tasks are unchanged.
+  - **Insert › Page Break types character id 5** into the body text. Setting that character through AppleScript does not make a page, so W9's verification solution uses the GUI (insertion point at the end of the body, then Insert › Page Break with its menu opened, since closed-menu items report stale `AXEnabled`).
+  - **Keynote:** AppleScript `duplicate` puts the copy at the end; the White theme opens at 1024×768. In Numbers, header columns are frozen by default, so E2 comes down to making A and B header columns.
+  - **P7 has no `visit` route (RQ1 coverage finding):** the Document inspector's slide-size popup (`(_NS:250)|PopUpButton|Document formatter/…`, "Choose a slide size (aspect ratio) or set a custom size.") was observed in the Keynote crawl but never probed, so its items ("Standard (4:3)", "Widescreen (16:9)", "Custom Slide Size…", seen live) are not in the forest. Not re-crawled (about 25 min of Mac time); S3 falls back to the GUI on P7, and this counts as topology coverage data.
+- **Files:** `tasks/iwork.yaml`, `src/macdmi/env.py`, `src/macdmi/eval/{tasks,checks,runner,analysis}.py`, `src/macdmi/model/{build,stability}.py`, `configs/apps/calculator.yaml`, `scripts/{verify_checkers,walkthrough}.py`.
+- **Verified:**
+  - `scripts/verify_checkers.py` on all 20 tasks: every checker fails on the untouched fixture and passes when solved (after fixing the P5 and W9 solutions as above).
+  - After the verification runs, `defaults read com.apple.Pages TSWPFontRecentFontNames` reports no key.
+  - `pytest`: 44 passed; `analysis --crawl-only` renders.
+- **Open:** pilot, then the main sweep, stability, failure labels, report, Calculator crawl.
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Pilot, main sweep start, menus closed before checks (Claude Code)
+- **Pilot** (`results/pilot1`, plan `pilot`): **6/6 succeeded**, 25–40 s per run plus 2–7 s of setup, **$0.20**. The agents did the work themselves: S1 clicked Add Page; S3 used `visit` on Add Page (612), on Pop-Up Menu (1965, with `entry_ref_id` [6]) and on Duplicate Selection (287). In Keynote, `select_controls` on slide-navigator rows returned VERIFY_FAILED twice (the selection did not read back); Luna then fell back to click plus Shift+Down.
+- **Pilot gate:** runs took well under the 1–1.3 min estimate, so `main` gained a fifth block: a **third repeat of Terra S1+S3** (the paper's 3 repeats), run last. That makes 156 runs: Terra S1+S3 ×3 (120), Terra S2 (20), Luna S1+S3 on 8 tasks (16).
+- **Main sweep `main1` started 05:14.** After 29 runs (28 successes), `numbers_freeze_ab__s1__terra__r0` failed only because its checker timed out: the agent finished with a menu open, which blocks AppleScript.
+  - **Fix:** the runner now closes menus and popovers before checking (`runner.close_menus`, at most 3 Escapes, recorded per run as `menus_closed_before_check`). An open menu changes nothing in the document, and OSWorld's post-config also activates and saves the window before evaluating. Sheets are left open, since Escape would cancel their unapplied changes; a sheet left open still fails the check.
+  - The sweep was stopped and resumed. Both affected attempts are kept but **excluded** and re-run: `__checkblocked1` (end status CHECK_BLOCKED) and the run in progress when the sweep stopped, `__killed1` (KILLED). Their spend stays in the sweep budget.
+- **T1 manual effort:** `manual_effort.csv` had no rows for the iWork crawls; their person-time was never measured and is not reconstructed. T1 now shows a countable proxy, **Config items** (the app's contexts, their setup steps and collapse entries, plus the shared blocklist, excluded-submenu, leaf-window and gallery rules), and "not timed" for Manual h when there are no rows.
+- **Files:** `src/macdmi/eval/{runner,analysis}.py`, `docs/OS_DIFFERENCES.md` (§6: OSWorld-W adaptation facts, recent fonts, Calculator), `docs/results/manual_effort.csv` (Calculator row).
+- **Verified:** `pytest` 44 passed; `analysis pilot1` renders every section.
+
+### 2026-12-01 · uncommitted (`feature/macdmi-full`) · Main sweep done, failure labels, stability, report (Claude Code)
+- **Main sweep `main1`:** all 156 runs completed (05:14–06:47), **$5.74** (937 calls); $7.22 on the key in total. Results are in `docs/RESULTS.md` and the generated `docs/results/main1/report.md` (copied from `results/report_main1/`, with figures and `failure_labels.csv`).
+  - Terra: S1 60/60, S2 20/20, S3 59/60. Luna: S1 8/8, S3 7/8.
+  - One malformed API response (JSONDecodeError in the OpenAI SDK; `pages_size_24__s1__luna__r0`) was set aside as `__harness1` (excluded) and re-run; it succeeded.
+- **Failure labels:** the judge (Luna) labelled the 2 agent failures mechanism/navigation. On review (Claude Code), both are **policy/control semantics**: "Freeze Header Columns" is a checkmarked menu item that is on by default, and the S3 agents `visit`ed it, which turned freezing off. The forest carries no menu-item state. Labeller is "Claude Code (review; human confirmation pending)"; the 3 excluded attempts are labelled harness.
+- **Analysis changes:**
+  - T5/F3 leave harness rows out and list them separately; a label counts as confirmed only if the reviewer did not mark it pending.
+  - T3 shows S2 as Interface GUI-only with Knowledge Nav.forest, as in the paper.
+  - E1 picks a GUI+DMI run that used `visit` (largest step saving).
+  - T6 adds the share of S3 runs that called `visit` (Terra 77%, Luna 50%).
+- **Stability (RQ1),** `stability/<app>/<condition>/`, 20 core leaves per app:
+  - IDs are 100% unchanged under relaunch and resize; under French, 69.6% (Pages), 78.8% (Numbers) and 87.2% (Keynote) survive.
+  - Replay after a plain relaunch reached 12/20, 15/20 and 13/20. The misses are paths recorded through incidental reveals during the crawl (e.g. "Drop Cap Preset › 3 lines › Page 1", "Edit › Find › Find… › Previous › Fill preset picker"), not ID drift. In French, replay reached 5/20, 3/20 and 6/20 (name matching).
+  - **Fixes during the runs:**
+    - The Keynote fixture now selects its theme by id (`theme id "Application/White/Standard"`), because the name is localized and the French condition failed with "Can't get theme "White"".
+    - The first Pages run died when Pages was found not running after a relaunch (the earlier unexplained Pages exits). Its re-run completed.
+  - After the French runs, every iWork app was quit; there is no per-app `AppleLanguages` override, and the system languages are en-US first (Sri Satya Vinay Venneti asked to switch back to English; the French UI only applied to those launches).
+- **Calculator crawl cancelled** (decision below). Its support code and config remain.
+- **Files:** `src/macdmi/env.py` (Keynote theme id), `src/macdmi/eval/analysis.py`, `docs/RESULTS.md`, `docs/results/main1/*`, `docs/results/crawl_summary.md`.
+- **Verified:** `pytest` 44 passed; `analysis main1` and `--crawl-only` render every section.
+- **Open:**
+  - A person must confirm the 2 failure labels (`human_category`, `labeller` in `docs/results/main1/failure_labels.csv`, then re-run the analysis).
+  - Commit when asked.
+  - Optional: Calculator crawl; a Keynote document-inspector context so P7 gets a `visit` route; menu-item state (checkmarks) in the forest or the `visit` result.
 
 ---
 
@@ -507,10 +633,27 @@ Team: Aiden Dsouza, Arshdeep Singh, Samir Khanna, Sri Satya Vinay Venneti.
 | 2026-12-01 | Crawls have no time cap: each context explores until no candidate is left (`--budget` only for test crawls) | Sri Satya Vinay Venneti |
 | 2026-12-01 | Crawl rules: blocklist `Save.*`/`Print.*`/row-column reference tabs; insert-gallery thumbnails recorded, not opened; collapse the font list; Cmd+Z limit 4. Coverage is reported both overall and excluding rule-excluded controls | Sri Satya Vinay Venneti |
 | 2026-12-01 | Mac time: keep 2 repeats and cut tasks (about 8 of 12); final list set at the pilot gate | Sri Satya Vinay Venneti |
+| 2026-12-01 | Keep both topology versions: `16.0_unfiltered/` (pre-rule, 91%/93% coverage) next to the filtered `16.0/` | Sri Satya Vinay Venneti |
+| 2026-12-01 | Resume the Pages crawl from where its 25-minute cap stopped it, not from scratch (`build --resume`) | Sri Satya Vinay Venneti |
+| 2026-12-01 | Crawl state restore uses Cmd+Z before a relaunch (user suggestion); the Cmd+Z limit was raised to 4 for table probes | Sri Satya Vinay Venneti |
+| 2026-12-01 | Stop the crawl loop after Numbers' shape context (Keynote crawled afterwards with the new rules) | Sri Satya Vinay Venneti |
+| 2026-12-01 | Complete the code fixes before any experiment, then a real-LLM smoke test of S1, S2 and S3; Mac allowance from here 4 h | Sri Satya Vinay Venneti |
+| 2026-12-01 | Agent observation: adopt upstream UFO2's annotation on substance (labelled rows, cells and scroll bars; `datavalue`; previous screenshot; type colours), plus macOS adaptations (visible-only labels, screen-region capture); all 12 proposed prompt, harness and task fixes approved | Sri Satya Vinay Venneti |
+| 2026-12-01 | Task `pages_font_courier` asks for "Courier New" (plain Courier is not installed on macOS 27) | Sri Satya Vinay Venneti |
+| 2026-12-01 | Font smoke tests use one never-used font per setting (Wingdings 1–3, then PT Mono / PT Sans / PT Sans Narrow) and start directly, without pre-verifying (verification applies the font and puts it in the recent list) | Sri Satya Vinay Venneti |
+| 2026-12-01 | Evaluation runs may use about 3 h of Mac time; numbers may be increased | Sri Satya Vinay Venneti |
+| 2026-12-01 | Task set: **mixed set of 20** (Pages 6, Numbers 8, Keynote 6): the 12 current tasks plus OSWorld-W W3, W9, E2, E3, E9, E11, P5, P7, with synthetic AppleScript starting documents. Replaces the earlier "cut tasks" decision | Sri Satya Vinay Venneti |
+| 2026-12-01 | Crawl **Calculator** too, at the very end (RQ1 build data; no tasks) | Sri Satya Vinay Venneti |
+| 2026-12-01 | Do everything without further questions; Claude Code takes the remaining choices and logs each one here. Full Disk Access granted to VS Code; $25 added to OpenRouter | Sri Satya Vinay Venneti |
+| 2026-12-01 | (Claude Code, under the above) Use the original OSWorld-W instructions word for word; Luna subset = 8 tasks listed in the 2026-12-01 "Mixed task set" entry; W9 starts in page view; P7 keeps its forest gap (no Keynote re-crawl) | Claude Code |
+| 2026-12-01 | (Claude Code) Add a third Terra S1+S3 repeat as the last block (pilot: <1 min per run); close menus and popovers before checking (not sheets); report config items instead of untimed manual hours | Claude Code |
+| 2026-12-01 | **Cancel the Calculator crawl for now** (support code and `configs/apps/calculator.yaml` stay; crawl later with `build calculator`) | Sri Satya Vinay Venneti |
 
 ---
 
 ## Evaluation design (approved 2026-11-30)
+
+> **Partly superseded (2026-12-01):** the task set is now the mixed 20 (Pages 6, Numbers 8, Keynote 6), the run plan is in priority blocks within about 3 h, and the observation follows upstream UFO2. See Decisions and Next steps. The outputs and logging schema below still apply.
 
 **Matrix:**
 - **Tasks:** 12, four per app, one per tier (single-step, deep navigation, stateful/dialog, multi-step). Fixtures are built by AppleScript; checkers read the document through AppleScript.
@@ -564,10 +707,10 @@ Pilots must produce every file above, and `analysis.py` must render every output
 ---
 
 ## Next steps
-1. Approve the implementation plan, then create `feature/macdmi-full` from `aiden-dev`.
-2. Phase 0:
-   - get the upstream DMI code into `docs/reference/` and run `pytest -m upstream`;
-   - create `.venv` with Python 3.14 and add `mcp>=1.2,<2`;
-   - grant Accessibility, Screen Recording and Automation permissions;
-   - make one cheap call per model to confirm images, effort and JSON output, and to measure image token counts.
-3. Phase 1: complete the AX layer and probe Pages, Numbers and Keynote in each selection context. Settle open decisions 3, 7, 8 and 9.
+(Updated 2026-12-01 after the main sweep.)
+1. **Confirm the 2 failure labels** (a person): `docs/results/main1/failure_labels.csv`, then re-run `python -m macdmi.eval.analysis main1` and copy the report into `docs/results/main1/`.
+2. Commit the branch (when asked).
+3. Optional, if time allows:
+   - the Calculator crawl (`python -m macdmi.model.build calculator`, then `analysis --crawl-only`);
+   - a Keynote document-inspector crawl context (the slide-size popup, for P7);
+   - record menu-item checkmark state so that `visit` does not toggle blindly.

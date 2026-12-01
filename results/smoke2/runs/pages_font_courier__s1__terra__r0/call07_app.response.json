@@ -1,0 +1,14 @@
+{
+ "Observation": "The font browser is filtered for Courier and currently shows only Courier New under Preferred Languages.",
+ "Thought": "Check the available font collections before concluding whether Courier is installed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the collection menu and look for the exact Courier font.",
+ "Comment": "Checking the available font collections."
+}

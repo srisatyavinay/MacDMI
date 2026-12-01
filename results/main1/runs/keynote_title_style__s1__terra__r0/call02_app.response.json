@@ -1,0 +1,24 @@
+{
+ "Observation": "The second slide is selected, and the insertion point is in the title “Timeline.”",
+ "Thought": "Select the entire title, apply italic, and open the text formatting controls to set the size.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+i\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected title to 60 pt and verify the formatting.",
+ "Comment": "Selected the title and applied italic formatting."
+}

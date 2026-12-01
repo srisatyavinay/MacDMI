@@ -1,0 +1,24 @@
+{
+ "Observation": "The document shows four separate paragraphs. The target sentence is the second line, and the font size field currently shows 11 pt.",
+ "Thought": "Select only the second paragraph by dragging across its sentence, then set the font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.304,\"start_y\":0.156,\"end_x\":0.046,\"end_y\":0.156}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"24 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the second paragraph alone is selected at 24 pt; if confirmed, finish.",
+ "Comment": "Selected the target sentence and applied 24 pt; verify the result."
+}

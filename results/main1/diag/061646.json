@@ -1,0 +1,90 @@
+{
+ "reason": "RuntimeError: stray windows remain: [None, 'pages_size_24.pages']",
+ "windows": [
+  {
+   "owner": "Window Server",
+   "title": "StatusIndicator",
+   "layer": 2147483630
+  },
+  {
+   "owner": "Window Server",
+   "title": "StatusIndicator",
+   "layer": 2147483630
+  },
+  {
+   "owner": "Pages",
+   "title": "",
+   "layer": 103
+  },
+  {
+   "owner": "Window Server",
+   "title": "Menubar",
+   "layer": 24
+  },
+  {
+   "owner": "Pages",
+   "title": "pages_size_24.pages",
+   "layer": 0
+  },
+  {
+   "owner": "Keynote",
+   "title": "keynote_portrait.key",
+   "layer": 0
+  },
+  {
+   "owner": "Numbers",
+   "title": "numbers_popup.numbers",
+   "layer": 0
+  },
+  {
+   "owner": "Calculator",
+   "title": "Calculator",
+   "layer": 0
+  },
+  {
+   "owner": "Code",
+   "title": "TASKS_COMPARISON.md \u2014 cse585_project",
+   "layer": 0
+  },
+  {
+   "owner": "Claude",
+   "title": "Claude",
+   "layer": 0
+  },
+  {
+   "owner": "System Settings",
+   "title": "Full Disk Access",
+   "layer": 0
+  },
+  {
+   "owner": "Notification Center",
+   "title": "List",
+   "layer": -2147483601
+  },
+  {
+   "owner": "Notification Center",
+   "title": "Up Next",
+   "layer": -2147483601
+  },
+  {
+   "owner": "Window Server",
+   "title": "underbelly",
+   "layer": -2147483602
+  },
+  {
+   "owner": "Finder",
+   "title": "",
+   "layer": -2147483603
+  },
+  {
+   "owner": "WindowManager",
+   "title": "Wallpaper",
+   "layer": -2147483624
+  },
+  {
+   "owner": "Window Server",
+   "title": "Display 1 Backstop",
+   "layer": -2147483626
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+{"app": "pages", "condition": "relaunch", "baseline_ids": 757, "condition_ids": 757, "ids_unchanged": 1.0, "added": 0, "removed": 0, "replay_n": 20, "replay_ok": 12, "replay_by_context": {"text": [12, 20]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+{"app": "pages", "condition": "resize", "baseline_ids": 757, "condition_ids": 757, "ids_unchanged": 1.0, "added": 0, "removed": 0, "replay_n": 20, "replay_ok": 12, "replay_by_context": {"text": [12, 20]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+{"app": "pages", "condition": "language", "baseline_ids": 757, "condition_ids": 755, "ids_unchanged": 0.6962, "added": 228, "removed": 230, "replay_n": 20, "replay_ok": 5, "replay_by_context": {"text": [5, 20]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}

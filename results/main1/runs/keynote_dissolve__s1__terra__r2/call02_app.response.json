@@ -1,0 +1,19 @@
+{
+ "Observation": "Slide 2 is currently selected; slide 1 is visible in the navigator.",
+ "Thought": "Select the first slide and open the Animate inspector.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.079,\"y\":0.11}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Dissolve transition and verify it is applied.",
+ "Comment": "Selecting the first slide."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "Column A contains Alice, Bob, Alice, Carol, Bob, and Dave; column B is empty.",
+ "Thought": "Enter the four distinct names in first-appearance order starting at B2.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Alice\\nBob\\nCarol\\nDave\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the names occupy B2 through B5 and the source remains unchanged.",
+ "Comment": "Entering the unique names."
+}

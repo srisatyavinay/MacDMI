@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column is selected, and the Organize menu is open.",
+ "Thought": "Open the sort options to configure a table-wide ascending sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Amount and ascending order, then verify the rows.",
+ "Comment": "Opening sort options."
+}

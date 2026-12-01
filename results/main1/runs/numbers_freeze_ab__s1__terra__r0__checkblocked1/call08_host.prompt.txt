@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Help me freeze the columns A1 and B1 on this sheet to keep the headers always visible
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the header column count to two before freezing the headers. | Actions: click_input(BO, {"button": "left"}) -> ok | Comment: Preparing the table’s header columns.
+Step 3: Thought: Set the header column count to two, keeping the existing freeze setting. | Actions: click_input(C, {"button": "left"}) -> ok | Comment: Setting columns A and B as header columns.
+Step 4: Thought: Check whether the header row is also frozen. | Actions: click_input(BP, {"button": "left"}) -> ok | Comment: Columns A and B are designated as header columns.
+Step 5: Thought: Verify that freezing is also enabled for the two header columns. | Actions: keyboard_input(, {"keys": "escape"}) -> ok | Comment: The header row is frozen.
+Step 6: Thought: Check whether freezing is enabled for the header columns as well. | Actions: click_input(BO, {"button": "left"}) -> ok | Comment: Verifying the column freeze setting.
+Step 7: Thought: The requested freeze settings are enabled, and the table data remains intact. | Actions: (no action) | Comment: Froze columns A and B and the header row in Table 1.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

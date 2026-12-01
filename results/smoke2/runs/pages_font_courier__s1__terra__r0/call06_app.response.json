@@ -1,0 +1,14 @@
+{
+ "Observation": "The font panel is open with a search for Courier, and the font collection menu is expanded.",
+ "Thought": "Choose All Fonts to check whether the exact Courier family is installed.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.234,\"y\":0.221}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect search results and apply Courier to the selected text if available.",
+ "Comment": "Checking all font collections for Courier."
+}

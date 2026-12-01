@@ -1,0 +1,14 @@
+{
+ "Observation": "The insertion point is at the end of the second paragraph, but no text is selected and the font size field still shows 11 pt.",
+ "Thought": "Select just the current paragraph from the caret with Shift+Home, then inspect whether the selection and font size reflect the target sentence before applying any change.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+home\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that only the second paragraph is selected; set its font size to 24 pt and confirm the result.",
+ "Comment": "Selecting the second paragraph from its end."
+}

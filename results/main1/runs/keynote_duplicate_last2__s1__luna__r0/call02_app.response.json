@@ -1,0 +1,24 @@
+{
+ "Observation": "The slide navigator shows four slides: Intro, Plan, Results, and Thanks. Thanks is currently selected.",
+ "Thought": "Select Results, extend the selection to the following Thanks slide, then duplicate both selected slides so copies are appended after the existing slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+d\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Results and Thanks were duplicated after the original slides.",
+ "Comment": "Selecting the last two slides and duplicating them."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Fonts panel is searching for Courier, and the font collection menu is open.",
+ "Thought": "Select All Fonts from the open menu to check for the exact family.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the search results and apply Courier if available.",
+ "Comment": "Checking all installed fonts."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The entire “Timeline” title is selected. Its current size is 80 pt and italic is off.",
+ "Thought": "Apply italic and set the selected title to 60 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"60\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the title formatting.",
+ "Comment": "Applying italic and 60 pt to the selected title."
+}

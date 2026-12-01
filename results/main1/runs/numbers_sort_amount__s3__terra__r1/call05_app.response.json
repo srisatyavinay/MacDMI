@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column’s context menu is open, with Sort Ascending visible.",
+ "Thought": "Sorting the column will reorder the table’s records by Amount.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.339,\"y\":0.181,\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the sorted rows.",
+ "Comment": "Applying ascending sort to Amount."
+}

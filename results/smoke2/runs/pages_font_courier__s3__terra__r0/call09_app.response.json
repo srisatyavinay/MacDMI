@@ -1,0 +1,19 @@
+{
+ "Observation": "The macOS Fonts panel is open with All Fonts selected.",
+ "Thought": "Search the Fonts panel for Courier.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Courier\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier if present, then verify the selected text’s font.",
+ "Comment": "Checking the Fonts panel for the exact font."
+}

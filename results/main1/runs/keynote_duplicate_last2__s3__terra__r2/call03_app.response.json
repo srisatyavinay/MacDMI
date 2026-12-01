@@ -1,0 +1,19 @@
+{
+ "Observation": "The presentation has four slides; Results and Thanks are slides 3 and 4. Thanks is currently selected.",
+ "Thought": "Focus the slide navigator and extend the selection to Results using the keyboard.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+up\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Duplicate the selected slides together and verify the order.",
+ "Comment": "Selecting the last two slides."
+}

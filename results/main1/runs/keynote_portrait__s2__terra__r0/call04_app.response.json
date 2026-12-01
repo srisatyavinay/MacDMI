@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide size menu shows Standard (4:3) selected and a Custom Slide Size option.",
+ "Thought": "Use a custom size to reverse the existing 4:3 dimensions into portrait.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter portrait dimensions and verify the slides.",
+ "Comment": "Opening custom slide size."
+}

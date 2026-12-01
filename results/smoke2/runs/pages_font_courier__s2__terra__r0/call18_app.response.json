@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected and currently uses Helvetica Neue. The macOS Fonts panel is not visible.",
+ "Thought": "Inspect the font-family list directly and scroll to the C section rather than assuming Courier is unavailable.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Scroll to Courier, apply it if present, and verify the selected text.",
+ "Comment": "Checking the font-family list for the exact font."
+}

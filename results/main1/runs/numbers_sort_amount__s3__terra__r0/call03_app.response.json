@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column is selected, but no menu is open. The records are not yet sorted.",
+ "Thought": "Open the selected column’s contextual menu to find the ascending sort command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the records remain intact.",
+ "Comment": "Selected the Amount column."
+}

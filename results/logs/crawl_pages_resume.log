@@ -1,0 +1,136 @@
+Pages: context text
+    02:34:29 probe 1 d1 'Media': 18 new, restore=escape
+    02:34:39 probe 2 d1 'Comment': 6 new, restore=cmdz
+    02:34:54 probe 3 d2 'Back': 0 new, restore=reset
+    02:34:57 probe 4 d2 'Forward': 0 new, restore=none
+    02:35:03 probe 5 d2 'Track Changes': 23 new, restore=cmdz
+    02:35:11 probe 6 d3 'Back': 0 new, restore=cmdz
+    02:35:19 probe 7 d3 'Forward': 0 new, restore=cmdz
+    02:35:35 probe 8 d3 'Toggle sidebar': 10 new, restore=reset
+    02:35:43 probe 9 d3 'Comment': 0 new, restore=cmdz
+    02:35:51 probe 10 d3 'Change tracking options': 17 new, restore=cmdz
+    02:35:59 probe 11 d3 'Tracking': 0 new, restore=cmdz
+    02:36:14 probe 12 d2 'Toggle sidebar': 15 new, restore=reset
+    02:36:36 probe 14 d1 'Format': 0 new, restore=reset
+    02:36:39 probe 15 d1 'Document': 26 new, restore=undo
+    02:36:42 probe 16 d2 'Document': 0 new, restore=undo
+    02:36:47 probe 17 d2 'Section': 10 new, restore=undo
+    02:36:54 probe 18 d3 'AXDisclosureTriangle': 1 new, restore=undo
+    02:37:00 probe 19 d3 'AXButton': 43 new, restore=undo
+    02:37:06 probe 20 d3 'Match previous section': 1 new, restore=undo
+    02:37:12 probe 21 d3 'Create a new section': 2 new, restore=undo
+    02:37:17 probe 22 d2 'Bookmarks': 1 new, restore=undo
+    02:37:23 probe 23 d3 'Add Bookmark': 3 new, restore=undo
+    02:37:27 probe 24 d2 'Paper selection': 11 new, restore=undo
+    02:37:30 probe 25 d2 'Portrait selected': 0 new, restore=undo
+    02:37:34 probe 26 d2 'Landscape': 0 new, restore=undo
+    02:37:39 probe 27 d2 'Header': 0 new, restore=undo
+    02:37:43 probe 28 d2 'Footer': 0 new, restore=undo
+    02:37:54 probe 29 d2 'Document Body': 3 new, restore=reset
+    02:38:03 probe 30 d3 'Cancel': 23 new, restore=cmdz
+    02:38:13 probe 31 d3 'Convert': 3 new, restore=cmdz
+    02:38:18 probe 32 d2 'Facing Pages': 1 new, restore=undo
+    02:38:23 probe 33 d2 'Hyphenate document': 0 new, restore=undo
+    02:38:27 probe 34 d2 'Show ligatures': 0 new, restore=undo
+    02:38:31 probe 35 d2 'Mail Merge': 7 new, restore=undo
+    02:38:44 probe 41 d1 'Settings…': 23 new, restore=close
+    02:38:48 probe 42 d2 'Show Template Chooser': 0 new, restore=close
+    02:38:53 probe 43 d2 'Use template:': 2 new, restore=close
+    02:38:57 probe 44 d2 'Auto': 10 new, restore=close
+    02:39:01 probe 45 d2 'Use My Card from Contacts to populate sender information': 0 new, restore=close
+    02:39:06 probe 46 d2 'Set font and size for new Basic documents': 5 new, restore=close
+    02:39:13 probe 47 d3 'AXPopUpButton': 248 new, restore=close
+    02:39:18 probe 48 d3 'Cancel': 0 new, restore=close
+    02:39:24 probe 49 d3 'OK': 1 new, restore=close
+    02:39:28 probe 50 d2 'Always create Basic documents in Screen View': 0 new, restore=close
+    02:39:32 probe 51 d2 'Curves default to Bézier': 0 new, restore=close
+    02:39:36 probe 52 d2 'Show suggestions when editing table cells': 0 new, restore=close
+    02:39:40 probe 53 d2 'Paste YouTube and Vimeo links as web videos': 0 new, restore=close
+    02:39:44 probe 54 d2 'Optimize media for iPhone and iPad': 0 new, restore=close
+    02:39:49 probe 55 d2 'Optimize media for older devices': 0 new, restore=close
+    02:39:53 probe 56 d2 'Use Touch ID': 0 new, restore=close
+    02:39:57 probe 57 d2 'AXPopUpButton': 9 new, restore=close
+    02:40:02 probe 58 d2 'Allow external assistants to connect to Pages': 3 new, restore=close
+    02:40:07 probe 59 d3 'Learn More': 3 new, restore=close
+    02:40:12 probe 60 d3 'Not Now': 0 new, restore=close
+    02:40:20 probe 61 d3 'Continue': 0 new, restore=close
+    02:40:24 probe 62 d2 'Copy URL': 1 new, restore=close
+    02:40:29 probe 63 d3 'Copied': 0 new, restore=close
+    02:40:33 probe 64 d2 'General': 0 new, restore=close
+    02:40:37 probe 65 d2 'Rulers': 10 new, restore=close
+    02:40:43 probe 66 d3 'AXPopUpButton': 3 new, restore=close
+    02:40:48 probe 67 d3 'Show guides at object center': 0 new, restore=close
+    02:40:53 probe 68 d3 'Show guides at object edges': 0 new, restore=close
+    02:40:58 probe 69 d3 'Show size and position when moving objects': 0 new, restore=close
+    02:41:03 probe 70 d3 'Show vertical ruler whenever rulers are shown': 0 new, restore=close
+    02:41:08 probe 71 d3 'Display ruler units as percentage': 0 new, restore=close
+    02:41:13 probe 72 d3 'Place origin at center of ruler': 0 new, restore=close
+    02:41:18 probe 73 d3 'Use haptic feedback when snapping to guides': 0 new, restore=close
+    02:41:23 probe 74 d2 'Auto-Correction': 17 new, restore=close
+    02:41:28 probe 75 d3 'Correct spelling automatically': 0 new, restore=close
+    02:41:33 probe 76 d3 'Capitalize words automatically': 0 new, restore=close
+    02:41:38 probe 77 d3 'Automatically detect lists': 0 new, restore=close
+    02:41:43 probe 78 d3 'Automatically add links to webpages and emails': 0 new, restore=close
+    02:41:48 probe 79 d3 'Automatically add links to phone numbers': 0 new, restore=close
+    02:41:53 probe 80 d3 'Superscript numerical suffixes': 0 new, restore=close
+    02:41:58 probe 81 d3 'Automatically format fractions': 0 new, restore=close
+    02:42:03 probe 82 d3 'Use smart quotes and dashes': 0 new, restore=close
+    02:42:09 probe 83 d3 'Symbol and text substitution': 0 new, restore=close
+    02:42:14 probe 84 d3 'AXPopUpButton': 8 new, restore=close
+    02:42:19 probe 85 d3 'Replace': 0 new, restore=close
+    02:42:24 probe 86 d3 'With': 0 new, restore=close
+    02:42:30 probe 87 d3 'Ignored Words…': 4 new, restore=close
+    02:42:36 probe 88 d3 'AXPopUpButton': 8 new, restore=close
+    02:42:41 probe 89 d3 'add': 0 new, restore=close
+    02:42:46 probe 90 d3 'remove': 0 new, restore=close
+    02:42:51 probe 91 d3 'Automatically apply link style': 0 new, restore=close
+    02:42:54 probe 94 d1 'Page Setup…': 10 new, restore=escape
+    02:42:58 probe 95 d2 'OK': 15 new, restore=none
+    02:43:02 probe 96 d2 'AXPopUpButton': 3 new, restore=escape
+    02:43:07 probe 97 d2 'AXPopUpButton': 12 new, restore=escape
+    02:43:11 probe 98 d2 'Portrait': 0 new, restore=escape
+    02:43:15 probe 99 d2 'Landscape': 0 new, restore=escape
+    02:43:18 probe 100 d2 'Cancel': 15 new, restore=none
+    02:43:22 probe 101 d1 'Find…': 4 new, restore=close
+    02:43:28 probe 102 d2 'Find and Replace options': 4 new, restore=close
+    02:43:33 probe 103 d2 'Previous': 0 new, restore=reselect
+    02:43:39 probe 104 d2 'Next': 0 new, restore=reselect
+    02:43:44 probe 105 d1 'Manage Bookmark Suggestions…': 4 new, restore=close
+    02:43:49 probe 106 d2 'Paragraph Styles': 0 new, restore=close
+    02:43:53 probe 107 d2 'Done': 15 new, restore=none
+    02:43:56 probe 108 d1 'Web Video…': 4 new, restore=escape
+    02:43:59 probe 109 d2 'Cancel': 15 new, restore=none
+    02:44:02 probe 110 d1 'Equation…': 5 new, restore=escape
+    02:44:06 probe 111 d2 'Cancel': 15 new, restore=none
+    02:44:10 probe 112 d1 'Replace Fonts…': 6 new, restore=reselect
+    02:44:16 probe 113 d2 'AXButton': 0 new, restore=reselect
+    02:44:21 probe 114 d2 'Font': 0 new, restore=reselect
+    02:44:27 probe 115 d2 'Replace With': 0 new, restore=reselect
+    02:44:32 probe 116 d2 'Cancel': 2 new, restore=reselect
+  context text: 117 probes, 51 reveals, 6 resets, 7 errors, 612.0s
+{
+ "crawl_seconds": 2113.0,
+ "ung_nodes": 1723,
+ "ung_edges": 1820,
+ "merge_nodes": 25,
+ "back_edges_removed": 0,
+ "unreachable_dropped": 694,
+ "forest_nodes": 1831,
+ "clones": 127,
+ "shared_subtrees": 1,
+ "ref_stubs": 7,
+ "core_nodes": 1528,
+ "core_tokens": 18699,
+ "full_tokens": 28682,
+ "tokens_per_control": 12.24,
+ "observed_controls": 2643,
+ "blocked_controls": 227,
+ "coverage": 0.6519,
+ "controls_with_ax_errors": 29,
+ "candidates": 50,
+ "unexplored_candidates": 0,
+ "probes": 393,
+ "resets": 26,
+ "crawl_errors": 8,
+ "failed_contexts": 0
+}

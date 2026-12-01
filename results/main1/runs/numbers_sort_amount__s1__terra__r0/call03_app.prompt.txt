@@ -1,0 +1,151 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Numbers.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Could you help me to sort the records according to the amounts ascendingly?
+
+## Sub-task
+Sort the records in Table 1 by the Amount column in ascending numerical order, preserving the associated Order and Customer values.
+
+## Step history
+Step 2: Thought: Open the Amount column menu to sort the whole table ascending. | Actions: click_input(U, {"button": "left"}) -> ok | Comment: Opening the Amount column menu.
+
+## Control items on the current screen
+{label: "A", control_text: "A1", control_type: "Cell", datavalue: "Order"}
+{label: "B", control_text: "B1", control_type: "Cell", datavalue: "Customer"}
+{label: "C", control_text: "C1", control_type: "Cell", datavalue: "Amount"}
+{label: "D", control_text: "A2", control_type: "Cell", datavalue: "1001"}
+{label: "E", control_text: "B2", control_type: "Cell", datavalue: "Ava"}
+{label: "F", control_text: "C2", control_type: "Cell", datavalue: "250"}
+{label: "G", control_text: "A3", control_type: "Cell", datavalue: "1002"}
+{label: "H", control_text: "B3", control_type: "Cell", datavalue: "Ben"}
+{label: "I", control_text: "C3", control_type: "Cell", datavalue: "75"}
+{label: "J", control_text: "A4", control_type: "Cell", datavalue: "1003"}
+{label: "K", control_text: "B4", control_type: "Cell", datavalue: "Cara"}
+{label: "L", control_text: "C4", control_type: "Cell", datavalue: "410"}
+{label: "M", control_text: "A5", control_type: "Cell", datavalue: "1004"}
+{label: "N", control_text: "B5", control_type: "Cell", datavalue: "Dan"}
+{label: "O", control_text: "C5", control_type: "Cell", datavalue: "120"}
+{label: "P", control_text: "A6", control_type: "Cell", datavalue: "1005"}
+{label: "Q", control_text: "B6", control_type: "Cell", datavalue: "Eve"}
+{label: "R", control_text: "C6", control_type: "Cell", datavalue: "75.5"}
+{label: "S", control_text: "Column A reference tab", control_type: "MenuButton"}
+{label: "T", control_text: "Column B reference tab", control_type: "MenuButton"}
+{label: "U", control_text: "Column C reference tab", control_type: "MenuButton"}
+{label: "V", control_text: "Row 1 reference tab", control_type: "MenuButton"}
+{label: "W", control_text: "Row 2 reference tab", control_type: "MenuButton"}
+{label: "X", control_text: "Row 3 reference tab", control_type: "MenuButton"}
+{label: "Y", control_text: "Row 4 reference tab", control_type: "MenuButton"}
+{label: "Z", control_text: "Row 5 reference tab", control_type: "MenuButton"}
+{label: "AA", control_text: "Row 6 reference tab", control_type: "MenuButton"}
+{label: "AB", control_text: "horizontal scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AC", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AD", control_text: "Choose which functions to show.", control_type: "MenuButton"}
+{label: "AE", control_text: "New sheet", control_type: "Button"}
+{label: "AF", control_text: "Sheet 1", control_type: "RadioButton", datavalue: "on"}
+{label: "AG", control_text: "Table", control_type: "RadioButton", datavalue: "on"}
+{label: "AH", control_text: "Cell", control_type: "RadioButton", datavalue: "off"}
+{label: "AI", control_text: "Text", control_type: "RadioButton", datavalue: "off"}
+{label: "AJ", control_text: "Arrange", control_type: "RadioButton", datavalue: "off"}
+{label: "AK", control_text: "Gray column headers, light Gray row headers, Empty body cells, Empty row footers", control_type: "Button"}
+{label: "AL", control_text: "cyan blue column headers, Empty row headers, Empty body cells, light Gray row footers", control_type: "Button"}
+{label: "AM", control_text: "green column headers, Empty row headers, Empty body cells, light Gray row footers", control_type: "Button"}
+{label: "AN", control_text: "dark red column headers, Empty row headers, Empty body cells, light Gray row footers", control_type: "Button"}
+{label: "AO", control_text: "yellow orange column headers, Empty row headers, Empty body cells, light Gray row footers", control_type: "Button"}
+{label: "AP", control_text: "Empty column headers, Empty row headers, Empty body cells, Empty row footers", control_type: "Button"}
+{label: "AQ", control_text: "Page 1", control_type: "RadioButton", datavalue: "on"}
+{label: "AR", control_text: "Page 2", control_type: "RadioButton", datavalue: "off"}
+{label: "AS", control_text: "Caption", control_type: "CheckBox", datavalue: "off"}
+{label: "AT", control_text: "Title", control_type: "CheckBox", datavalue: "on"}
+{label: "AU", control_text: "Header column count", control_type: "PopUpButton", datavalue: "1"}
+{label: "AV", control_text: "Header row count", control_type: "PopUpButton", datavalue: "1"}
+{label: "AW", control_text: "Footer row count", control_type: "PopUpButton", datavalue: "0"}
+{label: "AX", control_text: "Set the number of rows.", control_type: "TextField", datavalue: "6"}
+{label: "AY", control_text: "Number of rows", control_type: "Incrementor", datavalue: "6.0"}
+{label: "AZ", control_text: "Set the number of columns.", control_type: "TextField", datavalue: "3"}
+{label: "BA", control_text: "Number of columns", control_type: "Incrementor", datavalue: "3.0"}
+{label: "BB", control_text: "Decrease font size", control_type: "Button"}
+{label: "BC", control_text: "Increase font size", control_type: "Button"}
+{label: "BD", control_text: "Line type", control_type: "PopUpButton"}
+{label: "BE", control_text: "Colors window", control_type: "Button"}
+{label: "BF", control_text: "Fill preset picker", control_type: "Button"}
+{label: "BG", control_text: "Stroke width", control_type: "TextField", datavalue: "0.35 pt"}
+{label: "BH", control_text: "Stroke width", control_type: "Incrementor", datavalue: "0.3499999940395355"}
+{label: "BI", control_text: "Outline Table Title", control_type: "CheckBox", datavalue: "off"}
+{label: "BJ", control_text: "Show horizontal gridlines in body columns", control_type: "CheckBox", datavalue: "on"}
+{label: "BK", control_text: "Show horizontal gridlines in header columns", control_type: "CheckBox", datavalue: "on"}
+{label: "BL", control_text: "Show vertical gridlines in body rows", control_type: "CheckBox", datavalue: "on"}
+{label: "BM", control_text: "Show vertical gridlines in header rows", control_type: "CheckBox", datavalue: "on"}
+{label: "BN", control_text: "Show vertical gridlines in footer rows", control_type: "CheckBox", datavalue: "on"}
+{label: "BO", control_text: "Alternating Row Color", control_type: "CheckBox", datavalue: "off"}
+{label: "BP", control_text: "Colors window", control_type: "Button"}
+{label: "BQ", control_text: "Fill preset picker", control_type: "Button"}
+{label: "BR", control_text: "Set the height of the selected rows.", control_type: "TextField", datavalue: "20 pt"}
+{label: "BS", control_text: "Set the height of the selected rows.", control_type: "Incrementor", datavalue: "20.259930416941643"}
+{label: "BT", control_text: "Fit", control_type: "Button"}
+{label: "BU", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "BV", control_text: "View", control_type: "MenuButton"}
+{label: "BW", control_text: "Insert", control_type: "MenuButton"}
+{label: "BX", control_text: "Add Category", control_type: "MenuButton"}
+{label: "BY", control_text: "Pivot Table", control_type: "Button"}
+{label: "BZ", control_text: "Assistant", control_type: "Button"}
+{label: "CA", control_text: "Generate Image", control_type: "Button"}
+{label: "CB", control_text: "Super Resolution", control_type: "Button"}
+{label: "CC", control_text: "Content Hub", control_type: "Button"}
+{label: "CD", control_text: "Table", control_type: "Button"}
+{label: "CE", control_text: "Chart", control_type: "Button"}
+{label: "CF", control_text: "Text", control_type: "Button"}
+{label: "CG", control_text: "Shape", control_type: "Button"}
+{label: "CH", control_text: "Media", control_type: "MenuButton"}
+{label: "CI", control_text: "Comment", control_type: "Button"}
+{label: "CJ", control_text: "Zoom", control_type: "MenuButton"}
+{label: "CK", control_text: "Share", control_type: "Button"}
+{label: "CL", control_text: "Format", control_type: "RadioButton", datavalue: "on"}
+{label: "CM", control_text: "Organize", control_type: "RadioButton", datavalue: "off"}
+{label: "CN", control_text: "Numbers", control_type: "MenuBarItem"}
+{label: "CO", control_text: "File", control_type: "MenuBarItem"}
+{label: "CP", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "CQ", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "CR", control_text: "Table", control_type: "MenuBarItem"}
+{label: "CS", control_text: "Organize", control_type: "MenuBarItem"}
+{label: "CT", control_text: "Format", control_type: "MenuBarItem"}
+{label: "CU", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "CV", control_text: "View", control_type: "MenuBarItem"}
+{label: "CW", control_text: "Window", control_type: "MenuBarItem"}
+{label: "CX", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

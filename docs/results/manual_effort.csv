@@ -1,1 +1,2 @@
 date,person,app,activity,minutes,notes
+2026-12-01,Claude Code,calculator,contexts,10,"configs/apps/calculator.yaml: 3 mode contexts via the View menu, collapse Decimal Places; written from one AX snapshot of Calculator 12.0"

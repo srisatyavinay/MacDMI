@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected, and the font menu is open near the C fonts.",
+ "Thought": "Scroll the font menu down to reveal Courier New.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the font change.",
+ "Comment": "Locating Courier New in the font menu."
+}

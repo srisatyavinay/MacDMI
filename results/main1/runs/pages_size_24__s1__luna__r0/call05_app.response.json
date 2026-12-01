@@ -1,0 +1,24 @@
+{
+ "Observation": "The document shows four separate paragraphs. The target sentence is the second paragraph, but it is not currently selected; the font size field still shows 11 pt.",
+ "Thought": "The prior drag did not leave the target text selected. Place the insertion point in the second paragraph, then select only that line with Home and Shift+End before changing its size.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.17,\"y\":0.156,\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selection and font-size field, then set the selected paragraph to 24 pt and verify the result.",
+ "Comment": "Reselecting only the second paragraph before applying formatting."
+}

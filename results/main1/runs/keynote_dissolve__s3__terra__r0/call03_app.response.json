@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 1 is selected, and the Transitions inspector shows no transition effect.",
+ "Thought": "Open the transition effects list and choose Dissolve.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Dissolve and verify it is applied.",
+ "Comment": "Opened the transition effects list."
+}

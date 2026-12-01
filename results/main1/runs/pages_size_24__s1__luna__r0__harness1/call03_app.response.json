@@ -1,0 +1,29 @@
+{
+ "Observation": "The insertion point is at the end of the second paragraph, but the paragraph is not visibly selected. The font size field still shows 11 pt.",
+ "Thought": "Select the full line containing the target paragraph, then enter and commit 24 pt in the font size field.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"24 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected paragraph is now set to 24 pt.",
+ "Comment": "Selecting the second paragraph and applying 24 pt."
+}

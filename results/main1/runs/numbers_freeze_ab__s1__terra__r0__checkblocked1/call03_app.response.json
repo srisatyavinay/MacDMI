@@ -1,0 +1,14 @@
+{
+ "Observation": "The header column menu shows one header column and Freeze Header Columns is already enabled.",
+ "Thought": "Set the header column count to two, keeping the existing freeze setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify column freezing and check the header row freeze setting.",
+ "Comment": "Setting columns A and B as header columns."
+}

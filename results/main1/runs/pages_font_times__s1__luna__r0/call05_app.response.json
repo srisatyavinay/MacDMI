@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open, and “Times New Roman” is visible as menu item AF. The document text remains selected.",
+ "Thought": "Choose Times New Roman from the font menu to apply it to the selected text, then inspect the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the font menu closes and the selected document text is shown in Times New Roman.",
+ "Comment": "Selecting Times New Roman for the entire document selection."
+}

@@ -9,18 +9,18 @@ __pycache__/
 .env
 
 # Third-party reference material (paper, proposal, upstream code dump)
-docs/reference/
+# docs/reference/
 
 # Raw run outputs (summaries under results/summary/ are committed)
-results/*
-!results/summary/
-probe_out/
+# results/*
+# !results/summary/
+# probe_out/
 
 # Task files fetched from upstream benchmarks
-tasks/*/files/
+# tasks/*/files/
 
 # Stability experiment replay logs are large; result.json files are committed
-stability/*/*/replay.jsonl
+# stability/*/*/replay.jsonl
 
 # macOS
 .DS_Store

@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has Order, Customer, and Amount columns with five records. The current selection is the last Amount cell, and the Format sidebar is open.",
+ "Thought": "Select the Amount column as the sort key, then use the Organize controls to sort the complete table in ascending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "CL",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Organize sidebar and apply an ascending sort by Amount to the full table.",
+ "Comment": "Opening the table's sorting controls."
+}

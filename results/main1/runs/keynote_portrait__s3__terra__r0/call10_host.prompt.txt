@@ -1,0 +1,33 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Please set my slides upright instead of sideways.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: The document inspector contains the presentation-wide slide-size setting. | Actions: click_input(AT, {"button": "left"}) -> ok | Comment: Opening presentation settings.
+Step 3: Thought: Open the slide-size menu to choose a custom portrait size with the dimensions reversed. | Actions: click_input(R, {"button": "left"}) -> ok | Comment: Opening the presentation-wide slide-size menu.
+Step 4: Thought: A custom size can reverse the dimensions while preserving the aspect ratio. | Actions: click_input(C, {"button": "left"}) -> ok | Comment: Opening custom slide size.
+Step 5: Thought: Swap the dimensions to preserve the 4:3 proportions in portrait orientation. | Actions: set_edit_text(C, {"text": "768"}) -> ok; set_edit_text(D, {"text": "1024"}) -> ok; click_input(A, {"button": "left"}) -> ok | Comment: Setting the presentation size to 768 × 1024 points.
+Step 6: Thought: The height change did not take effect. Reopen the custom size dialog and correct it. | Actions: click_input(R, {"button": "left"}) -> ok | Comment: Correcting the custom slide size.
+Step 7: Thought: Reopen the custom size dialog and correct the height. | Actions: click_input(D, {"button": "left"}) -> ok | Comment: Reopening custom slide size.
+Step 8: Thought: Set the height to 1024 and commit the field before applying the dialog. | Actions: set_edit_text(D, {"text": "1024"}) -> ok; keyboard_input(, {"keys": "tab"}) -> ok | Comment: Correcting the slide height while retaining the original aspect ratio.
+Step 9: Thought: The original 4:3 proportions have been preserved in portrait orientation. | Actions: (no action) | Comment: Changed the presentation to portrait orientation at 768 × 1024 points.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

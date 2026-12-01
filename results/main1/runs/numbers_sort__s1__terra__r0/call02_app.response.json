@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has Price in column B, with 2.5 above 12.",
+ "Thought": "Open the Price column menu to sort its rows descending.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending sort and verify the row order.",
+ "Comment": "Opening the Price column controls."
+}

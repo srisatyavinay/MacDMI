@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation uses Standard (4:3), and the slide-size menu offers a custom size.",
+ "Thought": "Open the custom size dialog to swap the existing dimensions.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Swap width and height, apply the size, and inspect both slides.",
+ "Comment": "Opening custom slide size."
+}

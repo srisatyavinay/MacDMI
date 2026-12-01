@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2 and B3 are selected, and the Cell inspector shows Automatic data format.",
+ "Thought": "Open the data format menu and choose Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency and verify the displayed prices.",
+ "Comment": "Selected both price cells."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C5 are selected; the header is excluded.",
+ "Thought": "Apply the pop-up menu format to the selected data cells.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1965,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the resulting menu options and values.",
+ "Comment": "Formatting the selected cells as drop-down lists."
+}

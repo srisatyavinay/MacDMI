@@ -1,0 +1,14 @@
+{
+ "Observation": "The report is on the current page, with the insertion point at its end.",
+ "Thought": "The Add Page control should insert a blank page after this page without changing the report.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":612}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the blank page was added.",
+ "Comment": "Adding a page after the report."
+}

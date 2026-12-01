@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has three rows, with prices 2.5 and 12 in B2:B3.",
+ "Thought": "Increase the row count to add a bottom row.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AK",
+   "Args": "{\"text\":\"4\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter Total and the sum formula in the new row.",
+ "Comment": "Adding a fourth row."
+}

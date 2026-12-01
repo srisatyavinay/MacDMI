@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four paragraphs, with the insertion point in the last paragraph. The current font is Helvetica Neue.",
+ "Thought": "Select all document text and open the font family picker.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier and verify the selected text's font.",
+ "Comment": "Selecting all text and opening the font picker."
+}

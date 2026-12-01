@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected, and the Organize sidebar is open to Categories.",
+ "Thought": "Open the Sort tab to configure a table-wide sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Amount and sort the entire table ascending.",
+ "Comment": "Opening the sort settings."
+}

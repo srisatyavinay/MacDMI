@@ -1,0 +1,24 @@
+{
+ "Observation": "The presentation has four slides; Results and Thanks are slides 3 and 4.",
+ "Thought": "Select the last two slides together, then duplicate them.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+d\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that both slides were duplicated.",
+ "Comment": "Duplicating Results and Thanks together."
+}

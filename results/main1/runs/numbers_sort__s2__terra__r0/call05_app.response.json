@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-column menu is open and includes Price.",
+ "Thought": "Select Price as the sort column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set descending order and apply the sort.",
+ "Comment": "Selecting Price."
+}

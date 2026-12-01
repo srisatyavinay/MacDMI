@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price column’s context menu is open, with Sort Descending visible.",
+ "Thought": "Choose Sort Descending to order the table by Price from highest to lowest.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.243,\"y\":0.208}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the row order.",
+ "Comment": "Sorting the Price column in descending order."
+}

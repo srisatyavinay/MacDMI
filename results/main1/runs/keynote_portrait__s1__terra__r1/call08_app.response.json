@@ -1,0 +1,19 @@
+{
+ "Observation": "The custom size dialog shows width 768 and height 768, with the height selected.",
+ "Thought": "Enter 1024 into the selected height field and commit it before applying.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"1024\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"tab\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the dimensions, apply them, and inspect both slides.",
+ "Comment": "Correcting the height to 1024 points."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The custom slide size is set to 768 × 1024 points.",
+ "Thought": "Confirm the portrait dimensions, then inspect both slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check both slides after resizing.",
+ "Comment": "Applying the portrait slide size."
+}

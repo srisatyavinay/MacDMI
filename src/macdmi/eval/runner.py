@@ -23,6 +23,8 @@ from dotenv import load_dotenv
 from ..agent import prompts
 from ..agent.agents import JsonlLog, RunContext, run_task
 from ..agent.observation import AppQuit
+from ..ax import input as inp
+from ..ax.snapshot import snapshot
 from ..agent.llm import Budget, BudgetExceeded, ModelSetting, OpenRouterLLM, ScriptedLLM, key_status
 from ..model.build import load_config, serialize_config
 from ..runtime.executor import Executor, Topology
@@ -37,26 +39,26 @@ MODELS = {
 # Standard-tier OpenAI prices on OpenRouter, $ per 1M tokens (input, cached input, output), 2026-11-30.
 PRICES = {"openai/gpt-6.1-terra": (1.0, 0.05, 5.0), "openai/gpt-6-luna": (0.10, 0.01, 0.50)}
 BUDGET_STOP = 27.0
-SMALL_TASKS = ["pages_bold_title", "pages_size_24", "numbers_currency", "numbers_sort", "keynote_new_slide",
-               "keynote_dissolve"]  # 2 per app, for the small-model comparison
+SMALL_TASKS = ["pages_bold_title", "pages_size_24", "pages_font_times", "numbers_currency", "numbers_freeze_ab",
+               "numbers_sort_amount", "keynote_dissolve", "keynote_duplicate_last2"]  # Luna comparison (8 of 20)
 
 
 def plan_runs(plan: str, task_ids: list[str], chosen: list[str] | None = None) -> list[tuple[str, str, str, int]]:
-    """(task, setting, model, rep) in execution order (grouped by task so each app warms once)."""
+    """(task, setting, model, rep) in execution order. `main` runs in priority blocks so a sweep cut short
+    still holds complete comparisons: Terra S1+S3 rep 0, rep 1, Terra S2 (ablation), Luna S1+S3 on
+    SMALL_TASKS, Terra S1+S3 rep 2 (the paper's third repeat, added after the pilot showed <1 min per run);
+    within a block, runs are grouped by task so each app warms once."""
     if plan == "smoke":  # task(s) through every interface with the main model (default pages_bold_title)
         return [(t, s, "terra", 0) for t in (chosen or ["pages_bold_title"]) for s in ("s1", "s2", "s3")]
-    if plan == "pilot":
-        return [("pages_bold_title", "s1", "terra", 0), ("pages_bold_title", "s3", "terra", 0),
-                ("keynote_dissolve", "s1", "terra", 0), ("keynote_dissolve", "s3", "terra", 0),
-                ("numbers_currency", "s1", "luna", 0), ("numbers_currency", "s3", "luna", 0)]
+    if plan == "pilot":  # one new task per app end to end, both models
+        return [("pages_blank_page", "s1", "terra", 0), ("pages_blank_page", "s3", "terra", 0),
+                ("numbers_popup", "s1", "terra", 0), ("numbers_popup", "s3", "terra", 0),
+                ("keynote_duplicate_last2", "s1", "luna", 0), ("keynote_duplicate_last2", "s3", "luna", 0)]
     if plan == "main":
-        runs = []
-        for t in task_ids:
-            runs += [(t, s, "terra", r) for r in range(2) for s in ("s1", "s3")]
-            runs.append((t, "s2", "terra", 0))
-            if t in SMALL_TASKS:
-                runs += [(t, s, "luna", 0) for s in ("s1", "s3")]
-        return runs
+        return ([(t, s, "terra", r) for r in range(2) for t in task_ids for s in ("s1", "s3")]
+                + [(t, "s2", "terra", 0) for t in task_ids]
+                + [(t, s, "luna", 0) for t in task_ids if t in SMALL_TASKS for s in ("s1", "s3")]
+                + [(t, s, "terra", 2) for t in task_ids for s in ("s1", "s3")])
     if plan == "terra_none":
         return [(t, s, "terra_none", 0) for t in SMALL_TASKS for s in ("s1", "s3")]
     raise ValueError(f"unknown plan {plan!r}")
@@ -137,11 +139,24 @@ def one_run(task, app_cfg, setting, model_key, rep, out: Path, topo_root: Path, 
     rec.update(run_task(ctx, task["prompt"]))
     t0 = time.time()
     app.wait(0.5)
+    rec["menus_closed_before_check"] = close_menus(app)
     check = run_checks(task["app"], task["check"])
     rec.update(success=check["success"], check=check["details"], check_s=round(time.time() - t0, 2))
     rec.update(sums(out / "calls.jsonl", rid))
     rec["ended"] = time.time()
     return rec
+
+
+def close_menus(app, tries: int = 3) -> int:
+    """Escape any menu or popover the agent left open, which would block the AppleScript checker (an open
+    menu changes nothing in the document; OSWorld's post-config likewise activates and saves the window
+    before evaluating). Sheets stay: Escape would cancel their unapplied changes. Returns presses made."""
+    n = 0
+    while n < tries and app.is_running() and any(c.surface in ("menu", "popover") for c in snapshot(app.element())):
+        inp.press_keys(app.pid, "escape")
+        app.wait(0.5)
+        n += 1
+    return n
 
 
 def set_aside(out: Path, rid: str, label: str) -> str:

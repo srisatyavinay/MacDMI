@@ -1,0 +1,19 @@
+== pages 06:47:13
+  File "/Users/srisatyavinay/Library/Mobile Documents/com~apple~CloudDocs/U-M/U-M Courses/ASS/cse585_project/src/macdmi/ax/app.py", line 33, in element
+    return Element.application(self.bundle_id)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/srisatyavinay/Library/Mobile Documents/com~apple~CloudDocs/U-M/U-M Courses/ASS/cse585_project/src/macdmi/ax/element.py", line 64, in application
+    raise LookupError(f"expected 1 running instance of {bundle_id}, found {len(apps)}")
+LookupError: expected 1 running instance of com.apple.Pages, found 0
+== numbers 06:47:39
+{"app": "numbers", "condition": "relaunch", "baseline_ids": 664, "condition_ids": 664, "ids_unchanged": 1.0, "added": 0, "removed": 0, "replay_n": 20, "replay_ok": 15, "replay_by_context": {"cell": [6, 10], "shape": [9, 10]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+{"app": "numbers", "condition": "resize", "baseline_ids": 664, "condition_ids": 664, "ids_unchanged": 1.0, "added": 0, "removed": 0, "replay_n": 20, "replay_ok": 14, "replay_by_context": {"cell": [5, 10], "shape": [9, 10]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+{"app": "numbers", "condition": "language", "baseline_ids": 664, "condition_ids": 662, "ids_unchanged": 0.7877, "added": 139, "removed": 141, "replay_n": 20, "replay_ok": 3, "replay_by_context": {"cell": [3, 10], "shape": [0, 10]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+== keynote 06:51:25
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/srisatyavinay/Library/Mobile Documents/com~apple~CloudDocs/U-M/U-M Courses/ASS/cse585_project/src/macdmi/apple.py", line 14, in run
+    raise AppleScriptError(r.stderr.strip() or f"osascript exit {r.returncode}")
+macdmi.apple.AppleScriptError: 38:102: execution error: Keynote Creator Studio got an error: Can’t get theme "White". (-1728)
+{"app": "keynote", "condition": "relaunch", "baseline_ids": 569, "condition_ids": 569, "ids_unchanged": 1.0, "added": 0, "removed": 0, "replay_n": 20, "replay_ok": 13, "replay_by_context": {"slide": [7, 10], "shape": [6, 10]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+{"app": "keynote", "condition": "resize", "baseline_ids": 569, "condition_ids": 571, "ids_unchanged": 1.0, "added": 2, "removed": 0, "replay_n": 20, "replay_ok": 13, "replay_by_context": {"slide": [7, 10], "shape": [6, 10]}, "replay_errors": ["NOT_FOUND", "TIMEOUT"]}
+done 06:54:04

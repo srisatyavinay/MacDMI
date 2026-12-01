@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C5 are selected; the header is excluded and existing values are Pass, Fail, Held, and Pass.",
+ "Thought": "Convert the selected cells to pop-up menus. Numbers may build options from their existing values.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1965,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the pop-up options and verify values are preserved.",
+ "Comment": "Applying the pop-up menu format to the four data cells."
+}

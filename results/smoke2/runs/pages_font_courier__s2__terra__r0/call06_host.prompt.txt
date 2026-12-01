@@ -1,0 +1,28 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the font of all the text in the document to Courier.
+
+## Phase
+The AppAgent reported FAIL. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select all document text and open the font family picker. | Actions: keyboard_input(, {"keys": "cmd+a"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Selecting all text and opening the font picker.
+Step 3: Thought: Check the system Fonts panel for the exact Courier family before considering the font unavailable. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; keyboard_input(, {"keys": "cmd+t"}) -> ok | Comment: Checking for the exact Courier font.
+Step 4: Thought: Inspect the font family menu for Courier. | Actions: click_input(K, {"button": "left"}) -> ok | Comment: Checking the available font families.
+Step 5: Thought: Courier is not available in the font picker, and Courier New is a different font. | Actions: (no action) | Comment: Could not apply Courier because it is not available in Pages.
+
+=== IMAGE === attached (see screenshots)

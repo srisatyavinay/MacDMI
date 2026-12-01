@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort pane is open and the Add a Column menu is expanded with Order, Customer, and Amount. The table is not sorted yet.",
+ "Thought": "Choose Amount as the sort column, then inspect the sort direction controls before applying.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Amount sort options, set ascending order, and apply Sort Now; verify the rows are reordered.",
+ "Comment": "Selected Amount from the sort-column menu."
+}

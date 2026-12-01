@@ -1,0 +1,7 @@
+{
+ "Observation": "The presentation has two slides, currently in landscape orientation.",
+ "Thought": "The user wants the slides upright, so the presentation should use portrait orientation.",
+ "CurrentSubtask": "Change the presentation’s slide dimensions to portrait orientation, preserving the current aspect ratio where possible.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

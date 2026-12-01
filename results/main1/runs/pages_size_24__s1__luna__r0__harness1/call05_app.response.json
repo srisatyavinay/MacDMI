@@ -1,0 +1,24 @@
+{
+ "Observation": "The insertion point is at the end of the target sentence, and the font size field shows 11 pt; the target paragraph has not yet been changed.",
+ "Thought": "Select just the target paragraph by placing the insertion point within its line, then selecting from the line start to its end. I’ll verify the selection before applying the size.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.16,\"y\":0.156,\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that only the target sentence is selected, then set its font size to 24 pt and verify the result.",
+ "Comment": "Selecting only the target paragraph before changing its size."
+}

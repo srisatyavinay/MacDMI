@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four short paragraphs, currently shown in Helvetica Neue.",
+ "Thought": "Select the document body text before changing its font.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.14,\"y\":0.155}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New for the selected text and verify the result.",
+ "Comment": "Selecting all document text."
+}

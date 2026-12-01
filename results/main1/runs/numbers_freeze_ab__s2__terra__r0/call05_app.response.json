@@ -1,0 +1,8 @@
+{
+ "Observation": "The header column count is 2, and Freeze Header Columns is checked.",
+ "Thought": "Columns A and B are header columns and freezing is enabled.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Set columns A and B as header columns and froze them."
+}

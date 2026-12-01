@@ -1,0 +1,7 @@
+{
+ "Observation": "The Pages document contains four lines of text, currently shown in Helvetica Neue.",
+ "Thought": "All document text should be selected and changed to Courier New.",
+ "CurrentSubtask": "Change the font of all text in the document to Courier New.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

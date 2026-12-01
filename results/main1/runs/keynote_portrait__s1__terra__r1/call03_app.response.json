@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation currently uses Standard (4:3) landscape slides.",
+ "Thought": "Open the slide-size menu to look for a portrait option or custom dimensions.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select portrait or set custom dimensions, then check both slides.",
+ "Comment": "Opening slide size options."
+}

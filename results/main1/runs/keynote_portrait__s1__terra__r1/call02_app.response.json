@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two landscape slides, and the Document inspector is available.",
+ "Thought": "Open the Document inspector to change the slide dimensions.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a portrait slide size, then inspect both slides.",
+ "Comment": "Opening presentation settings."
+}

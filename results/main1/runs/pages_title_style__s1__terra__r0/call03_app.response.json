@@ -1,0 +1,29 @@
+{
+ "Observation": "“Quarterly report” is selected; its font is 11 pt and not bold.",
+ "Thought": "Apply the size and bold formatting to the selected text, then choose red.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"20\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "P",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "X",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red text color and verify the result.",
+ "Comment": "Applying 20 pt and bold, then opening the color picker."
+}

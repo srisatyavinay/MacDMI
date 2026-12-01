@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected and the font is Regular.",
+ "Thought": "Apply bold to the selected text.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text is bold.",
+ "Comment": "Applying bold formatting."
+}

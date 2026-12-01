@@ -1,0 +1,14 @@
+{
+ "Observation": "The Amount column is selected; the records remain unsorted.",
+ "Thought": "Open the selected column’s context menu to access sorting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose ascending sort and verify the rows.",
+ "Comment": "Opening the Amount column’s context menu."
+}

@@ -1,0 +1,88 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Sub-task
+Format only the first line, “Quarterly report,” as 20 pt, bold, and red.
+
+## Step history
+Step 2: Thought: Select only the first line, then apply the requested formatting. | Actions: click_input(A, {"button": "left"}) -> ok; keyboard_input(, {"keys": "cmd+up"}) -> ok; keyboard_input(, {"keys": "cmd+shift+right"}) -> ok; click_input(P, {"button": "left"}) -> ok; set_edit_text(N, {"text": "20"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Selected the first line and applied bold and 20 pt.
+Step 3: Thought: Open the text color presets and choose red. | Actions: click_input(Y, {"button": "left"}) -> ok | Comment: Bold and 20 pt are applied to the first line.
+
+## Control items on the current screen
+{label: "A", control_text: "cyan blue 69", control_type: "Button"}
+{label: "B", control_text: "light cyan 87", control_type: "Button"}
+{label: "C", control_text: "green 84", control_type: "Button"}
+{label: "D", control_text: "light yellow 91", control_type: "Button"}
+{label: "E", control_text: "red 67", control_type: "Button"}
+{label: "F", control_text: "magenta pink 69", control_type: "Button"}
+{label: "G", control_text: "cyan blue 53", control_type: "Button"}
+{label: "H", control_text: "vibrant cyan 72", control_type: "Button"}
+{label: "I", control_text: "green 70", control_type: "Button"}
+{label: "J", control_text: "yellow 84", control_type: "Button"}
+{label: "K", control_text: "red 51", control_type: "Button"}
+{label: "L", control_text: "magenta pink 44", control_type: "Button"}
+{label: "M", control_text: "cyan blue 38", control_type: "Button"}
+{label: "N", control_text: "cyan 52", control_type: "Button"}
+{label: "O", control_text: "green 52", control_type: "Button"}
+{label: "P", control_text: "yellow orange 70", control_type: "Button"}
+{label: "Q", control_text: "dark red 30", control_type: "Button"}
+{label: "R", control_text: "dark magenta pink 28", control_type: "Button"}
+{label: "S", control_text: "dark cyan blue 25", control_type: "Button"}
+{label: "T", control_text: "dark cyan 33", control_type: "Button"}
+{label: "U", control_text: "dark green 32", control_type: "Button"}
+{label: "V", control_text: "orange 52", control_type: "Button"}
+{label: "W", control_text: "dark red 22", control_type: "Button"}
+{label: "X", control_text: "dark magenta pink 19", control_type: "Button"}
+{label: "Y", control_text: "White 100", control_type: "Button"}
+{label: "Z", control_text: "Gray 84", control_type: "Button"}
+{label: "AA", control_text: "Gray 57", control_type: "Button"}
+{label: "AB", control_text: "Gray 37", control_type: "Button"}
+{label: "AC", control_text: "selected Black 0", control_type: "Button"}
+{label: "AD", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "AE", control_text: "File", control_type: "MenuBarItem"}
+{label: "AF", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "AG", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "AH", control_text: "Format", control_type: "MenuBarItem"}
+{label: "AI", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "AJ", control_text: "View", control_type: "MenuBarItem"}
+{label: "AK", control_text: "Window", control_type: "MenuBarItem"}
+{label: "AL", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

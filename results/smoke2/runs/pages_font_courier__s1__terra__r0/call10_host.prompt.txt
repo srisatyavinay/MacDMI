@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the font of all the text in the document to Courier.
+
+## Phase
+The AppAgent reported FAIL. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select all document text, then choose Courier from the font family menu. | Actions: keyboard_input(, {"keys": "cmd+a"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Selecting all text and opening the font family menu.
+Step 3: Thought: Courier New is a different font, so I will check the system font panel for Courier. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; keyboard_input(, {"keys": "cmd+t"}) -> ok | Comment: Checking whether Courier is available through the system font panel.
+Step 4: Thought: Search the installed fonts for Courier. | Actions: click_input(E, {"button": "left"}) -> ok; type_text(, {"text": "Courier"}) -> ok | Comment: Searching the font panel for Courier.
+Step 5: Thought: Check the All Fonts collection for the exact Courier font. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Checking other font collections.
+Step 6: Thought: Choose All Fonts to check whether the exact Courier family is installed. | Actions: click_on_coordinates(, {"x": 0.234, "y": 0.221}) -> ok | Comment: Checking all font collections for Courier.
+Step 7: Thought: Check the available font collections before concluding whether Courier is installed. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Checking the available font collections.
+Step 8: Thought: Select All Fonts from the open menu to check for the exact family. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Checking all installed fonts.
+Step 9: Thought: Courier New is a different font from the requested Courier, so I should not substitute it. | Actions: (no action) | Comment: Could not apply Courier because it does not appear to be installed.
+
+=== IMAGE === attached (see screenshots)

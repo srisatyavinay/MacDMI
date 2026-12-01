@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2 through C5 are selected; the header is excluded.",
+ "Thought": "Convert the selected values to pop-up menus. Numbers may automatically use the existing distinct values as options.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1965,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the resulting menu options and verify the values are preserved.",
+ "Comment": "Converting the four data cells to pop-up menus."
+}

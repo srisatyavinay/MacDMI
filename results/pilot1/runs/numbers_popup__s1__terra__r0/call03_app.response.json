@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C5 are selected, with the header excluded. The Cell data format is Automatic.",
+ "Thought": "Change the selected cells to Pop-Up Menu format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Pop-Up Menu and verify the choices and existing values.",
+ "Comment": "Selected all four data cells."
+}

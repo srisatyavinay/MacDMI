@@ -1,0 +1,19 @@
+{
+ "Observation": "Cells B2 and B3 contain 2.5 and 12.",
+ "Thought": "Select the two price cells as a range.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply the Currency data format to the selected cells.",
+ "Comment": "Selecting the price cells."
+}

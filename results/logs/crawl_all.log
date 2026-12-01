@@ -1,0 +1,82 @@
+=== pages 22:40:58
+Pages: context text
+  context text failed: Command '['osascript', '-']' timed out after 120.0 seconds
+{
+ "crawl_seconds": 477.8,
+ "ung_nodes": 947,
+ "ung_edges": 955,
+ "merge_nodes": 1,
+ "back_edges_removed": 0,
+ "unreachable_dropped": 0,
+ "forest_nodes": 955,
+ "clones": 9,
+ "shared_subtrees": 0,
+ "ref_stubs": 0,
+ "core_nodes": 927,
+ "core_tokens": 9229,
+ "full_tokens": 9752,
+ "tokens_per_control": 9.96,
+ "observed_controls": 1119,
+ "blocked_controls": 172,
+ "coverage": 0.8463,
+ "controls_with_ax_errors": 26,
+ "candidates": 0,
+ "unexplored_candidates": 0,
+ "resets": 0
+}
+=== numbers 22:48:56
+Numbers: context cell
+  context cell failed: cannot dismiss window None
+Numbers: context shape
+  context shape failed: cannot dismiss window None
+{
+ "crawl_seconds": 10.3,
+ "ung_nodes": 0,
+ "ung_edges": 0,
+ "merge_nodes": 0,
+ "back_edges_removed": 0,
+ "unreachable_dropped": 0,
+ "forest_nodes": 0,
+ "clones": 0,
+ "shared_subtrees": 0,
+ "ref_stubs": 0,
+ "core_nodes": 0,
+ "core_tokens": 3,
+ "full_tokens": 3,
+ "tokens_per_control": null,
+ "observed_controls": 0,
+ "blocked_controls": 0,
+ "coverage": null,
+ "controls_with_ax_errors": 0,
+ "candidates": 0,
+ "unexplored_candidates": 0,
+ "resets": 0
+}
+=== keynote 22:49:07
+Keynote: context slide
+  context slide failed: AX error -25206 on AXPress
+Keynote: context shape
+  context shape failed: Command '['osascript', '-']' timed out after 120.0 seconds
+{
+ "crawl_seconds": 850.7,
+ "ung_nodes": 654,
+ "ung_edges": 703,
+ "merge_nodes": 49,
+ "back_edges_removed": 0,
+ "unreachable_dropped": 0,
+ "forest_nodes": 703,
+ "clones": 98,
+ "shared_subtrees": 0,
+ "ref_stubs": 0,
+ "core_nodes": 675,
+ "core_tokens": 8754,
+ "full_tokens": 8980,
+ "tokens_per_control": 12.97,
+ "observed_controls": 828,
+ "blocked_controls": 175,
+ "coverage": 0.7899,
+ "controls_with_ax_errors": 6,
+ "candidates": 0,
+ "unexplored_candidates": 0,
+ "resets": 0
+}

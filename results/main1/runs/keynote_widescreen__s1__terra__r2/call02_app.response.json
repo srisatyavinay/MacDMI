@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open with the Format inspector selected.",
+ "Thought": "Slide size is controlled in the Document inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) in the document settings and verify it.",
+ "Comment": "Opening presentation settings."
+}

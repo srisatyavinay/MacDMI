@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has one header row, and Freeze Header Rows is checked. The header column count is two.",
+ "Thought": "Verify that freezing is also enabled for the two header columns.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the header column menu and verify its freeze setting.",
+ "Comment": "The header row is frozen."
+}

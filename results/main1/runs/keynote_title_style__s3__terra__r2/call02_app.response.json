@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide is selected and its title reads “Timeline.”",
+ "Thought": "Select the title text before applying formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":true}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply italic and 60 pt, then verify.",
+ "Comment": "Selecting the entire title."
+}

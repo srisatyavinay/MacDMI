@@ -1,0 +1,7 @@
+{
+ "Observation": "The document contains four lines of text, and the font shown in the Text sidebar is Helvetica Neue.",
+ "Thought": "All document text needs to be selected and changed to Courier.",
+ "CurrentSubtask": "Change the font of all text in the document to Courier.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

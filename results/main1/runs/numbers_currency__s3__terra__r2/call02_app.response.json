@@ -1,0 +1,19 @@
+{
+ "Observation": "B2 contains 2.5 and B3 contains 12; neither is displayed as currency.",
+ "Thought": "Select the two price cells, then apply the Currency data format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Currency to the selected cells and verify the result.",
+ "Comment": "Selecting B2:B3."
+}

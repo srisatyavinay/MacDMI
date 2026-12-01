@@ -1,0 +1,19 @@
+{
+ "Observation": "The document text is visible, and the Text sidebar shows Helvetica Neue as the current font. The document text is not yet selected.",
+ "Thought": "Select all document text first, then change the font using the Font family control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman in the Font family control and verify the change.",
+ "Comment": "Selected the document text in preparation for changing its font."
+}

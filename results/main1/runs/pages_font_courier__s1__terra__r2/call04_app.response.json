@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and Courier New is visible in the font menu.",
+ "Thought": "Choose Courier New for the selected text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font change.",
+ "Comment": "Applying Courier New to the selected text."
+}

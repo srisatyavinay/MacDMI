@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 now has two header columns, A and B.",
+ "Thought": "Check whether header columns are already frozen before changing the setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Freeze Header Columns if it is not already enabled, then verify.",
+ "Comment": "Configured columns A and B as header columns."
+}

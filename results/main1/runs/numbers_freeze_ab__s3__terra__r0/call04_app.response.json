@@ -1,0 +1,8 @@
+{
+ "Observation": "Table 1 has two header columns, and “Freeze Header Columns” is checked.",
+ "Thought": "Columns A and B are configured and frozen as requested.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Configured columns A and B as header columns and confirmed they are frozen."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort panel is open with Sort Entire Table selected, but no sort column is configured.",
+ "Thought": "Add Amount as the sort column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AL",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Amount, confirm ascending order, and apply the sort.",
+ "Comment": "Configuring a table-wide sort."
+}

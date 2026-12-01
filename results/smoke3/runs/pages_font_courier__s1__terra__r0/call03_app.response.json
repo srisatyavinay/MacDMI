@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text is selected and the font menu is open.",
+ "Thought": "Jump to Courier New in the font menu.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"c\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"o\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and select Courier New, then verify the change.",
+ "Comment": "Navigating the font list."
+}

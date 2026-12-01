@@ -1,0 +1,14 @@
+{
+ "Observation": "The font panel is filtered to Preferred Languages and the search shows only Courier New.",
+ "Thought": "Check the All Fonts collection for the exact Courier font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose All Fonts, then select Courier if available.",
+ "Comment": "Checking other font collections."
+}

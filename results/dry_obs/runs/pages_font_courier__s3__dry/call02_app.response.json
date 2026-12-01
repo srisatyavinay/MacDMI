@@ -1,0 +1,14 @@
+{
+ "Observation": "",
+ "Thought": "dry",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\": \"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "",
+ "Comment": "dry"
+}

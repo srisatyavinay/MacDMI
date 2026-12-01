@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected and the font menu is open around the G–K fonts.",
+ "Thought": "Courier New is earlier in the alphabetical list, so scroll upward.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "I",
+   "Args": "{\"wheel_dist\": 40}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and select Courier New, then verify the font change.",
+ "Comment": "Moving upward in the font list."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four paragraphs, and the font inspector currently shows Helvetica Neue.",
+ "Thought": "Select all document text before changing its font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose PT Sans from the font list and verify the selection.",
+ "Comment": "Selecting the document text and opening the font menu."
+}

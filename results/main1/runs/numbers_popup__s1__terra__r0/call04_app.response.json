@@ -1,0 +1,14 @@
+{
+ "Observation": "The four data cells C2:C5 are selected, and the Data Format menu is open.",
+ "Thought": "Apply Pop-Up Menu to the selected cells, then inspect the choices.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the choices and existing values.",
+ "Comment": "Applying pop-up menus to the data cells."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide size is 768 × 768, so the presentation is square rather than portrait.",
+ "Thought": "Reopen custom slide size and correct the height, making sure the field is committed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set height to 1024, confirm the size, and inspect both slides.",
+ "Comment": "Correcting the slide dimensions."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected and its font typeface is Regular.",
+ "Thought": "Apply bold to the selected text using the bold control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text is bold.",
+ "Comment": "Applying bold to the selected title."
+}
