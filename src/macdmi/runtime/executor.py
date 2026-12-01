@@ -40,12 +40,34 @@ class Topology:
     entry_refs: dict
     core_text: str
     blocklist: list = field(default_factory=list)
+    contexts: dict = field(default_factory=dict)  # context name -> description (contexts.json)
 
     @classmethod
     def load(cls, d: str | Path, blocklist: list | None = None) -> "Topology":
         d = Path(d)
         read = lambda n: json.loads((d / f"{n}.json").read_text())
-        return cls(d, read("forest"), read("id_map"), read("entry_refs"), (d / "core.txt").read_text(), blocklist or [])
+        ctx = {c["name"]: c["description"] for c in read("contexts")} if (d / "contexts.json").exists() else {}
+        return cls(d, read("forest"), read("id_map"), read("entry_refs"), (d / "core.txt").read_text(),
+                   blocklist or [], ctx)
+
+    def full_path(self, unique_id: str) -> list[str]:
+        """Root-to-node click path. A node in a shared subtree is entered through a reference stub
+        (the lowest-numbered one), as `visit` does with entry_ref_id."""
+        nodes = self.forest["nodes"]
+        defines = {n["defines"]: u for u, n in nodes.items() if n.get("subtree_root")}
+        refs: dict[str, str] = {}
+        for u in sorted((u for u, n in nodes.items() if n.get("is_ref")), key=lambda u: self.id_map[u]):
+            refs.setdefault(defines[nodes[u]["ref_to"]], u)
+        path, root = list(nodes[unique_id]["navigation_path"]), nodes[unique_id]["tree_root_id"]
+        while nodes[root].get("subtree_root"):
+            ref = refs[root]
+            path, root = list(nodes[ref]["navigation_path"]) + path, nodes[ref]["tree_root_id"]
+        return path
+
+    def hint(self, unique_id: str) -> str:
+        """Where a control is on screen, for NOT_FOUND / NOT_ENABLED messages ('' if anywhere)."""
+        ctx = [self.contexts.get(c, c) for c in self.forest["nodes"][unique_id].get("contexts") or []]
+        return f" This control appears when {' or '.join(ctx)}." if ctx else ""
 
     @property
     def reverse(self) -> dict:
@@ -109,7 +131,8 @@ class Executor:
         except CommandError as e:
             rec.update(ok=False, error={"code": "PARSE_ERROR", "message": str(e)})
         except VisitError as e:
-            rec.update(ok=False, error={"code": e.code, "message": e.message, "step": e.step})
+            hint = self.topo.hint(path[-1]) if e.code in ("NOT_FOUND", "NOT_ENABLED") else ""
+            rec.update(ok=False, error={"code": e.code, "message": e.message + hint, "step": e.step})
         except AXError as e:
             rec.update(ok=False, error={"code": "AX_ERROR", "message": str(e)})
         rec["seconds"] = round(time.time() - t0, 2)
@@ -119,7 +142,7 @@ class Executor:
     def reach(self, unique_id: str) -> dict:
         """Navigate to a forest node and confirm it is on screen, without activating it (RQ1 replay)."""
         t0 = time.time()
-        path = self.topo.node(unique_id)["navigation_path"]
+        path = self.topo.full_path(unique_id)
         rec = {"target": self.topo.node(unique_id)["name"], "path": [self.topo.node(u)["name"] for u in path],
                "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0}
         try:

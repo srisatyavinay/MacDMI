@@ -23,7 +23,10 @@ def core_topology(forest: dict, depth: int, collapse: set[str]) -> dict:
             break
         kept = {u for u in kept if nodes[u]["tree_root_id"] not in dead}
 
+    # a kept node that lost children (collapse list or depth limit) is marked, so the serializer can
+    # show that further_query has more (the paper leaves the rendering open; OS_DIFFERENCES §8)
+    cut = {u for u in kept if any(c not in kept for c in forest["edges"][u]) and not nodes[u].get("is_ref")}
     return {
-        "nodes": {u: n for u, n in nodes.items() if u in kept},
+        "nodes": {u: ({**n, "truncated": True} if u in cut else n) for u, n in nodes.items() if u in kept},
         "edges": {u: [c for c in forest["edges"][u] if c in kept] for u in nodes if u in kept},
     }

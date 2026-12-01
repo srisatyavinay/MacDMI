@@ -53,6 +53,9 @@ def serialize(view: dict, id_map: dict[str, int], cfg: SerializeConfig, roots: l
             text = desc
         else:
             return None
+        # one line per tree: a line break inside a description (macOS paper-size descriptions have them)
+        # would split the tree text mid-node
+        text = " ".join(part.strip() for part in text.splitlines() if part.strip())
         if uid not in whitelisted and len(text) > cfg.desc_length:
             text = text[: cfg.desc_length] + "..."
         return text
@@ -62,11 +65,12 @@ def serialize(view: dict, id_map: dict[str, int], cfg: SerializeConfig, roots: l
         children = sorted(edges.get(uid, []))
         marker = cfg.marked_types.get(n["control_type"])
         label = n["name"].translate(_NAME_STRIP) + (f"({marker})" if marker else "")
-        desc = description(uid, bool(children))
+        desc = description(uid, bool(children) or bool(n.get("truncated")))
         if desc is not None:
             label += f"(desc:{desc})"
         label += f"_{id_map[uid]}"
-        return f"{label}[{','.join(render(c) for c in children)}]" if children else label
+        more = ["..."] if n.get("truncated") else []  # children left out of the core: further_query has them
+        return f"{label}[{','.join([render(c) for c in children] + more)}]" if children or more else label
 
     if roots is None:
         targets = {c for cs in edges.values() for c in cs}

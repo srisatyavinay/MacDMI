@@ -64,11 +64,14 @@ class OpenRouterLLM:
         self.client = OpenAI(base_url=OPENROUTER, api_key=key, max_retries=2, timeout=600)
         self.setting, self.budget = setting, budget
 
-    def __call__(self, system: str, user_text: str, image_b64: str | None, schema: dict, name: str) -> tuple[dict, dict]:
+    def __call__(self, system: str, user_text: str, images: list[tuple[str, str]], schema: dict,
+                 name: str) -> tuple[dict, dict]:
+        """`images`: (caption, base64 PNG) pairs, each sent as a caption text part followed by the image."""
         self.budget.check()
         content = [{"type": "text", "text": user_text}]
-        if image_b64:
-            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}})
+        for caption, b64 in images:
+            content += [{"type": "text", "text": caption},
+                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}}]
         t0 = time.time()
         resp = self.client.chat.completions.create(
             model=self.setting.model,
@@ -81,6 +84,12 @@ class OpenRouterLLM:
         )
         latency = time.time() - t0
         usage = usage_record(resp, latency)
+        usage["request"] = {"endpoint": f"{OPENROUTER}/chat/completions", "model": self.setting.model,
+                            "max_completion_tokens": self.setting.max_tokens,
+                            "response_format": {"type": "json_schema", "name": name, "strict": True},
+                            "reasoning": {"effort": self.setting.effort},
+                            "provider": {"order": [self.setting.provider], "allow_fallbacks": False},
+                            "messages": ["system: text", "user: text" + "".join(f" + caption + image ({c!r})" for c, _ in images)]}
         self.budget.add(usage["cost"] or 0.0)
         text = resp.choices[0].message.content or ""
         try:
@@ -90,6 +99,19 @@ class OpenRouterLLM:
         usage["parse_error"] = parse_error
         usage["finish_reason"] = resp.choices[0].finish_reason
         return parsed, usage
+
+
+def key_status(api_key: str | None = None) -> dict:
+    """OpenRouter's key info (GET /key, free): whether the key works, its credit limit and usage."""
+    import httpx
+    key = api_key or os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        return {"ok": False, "error": "OPENROUTER_API_KEY is not set (put it in .env)"}
+    r = httpx.get(f"{OPENROUTER}/key", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+    if r.status_code != 200:
+        return {"ok": False, "error": f"HTTP {r.status_code}: {r.text[:200]}"}
+    d = r.json().get("data", {})
+    return {"ok": True, **{k: d.get(k) for k in ("limit", "usage", "limit_remaining", "is_free_tier")}}
 
 
 def usage_record(resp, latency: float) -> dict:
@@ -113,7 +135,7 @@ class ScriptedLLM:
         self.setting = ModelSetting("scripted", "none")
         self.calls: list[tuple[str, str]] = []
 
-    def __call__(self, system, user_text, image_b64, schema, name):
+    def __call__(self, system, user_text, images, schema, name):
         self.calls.append((system, user_text))
         if not self.responses:
             raise RuntimeError("ScriptedLLM ran out of responses")

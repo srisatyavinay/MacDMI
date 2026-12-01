@@ -111,6 +111,30 @@
   "subrole": "",
   "identifier": "_NS:8"
  },
+ "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a fill type.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:16"
+ },
+ "Colors window|Button|Style formatter/Formatter/[Unnamed]": {
+  "name": "Colors window",
+  "control_type": "Button",
+  "description": "Opens the color chooser window to select a new fill color.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Fill preset picker|Button|Style formatter/Formatter/[Unnamed]": {
+  "name": "Fill preset picker",
+  "control_type": "Button",
+  "description": "Opens the fill preset inspector to select a new fill color.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
  "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]": {
   "name": "",
   "control_type": "CheckBox",
@@ -529,16 +553,16 @@
   "subrole": "",
   "identifier": "_NS:1454"
  },
- "keynote_dissolve.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
-  "name": "keynote_dissolve.key",
+ "crawl_keynote.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
+  "name": "crawl_keynote.key",
   "control_type": "MenuItem",
   "description": "",
   "role": "AXMenuItem",
   "subrole": "",
   "identifier": "_openRecentDocument:"
  },
- "crawl_keynote.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
-  "name": "crawl_keynote.key",
+ "keynote_dissolve.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
+  "name": "keynote_dissolve.key",
   "control_type": "MenuItem",
   "description": "",
   "role": "AXMenuItem",
@@ -4969,8 +4993,8 @@
   "subrole": "",
   "identifier": "_processRequest:"
  },
- "Last Saved — Today, 22:49|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-  "name": "Last Saved — Today, 22:49",
+ "Last Saved — Today, 01:39|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:39",
   "control_type": "MenuItem",
   "description": "",
   "role": "AXMenuItem",
@@ -5425,29 +5449,469 @@
   "subrole": "",
   "identifier": ""
  },
- "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]": {
+ "Black 0|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "Black 0",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan blue 69",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light cyan 87|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "light cyan 87",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "green 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light yellow 95|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "light yellow 95",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "red 67|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "red 67",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "magenta pink 66|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "magenta pink 66",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 53|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan blue 53",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "vibrant cyan 72|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "vibrant cyan 72",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "green 70",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light yellow 86|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "light yellow 86",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "red 51|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "red 51",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "magenta pink 51|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "magenta pink 51",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 38|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan blue 38",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "green 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "vibrant yellow orange 73|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "vibrant yellow orange 73",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark red 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark red 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark magenta pink 32|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark magenta pink 32",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark cyan blue 25|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark cyan blue 25",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan 38|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan 38",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark green 32|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark green 32",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "orange 63|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "orange 63",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark red 22|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark red 22",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark magenta pink 22|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark magenta pink 22",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "White 100|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "White 100",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Gray 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 57|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Gray 57",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 37|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Gray 37",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "selected Black 0|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "selected Black 0",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Magenta Pink 51 To Dark Magenta Pink 22, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Magenta Pink 51 To Dark Magenta Pink 22, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, cyan blue 65|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, cyan blue 65",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, cyan 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, cyan 70",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper ltgray, Tile, green 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper ltgray, Tile, green 69",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, orange 63|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, orange 63",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, dark red 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, dark red 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, dark magenta pink 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, dark magenta pink 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "No Fill|CheckBox|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "No Fill",
+  "control_type": "CheckBox",
+  "description": "Click to remove the fill from selected objects.",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "(_NS:118)|Button|Style formatter/Formatter/[Unnamed]": {
+  "name": "Exchange colors",
+  "control_type": "Button",
+  "description": "Switch the start and end colors for the gradient.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:118"
+ },
+ "(_NS:48)|Slider|Style formatter/Formatter/[Unnamed]": {
   "name": "",
+  "control_type": "Slider",
+  "description": "Change the angle of the gradient.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "_NS:48"
+ },
+ "Down|Button|(_NS:168)/Style formatter/Formatter": {
+  "name": "Down",
+  "control_type": "Button",
+  "description": "Set the gradient to run top to bottom.",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Right|Button|(_NS:168)/Style formatter/Formatter": {
+  "name": "Right",
+  "control_type": "Button",
+  "description": "Set the gradient to run left to right.",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:57)|TextField|Style formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Type an angle for the gradient.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:57"
+ },
+ "(_NS:51)|PopUpButton|Style formatter/Formatter/[Unnamed]": {
+  "name": "Fill technique",
   "control_type": "PopUpButton",
-  "description": "Choose a fill type.",
+  "description": "Choose how to display the image within the object.",
   "role": "AXPopUpButton",
   "subrole": "",
-  "identifier": "_NS:16"
+  "identifier": "_NS:51"
  },
- "Colors window|Button|Style formatter/Formatter/[Unnamed]": {
-  "name": "Colors window",
+ "(_NS:25)|Button|Style formatter/Formatter/[Unnamed]": {
+  "name": "Choose File",
   "control_type": "Button",
-  "description": "Opens the color chooser window to select a new fill color.",
+  "description": "Choose an image file to use as a fill.",
   "role": "AXButton",
   "subrole": "",
-  "identifier": ""
+  "identifier": "_NS:25"
  },
- "Fill preset picker|Button|Style formatter/Formatter/[Unnamed]": {
-  "name": "Fill preset picker",
-  "control_type": "Button",
-  "description": "Opens the fill preset inspector to select a new fill color.",
-  "role": "AXButton",
+ "(_NS:125)|TextField|Style formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set how much of a high-resolution image is visible.",
+  "role": "AXTextField",
   "subrole": "",
-  "identifier": ""
+  "identifier": "_NS:125"
+ },
+ "(_NS:116)|Incrementor|Style formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set how much of a high-resolution image is visible.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:116"
+ },
+ "(_NS:108)|Slider|Style formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "Slider",
+  "description": "Adjust how much of a high-resolution image is visible.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "_NS:108"
+ },
+ "Original Size|MenuItem|(_NS:59)/(_NS:51)/Style formatter": {
+  "name": "Original Size",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Stretch|MenuItem|(_NS:59)/(_NS:51)/Style formatter": {
+  "name": "Stretch",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tile|MenuItem|(_NS:59)/(_NS:51)/Style formatter": {
+  "name": "Tile",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Scale to Fill|MenuItem|(_NS:59)/(_NS:51)/Style formatter": {
+  "name": "Scale to Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Scale to Fit|MenuItem|(_NS:59)/(_NS:51)/Style formatter": {
+  "name": "Scale to Fit",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
  },
  "No Fill|MenuItem|(_NS:40)/(_NS:16)/Style formatter": {
   "name": "No Fill",
@@ -5496,134 +5960,6 @@
   "role": "AXMenuItem",
   "subrole": "",
   "identifier": "_popUpItemAction:"
- },
- "(_NS:8)|Slider|(_NS:253)/Color Fill/Keynote": {
-  "name": "Brightness",
-  "control_type": "Slider",
-  "description": "color slider",
-  "role": "AXSlider",
-  "subrole": "",
-  "identifier": "_NS:8"
- },
- "(gain)|Slider|(_NS:253)/Color Fill/Keynote": {
-  "name": "Boost",
-  "control_type": "Slider",
-  "description": "",
-  "role": "AXSlider",
-  "subrole": "",
-  "identifier": "gain"
- },
- "(_NS:97)|TextField|(_NS:253)/Color Fill/Keynote": {
-  "name": "",
-  "control_type": "TextField",
-  "description": "",
-  "role": "AXTextField",
-  "subrole": "",
-  "identifier": "_NS:97"
- },
- "(opacity)|Slider|(_NS:253)/Color Fill/Keynote": {
-  "name": "Opacity",
-  "control_type": "Slider",
-  "description": "color slider",
-  "role": "AXSlider",
-  "subrole": "",
-  "identifier": "opacity"
- },
- "(opacity)|TextField|(_NS:253)/Color Fill/Keynote": {
-  "name": "",
-  "control_type": "TextField",
-  "description": "",
-  "role": "AXTextField",
-  "subrole": "",
-  "identifier": "opacity"
- },
- "(_NS:12)|ColorWell|(_NS:253)/Color Fill/Keynote": {
-  "name": "",
-  "control_type": "ColorWell",
-  "description": "sRGB IEC61966-2.1",
-  "role": "AXColorWell",
-  "subrole": "",
-  "identifier": "_NS:12"
- },
- "(_NS:22)|CheckBox|(_NS:253)/Color Fill/Keynote": {
-  "name": "pick color",
-  "control_type": "CheckBox",
-  "description": "",
-  "role": "AXCheckBox",
-  "subrole": "AXToggle",
-  "identifier": "_NS:22"
- },
- "Color Wheel|Button|[Unnamed]/Color Fill/Keynote": {
-  "name": "Color Wheel",
-  "control_type": "Button",
-  "description": "Color Wheel",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Color Sliders|Button|[Unnamed]/Color Fill/Keynote": {
-  "name": "Color Sliders",
-  "control_type": "Button",
-  "description": "Color Sliders",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Color Palettes|Button|[Unnamed]/Color Fill/Keynote": {
-  "name": "Color Palettes",
-  "control_type": "Button",
-  "description": "Color Palettes",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Image Palettes|Button|[Unnamed]/Color Fill/Keynote": {
-  "name": "Image Palettes",
-  "control_type": "Button",
-  "description": "Image Palettes",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Pencils|Button|[Unnamed]/Color Fill/Keynote": {
-  "name": "Pencils",
-  "control_type": "Button",
-  "description": "Pencils",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "(_NS:155)|PopUpButton|(_NS:253)/Color Fill/Keynote": {
-  "name": "",
-  "control_type": "PopUpButton",
-  "description": "The color palette ‘Apple’ contains 11 colors.",
-  "role": "AXPopUpButton",
-  "subrole": "",
-  "identifier": "_NS:155"
- },
- "(_NS:54)|MenuButton|(_NS:253)/Color Fill/Keynote": {
-  "name": "",
-  "control_type": "MenuButton",
-  "description": "",
-  "role": "AXMenuButton",
-  "subrole": "",
-  "identifier": "_NS:54"
- },
- "(_NS:114)|TextField|(_NS:253)/Color Fill/Keynote": {
-  "name": "",
-  "control_type": "TextField",
-  "description": "",
-  "role": "AXTextField",
-  "subrole": "AXSearchField",
-  "identifier": "_NS:114"
- },
- "search|Button|(_NS:114)/(_NS:253)/Color Fill": {
-  "name": "search",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
  },
  "Licorice|RadioButton|(_NS:34)/(_NS:253)/Color Fill": {
   "name": "Licorice",
@@ -6009,15 +6345,399 @@
   "subrole": "",
   "identifier": ""
  },
- "cyan blue 53|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
-  "name": "cyan blue 53",
+ "(gain)|Slider|(_NS:253)/Color Fill/Keynote": {
+  "name": "Boost",
+  "control_type": "Slider",
+  "description": "",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "gain"
+ },
+ "(_NS:97)|TextField|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:97"
+ },
+ "(opacity)|Slider|(_NS:253)/Color Fill/Keynote": {
+  "name": "Opacity",
+  "control_type": "Slider",
+  "description": "color slider",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "opacity"
+ },
+ "(opacity)|TextField|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "opacity"
+ },
+ "(_NS:12)|ColorWell|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "sRGB IEC61966-2.1",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:12"
+ },
+ "(_NS:22)|CheckBox|(_NS:253)/Color Fill/Keynote": {
+  "name": "pick color",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": "_NS:22"
+ },
+ "Color Wheel|Button|[Unnamed]/Color Fill/Keynote": {
+  "name": "Color Wheel",
+  "control_type": "Button",
+  "description": "Color Wheel",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Color Sliders|Button|[Unnamed]/Color Fill/Keynote": {
+  "name": "Color Sliders",
+  "control_type": "Button",
+  "description": "Color Sliders",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Color Palettes|Button|[Unnamed]/Color Fill/Keynote": {
+  "name": "Color Palettes",
+  "control_type": "Button",
+  "description": "Color Palettes",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Image Palettes|Button|[Unnamed]/Color Fill/Keynote": {
+  "name": "Image Palettes",
+  "control_type": "Button",
+  "description": "Image Palettes",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Pencils|Button|[Unnamed]/Color Fill/Keynote": {
+  "name": "Pencils",
+  "control_type": "Button",
+  "description": "Pencils",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:8)|Slider|(_NS:253)/Color Fill/Keynote": {
+  "name": "Brightness",
+  "control_type": "Slider",
+  "description": "color slider",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:110)|PopUpButton|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:110"
+ },
+ "(_NS:62)|MenuButton|(_NS:253)/Color Fill/Keynote": {
+  "name": "color profile",
+  "control_type": "MenuButton",
+  "description": "",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:62"
+ },
+ "(brightness)|Slider|(_NS:253)/Color Fill/Keynote": {
+  "name": "Gray",
+  "control_type": "Slider",
+  "description": "color slider",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "brightness"
+ },
+ "(brightness)|TextField|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "brightness"
+ },
+ "(_NS:10)|ColorWell|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Generic Gray",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:10"
+ },
+ "(_NS:17)|ColorWell|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Generic Gray",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:17"
+ },
+ "(_NS:23)|ColorWell|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Generic Gray",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:23"
+ },
+ "(_NS:29)|ColorWell|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Generic Gray",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:29"
+ },
+ "(_NS:35)|ColorWell|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Generic Gray",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:35"
+ },
+ "Grayscale Slider|MenuItem|(_NS:118)/(_NS:110)/(_NS:253)": {
+  "name": "Grayscale Slider",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "showGreyScaleView:"
+ },
+ "RGB Sliders|MenuItem|(_NS:118)/(_NS:110)/(_NS:253)": {
+  "name": "RGB Sliders",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "showRGBView:"
+ },
+ "CMYK Sliders|MenuItem|(_NS:118)/(_NS:110)/(_NS:253)": {
+  "name": "CMYK Sliders",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "showCMYKView:"
+ },
+ "HSB Sliders|MenuItem|(_NS:118)/(_NS:110)/(_NS:253)": {
+  "name": "HSB Sliders",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "showHSBView:"
+ },
+ "Device Gray|MenuItem|(_NS:89)/(_NS:62)/(_NS:253)": {
+  "name": "Device Gray",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_selectColorProfile:"
+ },
+ "Generic Gray|MenuItem|(_NS:89)/(_NS:62)/(_NS:253)": {
+  "name": "Generic Gray",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_selectColorProfile:"
+ },
+ "Generic Gray Gamma 2.2 Profile|MenuItem|(_NS:89)/(_NS:62)/(_NS:253)": {
+  "name": "Generic Gray Gamma 2.2 Profile",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_selectColorProfile:"
+ },
+ "sRGB IEC61966-2.1|MenuItem|(_NS:89)/(_NS:62)/(_NS:253)": {
+  "name": "sRGB IEC61966-2.1",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "(_NS:155)|PopUpButton|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "The color palette ‘Apple’ contains 11 colors.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:155"
+ },
+ "(_NS:54)|MenuButton|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "MenuButton",
+  "description": "",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:54"
+ },
+ "(_NS:114)|TextField|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "AXSearchField",
+  "identifier": "_NS:114"
+ },
+ "search|Button|(_NS:114)/(_NS:253)/Color Fill": {
+  "name": "search",
   "control_type": "Button",
   "description": "",
   "role": "AXButton",
   "subrole": "",
   "identifier": ""
  },
- "cyan blue 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "Web Safe Colors|MenuItem|(_NS:163)/(_NS:155)/(_NS:253)": {
+  "name": "Web Safe Colors",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "switchList:"
+ },
+ "Crayons|MenuItem|(_NS:163)/(_NS:155)/(_NS:253)": {
+  "name": "Crayons",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "switchList:"
+ },
+ "Developer|MenuItem|(_NS:163)/(_NS:155)/(_NS:253)": {
+  "name": "Developer",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "switchList:"
+ },
+ "Apple|MenuItem|(_NS:163)/(_NS:155)/(_NS:253)": {
+  "name": "Apple",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "switchList:"
+ },
+ "New|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+  "name": "New",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "newList:"
+ },
+ "Open…|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+  "name": "Open…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "openList:"
+ },
+ "Rename…|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+  "name": "Rename…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "renameList:"
+ },
+ "Remove|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+  "name": "Remove",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "removeList:"
+ },
+ "(_NS:60)|PopUpButton|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:60"
+ },
+ "(_NS:8)|MenuButton|(_NS:253)/Color Fill/Keynote": {
+  "name": "",
+  "control_type": "MenuButton",
+  "description": "",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "Spectrum|MenuItem|(_NS:64)/(_NS:60)/(_NS:253)": {
+  "name": "Spectrum",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "switchImage:"
+ },
+ "New from File...|MenuItem|(_NS:36)/(_NS:8)/(_NS:253)": {
+  "name": "New from File...",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "open:"
+ },
+ "Rename...|MenuItem|(_NS:36)/(_NS:8)/(_NS:253)": {
+  "name": "Rename...",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "rename:"
+ },
+ "Remove|MenuItem|(_NS:36)/(_NS:8)/(_NS:253)": {
+  "name": "Remove",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "remove:"
+ },
+ "Copy|MenuItem|(_NS:36)/(_NS:8)/(_NS:253)": {
+  "name": "Copy",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "copy:"
+ },
+ "New from Clipboard|MenuItem|(_NS:36)/(_NS:8)/(_NS:253)": {
+  "name": "New from Clipboard",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "paste:"
+ },
+ "cyan blue 69|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "cyan blue 69",
   "control_type": "Button",
   "description": "",
@@ -6025,7 +6745,7 @@
   "subrole": "",
   "identifier": ""
  },
- "light cyan 87|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "light cyan 87|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "light cyan 87",
   "control_type": "Button",
   "description": "",
@@ -6033,7 +6753,7 @@
   "subrole": "",
   "identifier": ""
  },
- "green 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "green 84|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "green 84",
   "control_type": "Button",
   "description": "",
@@ -6041,7 +6761,7 @@
   "subrole": "",
   "identifier": ""
  },
- "light yellow 95|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "light yellow 95|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "light yellow 95",
   "control_type": "Button",
   "description": "",
@@ -6049,7 +6769,7 @@
   "subrole": "",
   "identifier": ""
  },
- "red 67|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "red 67|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "red 67",
   "control_type": "Button",
   "description": "",
@@ -6057,7 +6777,7 @@
   "subrole": "",
   "identifier": ""
  },
- "magenta pink 66|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "magenta pink 66|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "magenta pink 66",
   "control_type": "Button",
   "description": "",
@@ -6065,7 +6785,15 @@
   "subrole": "",
   "identifier": ""
  },
- "vibrant cyan 72|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "cyan blue 53|Button|Fill preset picker/[Unnamed]/Style formatter": {
+  "name": "cyan blue 53",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "vibrant cyan 72|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "vibrant cyan 72",
   "control_type": "Button",
   "description": "",
@@ -6073,7 +6801,7 @@
   "subrole": "",
   "identifier": ""
  },
- "green 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "green 70|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "green 70",
   "control_type": "Button",
   "description": "",
@@ -6081,7 +6809,7 @@
   "subrole": "",
   "identifier": ""
  },
- "light yellow 86|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "light yellow 86|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "light yellow 86",
   "control_type": "Button",
   "description": "",
@@ -6089,7 +6817,7 @@
   "subrole": "",
   "identifier": ""
  },
- "red 51|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "red 51|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "red 51",
   "control_type": "Button",
   "description": "",
@@ -6097,7 +6825,7 @@
   "subrole": "",
   "identifier": ""
  },
- "magenta pink 51|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "magenta pink 51|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "magenta pink 51",
   "control_type": "Button",
   "description": "",
@@ -6105,7 +6833,7 @@
   "subrole": "",
   "identifier": ""
  },
- "cyan blue 38|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "cyan blue 38|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "cyan blue 38",
   "control_type": "Button",
   "description": "",
@@ -6113,7 +6841,7 @@
   "subrole": "",
   "identifier": ""
  },
- "cyan 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "cyan 52|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "cyan 52",
   "control_type": "Button",
   "description": "",
@@ -6121,7 +6849,7 @@
   "subrole": "",
   "identifier": ""
  },
- "green 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "green 52|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "green 52",
   "control_type": "Button",
   "description": "",
@@ -6129,7 +6857,7 @@
   "subrole": "",
   "identifier": ""
  },
- "vibrant yellow orange 73|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "vibrant yellow orange 73|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "vibrant yellow orange 73",
   "control_type": "Button",
   "description": "",
@@ -6137,7 +6865,7 @@
   "subrole": "",
   "identifier": ""
  },
- "dark red 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "dark red 30|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "dark red 30",
   "control_type": "Button",
   "description": "",
@@ -6145,7 +6873,7 @@
   "subrole": "",
   "identifier": ""
  },
- "dark magenta pink 32|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "dark magenta pink 32|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "dark magenta pink 32",
   "control_type": "Button",
   "description": "",
@@ -6153,7 +6881,7 @@
   "subrole": "",
   "identifier": ""
  },
- "dark cyan blue 25|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "dark cyan blue 25|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "dark cyan blue 25",
   "control_type": "Button",
   "description": "",
@@ -6161,7 +6889,7 @@
   "subrole": "",
   "identifier": ""
  },
- "cyan 38|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "cyan 38|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "cyan 38",
   "control_type": "Button",
   "description": "",
@@ -6169,7 +6897,7 @@
   "subrole": "",
   "identifier": ""
  },
- "dark green 32|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "dark green 32|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "dark green 32",
   "control_type": "Button",
   "description": "",
@@ -6177,7 +6905,7 @@
   "subrole": "",
   "identifier": ""
  },
- "orange 63|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "orange 63|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "orange 63",
   "control_type": "Button",
   "description": "",
@@ -6185,7 +6913,7 @@
   "subrole": "",
   "identifier": ""
  },
- "dark red 22|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "dark red 22|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "dark red 22",
   "control_type": "Button",
   "description": "",
@@ -6193,7 +6921,7 @@
   "subrole": "",
   "identifier": ""
  },
- "dark magenta pink 22|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "dark magenta pink 22|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "dark magenta pink 22",
   "control_type": "Button",
   "description": "",
@@ -6201,7 +6929,7 @@
   "subrole": "",
   "identifier": ""
  },
- "White 100|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "White 100|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "White 100",
   "control_type": "Button",
   "description": "",
@@ -6209,7 +6937,7 @@
   "subrole": "",
   "identifier": ""
  },
- "Gray 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "Gray 84|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "Gray 84",
   "control_type": "Button",
   "description": "",
@@ -6217,7 +6945,7 @@
   "subrole": "",
   "identifier": ""
  },
- "Gray 57|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "Gray 57|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "Gray 57",
   "control_type": "Button",
   "description": "",
@@ -6225,7 +6953,7 @@
   "subrole": "",
   "identifier": ""
  },
- "Gray 37|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "Gray 37|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "Gray 37",
   "control_type": "Button",
   "description": "",
@@ -6233,168 +6961,8 @@
   "subrole": "",
   "identifier": ""
  },
- "Black 0|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+ "Black 0|Button|Fill preset picker/[Unnamed]/Style formatter": {
   "name": "Black 0",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "selected cyan blue 53|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "selected cyan blue 53",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "Linear Gradient, Magenta Pink 51 To Dark Magenta Pink 22, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "Linear Gradient, Magenta Pink 51 To Dark Magenta Pink 22, 270 Degrees",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "tile paper medgray, Tile, cyan blue 65|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "tile paper medgray, Tile, cyan blue 65",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "tile paper medgray, Tile, cyan 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "tile paper medgray, Tile, cyan 70",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "tile paper ltgray, Tile, green 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "tile paper ltgray, Tile, green 69",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "tile paper medgray, Tile, orange 63|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "tile paper medgray, Tile, orange 63",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "tile paper medgray, Tile, dark red 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "tile paper medgray, Tile, dark red 30",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "tile paper medgray, Tile, dark magenta pink 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "tile paper medgray, Tile, dark magenta pink 30",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "No Fill|CheckBox|[Unnamed]/[Unnamed]/(_NS:8)": {
-  "name": "No Fill",
-  "control_type": "CheckBox",
-  "description": "Click to remove the fill from selected objects.",
-  "role": "AXCheckBox",
-  "subrole": "AXToggle",
-  "identifier": ""
- },
- "Last Saved — Today, 22:52|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-  "name": "Last Saved — Today, 22:52",
-  "control_type": "MenuItem",
-  "description": "",
-  "role": "AXMenuItem",
-  "subrole": "",
-  "identifier": "revertDocumentToSaved:"
- },
- "No Document|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-  "name": "No Document",
-  "control_type": "MenuItem",
-  "description": "",
-  "role": "AXMenuItem",
-  "subrole": "",
-  "identifier": ""
- },
- "(_NS:1568)|MenuItem|(_NS:1580)/(_NS:3420)/(_NS:3382)": {
-  "name": "Rotate to Horizontal",
-  "control_type": "MenuItem",
-  "description": "",
-  "role": "AXMenuItem",
-  "subrole": "",
-  "identifier": "_NS:1568"
- },
- "(_NS:1249)|MenuItem|(_NS:1580)/(_NS:3420)/(_NS:3382)": {
-  "name": "Make Characters Full Width",
-  "control_type": "MenuItem",
-  "description": "",
-  "role": "AXMenuItem",
-  "subrole": "",
-  "identifier": "_NS:1249"
- },
- "Action swatch|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
-  "name": "Action swatch",
-  "control_type": "Button",
-  "description": "",
-  "role": "AXButton",
-  "subrole": "",
-  "identifier": ""
- },
- "cyan blue 53|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
-  "name": "cyan blue 53",
   "control_type": "Button",
   "description": "",
   "role": "AXButton",
@@ -6633,8 +7201,3646 @@
   "subrole": "",
   "identifier": ""
  },
- "Last Saved — Today, 22:58|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-  "name": "Last Saved — Today, 22:58",
+ "Headers table, dark cyan blue column headers, cyan blue row headers, White body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Headers table, dark cyan blue column headers, cyan blue row headers, White body cells",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Basic table, cyan blue row headers, White body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Basic table, cyan blue row headers, White body cells",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Plain table, White body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Plain table, White body cells",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Headers and footers table, dark cyan blue column headers, cyan blue row headers, White body cells, White row footers|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Headers and footers table, dark cyan blue column headers, cyan blue row headers, White body cells, White row footers",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Page 1 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Page 1 of 6",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Page 2 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Page 2 of 6",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Page 3 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Page 3 of 6",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Page 4 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Page 4 of 6",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Page 5 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Page 5 of 6",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Page 6 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Page 6 of 6",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Charts|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Charts",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "3D Charts|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "3D Charts",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Interactive|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Interactive",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Pie Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Pie Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Stacked Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Stacked Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Stacked Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Stacked Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Donut Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Donut Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Mixed Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Mixed Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Stacked Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Stacked Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Radar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Radar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D 2-Axis Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D 2-Axis Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Bubble Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Bubble Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Line Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Line Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "2D Scatter Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "2D Scatter Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 vibrant yellow orange 73, Series 4 dark red 32, Series 5 magenta pink 40, Series 6 Gray 37",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 01:48|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:48",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Text Box|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Text Box",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Line|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Line",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Connection Line|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Connection Line",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Rounded Rectangle|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Rounded Rectangle",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Circle|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Circle",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Equilateral triangle|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Equilateral triangle",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Pentagon|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Pentagon",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Square|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Square",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Diamond|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Diamond",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Terminator|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Terminator",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Parallelogram|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Parallelogram",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Arrow|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+  "name": "Arrow",
+  "control_type": "Button",
+  "description": "Perform press to insert",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Draw with Pen|Button|[Unnamed]/[Unnamed]/(ToolbarItemShape)": {
+  "name": "Draw with Pen",
+  "control_type": "Button",
+  "description": "Draw your own custom shape",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Generate Shape|Button|[Unnamed]/[Unnamed]/(ToolbarItemShape)": {
+  "name": "Generate Shape",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Browse Content Hub|Button|[Unnamed]/[Unnamed]/(ToolbarItemShape)": {
+  "name": "Browse Content Hub",
+  "control_type": "Button",
+  "description": "Browse a library of curated content",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Browse Content Hub|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Browse Content Hub",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleMediaLibrary:"
+ },
+ "Generate Image|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Generate Image",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "presentGenerateImageUI:"
+ },
+ "Generate Shape|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Generate Shape",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "navigateToGenerateShapeUIInContentHub:"
+ },
+ "Choose Photo or Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Choose Photo or Video",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertPhotos:"
+ },
+ "Image Playground|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Image Playground",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "presentImagePlayground:"
+ },
+ "Choose Music|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Choose Music",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertAudio:"
+ },
+ "Add Image Gallery|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Image Gallery",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertGallery:"
+ },
+ "Add Web Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Web Video",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertFromRemoteURL:"
+ },
+ "Record Audio|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Record Audio",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "recordAudio:"
+ },
+ "Add Live Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Live Video",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertLiveVideo:"
+ },
+ "Choose File|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Choose File",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertFiles:"
+ },
+ "VPhone|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "VPhone",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_importFromDeviceText:"
+ },
+ "Take Photo|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Take Photo",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "importFromDevice:"
+ },
+ "Scan Documents|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Scan Documents",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "importFromDevice:"
+ },
+ "Add Sketch|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Sketch",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "importFromDevice:"
+ },
+ "Vpad|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Vpad",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_importFromDeviceText:"
+ },
+ "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
+  "name": "Build In",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
+  "name": "Action",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
+  "name": "Build Out",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)": {
+  "name": "Add an Effect",
+  "control_type": "Button",
+  "description": "Choose how objects enter or exit the slide.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:57"
+ },
+ "Build Order|Button|Formatter/[Unnamed]/(_NS:131)": {
+  "name": "Build Order",
+  "control_type": "Button",
+  "description": "Change the order in which objects animate on the slide.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "None|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "None",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Appear|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Appear",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Blur|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Blur",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Compress|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Compress",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Dissolve|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Dissolve",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Drift|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Drift",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Drift and Scale|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Drift and Scale",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Drop|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Drop",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Fade and Move|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Fade and Move",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Fade and Scale|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Fade and Scale",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Fly In|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Fly In",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Iris|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Iris",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Keyboard|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Keyboard",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Move In|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Move In",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Radial Wipe|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Radial Wipe",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Shift|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Shift",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Shift and Scale|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Shift and Scale",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Wipe|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Wipe",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Blinds|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Blinds",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Cube|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Cube",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Flip|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Flip",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Orbital|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Orbital",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Pivot|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Pivot",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Pop|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Pop",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Scale|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Scale",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Scale Big|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Scale Big",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Spin|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Spin",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Swoosh|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Swoosh",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Twirl|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Twirl",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Twist and Scale|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Twist and Scale",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Anvil|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Anvil",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Blast|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Blast",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Bouncy|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Bouncy",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Comet|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Comet",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Confetti|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Confetti",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Fireworks|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Fireworks",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Flame|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Flame",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Flash Bulbs|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Flash Bulbs",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Lens Flare|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Lens Flare",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Shimmer|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Shimmer",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Skid|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Skid",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Sparkle|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Sparkle",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Squish|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Squish",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Trace|CheckBox|[Unnamed]/[Unnamed]/(_NS:57)": {
+  "name": "Trace",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)": {
+  "name": "Change",
+  "control_type": "Button",
+  "description": "Change how objects enter or exit the slide.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:45"
+ },
+ "(_NS:65)|Button|Formatter/[Unnamed]/(_NS:131)": {
+  "name": "Preview",
+  "control_type": "Button",
+  "description": "Preview the build for the selected object.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:65"
+ },
+ "[NoText]|PopUpButton|Build In formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose which parts of text to animate by.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 01:49|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:49",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Duration|Slider|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Duration",
+  "control_type": "Slider",
+  "description": "Adjust how long it takes to complete the build.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Duration|TextField|[Unnamed]/Build In formatter/Formatter": {
+  "name": "Duration",
+  "control_type": "TextField",
+  "description": "Set how long it takes to complete the build.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "[NoText]|Incrementor|[Unnamed]/Build In formatter/Formatter": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set how long it takes to complete the build.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Duration & Direction|Slider|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Duration & Direction",
+  "control_type": "Slider",
+  "description": "Adjust how long it takes to complete the build.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Duration & Direction|TextField|[Unnamed]/Build In formatter/Formatter": {
+  "name": "Duration & Direction",
+  "control_type": "TextField",
+  "description": "Set how long it takes to complete the build.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Bounce|CheckBox|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Bounce",
+  "control_type": "CheckBox",
+  "description": "Select to add a bounce to the build.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 01:50|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:50",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Blur|CheckBox|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Blur",
+  "control_type": "CheckBox",
+  "description": "Select to add a blur to the build.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Travel Distance|Slider|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Travel Distance",
+  "control_type": "Slider",
+  "description": "Adjust how much the object moves.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Travel Distance|TextField|[Unnamed]/Build In formatter/Formatter": {
+  "name": "Travel Distance",
+  "control_type": "TextField",
+  "description": "Set how much the object moves.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Scale|Slider|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Scale",
+  "control_type": "Slider",
+  "description": "Adjust how much the object’s size changes.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Scale|TextField|[Unnamed]/Build In formatter/Formatter": {
+  "name": "Scale",
+  "control_type": "TextField",
+  "description": "Set how much the object’s size changes.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Shine|CheckBox|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Shine",
+  "control_type": "CheckBox",
+  "description": "Select to use a shine effect during the build.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 01:51|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:51",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Cursor|CheckBox|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Cursor",
+  "control_type": "CheckBox",
+  "description": "Select to display a cursor during the build.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "[NoText]|TextField|[Unnamed]/Build In formatter/Formatter": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set the starting angle for the build.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Blur|Slider|Build In formatter/Formatter/[Unnamed]": {
+  "name": "Blur",
+  "control_type": "Slider",
+  "description": "Adjust the amount of blurring along the edge of the build.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Blur|TextField|[Unnamed]/Build In formatter/Formatter": {
+  "name": "Blur",
+  "control_type": "TextField",
+  "description": "Set the amount of blurring along the edge of the build.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 01:52|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:52",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 01:53|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:53",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 01:54|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:54",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 01:55|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:55",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 01:56|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:56",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 01:57|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 01:57",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "[NoText]|PopUpButton|Formatter/(_NS:16)/Keynote": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose how to start the selected build.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "[NoText]|TextField|[Unnamed]/Formatter/(_NS:16)": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set how long it takes before an automatic build starts.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "[NoText]|Incrementor|[Unnamed]/Formatter/(_NS:16)": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set how long it takes before an automatic build starts.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Preview|Button|Formatter/(_NS:16)/Keynote": {
+  "name": "Preview",
+  "control_type": "Button",
+  "description": "Preview the build for the selected object.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Document|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
+  "name": "Document",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Audio|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
+  "name": "Audio",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:8)|Button|Formatter/[Unnamed]/(_NS:131)": {
+  "name": "Change Theme",
+  "control_type": "Button",
+  "description": "Click to choose a different theme for the presentation.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:8)|CheckBox|Document formatter/Formatter/[Unnamed]": {
+  "name": "Automatically play upon open",
+  "control_type": "CheckBox",
+  "description": "Select to start playing the slideshow when you open this presentation.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:109)|CheckBox|Document formatter/Formatter/[Unnamed]": {
+  "name": "Loop slideshow",
+  "control_type": "CheckBox",
+  "description": "Select to make the slideshow play repeatedly.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:109"
+ },
+ "(_NS:120)|CheckBox|Document formatter/Formatter/[Unnamed]": {
+  "name": "Restart show if idle for",
+  "control_type": "CheckBox",
+  "description": "Select to restart the slideshow if it’s inactive for the specified time.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:120"
+ },
+ "(_NS:140)|Incrementor|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set the time to wait before the slideshow restarts.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:140"
+ },
+ "(_NS:134)|PopUpButton|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose how slides advance during the slideshow.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:134"
+ },
+ "(_NS:127)|TextField|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set delay time for slide transitions that are set to start “On Click.”",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:127"
+ },
+ "(_NS:87)|TextField|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set delay time for builds that are set to start “On Click.”",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:87"
+ },
+ "(_NS:175)|Incrementor|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set delay time for slide transitions that are set to start “On Click.”",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:175"
+ },
+ "(_NS:172)|Incrementor|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set delay time for builds that are set to start “On Click.”",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:172"
+ },
+ "(_NS:250)|PopUpButton|Document formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a slide size (aspect ratio) or set a custom size.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:250"
+ },
+ "(_NS:8)|Button|Document formatter/Formatter/[Unnamed]": {
+  "name": "Change Password...",
+  "control_type": "Button",
+  "description": "Change the password required to open this presentation.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:21)|CheckBox|Document formatter/Formatter/[Unnamed]": {
+  "name": "Require password to open",
+  "control_type": "CheckBox",
+  "description": "Select to require a password to open this presentation.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:21"
+ },
+ "(_NS:59)|Button|Formatter/[Unnamed]/(_NS:131)": {
+  "name": "Record…",
+  "control_type": "Button",
+  "description": "Record the slideshow and narration.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:59"
+ },
+ "(_NS:124)|PopUpButton|Audio formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose whether the soundtrack plays once or repeats.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:124"
+ },
+ "(_NS:103)|Button|Audio formatter/Formatter/[Unnamed]": {
+  "name": "Play",
+  "control_type": "Button",
+  "description": "Play or stop the soundtrack.",
+  "role": "AXButton",
+  "subrole": "AXToggle",
+  "identifier": "_NS:103"
+ },
+ "(_NS:162)|Slider|Audio formatter/Formatter/[Unnamed]": {
+  "name": "Playback volume",
+  "control_type": "Slider",
+  "description": "Adjust the volume of the soundtrack.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "_NS:162"
+ },
+ "(_NS:82)|Button|Audio formatter/Formatter/[Unnamed]": {
+  "name": "Media library",
+  "control_type": "Button",
+  "description": "Choose an audio file to add to the soundtrack.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:82"
+ },
+ "(_NS:72)|Button|Audio formatter/Formatter/[Unnamed]": {
+  "name": "Maximum volume",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:72"
+ },
+ "(_NS:94)|Button|Audio formatter/Formatter/[Unnamed]": {
+  "name": "Minimum volume",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:94"
+ },
+ "No Document|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "No Document",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:1568)|MenuItem|(_NS:1580)/(_NS:3420)/(_NS:3382)": {
+  "name": "Rotate to Horizontal",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:1568"
+ },
+ "(_NS:1249)|MenuItem|(_NS:1580)/(_NS:3420)/(_NS:3382)": {
+  "name": "Make Characters Full Width",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:1249"
+ },
+ "Generate Slides|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+  "name": "Generate Slides",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_simpleOverflowMenuItemClicked:"
+ },
+ "Generate Notes|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+  "name": "Generate Notes",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_simpleOverflowMenuItemClicked:"
+ },
+ "Clean Up|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+  "name": "Clean Up",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_simpleOverflowMenuItemClicked:"
+ },
+ "Generate Image|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+  "name": "Generate Image",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_simpleOverflowMenuItemClicked:"
+ },
+ "Super Resolution|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+  "name": "Super Resolution",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_simpleOverflowMenuItemClicked:"
+ },
+ "Share…|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+  "name": "Share…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_performStandardShareMenuItem:"
+ },
+ "Show Theme Chooser|RadioButton|(_NS:39)/[Unnamed]/(_NS:7)": {
+  "name": "Show Theme Chooser",
+  "control_type": "RadioButton",
+  "description": "Select to always choose a theme for new presentations.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Use theme:|RadioButton|(_NS:39)/[Unnamed]/(_NS:7)": {
+  "name": "Use theme:",
+  "control_type": "RadioButton",
+  "description": "Select to always use a specific theme for new presentations.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:8)|Button|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Change Theme…",
+  "control_type": "Button",
+  "description": "Choose which theme to use for new presentations.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:108)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Scale placed images to fit on slide",
+  "control_type": "CheckBox",
+  "description": "Select to auto-shrink large added images so that they fit on slides.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:108"
+ },
+ "(_NS:121)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Curves default to Bézier",
+  "control_type": "CheckBox",
+  "description": "Select to use Bézier curves by default; deselect to use smooth curves.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:121"
+ },
+ "(_NS:127)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show smaller thumbnails in object list",
+  "control_type": "CheckBox",
+  "description": "Show more items in the object list by using smaller thumbnails and font size.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:127"
+ },
+ "(_NS:133)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show slide layout names",
+  "control_type": "CheckBox",
+  "description": "Select to show slide layout names when adding a slide.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:133"
+ },
+ "(_NS:28)|PopUpButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose the font size.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:28"
+ },
+ "(_NS:153)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Copy audio and movies into document",
+  "control_type": "CheckBox",
+  "description": "Select to save media files as part of the presentation. This makes it easier to move the presentation to another device.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:153"
+ },
+ "(_NS:168)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Paste YouTube and Vimeo links as web videos",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:168"
+ },
+ "(_NS:179)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Optimize media for iPhone, iPad, and Apple⁠ ⁠Vision⁠ ⁠Pro",
+  "control_type": "CheckBox",
+  "description": "Select to convert some movies and images to formats that will display on iPhone, iPad, and Apple⁠ ⁠Vision⁠ ⁠Pro.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:179"
+ },
+ "(_NS:185)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Optimize media for older devices",
+  "control_type": "CheckBox",
+  "description": "Select to convert some movies and images to formats that will display on older macOS, iOS, and iPadOS devices.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:185"
+ },
+ "(_NS:29)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Use Touch ID",
+  "control_type": "CheckBox",
+  "description": "Select to open secured presentations with Touch ID instead of a password.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:29"
+ },
+ "(_NS:8)|TextField|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "This name appears in comments.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:57)|PopUpButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose the default text size for comments.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:57"
+ },
+ "Allow external assistants to connect to Keynote|CheckBox|[Unnamed]/[Unnamed]/(_NS:7)": {
+  "name": "Allow external assistants to connect to Keynote",
+  "control_type": "CheckBox",
+  "description": "Select to allow third-party agents to connect to Keynote",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(https://support.apple.com/guide/keynote/tan59af18df1/)|Link|[AXStaticText]/[Unnamed]/[Unnamed]": {
+  "name": "Learn more…",
+  "control_type": "Link",
+  "description": "",
+  "role": "AXLink",
+  "subrole": "",
+  "identifier": "https://support.apple.com/guide/keynote/tan59af18df1/",
+  "ax_errors": {
+   "action names": -25200
+  }
+ },
+ "Copy URL|Button|[Unnamed]/[Unnamed]/(_NS:7)": {
+  "name": "Copy URL",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Show Connections|Button|[Unnamed]/[Unnamed]/(_NS:7)": {
+  "name": "Show Connections",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "General|Button|[Unnamed]/(_NS:40)/Keynote": {
+  "name": "General",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Slideshow|Button|[Unnamed]/(_NS:40)/Keynote": {
+  "name": "Slideshow",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Rulers|Button|[Unnamed]/(_NS:40)/Keynote": {
+  "name": "Rulers",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Remote|Button|[Unnamed]/(_NS:40)/Keynote": {
+  "name": "Remote",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Auto-Correction|Button|[Unnamed]/(_NS:40)/Keynote": {
+  "name": "Auto-Correction",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:3166)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)": {
+  "name": "New",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:3166"
+ },
+ "(_NS:3236)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)": {
+  "name": "New from Theme Chooser…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:3236"
+ },
+ "8|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "8",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "9|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "9",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "10|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "10",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "11|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "11",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "12|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "12",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "13|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "13",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "14|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "14",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "16|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "16",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "18|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "18",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "20|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "20",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "24|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "24",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "28|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "28",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "32|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "32",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "48|MenuItem|(_NS:35)/(_NS:28)/[Unnamed]": {
+  "name": "48",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "12 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "12 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "13 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "13 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "14 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "14 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "15 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "15 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "16 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "16 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "18 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "18 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "22 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "22 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "24 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "24 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "28 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "28 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Learn More|Button|[Unnamed]/[Unnamed]/(_NS:40)": {
+  "name": "Learn More",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Not Now|Button|[Unnamed]/[Unnamed]/(_NS:40)": {
+  "name": "Not Now",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Continue|Button|[Unnamed]/[Unnamed]/(_NS:40)": {
+  "name": "Continue",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:135)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Enable presenter display in full screen",
+  "control_type": "CheckBox",
+  "description": "Select to use presenter tools while playing your slideshow.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:135"
+ },
+ "(_NS:51)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Require password to exit slideshows",
+  "control_type": "CheckBox",
+  "description": "Select to prompt for a password to exit slideshows on this computer.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:51"
+ },
+ "(_NS:129)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Scale slideshow to fit the display",
+  "control_type": "CheckBox",
+  "description": "Select to fit the slideshow to the display you are using to present.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:129"
+ },
+ "(_NS:123)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Apply motion blur to animations",
+  "control_type": "CheckBox",
+  "description": "Select to apply motion blur to transitions and builds. Note: Not all Macs support motion blur.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:123"
+ },
+ "(_NS:117)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show slide navigator when scrolling",
+  "control_type": "CheckBox",
+  "description": "Select to show the slide navigator when you scroll vertically during a slideshow.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:117"
+ },
+ "(_NS:111)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Exit presentation after last slide",
+  "control_type": "CheckBox",
+  "description": "Select to automatically exit the slideshow after the last slide.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:111"
+ },
+ "(_NS:105)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Allow app switching while presenting",
+  "control_type": "CheckBox",
+  "description": "Select to allow Mission Control, Launchpad, and other apps to appear on the display while you present.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:105"
+ },
+ "(_NS:99)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show playback controls when pointer is over a movie",
+  "control_type": "CheckBox",
+  "description": "Select to make playback controls visible when you move the pointer over a movie.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:99"
+ },
+ "(_NS:43)|Button|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Open Display Settings",
+  "control_type": "Button",
+  "description": "Configure displays in System Settings.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:43"
+ },
+ "(_NS:79)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show presenter display window in other applications",
+  "control_type": "CheckBox",
+  "description": "Select to allow the presenter display window to be viewed in other applications when you share your screen.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:79"
+ },
+ "(_NS:77)|RadioButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show pointer only on slides with links or movies",
+  "control_type": "RadioButton",
+  "description": "Select to make the pointer visible only on slides with links or movies.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "_NS:77"
+ },
+ "(_NS:75)|RadioButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show pointer when using the mouse or trackpad",
+  "control_type": "RadioButton",
+  "description": "Select to make the pointer visible every time you use the mouse or trackpad.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "_NS:75"
+ },
+ "(_NS:69)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show slideshow controls when pointer is at the bottom of the screen",
+  "control_type": "CheckBox",
+  "description": "Select to make slideshow controls visible in full screen when you move the pointer to the bottom of the screen.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:69"
+ },
+ "(_NS:41)|Button|(_NS:57)/(_NS:40)/Keynote": {
+  "name": "Set Password",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:41"
+ },
+ "(_NS:87)|Button|(_NS:57)/(_NS:40)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:87"
+ },
+ "(_NS:25)|TextField|(_NS:57)/(_NS:40)/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Type the password required to exit slideshows on this computer.",
+  "role": "AXTextField",
+  "subrole": "AXSecureTextField",
+  "identifier": "_NS:25"
+ },
+ "(_NS:50)|TextField|(_NS:57)/(_NS:40)/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Type the password again.",
+  "role": "AXTextField",
+  "subrole": "AXSecureTextField",
+  "identifier": "_NS:50"
+ },
+ "(_NS:41)|PopUpButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose ruler units.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:41"
+ },
+ "(_NS:8)|ColorWell|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Click to change the color of alignment guides.",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:116)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show guides at object center",
+  "control_type": "CheckBox",
+  "description": "Select to show alignment guides in the center of objects.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:116"
+ },
+ "(_NS:110)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show guides at object edges",
+  "control_type": "CheckBox",
+  "description": "Select to show alignment guides at the edges of objects.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:110"
+ },
+ "(_NS:104)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show guides for relative sizing",
+  "control_type": "CheckBox",
+  "description": "Select to show alignment guides when objects are resized relative to one another.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:104"
+ },
+ "(_NS:98)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show guides for relative spacing",
+  "control_type": "CheckBox",
+  "description": "Select to show alignment guides when objects are spaced relative to one another.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:98"
+ },
+ "(_NS:32)|ColorWell|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Click to change the color of slide layout guides.",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:32"
+ },
+ "(_NS:92)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Show size and position when moving objects",
+  "control_type": "CheckBox",
+  "description": "Select to show size or position as you resize, drag, or rotate objects.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:92"
+ },
+ "(_NS:18)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Place origin at center of ruler",
+  "control_type": "CheckBox",
+  "description": "Select to make the center of the slide the origin of the coordinate system.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:18"
+ },
+ "(_NS:74)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Display ruler units as percentage",
+  "control_type": "CheckBox",
+  "description": "Select to show ruler units as a percentage of slide width.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:74"
+ },
+ "(_NS:82)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Use haptic feedback when snapping to guides",
+  "control_type": "CheckBox",
+  "description": "Select to receive haptic feedback on Macs with a Force Touch trackpad.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:82"
+ },
+ "Points|MenuItem|(_NS:59)/(_NS:41)/[Unnamed]": {
+  "name": "Points",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "takeRulerUnits:"
+ },
+ "Inches|MenuItem|(_NS:59)/(_NS:41)/[Unnamed]": {
+  "name": "Inches",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "takeRulerUnits:"
+ },
+ "Centimeters|MenuItem|(_NS:59)/(_NS:41)/[Unnamed]": {
+  "name": "Centimeters",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "takeRulerUnits:"
+ },
+ "(_NS:30)|CheckBox|(_NS:8)/[Unnamed]/(_NS:7)": {
+  "name": "Enable",
+  "control_type": "CheckBox",
+  "description": "Select to let iPhones and iPads control slideshows on this Mac.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:30"
+ },
+ "(_NS:22)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Correct spelling automatically",
+  "control_type": "CheckBox",
+  "description": "Select to automatically correct words in text.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:22"
+ },
+ "(_NS:8)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Capitalize words automatically",
+  "control_type": "CheckBox",
+  "description": "Select to automatically capitalize words in text.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:367)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Automatically detect lists",
+  "control_type": "CheckBox",
+  "description": "Select to automatically detect and format lists in text.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:367"
+ },
+ "(_NS:373)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Automatically add links to webpages and emails",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert email and web URLs to links.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:373"
+ },
+ "(_NS:379)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Automatically add links to phone numbers",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert phone numbers to links.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:379"
+ },
+ "(_NS:385)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Superscript numerical suffixes",
+  "control_type": "CheckBox",
+  "description": "Select to automatically superscript ordinal number suffixes.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:385"
+ },
+ "(_NS:391)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Automatically format fractions",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert common fractions into single characters.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:391"
+ },
+ "(_NS:87)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Use smart quotes and dashes",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert quotes, multiple hyphens, and 3 periods into appropriate forms.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:87"
+ },
+ "(_NS:397)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Symbol and text substitution",
+  "control_type": "CheckBox",
+  "description": "Select to substitute text and symbols as you type, based on the list below.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:397"
+ },
+ "(_NS:30)|PopUpButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a preferred style for double quotes.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:30"
+ },
+ "Replace|Button|(_NS:268)/(_NS:265)/(_NS:409)": {
+  "name": "Replace",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "With|Button|(_NS:268)/(_NS:265)/(_NS:409)": {
+  "name": "With",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "(_NS:426)|Button|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Ignored Words…",
+  "control_type": "Button",
+  "description": "Click to enter words for spelling to ignore.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:426"
+ },
+ "(_NS:299)|PopUpButton|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a preferred style for single quotes.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:299"
+ },
+ "add|Button|(_NS:251)/[Unnamed]/(_NS:7)": {
+  "name": "add",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "remove|Button|(_NS:251)/[Unnamed]/(_NS:7)": {
+  "name": "remove",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:450)|CheckBox|[Unnamed]/(_NS:7)/(_NS:40)": {
+  "name": "Automatically apply link style",
+  "control_type": "CheckBox",
+  "description": "Select to automatically apply the link style to detected links.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:450"
+ },
+ "“abc”|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "“abc”",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "„abc“|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "„abc“",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "„abc”|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "„abc”",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "”abc”|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "”abc”",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "« abc »|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "« abc »",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "«abc»|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "«abc»",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "»abc«|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "»abc«",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "\"abc\"|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "\"abc\"",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Name|Button|(_NS:143)/(_NS:138)/(_NS:200)": {
+  "name": "Name",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "add|Button|(_NS:112)/(_NS:185)/(_NS:40)": {
+  "name": "add",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "remove|Button|(_NS:112)/(_NS:185)/(_NS:40)": {
+  "name": "remove",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:222)|Button|(_NS:185)/(_NS:40)/Keynote": {
+  "name": "OK",
+  "control_type": "Button",
+  "description": "Click to close this list.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:222"
+ },
+ "‘abc’|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‘abc’",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‚abc‘|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‚abc‘",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‚abc’|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‚abc’",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "’abc’|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "’abc’",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‹ abc ›|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‹ abc ›",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‹abc›|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‹abc›",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "›abc‹|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "›abc‹",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "'abc'|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "'abc'",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Keep your style changes|CheckBox|[Unnamed]/(_NS:11)/(_NS:131)": {
+  "name": "Keep your style changes",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:12)|Button|[Unnamed]/(_NS:11)/(_NS:131)": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:12"
+ },
+ "(_NS:33)|Button|[Unnamed]/(_NS:11)/(_NS:131)": {
+  "name": "Choose",
+  "control_type": "Button",
+  "description": "Create a new presentation.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:33"
+ },
+ "[NoText]|PopUpButton|(_NS:11)/(_NS:131)/Keynote": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Wide (16:9)|MenuItem|[Unnamed]/[Unnamed]/(_NS:11)": {
+  "name": "Wide (16:9)",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Standard (4:3)|MenuItem|[Unnamed]/[Unnamed]/(_NS:11)": {
+  "name": "Standard (4:3)",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "(_NS:8)|MenuButton|(_NS:122)/Keynote": {
+  "name": "Find and Replace options",
+  "control_type": "MenuButton",
+  "description": "Show Find & Replace options.",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:110)|TextField|(_NS:122)/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Type the text to search for.",
+  "role": "AXTextField",
+  "subrole": "AXSearchField",
+  "identifier": "_NS:110",
+  "ax_errors": {
+   "AXChildren": -25200
+  }
+ },
+ "Previous|Button|(_NS:37)/(_NS:122)/Keynote": {
+  "name": "Previous",
+  "control_type": "Button",
+  "description": "Find the previous match.",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Next|Button|(_NS:37)/(_NS:122)/Keynote": {
+  "name": "Next",
+  "control_type": "Button",
+  "description": "Find the next match.",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Find|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Find",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "menuShowFind:"
+ },
+ "Find & Replace|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Find & Replace",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "menuShowReplace:"
+ },
+ "Whole Words|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Whole Words",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleWholeWordsOption:"
+ },
+ "Match Case|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Match Case",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleMatchCaseOption:"
+ },
+ "Slide|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
+  "name": "Slide",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Title",
+  "control_type": "CheckBox",
+  "description": "Select to add a title text box.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:29"
+ },
+ "(_NS:8)|CheckBox|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Body",
+  "control_type": "CheckBox",
+  "description": "Select to add a body text box.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Slide Number",
+  "control_type": "CheckBox",
+  "description": "Select to add a slide number.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:21"
+ },
+ "Standard|RadioButton|(_NS:32)/Slide formatter/Formatter": {
+  "name": "Standard",
+  "control_type": "RadioButton",
+  "description": "Add a color, gradient, or image fill background to a slide.",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Dynamic|RadioButton|(_NS:32)/Slide formatter/Formatter": {
+  "name": "Dynamic",
+  "control_type": "RadioButton",
+  "description": "Add a dynamic background to a slide.",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "Button",
+  "description": "Click to choose a preset color, gradient, or image fill.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:12"
+ },
+ "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a fill type.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:16"
+ },
+ "Colors window|Button|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Colors window",
+  "control_type": "Button",
+  "description": "Opens the color chooser window to select a new fill color.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Fill preset picker|Button|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Fill preset picker",
+  "control_type": "Button",
+  "description": "Opens the fill preset inspector to select a new fill color.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "[NoText]|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "selected|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "selected",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 02:04|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:04",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:05|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:05",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Ambient diffused moving background that transitions through the colors of the rainbow|Button|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Ambient diffused moving background that transitions through the colors of the rainbow",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Black moving background with blue mountains|Button|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Black moving background with blue mountains",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Ambient diffused moving background that transitions through blue and navy|Button|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Ambient diffused moving background that transitions through blue and navy",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Light blue moving background with white mountains|Button|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Light blue moving background with white mountains",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Ambient diffused moving background that transitions through pink and purple|Button|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Ambient diffused moving background that transitions through pink and purple",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Dark blue moving background with green and aqua mountains|Button|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Dark blue moving background with green and aqua mountains",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(PageButton-0)|RadioButton|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Page 1",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "PageButton-0"
+ },
+ "(PageButton-1)|RadioButton|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Page 2",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "PageButton-1"
+ },
+ "(PageButton-2)|RadioButton|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Page 3",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "PageButton-2"
+ },
+ "(PageButton-3)|RadioButton|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Page 4",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "PageButton-3"
+ },
+ "(_NS:21)|Button|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Preview motion",
+  "control_type": "Button",
+  "description": "Animate dynamic backgrounds while editing.",
+  "role": "AXButton",
+  "subrole": "AXSwitch",
+  "identifier": "_NS:21"
+ },
+ "Color stop|Slider|Editable gradient/Slide formatter/Formatter": {
+  "name": "Color stop",
+  "control_type": "Slider",
+  "description": "Controls where the chosen color begins in the gradient.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Colors window|Button|Color stop/Editable gradient/Slide formatter": {
+  "name": "Colors window",
+  "control_type": "Button",
+  "description": "Opens the color chooser window to select a new fill color.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Fill preset picker|Button|Color stop/Editable gradient/Slide formatter": {
+  "name": "Fill preset picker",
+  "control_type": "Button",
+  "description": "Opens the fill preset inspector to select a new fill color.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Angle|Slider|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Angle",
+  "control_type": "Slider",
+  "description": "Change the angle of the gradient.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Angle|TextField|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Angle",
+  "control_type": "TextField",
+  "description": "Set the angle of the gradient.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "[NoText]|Incrementor|[Unnamed]/Slide formatter/Formatter": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set the angle of the gradient.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Scale|Slider|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Scale",
+  "control_type": "Slider",
+  "description": "Adjust the relative size of the pattern.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Scale|TextField|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Scale",
+  "control_type": "TextField",
+  "description": "Set the relative size of the pattern.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Speed|Slider|Slide formatter/Formatter/[Unnamed]": {
+  "name": "Speed",
+  "control_type": "Slider",
+  "description": "Adjust how fast the background moves.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Speed|TextField|[Unnamed]/Slide formatter/Formatter": {
+  "name": "Speed",
+  "control_type": "TextField",
+  "description": "Set how fast the background moves.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": ""
+ },
+ "White 100|Button|[Unnamed]/[Unnamed]/(_NS:12)": {
+  "name": "White 100",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Black 0|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Black 0",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "selected White 100|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "selected White 100",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "No Fill|CheckBox|[Unnamed]/[Unnamed]/(_NS:12)": {
+  "name": "No Fill",
+  "control_type": "CheckBox",
+  "description": "Click to remove the fill from selected objects.",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "No Fill|MenuItem|(_NS:40)/(_NS:16)/Slide formatter": {
+  "name": "No Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Color Fill|MenuItem|(_NS:40)/(_NS:16)/Slide formatter": {
+  "name": "Color Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gradient Fill|MenuItem|(_NS:40)/(_NS:16)/Slide formatter": {
+  "name": "Gradient Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Advanced Gradient Fill|MenuItem|(_NS:40)/(_NS:16)/Slide formatter": {
+  "name": "Advanced Gradient Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Image Fill|MenuItem|(_NS:40)/(_NS:16)/Slide formatter": {
+  "name": "Image Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Advanced Image Fill|MenuItem|(_NS:40)/(_NS:16)/Slide formatter": {
+  "name": "Advanced Image Fill",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "cyan blue 69|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "cyan blue 69",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light cyan 87|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "light cyan 87",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 84|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "green 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light yellow 95|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "light yellow 95",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "red 67|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "red 67",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "magenta pink 66|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "magenta pink 66",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 53|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "cyan blue 53",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "vibrant cyan 72|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "vibrant cyan 72",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 70|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "green 70",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light yellow 86|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "light yellow 86",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "red 51|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "red 51",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "magenta pink 51|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "magenta pink 51",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 38|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "cyan blue 38",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan 52|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "cyan 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 52|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "green 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "vibrant yellow orange 73|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "vibrant yellow orange 73",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark red 30|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "dark red 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark magenta pink 32|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "dark magenta pink 32",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark cyan blue 25|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "dark cyan blue 25",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan 38|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "cyan 38",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark green 32|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "dark green 32",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "orange 63|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "orange 63",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark red 22|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "dark red 22",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark magenta pink 22|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "dark magenta pink 22",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 84|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "Gray 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 57|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "Gray 57",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 37|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "Gray 37",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Black 0|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "Black 0",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "selected White 100|Button|Fill preset picker/[Unnamed]/Slide formatter": {
+  "name": "selected White 100",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(action-button-1)|Button|(_NS:87)/(_NS:131)/Keynote": {
+  "name": "Edit Slide Layouts",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "action-button-1"
+ },
+ "(action-button-2)|Button|(_NS:87)/(_NS:131)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "action-button-2"
+ },
+ "(_NS:70)|TextField|(_NS:138)/(_NS:131)/Keynote": {
+  "name": "Video URL",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:70"
+ },
+ "(_NS:88)|Button|(_NS:138)/(_NS:131)/Keynote": {
+  "name": "Insert",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:88"
+ },
+ "(_NS:143)|Button|(_NS:138)/(_NS:131)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:143"
+ },
+ "(_NS:8)|Button|(_NS:210)/(_NS:131)/Keynote": {
+  "name": "Insert",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:219)|Button|(_NS:210)/(_NS:131)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:219"
+ },
+ "(_NS:205)|Button|(_NS:210)/(_NS:131)/Keynote": {
+  "name": "Help",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:205"
+ },
+ "(_NS:47)|TextArea|(_NS:43)/(_NS:22)/(_NS:210)": {
+  "name": "Equation Input",
+  "control_type": "TextArea",
+  "description": "Type or paste LaTeX or MathML.",
+  "role": "AXTextArea",
+  "subrole": "",
+  "identifier": "_NS:47"
+ },
+ "(_NS:20)|TextField|(_NS:74)/(_NS:131)/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:20"
+ },
+ "(_NS:8)|Button|(_NS:74)/(_NS:131)/Keynote": {
+  "name": "Go to Slide",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:92)|Button|(_NS:74)/(_NS:131)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:92"
+ },
+ "(_NS:102)|Button|(_NS:165)/(_NS:131)/Keynote": {
+  "name": "Replace Fonts",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:102"
+ },
+ "[NoText]|Button|(_NS:23)/(_NS:20)/(_NS:111)": {
+  "name": "",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "Font|Button|(_NS:23)/(_NS:20)/(_NS:111)": {
+  "name": "Font",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "Replace With|Button|(_NS:23)/(_NS:20)/(_NS:111)": {
+  "name": "Replace With",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "(_NS:8)|Button|(_NS:165)/(_NS:131)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:15)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Current Slide",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:15"
+ },
+ "(_NS:26)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Next Slide",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:26"
+ },
+ "(_NS:32)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Presenter Notes",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:32"
+ },
+ "(_NS:38)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Ready to Advance Indicator",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:38"
+ },
+ "(_NS:44)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Clock",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:44"
+ },
+ "(_NS:50)|TextField|(_NS:6)/Keynote": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:50"
+ },
+ "(_NS:90)|Button|(_NS:6)/Keynote": {
+  "name": "Use Auto Layout",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:90"
+ },
+ "(_NS:98)|Button|(_NS:6)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:98"
+ },
+ "(_NS:104)|Button|(_NS:6)/Keynote": {
+  "name": "OK",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:104"
+ },
+ "(_NS:117)|RadioButton|(_NS:6)/Keynote": {
+  "name": "Elapsed",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "_NS:117"
+ },
+ "(_NS:125)|RadioButton|(_NS:6)/Keynote": {
+  "name": "Remaining",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "_NS:125"
+ },
+ "(_NS:131)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Always Show Live Video",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:131"
+ },
+ "(_NS:137)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Show Animations and Video",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:137"
+ },
+ "(_NS:143)|CheckBox|(_NS:6)/Keynote": {
+  "name": "Timer",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:143"
+ },
+ "Help|Button|crawl_keynote.key/Keynote": {
+  "name": "Help",
+  "control_type": "Button",
+  "description": "Show or hide keyboard shortcuts.",
+  "role": "AXButton",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Display Configuration|Button|crawl_keynote.key/Keynote": {
+  "name": "Display Configuration",
+  "control_type": "Button",
+  "description": "Choose which presenter tools to display or create a custom layout.",
+  "role": "AXButton",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Close|Button|crawl_keynote.key/Keynote": {
+  "name": "Close",
+  "control_type": "Button",
+  "description": "Exit the slideshow.",
+  "role": "AXButton",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Show Navigator|Button|crawl_keynote.key/Keynote": {
+  "name": "Show Navigator",
+  "control_type": "Button",
+  "description": "Show the slide navigator.",
+  "role": "AXButton",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "[NoText]|TextArea|[AXLayoutItem]/[Unnamed]/crawl_keynote.key": {
+  "name": "",
+  "control_type": "TextArea",
+  "description": "Size: (null) wide, (null) tall, Position: +∞ from left, +∞ from top",
+  "role": "AXTextArea",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 02:08|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:08",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "[NoText]|Button|[Unnamed]/[Unnamed]/(ToolbarItemAddSlide)": {
+  "name": "",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 02:18|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:18",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:19|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:19",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:20|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:20",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:21|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:21",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:22|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:22",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:23|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:23",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:24|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:24",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:25|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:25",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:26|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:26",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:27|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:27",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:28|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:28",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Last Saved — Today, 02:29|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:29",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "(_NS:43)|CheckBox|crawl_keynote.key/Keynote": {
+  "name": "",
+  "control_type": "CheckBox",
+  "description": "Mute while recording.",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": "_NS:43"
+ },
+ "(_NS:52)|CheckBox|crawl_keynote.key/Keynote": {
+  "name": "",
+  "control_type": "CheckBox",
+  "description": "Play or pause.",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": "_NS:52"
+ },
+ "(_NS:64)|CheckBox|crawl_keynote.key/Keynote": {
+  "name": "",
+  "control_type": "CheckBox",
+  "description": "Start recording audio.",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": "_NS:64"
+ },
+ "(_NS:34)|Button|crawl_keynote.key/Keynote": {
+  "name": "",
+  "control_type": "Button",
+  "description": "Go back to the start of the recording.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:34"
+ },
+ "(_NS:17)|Button|crawl_keynote.key/Keynote": {
+  "name": "",
+  "control_type": "Button",
+  "description": "Delete the slideshow recording.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:17"
+ },
+ "(_NS:72)|Slider|crawl_keynote.key/Keynote": {
+  "name": "",
+  "control_type": "Slider",
+  "description": "Drag to navigate to a particular slide in the recording.",
+  "role": "AXSlider",
+  "subrole": "",
+  "identifier": "_NS:72"
+ },
+ "Music|TextField|(_NS:19)/(_NS:131)/Keynote": {
+  "name": "Music",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "AXSearchField",
+  "identifier": ""
+ },
+ "Magnifying glass with a downward chevron|Button|Music/(_NS:19)/(_NS:131)": {
+  "name": "Magnifying glass with a downward chevron",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:31)|Button|(_NS:19)/(_NS:131)/Keynote": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:31"
+ },
+ "Copied|Button|[Unnamed]/[Unnamed]/(_NS:7)": {
+  "name": "Copied",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Title|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Title",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Photo - Horizontal|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Photo - Horizontal",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Title - Center|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Title - Center",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Photo - Vertical|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Photo - Vertical",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Title - Top|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Title - Top",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "selected, Title & Bullets|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "selected, Title & Bullets",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Title, Bullets & Photo|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Title, Bullets & Photo",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Title, Bullets & Live Video Small|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Title, Bullets & Live Video Small",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Title, Bullets & Live Video Large|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Title, Bullets & Live Video Large",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Bullets|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Bullets",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Photo - 3 Up|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Photo - 3 Up",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Quote|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Quote",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Photo|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Photo",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Blank|Button|[Unnamed]/[Unnamed]/(_NS:45)": {
+  "name": "Blank",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Last Saved — Today, 02:32|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+  "name": "Last Saved — Today, 02:32",
   "control_type": "MenuItem",
   "description": "",
   "role": "AXMenuItem",

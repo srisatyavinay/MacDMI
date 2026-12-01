@@ -1,24 +1,6671 @@
 {
  "app": "com.apple.Keynote",
  "version": "16.0",
- "crawl_seconds": 850.7,
- "budget_s": 1500,
+ "crawl_seconds": 3310.2,
+ "budget_s": null,
  "contexts": [
   {
    "name": "slide",
-   "fatal": "AXError: AX error -25206 on AXPress",
-   "probes": 0,
-   "candidates": 0,
+   "probes": 371,
+   "reveals": 143,
+   "edges": 1669,
+   "restore_escape": 54,
+   "restore_close": 148,
+   "restore_undo": 110,
+   "restore_reselect": 77,
+   "restore_cmdz": 259,
+   "restore_reset": 62,
+   "candidates": 44,
    "unexplored": 0,
-   "restore_reset": 0
+   "errors": [
+    "probe 'Add Slide': AXError: AX error -25206 on AXPress",
+    "probe 'Document': AXError: AX error -25204 on AXPress",
+    "replay: 'Settings…' not on screen",
+    "replay: '(_NS:3372)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)' not on screen"
+   ],
+   "reset_reasons": [
+    {
+     "after": "Text",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Format",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "None",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Appear",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Blur",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Compress",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Dissolve",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Drift",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Drift and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Drop",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fade and Move",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fade and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fly In",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Iris",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Keyboard",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Move In",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Radial Wipe",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Shift",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Shift and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Wipe",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Blinds",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Cube",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Flip",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Orbital",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Pivot",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Pop",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Scale Big",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Spin",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Swoosh",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Twirl",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Twist and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Anvil",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Blast",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Bouncy",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Comet",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Confetti",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fireworks",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Flame",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Flash Bulbs",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Lens Flare",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Shimmer",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Skid",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Sparkle",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Squish",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Trace",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Previous",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Slide",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Slide Layout, Title & Bullets",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Title",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Body",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Slide Number",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Standard",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Dynamic",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Colors window",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fill preset picker",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Edit Slide Layout",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Next",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+      "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    }
+   ],
+   "probe_log": [
+    {
+     "name": "Style",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Text",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "undo"
+    },
+    {
+     "name": "Label*",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "New style",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "undo"
+    },
+    {
+     "name": "Layout",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 27,
+     "restore": "undo"
+    },
+    {
+     "name": "#",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Column",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Gutter",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Arrange",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 24,
+     "restore": "undo"
+    },
+    {
+     "name": "Three layered squares in perspective with the bottom layer filled",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Align",
+     "role": "AXMenuButton",
+     "depth": 2,
+     "revealed": 6,
+     "restore": "undo"
+    },
+    {
+     "name": "Constrain proportions",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Flip vertically",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Flip horizontally",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "cyan blue 53, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 70, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 30, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant yellow orange 73, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 51, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Black 0, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Page 1",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Page 2",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "undo"
+    },
+    {
+     "name": "New style preset",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Black 0, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 43,
+     "restore": "escape"
+    },
+    {
+     "name": "Black 0",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "cyan blue 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light cyan 87",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 95",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 67",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 66",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant cyan 72",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 86",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant yellow orange 73",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark cyan blue 25",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark green 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "orange 63",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "White 100",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 57",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 37",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Exchange colors",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Down",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Right",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Magenta Pink 51 To Dark Magenta Pink 22, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, cyan blue 65",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Fill technique",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, cyan 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper ltgray, Tile, green 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, orange 63",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, dark magenta pink 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "No Fill",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "Colors window",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 59,
+     "restore": "close"
+    },
+    {
+     "name": "Licorice",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lead",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Tungsten",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Iron",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Steel",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Tin",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Nickel",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Aluminum",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Magnesium",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Silver",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Mercury",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Snow",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Cayenne",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Mocha",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Asparagus",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Fern",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Clover",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Moss",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Teal",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ocean",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Midnight",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Eggplant",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Plum",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Maroon",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Maraschino",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Tangerine",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lemon",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lime",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Spring",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Sea Foam",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Turquoise",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Aqua",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Blueberry",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Grape",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Magenta",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Strawberry",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Salmon",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Cantaloupe",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Banana",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Honeydew",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Flora",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Spindrift",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ice",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Sky",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Orchid",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lavender",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Bubblegum",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Carnation",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "pick color",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Color Wheel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Color Sliders",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 9,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "color profile",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Color Palettes",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Image Palettes",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 5,
+     "restore": "close"
+    },
+    {
+     "name": "Pencils",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 48,
+     "restore": "close"
+    },
+    {
+     "name": "Fill preset picker",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "escape"
+    },
+    {
+     "name": "cyan blue 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light cyan 87",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 95",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 67",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 66",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant cyan 72",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 86",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant yellow orange 73",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark cyan blue 25",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark green 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "orange 63",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "White 100",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 57",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 37",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Black 0",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 3,
+     "restore": "undo"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Caption",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "View",
+     "role": "AXMenuButton",
+     "depth": 1,
+     "revealed": 11,
+     "restore": "escape"
+    },
+    {
+     "name": "Add Slide",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 14,
+     "restore": "escape"
+    },
+    {
+     "name": "Table",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 10,
+     "restore": "escape"
+    },
+    {
+     "name": "Chart",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 23,
+     "restore": "escape"
+    },
+    {
+     "name": "Text",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "reset"
+    },
+    {
+     "name": "Shape",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 15,
+     "restore": "escape"
+    },
+    {
+     "name": "Media",
+     "role": "AXMenuButton",
+     "depth": 1,
+     "revealed": 19,
+     "restore": "escape"
+    },
+    {
+     "name": "Comment",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Format",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "reset"
+    },
+    {
+     "name": "Animate",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "undo"
+    },
+    {
+     "name": "Build In",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Action",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Build Out",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Add an Effect",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 44,
+     "restore": "undo"
+    },
+    {
+     "name": "None",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Appear",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "reset"
+    },
+    {
+     "name": "Blur",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Compress",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Dissolve",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Drift",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Drift and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 10,
+     "restore": "reset"
+    },
+    {
+     "name": "Drop",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Fade and Move",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 13,
+     "restore": "reset"
+    },
+    {
+     "name": "Fade and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 12,
+     "restore": "reset"
+    },
+    {
+     "name": "Fly In",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Iris",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Keyboard",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 10,
+     "restore": "reset"
+    },
+    {
+     "name": "Move In",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Radial Wipe",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "reset"
+    },
+    {
+     "name": "Shift",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Shift and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 12,
+     "restore": "reset"
+    },
+    {
+     "name": "Wipe",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Blinds",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Cube",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Flip",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Orbital",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Pivot",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Pop",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Scale Big",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Spin",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Swoosh",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Twirl",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Twist and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Anvil",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Blast",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Bouncy",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Comet",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Confetti",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Fireworks",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Flame",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Flash Bulbs",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Lens Flare",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Shimmer",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Skid",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Sparkle",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Squish",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Trace",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Build Order",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "undo"
+    },
+    {
+     "name": "Document",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 15,
+     "restore": "undo"
+    },
+    {
+     "name": "Document",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Audio",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "undo"
+    },
+    {
+     "name": "Record…",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "undo"
+    },
+    {
+     "name": "more toolbar items",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "Settings…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 24,
+     "restore": "close"
+    },
+    {
+     "name": "Show Theme Chooser",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use theme:",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "close"
+    },
+    {
+     "name": "Scale placed images to fit on slide",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Curves default to Bézier",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show smaller thumbnails in object list",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show slide layout names",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "close"
+    },
+    {
+     "name": "Copy audio and movies into document",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Paste YouTube and Vimeo links as web videos",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use Touch ID",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 9,
+     "restore": "close"
+    },
+    {
+     "name": "Allow external assistants to connect to Keynote",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Learn More",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Not Now",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Continue",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "General",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "close"
+    },
+    {
+     "name": "Slideshow",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 13,
+     "restore": "close"
+    },
+    {
+     "name": "Enable presenter display in full screen",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Require password to exit slideshows",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Scale slideshow to fit the display",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Apply motion blur to animations",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show slide navigator when scrolling",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Exit presentation after last slide",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Allow app switching while presenting",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show playback controls when pointer is over a movie",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Open Display Settings",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Show presenter display window in other applications",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show pointer only on slides with links or movies",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show pointer when using the mouse or trackpad",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show slideshow controls when pointer is at the bottom of the screen",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Rulers",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 11,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Show guides at object center",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show guides at object edges",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show guides for relative sizing",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show guides for relative spacing",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show size and position when moving objects",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Place origin at center of ruler",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Display ruler units as percentage",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use haptic feedback when snapping to guides",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Remote",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Enable",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Auto-Correction",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 17,
+     "restore": "close"
+    },
+    {
+     "name": "Correct spelling automatically",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Capitalize words automatically",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically detect lists",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically add links to webpages and emails",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically add links to phone numbers",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Superscript numerical suffixes",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically format fractions",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use smart quotes and dashes",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Symbol and text substitution",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "close"
+    },
+    {
+     "name": "Replace",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "With",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ignored Words…",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "close"
+    },
+    {
+     "name": "add",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "remove",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically apply link style",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Change Theme...",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 7,
+     "restore": "escape"
+    },
+    {
+     "name": "Keep your style changes",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "none"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "escape"
+    },
+    {
+     "name": "Find…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 17,
+     "restore": "close"
+    },
+    {
+     "name": "Find and Replace options",
+     "role": "AXMenuButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Previous",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 12,
+     "restore": "reset"
+    },
+    {
+     "name": "Slide",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Slide Layout, Title & Bullets",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "reset"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reset"
+    },
+    {
+     "name": "Body",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reset"
+    },
+    {
+     "name": "Slide Number",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reset"
+    },
+    {
+     "name": "Standard",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Dynamic",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 39,
+     "restore": "reset"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 43,
+     "restore": "reset"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "reset"
+    },
+    {
+     "name": "Colors window",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 59,
+     "restore": "reset"
+    },
+    {
+     "name": "Fill preset picker",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 29,
+     "restore": "reset"
+    },
+    {
+     "name": "Edit Slide Layout",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Next",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 12,
+     "restore": "reset"
+    },
+    {
+     "name": "Web Video…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "none"
+    },
+    {
+     "name": "Equation...",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "none"
+    },
+    {
+     "name": "Slide…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 4,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "none"
+    },
+    {
+     "name": "Replace Fonts…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Font",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Replace With",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "none"
+    },
+    {
+     "name": "Customize Presenter Display…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 19,
+     "restore": "close"
+    },
+    {
+     "name": "Current Slide",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Next Slide",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ready to Advance Indicator",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Clock",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 48,
+     "restore": "none"
+    },
+    {
+     "name": "OK",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 48,
+     "restore": "none"
+    },
+    {
+     "name": "Always Show Live Video",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show Animations and Video",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Timer",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    }
+   ],
+   "seconds": 1771.3,
+   "baseline": [
+    "(ToolbarItemAddSlide)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemChart)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemComment)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemMediaLibrary)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemPlay)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemShape)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemTable)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemText)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemZoom)|MenuButton|[Unnamed]/(_NS:131)/Keynote",
+    "(_NS:12)|Button|Slide formatter/Formatter/[Unnamed]",
+    "(_NS:16)|PopUpButton|Slide formatter/Formatter/[Unnamed]",
+    "(_NS:21)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+    "(_NS:29)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+    "(_NS:45)|Button|Formatter/[Unnamed]/(_NS:131)",
+    "(_NS:8)|Button|Formatter/[Unnamed]/(_NS:131)",
+    "(_NS:8)|CheckBox|Slide formatter/Formatter/[Unnamed]",
+    "Animate|RadioButton|[Unnamed]/[Unnamed]/(_NS:131)",
+    "Colors window|Button|Slide formatter/Formatter/[Unnamed]",
+    "Document|RadioButton|[Unnamed]/[Unnamed]/(_NS:131)",
+    "Dynamic|RadioButton|(_NS:32)/Slide formatter/Formatter",
+    "Fill preset picker|Button|Slide formatter/Formatter/[Unnamed]",
+    "Format|RadioButton|[Unnamed]/[Unnamed]/(_NS:131)",
+    "Media|MenuButton|[Unnamed]/(_NS:131)/Keynote",
+    "Slide|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+    "Standard|RadioButton|(_NS:32)/Slide formatter/Formatter",
+    "View|MenuButton|[Unnamed]/(_NS:131)/Keynote",
+    "[NoText]|TextArea|[AXLayoutItem]/Slide/[Unnamed]",
+    "[NoText]|TextArea|[AXLayoutItem]/Slide/[Unnamed]",
+    "[NoText]|TextArea|[AXLayoutItem]/Slide/[Unnamed]",
+    "more toolbar items|PopUpButton|[Unnamed]/(_NS:131)/Keynote"
+   ]
   },
   {
    "name": "shape",
-   "fatal": "TimeoutExpired: Command '['osascript', '-']' timed out after 120.0 seconds",
-   "probes": 0,
-   "candidates": 0,
+   "probes": 312,
+   "reveals": 118,
+   "edges": 34,
+   "restore_escape": 46,
+   "restore_close": 93,
+   "restore_undo": 114,
+   "restore_reselect": 75,
+   "restore_cmdz": 206,
+   "restore_reset": 49,
+   "candidates": 44,
    "unexplored": 0,
-   "restore_reset": 0
+   "errors": [
+    "probe 'Add Slide': AXError: AX error -25206 on AXPress",
+    "state after reset differs from the context baseline",
+    "state after reset differs from the context baseline",
+    "state after reset differs from the context baseline",
+    "probe 'Document': LookupError: setup: canvas object 'Rectangle' not found",
+    "probe 'Settings…': LookupError: setup: canvas object 'Rectangle' not found",
+    "replay: '(_NS:3372)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)' not on screen",
+    "replay: 'Find…' not on screen",
+    "replay: 'Previous' not on screen"
+   ],
+   "reset_reasons": [
+    {
+     "after": "Format",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "None",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Trace",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Squish",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Sparkle",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Skid",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Shimmer",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Appear",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Blur",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Compress",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Dissolve",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Drift",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Drift and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Drop",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fade and Move",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fade and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fly In",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Iris",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Keyboard",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Move In",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Radial Wipe",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Shift",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Shift and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Wipe",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Blinds",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Cube",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Flip",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Orbital",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Pivot",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Pop",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Scale Big",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Spin",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Swoosh",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Twirl",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Twist and Scale",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Anvil",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Blast",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Bouncy",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Comet",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Confetti",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": true,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Fireworks",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Flame",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Flash Bulbs",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Lens Flare",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]"
+     ],
+     "extra": [
+      "(_NS:57)|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Action|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build In|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+      "Build Order|Button|Formatter/[Unnamed]/(_NS:131)",
+      "Build Out|RadioButton|[Unnamed]/Formatter/[Unnamed]"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Record…",
+     "missing": [
+      "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+      "(ToolbarItemAddSlide)|Button|[Unnamed]/(_NS:131)/Keynote",
+      "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:131)/Keynote",
+      "(ToolbarItemChart)|Button|[Unnamed]/(_NS:131)/Keynote"
+     ],
+     "extra": [
+      "(_NS:17)|Button|crawl_keynote.key/Keynote",
+      "(_NS:34)|Button|crawl_keynote.key/Keynote",
+      "(_NS:43)|CheckBox|crawl_keynote.key/Keynote",
+      "(_NS:52)|CheckBox|crawl_keynote.key/Keynote",
+      "(_NS:64)|CheckBox|crawl_keynote.key/Keynote"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      2
+     ]
+    }
+   ],
+   "probe_log": [
+    {
+     "name": "Style",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Text",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "undo"
+    },
+    {
+     "name": "Label*",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "New style",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "undo"
+    },
+    {
+     "name": "Layout",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 27,
+     "restore": "undo"
+    },
+    {
+     "name": "#",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Column",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Gutter",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Arrange",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 24,
+     "restore": "undo"
+    },
+    {
+     "name": "Three layered squares in perspective with the bottom layer filled",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Align",
+     "role": "AXMenuButton",
+     "depth": 2,
+     "revealed": 6,
+     "restore": "undo"
+    },
+    {
+     "name": "Constrain proportions",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Flip vertically",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Flip horizontally",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "cyan blue 53, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 70, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 30, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant yellow orange 73, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 51, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Black 0, No stroke",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Page 1",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Page 2",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "undo"
+    },
+    {
+     "name": "New style preset",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Black 0, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 43,
+     "restore": "escape"
+    },
+    {
+     "name": "Black 0",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "cyan blue 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light cyan 87",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 95",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 67",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 66",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant cyan 72",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 86",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant yellow orange 73",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark cyan blue 25",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark green 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "orange 63",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "White 100",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 57",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 37",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Exchange colors",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Down",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Right",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Linear Gradient, Magenta Pink 51 To Dark Magenta Pink 22, 270 Degrees",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, cyan blue 65",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Fill technique",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, cyan 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper ltgray, Tile, green 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, orange 63",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "tile paper medgray, Tile, dark magenta pink 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "No Fill",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "Colors window",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 59,
+     "restore": "close"
+    },
+    {
+     "name": "Licorice",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lead",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Tungsten",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Iron",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Steel",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Tin",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Nickel",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Aluminum",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Magnesium",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Silver",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Mercury",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Snow",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Cayenne",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Mocha",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Asparagus",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Fern",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Clover",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Moss",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Teal",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ocean",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Midnight",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Eggplant",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Plum",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Maroon",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Maraschino",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Tangerine",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lemon",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lime",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Spring",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Sea Foam",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Turquoise",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Aqua",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Blueberry",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Grape",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Magenta",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Strawberry",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Salmon",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Cantaloupe",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Banana",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Honeydew",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Flora",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Spindrift",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ice",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Sky",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Orchid",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Lavender",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Bubblegum",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Carnation",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "pick color",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Color Wheel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Color Sliders",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 9,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "color profile",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Color Palettes",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Image Palettes",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 5,
+     "restore": "close"
+    },
+    {
+     "name": "Pencils",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 48,
+     "restore": "close"
+    },
+    {
+     "name": "Fill preset picker",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "escape"
+    },
+    {
+     "name": "cyan blue 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light cyan 87",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 95",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 67",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 66",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant cyan 72",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "light yellow 86",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "red 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "magenta pink 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan blue 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "green 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "vibrant yellow orange 73",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark cyan blue 25",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "cyan 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark green 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "orange 63",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark red 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "dark magenta pink 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "White 100",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 57",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Gray 37",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Black 0",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 3,
+     "restore": "undo"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Caption",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "View",
+     "role": "AXMenuButton",
+     "depth": 1,
+     "revealed": 11,
+     "restore": "escape"
+    },
+    {
+     "name": "Add Slide",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 14,
+     "restore": "escape"
+    },
+    {
+     "name": "Table",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 10,
+     "restore": "escape"
+    },
+    {
+     "name": "Chart",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 23,
+     "restore": "escape"
+    },
+    {
+     "name": "Text",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "reselect"
+    },
+    {
+     "name": "Shape",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 15,
+     "restore": "escape"
+    },
+    {
+     "name": "Media",
+     "role": "AXMenuButton",
+     "depth": 1,
+     "revealed": 19,
+     "restore": "escape"
+    },
+    {
+     "name": "Comment",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Format",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Animate",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "undo"
+    },
+    {
+     "name": "Build In",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Action",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Build Out",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Add an Effect",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 49,
+     "restore": "undo"
+    },
+    {
+     "name": "None",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Trace",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Squish",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Sparkle",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Skid",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Shimmer",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Appear",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "reset"
+    },
+    {
+     "name": "Blur",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Compress",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Dissolve",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Drift",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Drift and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 10,
+     "restore": "reset"
+    },
+    {
+     "name": "Drop",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Fade and Move",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 13,
+     "restore": "reset"
+    },
+    {
+     "name": "Fade and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 12,
+     "restore": "reset"
+    },
+    {
+     "name": "Fly In",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Iris",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Keyboard",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 10,
+     "restore": "reset"
+    },
+    {
+     "name": "Move In",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Radial Wipe",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "reset"
+    },
+    {
+     "name": "Shift",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Shift and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 12,
+     "restore": "reset"
+    },
+    {
+     "name": "Wipe",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Blinds",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Cube",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Flip",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Orbital",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Pivot",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Pop",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Scale Big",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Spin",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Swoosh",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Twirl",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Twist and Scale",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Anvil",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Blast",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Bouncy",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Comet",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Confetti",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Fireworks",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Flame",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Flash Bulbs",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "reset"
+    },
+    {
+     "name": "Lens Flare",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Build Order",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "undo"
+    },
+    {
+     "name": "Document",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 15,
+     "restore": "undo"
+    },
+    {
+     "name": "Document",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Audio",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "undo"
+    },
+    {
+     "name": "Record…",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reset"
+    },
+    {
+     "name": "Media library",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "undo"
+    },
+    {
+     "name": "Change Theme",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 7,
+     "restore": "undo"
+    },
+    {
+     "name": "more toolbar items",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "Settings…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 24,
+     "restore": "close"
+    },
+    {
+     "name": "Show Theme Chooser",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use theme:",
+     "role": "AXRadioButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "close"
+    },
+    {
+     "name": "Scale placed images to fit on slide",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Curves default to Bézier",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show smaller thumbnails in object list",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show slide layout names",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "close"
+    },
+    {
+     "name": "Copy audio and movies into document",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Paste YouTube and Vimeo links as web videos",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use Touch ID",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 9,
+     "restore": "close"
+    },
+    {
+     "name": "Allow external assistants to connect to Keynote",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Learn More",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Not Now",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Continue",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Copy URL",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Copied",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "General",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Slideshow",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 13,
+     "restore": "close"
+    },
+    {
+     "name": "Change Theme...",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 9,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "none"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "escape"
+    },
+    {
+     "name": "Find…",
+     "role": "AXMenuItem",
+     "depth": 1,
+     "revealed": 17,
+     "restore": "close"
+    },
+    {
+     "name": "Find and Replace options",
+     "role": "AXMenuButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Previous",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 12,
+     "restore": "reselect"
+    },
+    {
+     "name": "Slide",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Slide Layout, Title & Bullets",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "reselect"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reselect"
+    },
+    {
+     "name": "Body",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Slide Number",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Standard",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Dynamic",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 38,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 43,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "reselect"
+    }
+   ],
+   "seconds": 1538.9,
+   "baseline": [
+    "(PageButton-0)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+    "(PageButton-1)|RadioButton|Formatter/[Unnamed]/(_NS:131)",
+    "(ToolbarItemAddSlide)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemChart)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemComment)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemMediaLibrary)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemPlay)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemShape)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemTable)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemText)|Button|[Unnamed]/(_NS:131)/Keynote",
+    "(ToolbarItemZoom)|MenuButton|[Unnamed]/(_NS:131)/Keynote",
+    "(_NS:16)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+    "(_NS:24)|CheckBox|Style formatter/Formatter/[Unnamed]",
+    "(_NS:26)|CheckBox|Style formatter/Formatter/[Unnamed]",
+    "(_NS:32)|PopUpButton|Style formatter/Formatter/[Unnamed]",
+    "(_NS:42)|DisclosureTriangle|Style formatter/Formatter/[Unnamed]",
+    "(_NS:42)|DisclosureTriangle|Style formatter/Formatter/[Unnamed]",
+    "(_NS:42)|DisclosureTriangle|Style formatter/Formatter/[Unnamed]",
+    "(_NS:8)|Button|Style formatter/Formatter/[Unnamed]",
+    "(_NS:8)|Button|Style formatter/Formatter/[Unnamed]",
+    "(_NS:8)|Button|Style formatter/Formatter/[Unnamed]",
+    "(_NS:8)|CheckBox|Style formatter/Formatter/[Unnamed]",
+    "(_NS:8)|TextField|Style formatter/Formatter/[Unnamed]",
+    "(_NS:81)|Incrementor|Style formatter/Formatter/[Unnamed]",
+    "(_NS:89)|Slider|Style formatter/Formatter/[Unnamed]",
+    "Animate|RadioButton|[Unnamed]/[Unnamed]/(_NS:131)",
+    "Arrange|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+    "Black 0, No stroke|Button|Shape Styles preset picker, page 1 of 2/Formatter/[Unnamed]",
+    "Colors window|Button|Style formatter/Formatter/[Unnamed]",
+    "Document|RadioButton|[Unnamed]/[Unnamed]/(_NS:131)",
+    "Fill preset picker|Button|Style formatter/Formatter/[Unnamed]",
+    "Format|RadioButton|[Unnamed]/[Unnamed]/(_NS:131)",
+    "Media|MenuButton|[Unnamed]/(_NS:131)/Keynote",
+    "Style|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+    "Text|RadioButton|[Unnamed]/Formatter/[Unnamed]",
+    "View|MenuButton|[Unnamed]/(_NS:131)/Keynote",
+    "[NoText]|TextArea|[AXLayoutItem]/Slide/[Unnamed]",
+    "[NoText]|TextArea|[AXLayoutItem]/Slide/[Unnamed]",
+    "[NoText]|TextArea|[AXLayoutItem]/Slide/[Unnamed]",
+    "cyan blue 53, No stroke|Button|Shape Styles preset picker, page 1 of 2/Formatter/[Unnamed]",
+    "dark red 30, No stroke|Button|Shape Styles preset picker, page 1 of 2/Formatter/[Unnamed]",
+    "green 70, No stroke|Button|Shape Styles preset picker, page 1 of 2/Formatter/[Unnamed]",
+    "magenta pink 51, No stroke|Button|Shape Styles preset picker, page 1 of 2/Formatter/[Unnamed]",
+    "more toolbar items|PopUpButton|[Unnamed]/(_NS:131)/Keynote",
+    "vibrant yellow orange 73, No stroke|Button|Shape Styles preset picker, page 1 of 2/Formatter/[Unnamed]"
+   ]
   }
  ],
  "blocked": {
@@ -184,16 +6831,16 @@
     "File"
    ]
   },
-  "keynote_dissolve.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
-   "name": "keynote_dissolve.key",
+  "crawl_keynote.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
+   "name": "crawl_keynote.key",
    "role": "AXMenuItem",
    "path": [
     "File",
     "Open Recent"
    ]
   },
-  "crawl_keynote.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
-   "name": "crawl_keynote.key",
+  "keynote_dissolve.key|MenuItem|(_NS:1458)/(_NS:1454)/(_NS:3358)": {
+   "name": "keynote_dissolve.key",
    "role": "AXMenuItem",
    "path": [
     "File",
@@ -406,6 +7053,13 @@
   },
   "(_NS:2529)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)": {
    "name": "Set Password…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2553)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)": {
+   "name": "Save Theme…",
    "role": "AXMenuItem",
    "path": [
     "File"
@@ -659,6 +7313,14 @@
     "Autofill Cells"
    ]
   },
+  "(_NS:981)|MenuItem|(_NS:951)/(_NS:944)/(_NS:260)": {
+   "name": "Save to My Shapes",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Shapes and Lines"
+   ]
+  },
   "(_NS:1115)|MenuItem|(_NS:1043)/(_NS:1036)/(_NS:260)": {
    "name": "Generate from Image",
    "role": "AXMenuItem",
@@ -765,6 +7427,13 @@
   },
   "(_NS:3190)|MenuItem|(_NS:3530)/(_NS:3526)/(_NS:3323)": {
    "name": "Hide Toolbar",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:3217)|MenuItem|(_NS:3530)/(_NS:3526)/(_NS:3323)": {
+   "name": "Customize Toolbar…",
    "role": "AXMenuItem",
    "path": [
     "View"
@@ -1261,8 +7930,8 @@
     "Services"
    ]
   },
-  "Last Saved — Today, 22:49|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-   "name": "Last Saved — Today, 22:49",
+  "Last Saved — Today, 01:39|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:39",
    "role": "AXMenuItem",
    "path": [
     "File",
@@ -1286,6 +7955,11 @@
     "Align"
    ]
   },
+  "(_NS:25)|Button|Style formatter/Formatter/[Unnamed]": {
+   "name": "Choose File",
+   "role": "AXButton",
+   "path": []
+  },
   "search|Button|(_NS:114)/(_NS:253)/Color Fill": {
    "name": "search",
    "role": "AXButton",
@@ -1293,20 +7967,25 @@
     ""
    ]
   },
-  "Last Saved — Today, 22:52|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-   "name": "Last Saved — Today, 22:52",
+  "New|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+   "name": "New",
    "role": "AXMenuItem",
    "path": [
-    "File",
-    "Revert To"
+    ""
    ]
   },
-  "No Document|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-   "name": "No Document",
+  "Open…|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+   "name": "Open…",
    "role": "AXMenuItem",
    "path": [
-    "File",
-    "Revert To"
+    ""
+   ]
+  },
+  "Rename…|MenuItem|(_NS:77)/(_NS:54)/(_NS:253)": {
+   "name": "Rename…",
+   "role": "AXMenuItem",
+   "path": [
+    ""
    ]
   },
   "(_NS:122)|MenuItem|(_NS:21)/View/[Unnamed]": {
@@ -1316,8 +7995,375 @@
     "View"
    ]
   },
-  "Last Saved — Today, 22:58|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
-   "name": "Last Saved — Today, 22:58",
+  "Last Saved — Today, 01:48|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:48",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Generate Shape|Button|[Unnamed]/[Unnamed]/(ToolbarItemShape)": {
+   "name": "Generate Shape",
+   "role": "AXButton",
+   "path": [
+    "Shape"
+   ]
+  },
+  "Generate Image|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Generate Image",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Generate Shape|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Generate Shape",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Choose Photo or Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Choose Photo or Video",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Image Playground|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Image Playground",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Choose Music|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Choose Music",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Record Audio|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Record Audio",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Choose File|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Choose File",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Take Photo|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Take Photo",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Scan Documents|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Scan Documents",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Add Sketch|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Add Sketch",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Last Saved — Today, 01:49|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:49",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:50|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:50",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:51|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:51",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:52|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:52",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:53|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:53",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:54|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:54",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:55|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:55",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:56|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:56",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 01:57|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 01:57",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "(_NS:103)|Button|Audio formatter/Formatter/[Unnamed]": {
+   "name": "Play",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:162)|Slider|Audio formatter/Formatter/[Unnamed]": {
+   "name": "Playback volume",
+   "role": "AXSlider",
+   "path": []
+  },
+  "No Document|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "No Document",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Generate Slides|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+   "name": "Generate Slides",
+   "role": "AXMenuItem",
+   "path": [
+    "more toolbar items"
+   ]
+  },
+  "Generate Notes|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+   "name": "Generate Notes",
+   "role": "AXMenuItem",
+   "path": [
+    "more toolbar items"
+   ]
+  },
+  "Generate Image|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+   "name": "Generate Image",
+   "role": "AXMenuItem",
+   "path": [
+    "more toolbar items"
+   ]
+  },
+  "Super Resolution|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+   "name": "Super Resolution",
+   "role": "AXMenuItem",
+   "path": [
+    "more toolbar items"
+   ]
+  },
+  "Share…|MenuItem|[Unnamed]/more toolbar items/[Unnamed]": {
+   "name": "Share…",
+   "role": "AXMenuItem",
+   "path": [
+    "more toolbar items"
+   ]
+  },
+  "(_NS:3166)|MenuItem|(_NS:3358)/(_NS:3354)/(_NS:3323)": {
+   "name": "New",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:41)|Button|(_NS:57)/(_NS:40)/Keynote": {
+   "name": "Set Password",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:33)|Button|[Unnamed]/(_NS:11)/(_NS:131)": {
+   "name": "Choose",
+   "role": "AXButton",
+   "path": []
+  },
+  "Last Saved — Today, 02:04|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:04",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:05|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:05",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "(_NS:205)|Button|(_NS:210)/(_NS:131)/Keynote": {
+   "name": "Help",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:32)|CheckBox|(_NS:6)/Keynote": {
+   "name": "Presenter Notes",
+   "role": "AXCheckBox",
+   "path": []
+  },
+  "Help|Button|crawl_keynote.key/Keynote": {
+   "name": "Help",
+   "role": "AXButton",
+   "path": []
+  },
+  "Close|Button|crawl_keynote.key/Keynote": {
+   "name": "Close",
+   "role": "AXButton",
+   "path": []
+  },
+  "Last Saved — Today, 02:08|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:08",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:18|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:18",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:19|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:19",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:20|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:20",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:21|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:21",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:22|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:22",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:23|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:23",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:24|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:24",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:25|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:25",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:26|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:26",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:27|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:27",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:28|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:28",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:29|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:29",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:32|MenuItem|[Unnamed]/Revert To/(_NS:3358)": {
+   "name": "Last Saved — Today, 02:32",
    "role": "AXMenuItem",
    "path": [
     "File",
@@ -1333,29 +8379,38 @@
   "collapse": [
    "Font",
    "Font Size",
-   "Choose Theme"
+   "Choose Theme",
+   "Font family",
+   "Browse Content Hub",
+   "Colors window",
+   "Add an Effect",
+   "Customize Presenter Display…"
   ]
  },
  "metrics": {
-  "ung_nodes": 654,
-  "ung_edges": 703,
-  "merge_nodes": 49,
+  "ung_nodes": 1123,
+  "ung_edges": 1703,
+  "merge_nodes": 205,
   "back_edges_removed": 0,
   "unreachable_dropped": 0,
-  "forest_nodes": 703,
-  "clones": 98,
-  "shared_subtrees": 0,
-  "ref_stubs": 0,
-  "core_nodes": 675,
-  "core_tokens": 8754,
-  "full_tokens": 8980,
-  "tokens_per_control": 12.97,
-  "observed_controls": 828,
-  "blocked_controls": 175,
-  "coverage": 0.7899,
-  "controls_with_ax_errors": 6,
-  "candidates": 0,
+  "forest_nodes": 2192,
+  "clones": 1392,
+  "shared_subtrees": 11,
+  "ref_stubs": 74,
+  "core_nodes": 1566,
+  "core_tokens": 24843,
+  "full_tokens": 34745,
+  "tokens_per_control": 15.86,
+  "observed_controls": 1353,
+  "blocked_controls": 231,
+  "coverage": 0.83,
+  "controls_with_ax_errors": 8,
+  "candidates": 88,
   "unexplored_candidates": 0,
-  "resets": 0
- }
+  "probes": 683,
+  "resets": 111,
+  "crawl_errors": 13,
+  "failed_contexts": 0
+ },
+ "republished": "2026-12-01 04:09"
 }

@@ -23,8 +23,8 @@ HOST_SYSTEM = """- You are the HostAgent of a UI-focused agent framework for mac
 VISIT_NOTE = """ The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it."""
 
 APP_SYSTEM = """- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application {app}.
-- You get a screenshot of the current application window: the left half is the clean window, the right half the same window with every control item boxed and labelled with letters.
-- You get the list of control items on the current screen: {{label, control_text, control_type}}. Labels are letters and change every step.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {{label, control_text, control_type, datavalue}}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
 - You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
 
 ## APIs
@@ -43,13 +43,15 @@ APP_SYSTEM = """- You are the AppAgent of a UI-focused agent framework for macOS
   "Status": one of CONTINUE, FINISH, FAIL,
   "Plan": the remaining steps after this one ("<FINISH>" if none),
   "Comment": a short summary of progress; when finishing, summarize what was done.
-- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).{rules}
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.{rules}
 - Do not save, close, export, share or print documents unless the request asks for it.
 - The application's starting state may be arbitrary; select the object you need to operate on first when necessary."""
 
 GUI_APIS = """- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
-- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the window's width and height (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
-- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the window.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
 - set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
 - keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
 - type_text(Args: {"text": "..."}): type text at the current insertion point.
@@ -71,13 +73,14 @@ DMI_APIS = """- visit(Args: {"target_funcs": [...]}) — declarative access. Con
 - set_texts(ControlLabel, Args: {"text": "..."}): set the value of a text control directly."""
 
 DMI_RULES = """
-- visit may not be combined with any other API in the same response (it may contain several commands and edit-text commands itself). After a visit that changes what is on screen, observe the result in the next step before acting further.
+- visit may not be combined with any other API in the same response (it may contain several commands and edit-text commands itself).
+- If the control you need is not in the navigation forest but may sit under a node marked "...", call further_query on that node first, then visit the returned id. After a visit that changes what is on screen, observe the result in the next step before acting further.
 - Prefer visit over sequences of GUI clicks whenever the needed controls are in the navigation forest. If visit cannot do it, fall back to the GUI APIs.
 - The state and observation APIs act only on controls of the current screen, by their letter label; never pass forest ids to them."""
 
 FOREST_KNOWLEDGE = """
 ## Navigation forest of {app}
-The navigation tree/forest below shows how the app's controls lead to one another. Each control is written as name(type)(desc:...)_id[children]; controls with [children] are navigation controls (non-leaf), controls without children are functional controls (leaf). The forest has one main tree (root "Root") and possibly shared subtrees that are entered through reference stubs.
+The navigation tree/forest below shows how the app's controls lead to one another. Each control is written as name(type)(desc:...)_id[children]; controls with [children] are navigation controls (non-leaf), controls without children are functional controls (leaf). A CheckBox is always functional: clicking it toggles it, and its [children] are options it shows when on. A node whose children end in "..." (for example Fontfamily(desc:Choose the font family.)_<id>[...]) has more children than shown here: call further_query with its id to get them and their ids. The forest has one main tree (root "Root") and possibly shared subtrees that are entered through reference stubs.
 Reference stubs into shared subtrees: {entry_refs}
 {forest}"""
 

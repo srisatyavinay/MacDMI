@@ -22,18 +22,22 @@ def build_fixture(bundle: str, body: str, path: Path) -> None:
     """Create a document with the AppleScript `body` (run inside `tell d`, the new document), save
     it at `path` and leave it open. (With no document open, iWork apps show the Open panel, which
     runs in a separate process and takes the front.)"""
-    name = APP_NAMES[bundle]
-    new = 'make new document with properties {document theme:theme "White"}' if name == "Keynote" else "make new document"
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         subprocess.run(["rm", "-rf", str(path)], check=True)  # iWork documents are packages (directories)
-    apple.run(f'''tell application "{name}"
+    apple.run(fixture_script(bundle, body, path))
+
+
+def fixture_script(bundle: str, body: str, path: Path) -> str:
+    name = APP_NAMES[bundle]
+    new = 'make new document with properties {document theme:theme "White"}' if name == "Keynote" else "make new document"
+    return f'''tell application "{name}"
   set d to {new}
   tell d
 {body}
   end tell
   save d in POSIX file {apple.quote(str(path))}
-end tell''')
+end tell'''
 
 
 def start_scripting(bundle: str, timeout: float = 60.0) -> None:
@@ -121,6 +125,13 @@ def find(app: App, name: str, role: str | None = None, closed_menus: bool = Fals
     return None
 
 
+def body_text_area(app: App):
+    """The document body: the text area with the most text. (Pages' body text area has no stable
+    name: AXTitle/AXDescription "Body" is sometimes reported and sometimes empty.)"""
+    areas = [c for c in snapshot(app.element()) if c.role == "AXTextArea" and c.focused_window]
+    return max(areas, key=lambda c: len(str(c.value or "")), default=None)
+
+
 def find_layout_item(app: App, description: str):
     """Canvas object (AXLayoutItem) whose AXDescription starts with `description`."""
     def walk(el, depth):
@@ -138,7 +149,8 @@ def find_layout_item(app: App, description: str):
 
 def apply_step(app: App, step: dict) -> None:
     """Setup vocabulary: {"keys": "cmd+a"}, {"type": "text"}, {"press": "Name", "role": "AXButton"},
-    {"select": "Rectangle"} (canvas object by description), {"wait": 1.0}, {"applescript": "..."}."""
+    {"select": "Rectangle"} (canvas object by description), {"select_paragraphs": "body", "start": 1, "end": 1}
+    ("body" = the document body text area), {"wait": 1.0}, {"applescript": "..."}."""
     if "resize" in step:  # [width, height] of the focused window, in points
         from ApplicationServices import AXValueCreate, kAXValueCGSizeType
         w = app.focused_window()
@@ -152,7 +164,7 @@ def apply_step(app: App, step: dict) -> None:
         el.set_attr("AXSelected", True)
     elif "select_paragraphs" in step:
         from .runtime.interfaces import select_paragraphs
-        c = find(app, step["select_paragraphs"], "AXTextArea")
+        c = body_text_area(app) if step["select_paragraphs"] == "body" else find(app, step["select_paragraphs"], "AXTextArea")
         if c is None:
             raise LookupError(f"setup: text area {step['select_paragraphs']!r} not found")
         r = select_paragraphs(c.el, step["start"], step.get("end"))

@@ -17,11 +17,13 @@ import time
 import traceback
 from pathlib import Path
 
+import openai
 from dotenv import load_dotenv
 
 from ..agent import prompts
 from ..agent.agents import JsonlLog, RunContext, run_task
-from ..agent.llm import Budget, BudgetExceeded, ModelSetting, OpenRouterLLM, ScriptedLLM
+from ..agent.observation import AppQuit
+from ..agent.llm import Budget, BudgetExceeded, ModelSetting, OpenRouterLLM, ScriptedLLM, key_status
 from ..model.build import load_config, serialize_config
 from ..runtime.executor import Executor, Topology
 from .checks import run_checks
@@ -39,10 +41,10 @@ SMALL_TASKS = ["pages_bold_title", "pages_size_24", "numbers_currency", "numbers
                "keynote_dissolve"]  # 2 per app, for the small-model comparison
 
 
-def plan_runs(plan: str, task_ids: list[str]) -> list[tuple[str, str, str, int]]:
+def plan_runs(plan: str, task_ids: list[str], chosen: list[str] | None = None) -> list[tuple[str, str, str, int]]:
     """(task, setting, model, rep) in execution order (grouped by task so each app warms once)."""
-    if plan == "smoke":
-        return [("pages_bold_title", "s3", "luna", 0), ("pages_bold_title", "s1", "luna", 0)]
+    if plan == "smoke":  # task(s) through every interface with the main model (default pages_bold_title)
+        return [(t, s, "terra", 0) for t in (chosen or ["pages_bold_title"]) for s in ("s1", "s2", "s3")]
     if plan == "pilot":
         return [("pages_bold_title", "s1", "terra", 0), ("pages_bold_title", "s3", "terra", 0),
                 ("keynote_dissolve", "s1", "terra", 0), ("keynote_dissolve", "s3", "terra", 0),
@@ -142,18 +144,34 @@ def one_run(task, app_cfg, setting, model_key, rep, out: Path, topo_root: Path, 
     return rec
 
 
+def set_aside(out: Path, rid: str, label: str) -> str:
+    """Relabel an interrupted attempt (its call/action log lines and its run folder) as `<rid>__<label>`, so
+    the retry starts clean and the attempt stays on record but out of the results."""
+    new = f"{rid}__{label}"
+    for name in ("calls.jsonl", "actions.jsonl"):
+        p = out / name
+        if p.exists():
+            lines = [json.loads(l) for l in p.read_text().splitlines()]
+            p.write_text("".join(json.dumps({**r, "run_id": new} if r.get("run_id") == rid else r,
+                                            ensure_ascii=False, default=str) + "\n" for r in lines))
+    if (out / "runs" / rid).exists():
+        (out / "runs" / rid).rename(out / "runs" / new)
+    return new
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", required=True, choices=["smoke", "pilot", "main", "terra_none"])
     ap.add_argument("--sweep", required=True, help="results/<sweep>/")
     ap.add_argument("--tasks", nargs="*", help="restrict to these task ids")
+    ap.add_argument("--settings", nargs="*", choices=["s1", "s2", "s3"], help="restrict to these settings")
     ap.add_argument("--dry-run", action="store_true", help="scripted LLM: no API calls, no cost")
     ap.add_argument("--topologies", default=str(ROOT_DIR / "topologies"))
     a = ap.parse_args()
     load_dotenv(ROOT_DIR / ".env")
     apps, tasks = load_tasks()
     by_id = {t["id"]: t for t in tasks}
-    ids = a.tasks or [t["id"] for t in tasks]
+    ids = a.tasks or [t["id"] for t in tasks if not t.get("extra")]  # extra: smoke-only tasks
     out = ROOT_DIR / "results" / a.sweep
     out.mkdir(parents=True, exist_ok=True)
     if not (out / "env.json").exists():
@@ -161,11 +179,16 @@ def main():
     runs_log = JsonlLog(out / "runs.jsonl")
     done = {json.loads(l)["run_id"] for l in (out / "runs.jsonl").read_text().splitlines()} if (out / "runs.jsonl").exists() else set()
     budget = Budget(out / "budget.json", BUDGET_STOP)
-    plan = [r for r in plan_runs(a.plan, ids) if r[0] in ids]
+    plan = [r for r in plan_runs(a.plan, ids, a.tasks) if r[0] in ids and (not a.settings or r[1] in a.settings)]
     missing = sorted({by_id[t]["app"] for t, s, _, _ in plan if s != "s1"
                       and not (Path(a.topologies) / by_id[t]["app"] / "16.0" / "forest.json").exists()})
     if missing:
         raise SystemExit(f"no topology for {missing}: run `python -m macdmi.model.build <app>` first")
+    if not a.dry_run:  # free check of the key before any app setup (OpenRouter /key; the key itself is never printed)
+        k = key_status()
+        if not k["ok"]:
+            raise SystemExit(f"STOP: OpenRouter rejected the key: {k['error']}")
+        print(f"key ok: limit {k.get('limit')}, used {k.get('usage')}, remaining {k.get('limit_remaining')}")
     print(f"{len(plan)} runs planned, {sum(run_id(*r) in done for r in plan)} already done; spent ${budget.spent():.4f}")
     for task_id, setting, model_key, rep in plan:
         rid = run_id(task_id, setting, model_key, rep)
@@ -173,10 +196,21 @@ def main():
             continue
         task = by_id[task_id]
         try:
-            rec = one_run(task, apps[task["app"]], setting, model_key, rep, out, Path(a.topologies), budget, a.dry_run)
+            try:
+                rec = one_run(task, apps[task["app"]], setting, model_key, rep, out, Path(a.topologies), budget, a.dry_run)
+            except AppQuit as e:  # something outside the harness quit the app: keep the attempt aside, retry once
+                moved = set_aside(out, rid, "interrupted1")
+                runs_log.write({"run_id": moved, "task": task_id, "app": task["app"], "setting": setting,
+                                "model_key": model_key, "rep": rep, "success": False, "end_status": "APP_QUIT",
+                                "excluded": True, "harness_error": str(e), **sums(out / "calls.jsonl", moved)})
+                print(f"{rid}: app quit externally ({e}); attempt kept as {moved}, retrying once", flush=True)
+                rec = one_run(task, apps[task["app"]], setting, model_key, rep, out, Path(a.topologies), budget, a.dry_run)
         except BudgetExceeded as e:
             print(f"STOP: {e}")
             break
+        except (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError) as e:
+            print(f"STOP: the API refused the request ({type(e).__name__}: {e}); fix the key or model, then re-run")
+            break  # nothing to record: no run happened
         except Exception as e:  # harness failure: kept as data, the sweep continues
             rec = {"run_id": rid, "task": task_id, "app": task["app"], "tier": task["tier"], "setting": setting,
                    "model_key": model_key, "rep": rep, "success": False, "end_status": "HARNESS_ERROR",

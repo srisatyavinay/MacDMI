@@ -1,5 +1,6 @@
 """Snapshot, crawler, executor, interfaces, agent loop, checks and analysis against the fake app."""
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -214,3 +215,106 @@ def test_analysis_report_from_logs(tmp_path, monkeypatch):
     assert "100.0% (2/2)" in md and "| GPT-6.1 Terra (medium) | 2 | 6.00 | – | 1.00 |" in md
     assert "90.0% of that is the navigation topology" in md
     assert (tmp_path / "rep" / "F1_success.png").exists() and (tmp_path / "rep" / "F2_core_steps.png").exists()
+
+
+def test_crawl_resume_skips_probed_candidates(app):
+    """A resumed context skips the top-level candidates an earlier run probed and keeps its graph."""
+    cfg = CrawlConfig(blocklist=[r"Save( As)?…?", r"Print…?"], excluded_submenus=[], max_depth=3, settle=0, budget_s=60)
+    first = Crawler(app, cfg, app.reset_state, log=lambda *_: None)
+    s1 = first.crawl_context("default")
+    done = Counter((p["name"], p["role"]) for p in s1["probe_log"] if p["depth"] == 1)
+    second = Crawler(app, cfg, app.reset_state, log=lambda *_: None)
+    second.ung, second.observed, second.blocked = first.ung, first.observed, first.blocked
+    n = sum(done.values())
+    s2 = second.crawl_context("default", done)
+    assert n > 0 and s2["skipped_done"] == n and s2["probes"] == 0
+
+
+def test_full_path_enters_shared_subtree_and_contexts_tagged():
+    """reach() needs a root-to-node path through a reference stub; tag_contexts ties nodes to the
+    contexts whose start screen holds their root control (menu-bar roots: any context)."""
+    from macdmi.model.build import tag_contexts
+    from macdmi.model.forest import ROOT, build_forest
+    from macdmi.model.serialize import build_id_map, entry_ref_data
+    from macdmi.runtime.executor import Topology
+    edges = {ROOT: ["A", "B", "M"], "A": ["D"], "B": ["D"], "D": ["x", "y"], "x": [], "y": [], "M": ["m"], "m": []}
+    ung = {"nodes": {u: {"name": u, "control_type": "Button"} for u in edges}, "edges": edges}
+    ung["nodes"][ROOT] = {"name": "Root", "control_type": "Root"}
+    tag_contexts(ung, [{"name": "shape", "baseline": ["A", "B"]}, {"name": "text", "baseline": ["B"]}])
+    assert ung["nodes"]["x"]["contexts"] == ["shape", "text"] and ung["nodes"]["m"]["contexts"] == []
+    forest = build_forest(ung, threshold=2)
+    ids = build_id_map(forest)
+    topo = Topology(None, forest, ids, entry_ref_data(forest, ids), "", [], {"shape": "a shape is selected"})
+    x = next(u for u, n in forest["nodes"].items() if n["original_node_id"] == "x")
+    path = [forest["nodes"][u]["original_node_id"] for u in topo.full_path(x)]
+    assert path[0] in ("A", "B") and path[-2:] == ["D", "x"]
+    assert "a shape is selected" in topo.hint(x)
+
+
+def test_interrupted_attempt_is_set_aside(tmp_path):
+    """An externally quit app: the attempt's log lines and folder are relabelled, other runs untouched."""
+    from macdmi.eval.runner import set_aside
+    (tmp_path / "runs" / "r1").mkdir(parents=True)
+    (tmp_path / "calls.jsonl").write_text('{"run_id": "r1", "cost": 1}\n{"run_id": "r2", "cost": 2}\n')
+    assert set_aside(tmp_path, "r1", "interrupted1") == "r1__interrupted1"
+    ids = [json.loads(l)["run_id"] for l in (tmp_path / "calls.jsonl").read_text().splitlines()]
+    assert ids == ["r1__interrupted1", "r2"] and (tmp_path / "runs" / "r1__interrupted1").exists()
+
+
+def test_host_reassignments_are_capped(app, executor, tmp_path):
+    """A HostAgent that keeps re-assigning an impossible sub-task ends the run after MAX_REASSIGN."""
+    from macdmi.agent.agents import MAX_REASSIGN, JsonlLog, RunContext, run_task
+    from macdmi.agent.llm import ScriptedLLM
+    host = {"Observation": "", "Thought": "", "CurrentSubtask": "x", "Message": [], "Status": "ASSIGN"}
+    fail = {"Observation": "", "Thought": "", "Actions": [], "Status": "FAIL", "Plan": "", "Comment": ""}
+    llm = ScriptedLLM([host] + [fail, host] * (MAX_REASSIGN + 1))
+    ctx = RunContext("r3", app, "Fake", "s1", llm, tmp_path / "run", JsonlLog(tmp_path / "c.jsonl"),
+                     JsonlLog(tmp_path / "a.jsonl"), screenshots=False)
+    out = run_task(ctx, "x")
+    assert out["end_status"] == "REASSIGN_CAP" and out["steps"] == 1 + 2 * (MAX_REASSIGN + 1)
+
+
+def test_control_list_values_and_empty_cells():
+    """datavalue as UFO2 (on/off, scroll %, text); runs of empty cells compressed to (address, label)."""
+    from types import SimpleNamespace
+    from macdmi.agent.observation import Observation, datavalue
+    mk = lambda role, value: SimpleNamespace(role=role, value=value)
+    assert datavalue(mk("AXCheckBox", 1)) == "on" and datavalue(mk("AXScrollBar", 0.25)) == "25%"
+    assert datavalue(mk("AXPopUpButton", "Helvetica  Neue")) == "Helvetica Neue" and datavalue(mk("AXButton", "x")) == ""
+    info = [{"label": "A", "control_text": "B2", "control_type": "Cell", "datavalue": "2.5"},
+            {"label": "B", "control_text": "C2", "control_type": "Cell", "datavalue": ""},
+            {"label": "C", "control_text": "D2", "control_type": "Cell", "datavalue": ""},
+            {"label": "D", "control_text": "bold", "control_type": "CheckBox", "datavalue": "off"}]
+    text = Observation({}, info).control_text().splitlines()
+    assert text == ['{label: "A", control_text: "B2", control_type: "Cell", datavalue: "2.5"}',
+                    'empty cells (control_text, label): ("C2", "B"), ("D2", "C")',
+                    '{label: "D", control_text: "bold", control_type: "CheckBox", datavalue: "off"}']
+
+
+def test_core_marks_cut_children():
+    """A collapsed node keeps a "..." child in the core text, so the model knows further_query has more."""
+    from macdmi.model.forest import ROOT, build_forest
+    from macdmi.model.prune import core_topology
+    from macdmi.model.serialize import SerializeConfig, build_id_map, serialize
+    edges = {ROOT: ["font"], "font": ["a", "b"], "a": [], "b": []}
+    forest = build_forest({"nodes": {u: {"name": u, "control_type": "PopUpButton"} for u in edges}, "edges": edges}, 50)
+    core = core_topology(forest, 6, {"font"})
+    text = serialize(core, build_id_map(forest), SerializeConfig({}, frozenset(), 30))
+    assert "[...]" in text and "a_" not in text
+
+
+def test_further_query_result_reaches_next_prompt_in_full(app, executor, tmp_path):
+    """The step history truncates results; a further_query answer must reach the next call in full."""
+    from macdmi.agent.agents import JsonlLog, RunContext, run_task
+    from macdmi.agent.llm import ScriptedLLM
+    from macdmi.model.serialize import SerializeConfig
+    host = {"Observation": "", "Thought": "", "CurrentSubtask": "x", "Message": [], "Status": "ASSIGN"}
+    q = {"Function": "further_query", "ControlLabel": "", "Args": json.dumps({"ids": [-1]})}
+    step = lambda acts, st: {"Observation": "", "Thought": "", "Actions": acts, "Status": st, "Plan": "", "Comment": ""}
+    llm = ScriptedLLM([host, step([q], "CONTINUE"), step([], "FINISH"), {**host, "Status": "FINISH"}])
+    ctx = RunContext("r4", app, "Fake", "s3", llm, tmp_path / "run", JsonlLog(tmp_path / "c.jsonl"),
+                     JsonlLog(tmp_path / "a.jsonl"), executor=executor, screenshots=False,
+                     serialize_cfg=SerializeConfig({}, frozenset(), 30))
+    run_task(ctx, "x")
+    structure = json.loads((tmp_path / "a.jsonl").read_text().splitlines()[0])["result"]["structure"]
+    assert structure and structure in llm.calls[2][1]  # the second AppAgent call's user text

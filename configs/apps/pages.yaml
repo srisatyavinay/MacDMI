@@ -6,5 +6,6 @@ fixture: |
   set body text to "Quarterly report" & return & "Sales grew in every region this quarter." & return & "Costs stayed flat." & return & "Next steps are listed below."
 contexts:
   - name: text
+    description: text in the document body is selected
     steps: [{keys: "cmd+a"}]
 collapse: [Font, Font Size, Paragraph Styles, Character Styles, Font family, Browse Content Hub, Colors window]

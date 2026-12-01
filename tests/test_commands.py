@@ -64,3 +64,18 @@ def test_resolve_rejects_bad_entry_refs(forest, rev):
             resolve_path(Command("control", y, entry_ref_ids=refs), forest, rev)
     with pytest.raises(CommandError):
         resolve_path(Command("control", nid(rev, "A"), entry_ref_ids=(nid(rev, "D__REF__1"),)), forest, rev)
+
+
+def test_checkbox_with_revealed_options_is_still_a_target():
+    """A toggle that shows options when on (iWork Bold -> style "Update") stays a visit target."""
+    from macdmi.model.forest import ROOT, build_forest
+    from macdmi.model.serialize import build_id_map
+    from macdmi.runtime.commands import filter_leaf_targets, parse_visit
+    edges = {ROOT: ["fmt"], "fmt": ["bold", "tab"], "bold": ["upd"], "tab": ["x"], "upd": [], "x": []}
+    types = {"fmt": "RadioButton", "bold": "CheckBox", "tab": "RadioButton", "upd": "Button", "x": "Button"}
+    nodes = {u: {"name": u, "control_type": types.get(u, "Root")} for u in edges}
+    forest = build_forest({"nodes": nodes, "edges": edges}, threshold=50)
+    ids = build_id_map(forest)
+    rev = {v: k for k, v in ids.items()}
+    kept, dropped = filter_leaf_targets(parse_visit(f'[{{"id": {ids["bold"]}}}, {{"id": {ids["tab"]}}}]'), forest, rev)
+    assert [rev[c.id] for c in kept] == ["bold"] and [rev[c.id] for c in dropped] == ["tab"]

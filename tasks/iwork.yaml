@@ -33,16 +33,16 @@ tasks:
     app: pages
     tier: single-step
     prompt: "Make the selected text bold."
-    setup: [{select_paragraphs: Body, start: 1, end: 1}]
+    setup: [{select_paragraphs: body, start: 1, end: 1}]
     check:
       - {script: "font of paragraph 1 of body text", op: contains, expect: Bold}
   - id: pages_font_courier
     app: pages
     tier: deep-navigation
-    prompt: "Change the font of all the text in the document to Courier."
+    prompt: "Change the font of all the text in the document to Courier New."   # plain Courier is not installed on macOS 27
     setup: []
     check:
-      - {script: "font of every paragraph of body text", op: all_contain, expect: Courier}
+      - {script: "font of every paragraph of body text", op: all_contain, expect: CourierNew}
   - id: pages_size_24
     app: pages
     tier: stateful
@@ -125,3 +125,55 @@ tasks:
     check:
       - {script: "size of object text of default title item of slide 2", op: num_eq, expect: 60}
       - {script: "font of object text of default title item of slide 2", op: contains, expect: Italic}
+
+  # Smoke-only tasks (extra: true; not in the main plan unless named with --tasks). One font per setting,
+  # none used before, so no run finds its target among the font menu's recently used fonts.
+  - id: pages_font_wingdings
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to Wingdings."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Wingdings-Regular}
+  - id: pages_font_wingdings2
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to Wingdings 2."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Wingdings2}
+  - id: pages_font_wingdings3
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to Wingdings 3."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Wingdings3}
+  # Second smoke set (fonts chosen by Sri Satya Vinay Venneti; checkers not pre-verified so the fonts stay unused)
+  - id: pages_font_ptmono
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to PT Mono."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: PTMono-Regular}
+  - id: pages_font_ptsans
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to PT Sans."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: PTSans-Regular}
+  - id: pages_font_ptsansnarrow
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to PT Sans Narrow."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: PTSans-Narrow}

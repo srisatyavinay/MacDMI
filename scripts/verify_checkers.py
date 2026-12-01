@@ -11,7 +11,10 @@ from macdmi.eval.tasks import load_tasks, prepare
 
 SOLUTIONS = {
     "pages_bold_title": 'set font of paragraph 1 of body text to "HelveticaNeue-Bold"',
-    "pages_font_courier": 'set font of every paragraph of body text to "Courier"',
+    "pages_font_courier": 'set font of every paragraph of body text to "CourierNewPSMT"',
+    "pages_font_wingdings": 'set font of every paragraph of body text to "Wingdings-Regular"',
+    "pages_font_wingdings2": 'set font of every paragraph of body text to "Wingdings2"',
+    "pages_font_wingdings3": 'set font of every paragraph of body text to "Wingdings3"',
     "pages_size_24": "set size of paragraph 2 of body text to 24",
     "pages_title_style": 'set size of paragraph 1 of body text to 20\nset font of paragraph 1 of body text to "HelveticaNeue-Bold"\n'
                          "set color of paragraph 1 of body text to {65535, 0, 0}",

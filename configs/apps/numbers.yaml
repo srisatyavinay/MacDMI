@@ -16,7 +16,9 @@ fixture: |
   tell sheet 1 to make new shape with properties {position:{420, 300}, width:150, height:100}
 contexts:
   - name: cell   # explicit, so the crawler can re-select it (Escape clears the selection)
+    description: a table cell is selected
     steps: [{applescript: 'tell application "Numbers" to tell table 1 of sheet 1 of front document to set selection range to range "B2"'}]
   - name: shape
-    steps: [{select: Rectangle}]
+    description: a shape is selected
+    steps: [{select: Rectangle, wait: 1.5}]   # the inspector needs >0.5 s to switch to the shape tabs
 collapse: [Font, Font Size, Cell Styles, Font family, Browse Content Hub, Colors window]

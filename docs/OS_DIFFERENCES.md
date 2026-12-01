@@ -48,6 +48,20 @@ This is a living document. Each entry says what upstream DMI does on Windows, wh
 
 Each interface checks its AX capability first and returns `UNSUPPORTED` without acting when the capability is missing. The paper requires conservative execution.
 
+## 4b. The agent's observation (UFO2 baseline, shared by S1, S2 and S3)
+
+Aligned with upstream UFO2 as configured in the DMI repo (`ufo/config/config_dev.yaml`, `ufo/agents/processors/app_agent_processor.py`), with these macOS adaptations:
+- **What gets a label.** UFO2 labels the types in its `CONTROL_LIST` (Button, Edit, TabItem, Document, ListItem, MenuItem, ScrollBar, TreeItem, Hyperlink, ComboBox, RadioButton, DataItem, Spinner, CheckBox, Image). The AX mapping, in the agent's view only (`snapshot(observe=True)`; the crawler and executor keep the navigation-only roles):
+  - `AXRow` of a list or outline → `Row` (ListItem/TreeItem), named by its longest text (font rows also hold a sample glyph "Aa");
+  - `AXCell` of a spreadsheet → `Cell` (DataItem), named by address (B2), with its content as the value (Numbers puts it in the cell's AXTitle, with "Column/Row header cell" suffixes removed);
+  - `AXScrollBar` → `ScrollBar`; named `AXImage` → `Image`; `AXIncrementor` = Spinner; `AXLink` = Hyperlink.
+- **Values.** UFO2's `datavalue` is our `datavalue`: on/off for toggles, a percentage for scroll bars, the text or selected item otherwise. Runs of empty cells are compressed to `(address, label)` pairs, as upstream's `compress_dataitem_controls` does.
+- **Previous screenshot.** UFO2's `INCLUDE_LAST_SCREENSHOT`: from the AppAgent's second call on, the previous step's clean screenshot with the controls it acted on boxed, sent before the current image. Each image is preceded by a caption text part.
+- **Colours.** UFO2's `ANNOTATION_COLORS` per control type on the label tags; red boxes.
+- **Only visible controls get a label (macOS-specific).** A control is labelled only if its centre lies inside every enclosing scroll area, its surface and the screen. Long macOS menus and lists keep off-screen items in the AX tree with real off-screen frames; a click on one would miss. The agent scrolls (`wheel_mouse_input` over a labelled list or scroll bar), or types to select in an open menu.
+- **The screenshot is a screen region (macOS-specific).** It covers the focused window plus any open menu, popover or sheet that hangs past it (`screencapture -R`), like UFO2's capture of its window rectangle. A per-window capture (`screencapture -l`) does not line up with AX frames when a popup menu extends past the document window: boxes were shifted by about a row and to the right. `click_on_coordinates` fractions refer to this region.
+- **HostAgent image.** UFO2 gives the HostAgent a desktop screenshot; ours is the same region capture of the app. There is one app per task, so the rest of the desktop would add only noise.
+
 ## 5. Input
 
 - **Keys.** Upstream uses pywinauto `type_keys` (`{VK_CONTROL}` syntax). MacDMI posts Quartz `CGEvent`s to the app's pid, with a `cmd+shift+n` grammar (Cmd where Windows uses Ctrl).
@@ -67,6 +81,9 @@ Each interface checks its AX capability first and returns `UNSUPPORTED` without 
 ## 8. Deliberate deviations from the upstream code (not OS-driven)
 
 These follow the "no fallbacks" rule. Each is a behaviour of the released upstream code that the paper doesn't describe.
+
+- **Collapsed and depth-cut nodes are marked in the core topology** (`[...]`, or `,...` after the kept children). The paper says large enumerations are collapsed and that `further_query` fetches more, but not how the core shows a node with hidden children; without a mark, such a node looks like a leaf. The AppAgent prompt explains the mark.
+- **Checkboxes stay `visit` targets even when they have children** (`commands.TOGGLE_TYPES`). Upstream drops every non-leaf target. In iWork, turning a checkbox on can show options: Bold shows the paragraph style's "Update" button, and a Keynote effect shows its "Duration". So the crawl gives those checkboxes children, although pressing them is still the function. This one is driven by app behaviour, not by the OS; Office's ribbon checkboxes reveal nothing.
 
 - **Path resolution** (`runtime/commands.py`, upstream `build_path_with_entry_refs`):
   - Upstream: when the `entry_ref_id` chain is invalid, it retries with prefixes dropped and finally returns the path inside the subtree only.

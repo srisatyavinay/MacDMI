@@ -11,7 +11,10 @@ fixture: |
   tell s2 to make new shape with properties {position:{300, 420}, width:200, height:120}
 contexts:
   - name: slide
-    steps: []
+    description: a slide is shown with nothing selected
+    steps: [{keys: escape, wait: 1.0}]   # the fixture opens with its last-made shape selected
   - name: shape
-    steps: [{select: Rectangle}]
-collapse: [Font, Font Size, Choose Theme, Font family, Browse Content Hub, Colors window]
+    description: a shape on the slide is selected
+    steps: [{select: Rectangle, wait: 1.5}]   # the inspector needs >0.5 s to switch to the shape tabs
+collapse: [Font, Font Size, Choose Theme, Font family, Browse Content Hub, Colors window, Add an Effect,
+           "Customize Presenter Display…"]

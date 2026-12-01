@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 
 from .. import apple
 
@@ -45,5 +46,7 @@ def run_checks(app_key: str, checks: list[dict]) -> dict:
             ok = holds(c["op"], observed, c.get("expect"))
         except apple.AppleScriptError as e:
             observed, ok = f"ERROR: {e}", False
+        except subprocess.TimeoutExpired:  # the agent left a modal dialog or menu open: the check fails
+            observed, ok = "ERROR: AppleScript timed out (a modal dialog or open menu blocks the app)", False
         details.append({**c, "observed": observed, "ok": ok})
     return {"success": all(d["ok"] for d in details), "details": details}

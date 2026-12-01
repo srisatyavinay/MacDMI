@@ -42,16 +42,20 @@ git clone --depth 1 https://github.com/dmi-interface/DMI docs/reference/DMI
 
 # live (takes over the Mac: quits/relaunches the app, sends keystrokes; don't touch the keyboard)
 PYTHONPATH=src .venv/bin/python -m macdmi.model.build pages [--budget 600]   # crawl -> topologies/pages/16.0/ (no --budget: no time cap)
+PYTHONPATH=src .venv/bin/python -m macdmi.model.build pages --republish    # re-apply configs/apps rules to the stored crawl, no app
+PYTHONPATH=src .venv/bin/python -m macdmi.model.build pages --resume       # continue a stored crawl; probed top-level candidates are skipped
 PYTHONPATH=src .venv/bin/python scripts/verify_checkers.py               # every checker fails on the fixture, passes when solved
 PYTHONPATH=src .venv/bin/python -m macdmi.model.stability pages           # RQ1 stability -> stability/pages/<cond>/
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.runner --plan pilot --sweep dry --dry-run   # whole pipeline, scripted LLM, $0
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.runner --plan smoke --sweep smoke1         # paid: needs OPENROUTER_API_KEY in .env
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.failures main1             # RQ3: judge proposes failure labels
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis main1             # all tables/figures -> results/report_main1/
+PYTHONPATH=src .venv/bin/python scripts/walkthrough.py smoke1             # every prompt, image, reply, action of a sweep -> results/smoke1/WALKTHROUGH.md
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis --crawl-only      # RQ1 crawl tables -> docs/results/crawl_summary.md
 PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP server (stdio)
 ```
 
-- Plans in `eval/runner.py`: `smoke` (2 runs), `pilot` (6), `main` (72), `terra_none` (12, optional). Sweeps resume: finished `run_id`s are skipped.
+- Plans in `eval/runner.py`: `smoke` (3 runs: one task in S1, S2, S3 with Terra), `pilot` (6), `main` (72), `terra_none` (12, optional). Sweeps resume: finished `run_id`s are skipped.
 - Live work needs Accessibility, Screen Recording and Automation permission for the host app. Screenshots fail inside the Claude Code Bash sandbox (`screencapture` "could not create image"); run them with the sandbox disabled.
 - `.claude/skills/run-macdmi/driver.py` is a stateless CLI for poking a live app (tree, find, press, set, ss).
 
@@ -73,8 +77,8 @@ PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP 
   - `interfaces.py`: the state/observation declarations.
 - The forest schema (`nodes`/`edges` with `navigation_path`, `tree_root_id`, `is_ref`/`ref_to`, `subtree_root`/`defines`) and the id-map order match upstream exactly. The executor matches controls by `original_node_id` (= the control identifier).
 - `src/macdmi/agent/`: UFO2-style HostAgent + AppAgent (`agents.py`).
-  - Fixed 3-step overhead: core steps = LLM calls − 3. The cap is 30 calls.
-  - `observation.py`: the labelled screenshot (clean | annotated) and control list, plus passive `get_texts` in S3.
+  - Fixed 3-step overhead: core steps = LLM calls − 3. The cap is 30 calls, and at most 2 HostAgent re-assignments (`REASSIGN_CAP`).
+  - `observation.py`: aligned with upstream UFO2 (OS_DIFFERENCES §4b). The screen-region screenshot (window plus open menu or popover) is clean | annotated, with tags coloured by control type; only visible controls are labelled, including rows, cells and scroll bars (`snapshot(observe=True)`). The control list carries `datavalue`, with empty cells compressed. From the AppAgent's second call, the previous screenshot with the acted-on controls boxed is also sent. S3 also gets passive `get_texts`.
   - `actions.py`: GUI primitives; S3 adds `visit`, `further_query` and interfaces; `visit` can't be mixed with other APIs in one turn.
   - `prompts.py` (adapted from upstream `ufo/prompts`) and `llm.py` (OpenRouter via the `openai` SDK; `Budget`; `ScriptedLLM` for tests and dry runs).
 - `src/macdmi/eval/`:

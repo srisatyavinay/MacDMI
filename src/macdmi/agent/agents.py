@@ -7,6 +7,7 @@ calls, and core steps = steps - 3, as in the paper. The cap is 30 LLM calls per 
 """
 from __future__ import annotations
 
+import base64
 import json
 import time
 from dataclasses import dataclass, field
@@ -16,10 +17,14 @@ from pathlib import Path
 import tiktoken
 
 from .actions import ActionRunner
-from .observation import observe
+from .observation import observe, previous_image
 from .prompts import APP_SCHEMA, HOST_SCHEMA, app_system, host_system
 
 MAX_STEPS = 30
+QUERY_FUNCS = {"further_query", "get_texts"}  # their output is shown in full in the next prompt
+MAX_REASSIGN = 2  # HostAgent re-assignments after the first sub-task; then the run ends (REASSIGN_CAP)
+CURRENT = "Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):"
+PREVIOUS = "Previous step's screenshot (the controls you acted on in the last step are boxed in red):"
 
 
 @lru_cache(maxsize=1)
@@ -74,16 +79,23 @@ def _history_text(history: list[dict]) -> str:
     return "\n".join(out)
 
 
-def _call(ctx: RunContext, agent: str, system: str, sections: dict, image: str | None, schema: dict, obs_files=None):
+def _call(ctx: RunContext, agent: str, system: str, sections: dict, images: list[tuple[str, str]], schema: dict,
+          obs_files=None):
     """One LLM call; logs token sections, usage, latency and the parsed response."""
     user_text = "\n\n".join(f"## {k}\n{v}" for k, v in sections.items() if v)
     ctx.steps += 1
     t0 = time.time()
-    resp, usage = ctx.llm(system, user_text, image, schema, f"{agent}_step")
+    resp, usage = ctx.llm(system, user_text, images, schema, f"{agent}_step")
     ctx.timing["llm_s"] += time.time() - t0
-    text_tokens = {"system": ntok(system) - ntok(ctx.topology_text), "topology": ntok(ctx.topology_text) if ctx.topology_text in system else 0,
-                   **{f"user:{k}": ntok(v) for k, v in sections.items()}}
-    est_image = max(0, (usage.get("prompt_tokens") or 0) - sum(text_tokens.values())) if image else 0
+    topo = ntok(ctx.topology_text) if ctx.topology_text and ctx.topology_text in system else 0  # AppAgent in s2/s3
+    text_tokens = {"system": ntok(system) - topo, "topology": topo, **{f"user:{k}": ntok(v) for k, v in sections.items()}}
+    est_image = max(0, (usage.get("prompt_tokens") or 0) - sum(text_tokens.values()) - sum(ntok(c) for c, _ in images)) \
+        if images else 0
+    stem = ctx.run_dir / f"call{ctx.steps:02d}_{agent}"  # the exact prompt and reply, for audit and examples
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    stem.with_suffix(".prompt.txt").write_text(f"=== SYSTEM ===\n{system}\n\n=== USER ===\n{user_text}\n\n"
+                                               "=== IMAGES ===\n" + ("".join(f"[{c}] <image>\n" for c, _ in images) or "none\n"))
+    stem.with_suffix(".response.json").write_text(json.dumps(resp, indent=1, ensure_ascii=False))
     ctx.calls.write({"run_id": ctx.run_id, "step": ctx.steps, "agent": agent, "sections": text_tokens,
                      "image_tokens_est": est_image, **usage, "response": resp, "screenshots": obs_files or {}})
     return resp, usage
@@ -94,7 +106,8 @@ def _host(ctx: RunContext, request: str, history: list[dict], phase: str) -> dic
     obs = observe(ctx.app, ctx.run_dir, ctx.steps, screenshot=ctx.screenshots)
     ctx.timing["observe_s"] += time.time() - t0
     sections = {"User request": request, "Phase": phase, "AppAgent step history": _history_text(history)}
-    resp, _ = _call(ctx, "host", host_system(ctx.app_name, ctx.setting), sections, obs.image_b64(), HOST_SCHEMA, obs.files)
+    images = [(CURRENT, obs.image_b64())] if obs.image_png else []
+    resp, _ = _call(ctx, "host", host_system(ctx.app_name, ctx.setting), sections, images, HOST_SCHEMA, obs.files)
     return resp
 
 
@@ -105,6 +118,7 @@ def run_task(ctx: RunContext, request: str) -> dict:
     system = app_system(ctx.app_name, ctx.setting, ctx.topology_text, ctx.entry_refs)
     history: list[dict] = []
     end_status, final_comment = "STEP_CAP", ""
+    prev_obs, prev_labels, reassigned, query_out = None, [], 0, ""
     host = _host(ctx, request, history, "Assign the sub-task.")
     subtask, messages = host.get("CurrentSubtask") or request, host.get("Message") or []
     if host.get("Status") == "FAIL":
@@ -116,9 +130,19 @@ def run_task(ctx: RunContext, request: str) -> dict:
             obs = observe(ctx.app, ctx.run_dir, ctx.steps, screenshot=ctx.screenshots, passive=ctx.setting == "s3")
             ctx.timing["observe_s"] += time.time() - t0
             sections = {"User request": request, "Sub-task": subtask, "Tips from the HostAgent": "\n".join(messages),
-                        "Step history": _history_text(history), "Control items on the current screen": obs.control_text(),
+                        "Step history": _history_text(history),
+                        "Full results of your last step's further_query / get_texts": query_out,
+                        "Control items on the current screen": obs.control_text(),
                         "Texts of data items (passive get_texts)": obs.passive_texts}
-            resp, usage = _call(ctx, "app", system, sections, obs.image_b64(), APP_SCHEMA, obs.files)
+            images, files = [], dict(obs.files)
+            if prev_obs is not None:  # UFO2 INCLUDE_LAST_SCREENSHOT
+                prev_png = previous_image(prev_obs, prev_labels, ctx.run_dir / f"step{ctx.steps:02d}_previous.png")
+                if prev_png:
+                    images.append((PREVIOUS, base64.b64encode(prev_png).decode()))
+                    files["previous"] = str(ctx.run_dir / f"step{ctx.steps:02d}_previous.png")
+            if obs.image_png:
+                images.append((CURRENT, obs.image_b64()))
+            resp, usage = _call(ctx, "app", system, sections, images, APP_SCHEMA, files)
             status, actions = resp.get("Status", "CONTINUE"), resp.get("Actions") or []
             records = []
             if usage.get("parse_error"):
@@ -140,6 +164,11 @@ def run_task(ctx: RunContext, request: str) -> dict:
                 ctx.actions.write({"run_id": ctx.run_id, "step": ctx.steps, "index": i, **r})
             history.append({"step": ctx.steps, "thought": resp.get("Thought", ""), "comment": resp.get("Comment", ""),
                             "actions": records})
+            prev_obs, prev_labels = obs, [r["label"] for r in records if r.get("label")]
+            # the step history shows only the start of a result; a query's answer is given in full next step
+            query_out = "\n\n".join(
+                (r["result"].get("structure") if r["function"] == "further_query" else json.dumps(r["result"], ensure_ascii=False))
+                for r in records if r["function"] in QUERY_FUNCS and r.get("ok"))
             final_comment = resp.get("Comment", "")
             if status in ("FINISH", "FAIL") and not actions:
                 app_status = status
@@ -155,6 +184,10 @@ def run_task(ctx: RunContext, request: str) -> dict:
         elif host.get("Status") == "FAIL" or app_status == "FAIL" and host.get("Status") != "ASSIGN":
             end_status = "FAIL"
         else:
+            reassigned += 1
+            if reassigned > MAX_REASSIGN:
+                end_status = "REASSIGN_CAP"
+                break
             subtask, messages = host.get("CurrentSubtask") or subtask, host.get("Message") or []
     return {"end_status": end_status, "steps": ctx.steps, "core_steps": max(0, ctx.steps - 3),
             "agent_seconds": round(time.time() - t_start, 2), **{k: round(v, 2) for k, v in ctx.timing.items()},

@@ -16695,5 +16695,4539 @@
   "ax_errors": {
    "AXSubrole": -25200
   }
+ },
+ "Browse Content Hub|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Browse Content Hub",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleMediaLibrary:"
+ },
+ "Generate Image|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Generate Image",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "presentGenerateImageUI:"
+ },
+ "Generate Shape|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Generate Shape",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "navigateToGenerateShapeUIInContentHub:"
+ },
+ "Choose Photo or Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Choose Photo or Video",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertPhotos:"
+ },
+ "Image Playground|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Image Playground",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "presentImagePlayground:"
+ },
+ "Choose Music|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Choose Music",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertAudio:"
+ },
+ "Add Image Gallery|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Image Gallery",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertGallery:"
+ },
+ "Add Web Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Web Video",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertFromRemoteURL:"
+ },
+ "Record Audio|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Record Audio",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "recordAudio:"
+ },
+ "Choose File|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Choose File",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "insertFiles:"
+ },
+ "VPhone|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "VPhone",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_importFromDeviceText:"
+ },
+ "Take Photo|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Take Photo",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "importFromDevice:"
+ },
+ "Scan Documents|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Scan Documents",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "importFromDevice:"
+ },
+ "Add Sketch|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Add Sketch",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "importFromDevice:"
+ },
+ "Vpad|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+  "name": "Vpad",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_importFromDeviceText:"
+ },
+ "(_NS:298)|Button|(_NS:210)/(_NS:31)/(_NS:460)": {
+  "name": "Back",
+  "control_type": "Button",
+  "description": "Go to the previous highlight.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:298"
+ },
+ "(_NS:292)|Button|(_NS:210)/(_NS:31)/(_NS:460)": {
+  "name": "Forward",
+  "control_type": "Button",
+  "description": "Go to the next highlight.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:292"
+ },
+ "(_NS:284)|Button|(_NS:210)/(_NS:31)/(_NS:460)": {
+  "name": "Track Changes",
+  "control_type": "Button",
+  "description": "Start tracking text changes.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:284"
+ },
+ "(_NS:278)|Button|(_NS:210)/(_NS:31)/(_NS:460)": {
+  "name": "Toggle sidebar",
+  "control_type": "Button",
+  "description": "Click to show or hide the Comments & Changes pane.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:278"
+ },
+ "(_NS:244)|Button|(_NS:210)/(_NS:31)/(_NS:460)": {
+  "name": "Comment",
+  "control_type": "Button",
+  "description": "Add a comment to the selected text, object, or table cell.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:244"
+ },
+ "(_NS:233)|Button|(_NS:210)/(_NS:31)/(_NS:460)": {
+  "name": "Highlight",
+  "control_type": "Button",
+  "description": "Add a highlight to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:233"
+ },
+ "(_NS:1192)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Back",
+  "control_type": "Button",
+  "description": "Go to the previous highlight.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1192"
+ },
+ "(_NS:1190)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Forward",
+  "control_type": "Button",
+  "description": "Go to the next highlight.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1190"
+ },
+ "(_NS:1188)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Toggle sidebar",
+  "control_type": "Button",
+  "description": "Click to show or hide the Comments & Changes pane.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1188"
+ },
+ "(_NS:1171)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Comment",
+  "control_type": "Button",
+  "description": "Add a comment to the selected text, object, or table cell.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1171"
+ },
+ "(_NS:1167)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Highlight",
+  "control_type": "Button",
+  "description": "Add a highlight to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1167"
+ },
+ "(_NS:1079)|MenuButton|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Change tracking options",
+  "control_type": "MenuButton",
+  "description": "Choose which changes are displayed, accept or reject all changes, or stop tracking changes.",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:1079"
+ },
+ "(_NS:1053)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Accept",
+  "control_type": "Button",
+  "description": "Accept all changes to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1053"
+ },
+ "(_NS:1034)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Reject",
+  "control_type": "Button",
+  "description": "Reject all changes to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1034"
+ },
+ "(_NS:1010)|Button|(_NS:1008)/(_NS:31)/(_NS:460)": {
+  "name": "Tracking",
+  "control_type": "Button",
+  "description": "Pause or resume tracking changes.",
+  "role": "AXButton",
+  "subrole": "AXSwitch",
+  "identifier": "_NS:1010"
+ },
+ "Last Saved — Today, 02:34|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+  "name": "Last Saved — Today, 02:34",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "[NoText]|Button|[Unnamed]/(_NS:460)/(_NS:345)": {
+  "name": "",
+  "control_type": "Button",
+  "description": "Choose sort order and visibility for comments and changes in this pane.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:1993)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "Back",
+  "control_type": "Button",
+  "description": "Go to the previous highlight.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1993"
+ },
+ "(_NS:1991)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "Forward",
+  "control_type": "Button",
+  "description": "Go to the next highlight.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1991"
+ },
+ "(_NS:1989)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "Toggle sidebar",
+  "control_type": "Button",
+  "description": "Click to show or hide the Comments & Changes pane.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1989"
+ },
+ "(_NS:1980)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "add",
+  "control_type": "Button",
+  "description": "Add a comment to the selected text, object, or table cell.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1980"
+ },
+ "(_NS:1977)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "highlight",
+  "control_type": "Button",
+  "description": "Add a highlight to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1977"
+ },
+ "(_NS:1891)|MenuButton|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "",
+  "control_type": "MenuButton",
+  "description": "Choose which changes are displayed, accept or reject all changes, or stop tracking changes.",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:1891"
+ },
+ "(_NS:1879)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "Accept",
+  "control_type": "Button",
+  "description": "Accept all changes to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1879"
+ },
+ "(_NS:1877)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "Reject",
+  "control_type": "Button",
+  "description": "Reject all changes to the selected text.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:1877"
+ },
+ "(_NS:1858)|Button|(_NS:1856)/(_NS:31)/(_NS:460)": {
+  "name": "Tracking",
+  "control_type": "Button",
+  "description": "Pause or resume tracking changes.",
+  "role": "AXButton",
+  "subrole": "AXSwitch",
+  "identifier": "_NS:1858"
+ },
+ "Markup|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Markup",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "changeTrackingShowMarkup:"
+ },
+ "Markup Without Deletions|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Markup Without Deletions",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "changeTrackingShowMarkupWithoutDeletions:"
+ },
+ "Final|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Final",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "changeTrackingShowFinal:"
+ },
+ "Accept All Changes|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Accept All Changes",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "acceptAllChanges:"
+ },
+ "Reject All Changes|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Reject All Changes",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "rejectAllChanges:"
+ },
+ "(_NS:1108)|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Author Color",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:1108"
+ },
+ "Yellow|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Yellow",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Green|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Green",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Blue|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Blue",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Pink|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Pink",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Purple|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Purple",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Teal|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Teal",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Orange|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Orange",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Red|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Red",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Brown|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Brown",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Gray Blue|MenuItem|(_NS:1111)/(_NS:1108)/(_NS:1087)": {
+  "name": "Gray Blue",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAnnotationAuthorColor:"
+ },
+ "Turn Off Tracking|MenuItem|(_NS:1087)/(_NS:1079)/(_NS:1008)": {
+  "name": "Turn Off Tracking",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleChangeTrackingOnOff:"
+ },
+ "Last Saved — Today, 02:35|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+  "name": "Last Saved — Today, 02:35",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Document|RadioButton|[Unnamed]/Formatter/(_NS:460)": {
+  "name": "Document",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Section|RadioButton|[Unnamed]/Formatter/(_NS:460)": {
+  "name": "Section",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Bookmarks|RadioButton|[Unnamed]/Formatter/(_NS:460)": {
+  "name": "Bookmarks",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:367)|PopUpButton|Document formatter/Formatter/(_NS:460)": {
+  "name": "Printer selection",
+  "control_type": "PopUpButton",
+  "description": "Choose a printer for this document.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:367"
+ },
+ "(_NS:301)|PopUpButton|Document formatter/Formatter/(_NS:460)": {
+  "name": "Paper selection",
+  "control_type": "PopUpButton",
+  "description": "Choose the paper size for this document.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:301"
+ },
+ "(_NS:338)|Button|Document formatter/Formatter/(_NS:460)": {
+  "name": "Portrait selected",
+  "control_type": "Button",
+  "description": "Make page orientation portrait.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:338"
+ },
+ "(_NS:247)|Button|Document formatter/Formatter/(_NS:460)": {
+  "name": "Landscape",
+  "control_type": "Button",
+  "description": "Make page orientation landscape.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:247"
+ },
+ "(_NS:113)|CheckBox|Document formatter/Formatter/(_NS:460)": {
+  "name": "Header",
+  "control_type": "CheckBox",
+  "description": "Select to include headers in the document.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:113"
+ },
+ "(_NS:194)|TextField|Document formatter/Formatter/(_NS:460)": {
+  "name": "Top",
+  "control_type": "TextField",
+  "description": "Set the amount of space between the header and the top of the page.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:194"
+ },
+ "(_NS:207)|Incrementor|Document formatter/Formatter/(_NS:460)": {
+  "name": "Top",
+  "control_type": "Incrementor",
+  "description": "Set the amount of space between the header and the top of the page.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:207"
+ },
+ "(_NS:147)|CheckBox|Document formatter/Formatter/(_NS:460)": {
+  "name": "Footer",
+  "control_type": "CheckBox",
+  "description": "Select to include footers in the document.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:147"
+ },
+ "(_NS:172)|TextField|Document formatter/Formatter/(_NS:460)": {
+  "name": "Bottom",
+  "control_type": "TextField",
+  "description": "Set the amount of space between the footer and the bottom of the page.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:172"
+ },
+ "(_NS:183)|Incrementor|Document formatter/Formatter/(_NS:460)": {
+  "name": "Bottom",
+  "control_type": "Incrementor",
+  "description": "Set the amount of space between the footer and the bottom of the page.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:183"
+ },
+ "(_NS:104)|CheckBox|Document formatter/Formatter/(_NS:460)": {
+  "name": "Document Body",
+  "control_type": "CheckBox",
+  "description": "Select to include body text and inline objects in the document.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:104"
+ },
+ "(_NS:417)|TextField|Document formatter/Formatter/(_NS:460)": {
+  "name": "Top",
+  "control_type": "TextField",
+  "description": "Set the top margin.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:417"
+ },
+ "(_NS:435)|Incrementor|Document formatter/Formatter/(_NS:460)": {
+  "name": "Top",
+  "control_type": "Incrementor",
+  "description": "Set the top margin.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:435"
+ },
+ "(_NS:8)|TextField|Document formatter/Formatter/(_NS:460)": {
+  "name": "Bottom",
+  "control_type": "TextField",
+  "description": "Set the bottom margin.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:84)|Incrementor|Document formatter/Formatter/(_NS:460)": {
+  "name": "Bottom",
+  "control_type": "Incrementor",
+  "description": "Set the bottom margin.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:84"
+ },
+ "(_NS:263)|TextField|Document formatter/Formatter/(_NS:460)": {
+  "name": "Left",
+  "control_type": "TextField",
+  "description": "Set the left margin.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:263"
+ },
+ "(_NS:282)|Incrementor|Document formatter/Formatter/(_NS:460)": {
+  "name": "Left",
+  "control_type": "Incrementor",
+  "description": "Set the left margin.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:282"
+ },
+ "(_NS:385)|TextField|Document formatter/Formatter/(_NS:460)": {
+  "name": "Right",
+  "control_type": "TextField",
+  "description": "Set the right margin.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:385"
+ },
+ "(_NS:404)|Incrementor|Document formatter/Formatter/(_NS:460)": {
+  "name": "Right",
+  "control_type": "Incrementor",
+  "description": "Set the right margin.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:404"
+ },
+ "(_NS:157)|CheckBox|Document formatter/Formatter/(_NS:460)": {
+  "name": "Facing Pages",
+  "control_type": "CheckBox",
+  "description": "Select to create two-page spreads with options to set different margins, headers, and footers.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:157"
+ },
+ "(_NS:233)|CheckBox|Document formatter/Formatter/(_NS:460)": {
+  "name": "Hyphenate document",
+  "control_type": "CheckBox",
+  "description": "Select to automatically hyphenate words at the end of lines in the document.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:233"
+ },
+ "(_NS:440)|CheckBox|Document formatter/Formatter/(_NS:460)": {
+  "name": "Show ligatures",
+  "control_type": "CheckBox",
+  "description": "Select to turn certain letter combinations in the document (for example, “fi”) into one character.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:440"
+ },
+ "(_NS:451)|Button|Document formatter/Formatter/(_NS:460)": {
+  "name": "Mail Merge",
+  "control_type": "Button",
+  "description": "Add fields to populate with information from Contacts or a Numbers spreadsheet to create multiple personalized documents.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:451"
+ },
+ "(_NS:42)|DisclosureTriangle|Section formatter/Formatter/(_NS:460)": {
+  "name": "",
+  "control_type": "DisclosureTriangle",
+  "description": "",
+  "role": "AXDisclosureTriangle",
+  "subrole": "",
+  "identifier": "_NS:42"
+ },
+ "(_NS:8)|Button|Section formatter/Formatter/(_NS:460)": {
+  "name": "",
+  "control_type": "Button",
+  "description": "This button opens a popover containing various style presets that may be applied to your selection.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:158)|CheckBox|Section formatter/Formatter/(_NS:460)": {
+  "name": "Hide on first page of section",
+  "control_type": "CheckBox",
+  "description": "Select to hide headers and footers on the first page of this section, or on the first page of the document if there are no sections.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:158"
+ },
+ "(_NS:152)|CheckBox|Section formatter/Formatter/(_NS:460)": {
+  "name": "Match previous section",
+  "control_type": "CheckBox",
+  "description": "Select to use the same header and footer as the preceding section.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:152"
+ },
+ "(_NS:186)|PopUpButton|(_NS:279)/Section formatter/Formatter": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a number format.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:186"
+ },
+ "(_NS:8)|RadioButton|(_NS:279)/Section formatter/Formatter": {
+  "name": "Continue from previous section",
+  "control_type": "RadioButton",
+  "description": "Select to continue the numbering sequence from the previous section.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:283)|RadioButton|(_NS:279)/Section formatter/Formatter": {
+  "name": "Start at:",
+  "control_type": "RadioButton",
+  "description": "Select to start a new numbering sequence for this section.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "_NS:283"
+ },
+ "(_NS:204)|TextField|(_NS:279)/Section formatter/Formatter": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set the first page number for this section.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:204"
+ },
+ "(_NS:257)|Incrementor|(_NS:279)/Section formatter/Formatter": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set the first page number for this section.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:257"
+ },
+ "(_NS:55)|MenuButton|Section formatter/Formatter/(_NS:460)": {
+  "name": "Create a new section",
+  "control_type": "MenuButton",
+  "description": "Click to create a new section, and choose where to start it.",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:55"
+ },
+ "(_NS:16)|PopUpButton|Section formatter/Formatter/(_NS:460)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a fill type.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:16"
+ },
+ "Action swatch|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "Action swatch",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan blue 69",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light cyan 87|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "light cyan 87",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "green 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "light yellow 91|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "light yellow 91",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "red 67|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "red 67",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "magenta pink 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "magenta pink 69",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 53|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan blue 53",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "vibrant cyan 72|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "vibrant cyan 72",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "green 70",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "yellow 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "yellow 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "red 51|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "red 51",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "magenta pink 44|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "magenta pink 44",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan blue 38|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan blue 38",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "cyan 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "cyan 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "green 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "green 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "yellow orange 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "yellow orange 70",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark red 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark red 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark magenta pink 28|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark magenta pink 28",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark cyan blue 25|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark cyan blue 25",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark cyan 33|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark cyan 33",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark green 32|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark green 32",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "orange 52|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "orange 52",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark red 22|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark red 22",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "dark magenta pink 19|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "dark magenta pink 19",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "White 100|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "White 100",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 84|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Gray 84",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 57|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Gray 57",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Gray 37|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Gray 37",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Black 0|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Black 0",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Cyan Blue 69 To Cyan Blue 38, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Vibrant Cyan 72 To Cyan 38, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Green 70 To Dark Green 32, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Light Yellow 86 To Orange 63, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Red 51 To Dark Red 22, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Linear Gradient, Magenta Pink 69 To Dark Magenta Pink 19, 270 Degrees|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "Linear Gradient, Magenta Pink 69 To Dark Magenta Pink 19, 270 Degrees",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, cyan blue 65|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, cyan blue 65",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, cyan 70|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, cyan 70",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper ltgray, Tile, green 69|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper ltgray, Tile, green 69",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, orange 63|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, orange 63",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, dark red 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, dark red 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "tile paper medgray, Tile, dark magenta pink 30|Button|Fill preset picker/[Unnamed]/[Unnamed]": {
+  "name": "tile paper medgray, Tile, dark magenta pink 30",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "No Fill|CheckBox|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "No Fill",
+  "control_type": "CheckBox",
+  "description": "Click to remove the fill from selected objects.",
+  "role": "AXCheckBox",
+  "subrole": "AXToggle",
+  "identifier": ""
+ },
+ "Last Saved — Today, 02:36|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+  "name": "Last Saved — Today, 02:36",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "Starting with this page|MenuItem|(_NS:73)/(_NS:55)/Section formatter": {
+  "name": "Starting with this page",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "After this section|MenuItem|(_NS:73)/(_NS:55)/Section formatter": {
+  "name": "After this section",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "(_NS:19)|Button|(_NS:80)/Formatter/(_NS:460)": {
+  "name": "Add Bookmark",
+  "control_type": "Button",
+  "description": "Select text then click to add a bookmark.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:19"
+ },
+ "(_NS:8)|Button|Formatter/(_NS:460)/(_NS:345)": {
+  "name": "Add Bookmark",
+  "control_type": "Button",
+  "description": "Select text then click to add a bookmark.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "Bookmarks|Button|(_NS:117)/(_NS:112)/(_NS:106)": {
+  "name": "Bookmarks",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "Page|Button|(_NS:117)/(_NS:112)/(_NS:106)": {
+  "name": "Page",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "A4|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "A4",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "A5|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "A5",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Envelope C5|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "Envelope C5",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Envelope COM10|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "Envelope COM10",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Envelope DL|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "Envelope DL",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Envelope Monarch|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "Envelope Monarch",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Executive|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "Executive",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Index Card|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "Index Card",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "JIS B5|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "JIS B5",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "US Legal|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "US Legal",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "US Letter|MenuItem|(_NS:305)/(_NS:301)/Document formatter": {
+  "name": "US Letter",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "(action-button-2)|Button|(_NS:87)/(_NS:345)/Pages": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "action-button-2"
+ },
+ "(action-button-1)|Button|(_NS:87)/(_NS:345)/Pages": {
+  "name": "Convert",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "action-button-1"
+ },
+ "Last Saved — Today, 02:37|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+  "name": "Last Saved — Today, 02:37",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "revertDocumentToSaved:"
+ },
+ "(_NS:165)|MenuItem|(_NS:149)/(_NS:146)/(_NS:559)": {
+  "name": "Page",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:165"
+ },
+ "Mail Merge|RadioButton|[Unnamed]/Formatter/(_NS:460)": {
+  "name": "Mail Merge",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:39)|Button|Formatter/(_NS:460)/(_NS:345)": {
+  "name": "Merge…",
+  "control_type": "Button",
+  "description": "Choose information from Contacts or a Numbers spreadsheet to merge into this document’s merge fields.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:39"
+ },
+ "Merge Field|Button|(_NS:58)/(_NS:53)/(_NS:47)": {
+  "name": "Merge Field",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "Page|Button|(_NS:58)/(_NS:53)/(_NS:47)": {
+  "name": "Page",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "(_NS:142)|CheckBox|Formatter/(_NS:460)/(_NS:345)": {
+  "name": "Use as sender field",
+  "control_type": "CheckBox",
+  "description": "Use a selected merge field for sender information (populated with your Contact info by default).",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:142"
+ },
+ "(_NS:31)|Button|Formatter/(_NS:460)/(_NS:345)": {
+  "name": "Add Merge Field",
+  "control_type": "Button",
+  "description": "Add a merge field to this document by choosing a field from Contacts or importing one from a Numbers spreadsheet.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:31"
+ },
+ "Show Template Chooser|RadioButton|(_NS:39)/[Unnamed]/(_NS:8)": {
+  "name": "Show Template Chooser",
+  "control_type": "RadioButton",
+  "description": "Select to always choose a template for new documents.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Use template:|RadioButton|(_NS:39)/[Unnamed]/(_NS:8)": {
+  "name": "Use template:",
+  "control_type": "RadioButton",
+  "description": "Select to always use a specific template for new documents.",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:8)|Button|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Change Template…",
+  "control_type": "Button",
+  "description": "Choose which template to use for new documents.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:74)|MenuButton|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Auto",
+  "control_type": "MenuButton",
+  "description": "Choose the default zoom for sheets.",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:74"
+ },
+ "Use My Card from Contacts to populate sender information|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Use My Card from Contacts to populate sender information",
+  "control_type": "CheckBox",
+  "description": "Use My Card information from Contacts to autofill your name and sender information in new documents.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Set font and size for new Basic documents|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Set font and size for new Basic documents",
+  "control_type": "CheckBox",
+  "description": "Select to choose a font and font size for new documents using the Blank template and other Basic templates.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Always create Basic documents in Screen View|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Always create Basic documents in Screen View",
+  "control_type": "CheckBox",
+  "description": "Select to create documents in Screen View when using the Blank template and other word-processing templates in the Basic category.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:19)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Curves default to Bézier",
+  "control_type": "CheckBox",
+  "description": "Select to use Bézier curves by default; deselect to use smooth curves.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:19"
+ },
+ "(_NS:53)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Show suggestions when editing table cells",
+  "control_type": "CheckBox",
+  "description": "Select to show a list of suggestions based on other cells in the column.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:53"
+ },
+ "(_NS:8)|ColorWell|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Choose the color of formatting characters.",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:168)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Paste YouTube and Vimeo links as web videos",
+  "control_type": "CheckBox",
+  "description": "",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:168"
+ },
+ "(_NS:179)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Optimize media for iPhone and iPad",
+  "control_type": "CheckBox",
+  "description": "Select to convert some movies and images to formats that will display on iPhone and iPad.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:179"
+ },
+ "(_NS:185)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Optimize media for older devices",
+  "control_type": "CheckBox",
+  "description": "Select to convert some movies and images to formats that will display on older macOS, iOS, and iPadOS devices.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:185"
+ },
+ "(_NS:29)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Use Touch ID",
+  "control_type": "CheckBox",
+  "description": "Select to open secured documents with Touch ID instead of a password.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:29"
+ },
+ "(_NS:8)|TextField|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "This name appears in comments.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:57)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose the default text size for comments.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:57"
+ },
+ "Allow external assistants to connect to Pages|CheckBox|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "Allow external assistants to connect to Pages",
+  "control_type": "CheckBox",
+  "description": "Select to allow third-party agents to connect to Pages",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(https://support.apple.com/guide/pages/tan10ca0c4eb/)|Link|[AXStaticText]/[Unnamed]/[Unnamed]": {
+  "name": "Learn more…",
+  "control_type": "Link",
+  "description": "",
+  "role": "AXLink",
+  "subrole": "",
+  "identifier": "https://support.apple.com/guide/pages/tan10ca0c4eb/",
+  "ax_errors": {
+   "action names": -25200
+  }
+ },
+ "Copy URL|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "Copy URL",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Show Connections|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "Show Connections",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "General|Button|[Unnamed]/(_NS:42)/Pages": {
+  "name": "General",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Rulers|Button|[Unnamed]/(_NS:42)/Pages": {
+  "name": "Rulers",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Auto-Correction|Button|[Unnamed]/(_NS:42)/Pages": {
+  "name": "Auto-Correction",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:3432)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+  "name": "New",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:3432"
+ },
+ "(_NS:3158)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+  "name": "New from Template Chooser…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_NS:3158"
+ },
+ "Auto|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "Auto",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "setAutoZoom:"
+ },
+ "25%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "25%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "50%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "50%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "75%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "75%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "100%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "100%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "125%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "125%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "150%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "150%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "200%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "200%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "300%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "300%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "400%|MenuItem|(_NS:91)/(_NS:74)/[Unnamed]": {
+  "name": "400%",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "p_handleZoomMenuItemSelection:"
+ },
+ "(_NS:8)|PopUpButton|(_NS:107)/(_NS:42)/Pages": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose the font family.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:33)|TextField|(_NS:107)/(_NS:42)/Pages": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Set a font size between 1 pt and 128 pt.",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:33"
+ },
+ "(_NS:24)|Incrementor|(_NS:107)/(_NS:42)/Pages": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "Set a font size between 1 pt and 128 pt.",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "_NS:24"
+ },
+ "(_NS:149)|Button|(_NS:107)/(_NS:42)/Pages": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:149"
+ },
+ "(_NS:96)|Button|(_NS:107)/(_NS:42)/Pages": {
+  "name": "OK",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:96"
+ },
+ "﻿Helvetica Neue|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "﻿Helvetica Neue",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "﻿Verdana|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "﻿Verdana",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "﻿Tiro Devanagari Sanskrit|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "﻿Tiro Devanagari Sanskrit",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "﻿Times|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "﻿Times",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Academy Engraved LET|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Academy Engraved LET",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Adelle Sans Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Adelle Sans Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "AkayaKanadaka|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "AkayaKanadaka",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "AkayaTelivigala|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "AkayaTelivigala",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Al Bayan|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Al Bayan",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Al Nile|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Al Nile",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Al Tarikh|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Al Tarikh",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "American Typewriter|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "American Typewriter",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Andale Mono|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Andale Mono",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Annai MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Annai MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Apple Braille|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Apple Braille",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Apple Chancery|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Apple Chancery",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Apple Color Emoji|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Apple Color Emoji",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Apple SD Gothic Neo|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Apple SD Gothic Neo",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Apple Symbols|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Apple Symbols",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "AppleGothic|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "AppleGothic",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "AppleMyungjo|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "AppleMyungjo",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial Black|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial Black",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial Hebrew|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial Hebrew",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial Hebrew Scholar|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial Hebrew Scholar",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial Narrow|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial Narrow",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial Rounded MT Bold|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial Rounded MT Bold",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arial Unicode MS|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arial Unicode MS",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arima Koshi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arima Koshi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Arima Madurai|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Arima Madurai",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Avenir|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Avenir",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Avenir Next|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Avenir Next",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Avenir Next Condensed|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Avenir Next Condensed",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Ayuthaya|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Ayuthaya",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baghdad|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baghdad",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Bhai 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Bhai 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Bhaijaan|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Bhaijaan",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Bhaina 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Bhaina 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Chettan 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Chettan 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Da 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Da 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Paaji 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Paaji 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Tamma 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Tamma 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Tammudu 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Tammudu 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baloo Thambi 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baloo Thambi 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bangla MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bangla MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bangla Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bangla Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Baskerville|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Baskerville",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Beirut|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Beirut",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Big Caslon|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Big Caslon",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bodoni 72|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bodoni 72",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bodoni 72 Oldstyle|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bodoni 72 Oldstyle",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bodoni 72 Smallcaps|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bodoni 72 Smallcaps",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bodoni Ornaments|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bodoni Ornaments",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Bradley Hand|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Bradley Hand",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Brush Script MT|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Brush Script MT",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Calibri|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Calibri",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Cambay Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Cambay Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Cambria|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Cambria",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Canela Text|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Canela Text",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Chalkboard|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Chalkboard",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Chalkboard SE|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Chalkboard SE",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Chalkduster|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Chalkduster",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Charter|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Charter",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Cochin|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Cochin",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Comic Sans MS|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Comic Sans MS",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Copperplate|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Copperplate",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Corsiva Hebrew|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Corsiva Hebrew",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Courier New|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Courier New",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Damascus|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Damascus",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "DecoType Naskh|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "DecoType Naskh",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Devanagari MT|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Devanagari MT",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Devanagari Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Devanagari Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Didot|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Didot",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "DIN Alternate|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "DIN Alternate",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "DIN Condensed|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "DIN Condensed",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Diwan Kufi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Diwan Kufi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Diwan Thuluth|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Diwan Thuluth",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Euphemia UCAS|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Euphemia UCAS",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Farah|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Farah",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Farisi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Farisi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Futura|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Futura",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Galvji|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Galvji",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "GB18030 Bitmap|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "GB18030 Bitmap",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Geeza Pro|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Geeza Pro",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Geneva|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Geneva",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Georgia|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Georgia",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gill Sans|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gill Sans",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gotu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gotu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Grantha Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Grantha Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gujarati MT|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gujarati MT",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gujarati Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gujarati Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gurmukhi MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gurmukhi MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gurmukhi MT|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gurmukhi MT",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Gurmukhi Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Gurmukhi Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Heiti SC|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Heiti SC",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Heiti TC|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Heiti TC",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Helvetica|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Helvetica",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Helvetica Neue|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Helvetica Neue",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Herculanum|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Herculanum",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Hiragino Maru Gothic ProN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Hiragino Maru Gothic ProN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Hiragino Mincho ProN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Hiragino Mincho ProN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Hiragino Sans|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Hiragino Sans",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Hiragino Sans GB|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Hiragino Sans GB",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Hoefler Text|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Hoefler Text",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Hubballi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Hubballi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Impact|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Impact",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "InaiMathi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "InaiMathi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "ITF Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "ITF Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "ITF Devanagari Marathi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "ITF Devanagari Marathi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Jaini|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Jaini",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Jaini Purva|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Jaini Purva",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kailasa|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kailasa",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kannada MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kannada MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kannada Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kannada Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Katari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Katari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kavivanar|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kavivanar",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kefa III|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kefa III",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Khmer MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Khmer MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Khmer Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Khmer Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kohinoor Bangla|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kohinoor Bangla",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kohinoor Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kohinoor Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kohinoor Gujarati|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kohinoor Gujarati",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kohinoor Telugu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kohinoor Telugu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Kokonor|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Kokonor",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Krungthep|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Krungthep",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "KufiStandardGK|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "KufiStandardGK",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lahore Gurmukhi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lahore Gurmukhi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lao MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lao MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lao Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lao Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lava Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lava Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lava Kannada|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lava Kannada",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lava Telugu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lava Telugu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Lucida Grande|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Lucida Grande",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Luminari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Luminari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Maku|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Maku",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Malayalam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Malayalam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Malayalam Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Malayalam Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Marker Felt|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Marker Felt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Menlo|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Menlo",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Microsoft Sans Serif|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Microsoft Sans Serif",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mishafi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mishafi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mishafi Gold|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mishafi Gold",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Modak|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Modak",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Monaco|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Monaco",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mshtakan|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mshtakan",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mukta|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mukta",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mukta Mahee|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mukta Mahee",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mukta Malar|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mukta Malar",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Mukta Vaani|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Mukta Vaani",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Muna|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Muna",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Myanmar MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Myanmar MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Myanmar Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Myanmar Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Nadeem|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Nadeem",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "New Peninim MT|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "New Peninim MT",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noteworthy|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noteworthy",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Nastaliq Urdu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Nastaliq Urdu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans Batak|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans Batak",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans Kannada|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans Kannada",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans NKo|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans NKo",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans Oriya|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans Oriya",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans Sunuwar|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans Sunuwar",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans Syriac|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans Syriac",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Sans Tagalog|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Sans Tagalog",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Serif Kannada|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Serif Kannada",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Noto Serif Myanmar|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Noto Serif Myanmar",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "November Bangla Traditional|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "November Bangla Traditional",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Compressed Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Compressed Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Compressed Tamil|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Compressed Tamil",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Compressed Telugu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Compressed Telugu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Condensed Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Condensed Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Condensed Tamil|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Condensed Tamil",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Condensed Telugu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Condensed Telugu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Meetei Mayek|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Meetei Mayek",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Tamil|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Tamil",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "October Telugu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "October Telugu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Optima|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Optima",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Oriya MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Oriya MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Oriya Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Oriya Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Padyakke Expanded One|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Padyakke Expanded One",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Palatino|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Palatino",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Papyrus|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Papyrus",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Party LET|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Party LET",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Phosphate|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Phosphate",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PingFang HK|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PingFang HK",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PingFang MO|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PingFang MO",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PingFang SC|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PingFang SC",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PingFang TC|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PingFang TC",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Plantagenet Cherokee|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Plantagenet Cherokee",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Proxima Nova|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Proxima Nova",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PT Mono|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PT Mono",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PT Sans|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PT Sans",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PT Sans Caption|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PT Sans Caption",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PT Sans Narrow|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PT Sans Narrow",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PT Serif|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PT Serif",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "PT Serif Caption|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "PT Serif Caption",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Publico Text|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Publico Text",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Raanana|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Raanana",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sama Devanagari|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sama Devanagari",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sama Gujarati|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sama Gujarati",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sama Gurmukhi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sama Gurmukhi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sama Kannada|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sama Kannada",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sama Malayalam|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sama Malayalam",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sama Tamil|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sama Tamil",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sana|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sana",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sathu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sathu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Savoye LET|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Savoye LET",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Shobhika|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Shobhika",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Shree Devanagari 714|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Shree Devanagari 714",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "SignPainter|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "SignPainter",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Silom|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Silom",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sinhala MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sinhala MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sinhala Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sinhala Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Skia|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Skia",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Snell Roundhand|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Snell Roundhand",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Songti SC|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Songti SC",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Songti TC|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Songti TC",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "STIX Two Math|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "STIX Two Math",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "STIX Two Text|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "STIX Two Text",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "STSong|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "STSong",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Sukhumvit Set|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Sukhumvit Set",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Symbol|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Symbol",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tahoma|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tahoma",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tamil MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tamil MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tamil Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tamil Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Telugu MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Telugu MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Telugu Sangam MN|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Telugu Sangam MN",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Thonburi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Thonburi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Times New Roman|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Times New Roman",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Bangla|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Bangla",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Devanagari Hindi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Devanagari Hindi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Devanagari Marathi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Devanagari Marathi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Devanagari Sanskrit|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Devanagari Sanskrit",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Gurmukhi|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Gurmukhi",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Kannada|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Kannada",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Tamil|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Tamil",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Tiro Telugu|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Tiro Telugu",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Trattatello|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Trattatello",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Trebuchet MS|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Trebuchet MS",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Verdana|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Verdana",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Waseem|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Waseem",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Webdings|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Webdings",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Wingdings|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Wingdings",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Wingdings 2|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Wingdings 2",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Wingdings 3|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Wingdings 3",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Zapf Dingbats|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Zapf Dingbats",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Zapfino|MenuItem|(_NS:20)/(_NS:8)/(_NS:107)": {
+  "name": "Zapfino",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Change…|Button|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Change…",
+  "control_type": "Button",
+  "description": "Choose a default font and font size.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "12 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "12 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "13 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "13 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "14 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "14 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "15 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "15 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "16 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "16 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "18 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "18 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "22 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "22 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "24 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "24 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "28 pt|MenuItem|(_NS:75)/(_NS:57)/[Unnamed]": {
+  "name": "28 pt",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Learn More|Button|[Unnamed]/[Unnamed]/(_NS:42)": {
+  "name": "Learn More",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Not Now|Button|[Unnamed]/[Unnamed]/(_NS:42)": {
+  "name": "Not Now",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Continue|Button|[Unnamed]/[Unnamed]/(_NS:42)": {
+  "name": "Continue",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "Copied|Button|[Unnamed]/[Unnamed]/(_NS:8)": {
+  "name": "Copied",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": ""
+ },
+ "(_NS:77)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose ruler units.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:77"
+ },
+ "(_NS:28)|ColorWell|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Click to change the color of alignment guides.",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:28"
+ },
+ "(_NS:38)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Show guides at object center",
+  "control_type": "CheckBox",
+  "description": "Select to show alignment guides in the center of objects.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:38"
+ },
+ "(_NS:52)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Show guides at object edges",
+  "control_type": "CheckBox",
+  "description": "Select to show alignment guides at the edges of objects.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:52"
+ },
+ "(_NS:129)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Show size and position when moving objects",
+  "control_type": "CheckBox",
+  "description": "Select to show size or position as you resize, drag, or rotate objects.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:129"
+ },
+ "(_NS:153)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Show vertical ruler whenever rulers are shown",
+  "control_type": "CheckBox",
+  "description": "Select to include the vertical ruler when rulers are shown.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:153"
+ },
+ "(_NS:121)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Display ruler units as percentage",
+  "control_type": "CheckBox",
+  "description": "Select to show ruler units as percentages of page width and height.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:121"
+ },
+ "(_NS:60)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Place origin at center of ruler",
+  "control_type": "CheckBox",
+  "description": "Select to make the center of the page the origin of the coordinate system.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:60"
+ },
+ "(_NS:137)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Use haptic feedback when snapping to guides",
+  "control_type": "CheckBox",
+  "description": "Select to receive haptic feedback on Macs with a Force Touch trackpad.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:137"
+ },
+ "(_NS:68)|ColorWell|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "ColorWell",
+  "description": "Click to change the color of page template guides.",
+  "role": "AXColorWell",
+  "subrole": "",
+  "identifier": "_NS:68"
+ },
+ "Points|MenuItem|(_NS:97)/(_NS:77)/[Unnamed]": {
+  "name": "Points",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "takeRulerUnits:"
+ },
+ "Centimeters|MenuItem|(_NS:97)/(_NS:77)/[Unnamed]": {
+  "name": "Centimeters",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "takeRulerUnits:"
+ },
+ "Inches|MenuItem|(_NS:97)/(_NS:77)/[Unnamed]": {
+  "name": "Inches",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "takeRulerUnits:"
+ },
+ "(_NS:22)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Correct spelling automatically",
+  "control_type": "CheckBox",
+  "description": "Select to automatically correct words in text.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:22"
+ },
+ "(_NS:8)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Capitalize words automatically",
+  "control_type": "CheckBox",
+  "description": "Select to automatically capitalize words in text.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:367)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Automatically detect lists",
+  "control_type": "CheckBox",
+  "description": "Select to automatically detect and format lists in text.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:367"
+ },
+ "(_NS:373)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Automatically add links to webpages and emails",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert email and web URLs to links.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:373"
+ },
+ "(_NS:379)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Automatically add links to phone numbers",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert phone numbers to links.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:379"
+ },
+ "(_NS:385)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Superscript numerical suffixes",
+  "control_type": "CheckBox",
+  "description": "Select to automatically superscript ordinal number suffixes.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:385"
+ },
+ "(_NS:391)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Automatically format fractions",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert common fractions into single characters.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:391"
+ },
+ "(_NS:87)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Use smart quotes and dashes",
+  "control_type": "CheckBox",
+  "description": "Select to automatically convert quotes, multiple hyphens, and 3 periods into appropriate forms.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:87"
+ },
+ "(_NS:397)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Symbol and text substitution",
+  "control_type": "CheckBox",
+  "description": "Select to substitute text and symbols as you type, based on the list below.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:397"
+ },
+ "(_NS:30)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a preferred style for double quotes.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:30"
+ },
+ "Replace|Button|(_NS:268)/(_NS:265)/(_NS:409)": {
+  "name": "Replace",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "With|Button|(_NS:268)/(_NS:265)/(_NS:409)": {
+  "name": "With",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "(_NS:426)|Button|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Ignored Words…",
+  "control_type": "Button",
+  "description": "Click to enter words for spelling to ignore.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:426"
+ },
+ "(_NS:299)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "Choose a preferred style for single quotes.",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "_NS:299"
+ },
+ "add|Button|(_NS:251)/[Unnamed]/(_NS:8)": {
+  "name": "add",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "remove|Button|(_NS:251)/[Unnamed]/(_NS:8)": {
+  "name": "remove",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:450)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)": {
+  "name": "Automatically apply link style",
+  "control_type": "CheckBox",
+  "description": "Select to automatically apply the link style to detected links.",
+  "role": "AXCheckBox",
+  "subrole": "",
+  "identifier": "_NS:450"
+ },
+ "“abc”|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "“abc”",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "„abc“|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "„abc“",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "„abc”|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "„abc”",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "”abc”|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "”abc”",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "« abc »|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "« abc »",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "«abc»|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "«abc»",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "»abc«|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "»abc«",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "\"abc\"|MenuItem|(_NS:51)/(_NS:30)/[Unnamed]": {
+  "name": "\"abc\"",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "Name|Button|(_NS:143)/(_NS:138)/(_NS:200)": {
+  "name": "Name",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "add|Button|(_NS:112)/(_NS:185)/(_NS:42)": {
+  "name": "add",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "remove|Button|(_NS:112)/(_NS:185)/(_NS:42)": {
+  "name": "remove",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "(_NS:222)|Button|(_NS:185)/(_NS:42)/Pages": {
+  "name": "OK",
+  "control_type": "Button",
+  "description": "Click to close this list.",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:222"
+ },
+ "‘abc’|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‘abc’",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‚abc‘|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‚abc‘",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‚abc’|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‚abc’",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "’abc’|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "’abc’",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‹ abc ›|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‹ abc ›",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "‹abc›|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "‹abc›",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "›abc‹|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "›abc‹",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "'abc'|MenuItem|(_NS:306)/(_NS:299)/[Unnamed]": {
+  "name": "'abc'",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "_popUpItemAction:"
+ },
+ "(PSOK)|Button|(_NS:178)/(_NS:170)/(_NS:345)": {
+  "name": "OK",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "PSOK"
+ },
+ "(PSHelp)|Button|(_NS:178)/(_NS:170)/(_NS:345)": {
+  "name": "Help",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "PSHelp"
+ },
+ "(PSFormatForPopup)|PopUpButton|(_NS:107)/(_NS:178)/(_NS:170)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "PSFormatForPopup"
+ },
+ "(PaperSizeMenu)|PopUpButton|(_NS:107)/(_NS:178)/(_NS:170)": {
+  "name": "",
+  "control_type": "PopUpButton",
+  "description": "US Letter: 216 by 279 mm\n  Top 4.06 mm  Bottom 6.01 mm\n  Left 5.08 mm  Right 5.08 mm",
+  "role": "AXPopUpButton",
+  "subrole": "",
+  "identifier": "PaperSizeMenu"
+ },
+ "(PortraitButton)|RadioButton|(_NS:107)/(_NS:178)/(_NS:170)": {
+  "name": "Portrait",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "PortraitButton"
+ },
+ "(LandscapeButton)|RadioButton|(_NS:107)/(_NS:178)/(_NS:170)": {
+  "name": "Landscape",
+  "control_type": "RadioButton",
+  "description": "",
+  "role": "AXRadioButton",
+  "subrole": "",
+  "identifier": "LandscapeButton"
+ },
+ "(ScalingTF)|TextField|(_NS:107)/(_NS:178)/(_NS:170)": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "ScalingTF"
+ },
+ "(ScalingStepper)|Incrementor|(_NS:107)/(_NS:178)/(_NS:170)": {
+  "name": "",
+  "control_type": "Incrementor",
+  "description": "",
+  "role": "AXIncrementor",
+  "subrole": "",
+  "identifier": "ScalingStepper"
+ },
+ "(PSCancel)|Button|(_NS:178)/(_NS:170)/(_NS:345)": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "PSCancel"
+ },
+ "Any Printer|MenuItem|(PSFormatForPopupDropdown)/(PSFormatForPopup)/(_NS:107)": {
+  "name": "Any Printer",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPrinter:"
+ },
+ "Canon LBP2000 (VinayMac)|MenuItem|(PSFormatForPopupDropdown)/(PSFormatForPopup)/(_NS:107)": {
+  "name": "Canon LBP2000 (VinayMac)",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPrinter:"
+ },
+ "Printers & Scanners Settings…|MenuItem|(PSFormatForPopupDropdown)/(PSFormatForPopup)/(_NS:107)": {
+  "name": "Printers & Scanners Settings…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "showPrinterScannerPreferences:"
+ },
+ "A4  210 by 297 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "A4  210 by 297 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "A5  148 by 210 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "A5  148 by 210 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Envelope C5  162 by 229 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Envelope C5  162 by 229 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Envelope COM10  105 by 241 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Envelope COM10  105 by 241 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Envelope DL  110 by 220 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Envelope DL  110 by 220 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Envelope Monarch  98 by 191 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Envelope Monarch  98 by 191 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Executive  184 by 267 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Executive  184 by 267 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Index Card  76 by 127 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Index Card  76 by 127 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "JIS B5  182 by 257 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "JIS B5  182 by 257 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "US Legal  216 by 356 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "US Legal  216 by 356 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "US Letter  216 by 279 mm|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "US Letter  216 by 279 mm",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "selectPaperSize:"
+ },
+ "Manage Custom Sizes…|MenuItem|(PaperSizeMenuDropdown)/(PaperSizeMenu)/(_NS:107)": {
+  "name": "Manage Custom Sizes…",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "showManageCustomPaperSizes:"
+ },
+ "(_NS:8)|MenuButton|(_NS:122)/Pages": {
+  "name": "Find and Replace options",
+  "control_type": "MenuButton",
+  "description": "Show Find & Replace options.",
+  "role": "AXMenuButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:110)|TextField|(_NS:122)/Pages": {
+  "name": "",
+  "control_type": "TextField",
+  "description": "Type the text to search for.",
+  "role": "AXTextField",
+  "subrole": "AXSearchField",
+  "identifier": "_NS:110",
+  "ax_errors": {
+   "AXChildren": -25200
+  }
+ },
+ "Previous|Button|(_NS:37)/(_NS:122)/Pages": {
+  "name": "Previous",
+  "control_type": "Button",
+  "description": "Find the previous match.",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Next|Button|(_NS:37)/(_NS:122)/Pages": {
+  "name": "Next",
+  "control_type": "Button",
+  "description": "Find the next match.",
+  "role": "AXButton",
+  "subrole": "AXSegment",
+  "identifier": ""
+ },
+ "Find|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Find",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "menuShowFind:"
+ },
+ "Find & Replace|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Find & Replace",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "menuShowReplace:"
+ },
+ "Whole Words|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Whole Words",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleWholeWordsOption:"
+ },
+ "Match Case|MenuItem|(_NS:30)/(_NS:8)/(_NS:122)": {
+  "name": "Match Case",
+  "control_type": "MenuItem",
+  "description": "",
+  "role": "AXMenuItem",
+  "subrole": "",
+  "identifier": "toggleMatchCaseOption:"
+ },
+ "Paragraph Styles|Button|(_NS:51)/(_NS:46)/(_NS:40)": {
+  "name": "Paragraph Styles",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "(_NS:109)|Button|(_NS:13)/(_NS:345)/Pages": {
+  "name": "Help",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:109"
+ },
+ "(_NS:112)|Button|(_NS:13)/(_NS:345)/Pages": {
+  "name": "Done",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:112"
+ },
+ "(_NS:70)|TextField|(_NS:138)/(_NS:345)/Pages": {
+  "name": "Video URL",
+  "control_type": "TextField",
+  "description": "",
+  "role": "AXTextField",
+  "subrole": "",
+  "identifier": "_NS:70"
+ },
+ "(_NS:88)|Button|(_NS:138)/(_NS:345)/Pages": {
+  "name": "Insert",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:88"
+ },
+ "(_NS:143)|Button|(_NS:138)/(_NS:345)/Pages": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:143"
+ },
+ "(_NS:8)|Button|(_NS:210)/(_NS:345)/Pages": {
+  "name": "Insert",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
+ },
+ "(_NS:219)|Button|(_NS:210)/(_NS:345)/Pages": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:219"
+ },
+ "(_NS:205)|Button|(_NS:210)/(_NS:345)/Pages": {
+  "name": "Help",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:205"
+ },
+ "(_NS:47)|TextArea|(_NS:43)/(_NS:22)/(_NS:210)": {
+  "name": "Equation Input",
+  "control_type": "TextArea",
+  "description": "Type or paste LaTeX or MathML.",
+  "role": "AXTextArea",
+  "subrole": "",
+  "identifier": "_NS:47"
+ },
+ "(_NS:102)|Button|(_NS:165)/(_NS:345)/Pages": {
+  "name": "Replace Fonts",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:102"
+ },
+ "[NoText]|Button|(_NS:23)/(_NS:20)/(_NS:111)": {
+  "name": "",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "Font|Button|(_NS:23)/(_NS:20)/(_NS:111)": {
+  "name": "Font",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "Replace With|Button|(_NS:23)/(_NS:20)/(_NS:111)": {
+  "name": "Replace With",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "AXSortButton",
+  "identifier": ""
+ },
+ "(_NS:8)|Button|(_NS:165)/(_NS:345)/Pages": {
+  "name": "Cancel",
+  "control_type": "Button",
+  "description": "",
+  "role": "AXButton",
+  "subrole": "",
+  "identifier": "_NS:8"
  }
 }

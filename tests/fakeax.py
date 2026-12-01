@@ -61,6 +61,9 @@ class FakeApp:
     bundle_id = "com.example.fake"
     pid = 4242
 
+    def is_running(self) -> bool:
+        return True
+
     def __init__(self):
         self.reset_state()
 

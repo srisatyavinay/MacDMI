@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 
 from ..ax import input as inp
@@ -49,7 +50,10 @@ class CrawlConfig:
     def blocked(self, c: Control) -> bool:
         if c.name in self.excluded_submenus or any(n in self.excluded_submenus for n in c.path_names):
             return True
-        return any(rx.fullmatch(c.name) for rx in self._rx)
+        return self.blocked_name(c.name)
+
+    def blocked_name(self, name: str) -> bool:
+        return any(rx.fullmatch(name or "") for rx in self._rx)
 
 
 class Crawler:
@@ -198,8 +202,10 @@ class Crawler:
         time.sleep(self.cfg.settle)
 
     # ---- exploration ---------------------------------------------------------------------------
-    def crawl_context(self, name: str) -> dict:
-        stats = {"name": name, "probes": 0, "reveals": 0, "edges": 0, "restore_escape": 0, "restore_close": 0,
+    def crawl_context(self, name: str, done: Counter | None = None) -> dict:
+        """`done` (resume): (name, role) of top-level candidates an earlier run already probed; each
+        is skipped once. Their nodes and edges must already be in self.ung (see build --resume)."""
+        stats = {"name": name, "probes": 0, "skipped_done": 0, "reveals": 0, "edges": 0, "restore_escape": 0, "restore_close": 0,
                  "restore_undo": 0, "restore_reselect": 0, "restore_cmdz": 0, "restore_reset": 0, "candidates": 0, "unexplored": 0, "errors": [],
                  "reset_reasons": [], "probe_log": []}
         self.meta["contexts"].append(stats)  # kept (with "fatal") if the context dies
@@ -218,10 +224,16 @@ class Crawler:
             elif c.surface == "window" and c.focused_window:
                 self._edge(ROOT, c.uid, stats)
         base = self.signature()
+        stats["baseline"] = sorted(base[0])  # window controls on the context's start screen (context tags)
         cands = [(menu_path.get(c.uid, []), c) for c in full if c.uid in self.ung["nodes"] and self._candidate(c)]
         stats["candidates"] = len(cands)
         deadline = t0 + self.cfg.budget_s if self.cfg.budget_s else float("inf")
         for i, (prefix, c) in enumerate(cands):
+            if done and done[(c.name, c.role)] > 0:
+                done[(c.name, c.role)] -= 1
+                stats["skipped_done"] += 1
+                self._probed.add(c.uid)
+                continue
             if time.time() > deadline:
                 stats["unexplored"] = len(cands) - i
                 stats["errors"].append("time budget exhausted")
@@ -279,7 +291,8 @@ class Crawler:
                         and x.surface_id not in leaf_sids and not gallery):
                     children.append(x)
         how = self.restore(base, undo, stats, live)
-        stats["probe_log"].append({"name": c.name, "role": c.role, "depth": depth, "revealed": len(new), "restore": how})
+        stats["probe_log"].append({"name": c.name, "role": c.role, "uid": c.uid, "depth": depth, "revealed": len(new),
+                                   "restore": how})
         self.log(f"    {time.strftime('%H:%M:%S')} probe {stats['probes']} d{depth} {c.name or c.role!r}: "
                  f"{len(new)} new, restore={how}")
         for x in children:

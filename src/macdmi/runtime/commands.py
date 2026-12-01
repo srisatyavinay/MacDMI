@@ -77,8 +77,13 @@ def parse_visit(raw: str | list) -> list[Command] | FurtherQuery:
     return commands
 
 
+TOGGLE_TYPES = {"CheckBox"}  # functional even when they reveal options (macOS deviation, OS_DIFFERENCES §8)
+
+
 def filter_leaf_targets(commands: list[Command], forest: dict, reverse_id_map: dict[int, str]):
-    """Keep only commands that target leaf (functional) controls.
+    """Keep only commands that target functional controls: leaves, and toggles. In iWork a checkbox
+    shows options when turned on (Bold shows the style's "Update"; a Keynote effect its "Duration"),
+    so it gains children in the forest but pressing it is still the function.
 
     A shortcut block right after a dropped navigation target is dropped too.
     Returns ``(kept, dropped)``.
@@ -90,7 +95,7 @@ def filter_leaf_targets(commands: list[Command], forest: dict, reverse_id_map: d
             (dropped if drop_shortcuts else kept).append(c)
             continue
         uid = _lookup(c.id, reverse_id_map)
-        drop_shortcuts = bool(forest["edges"][uid])
+        drop_shortcuts = bool(forest["edges"][uid]) and forest["nodes"][uid].get("control_type") not in TOGGLE_TYPES
         (dropped if drop_shortcuts else kept).append(c)
     return kept, dropped
 

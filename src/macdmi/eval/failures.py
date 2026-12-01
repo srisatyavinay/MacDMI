@@ -78,13 +78,13 @@ def main():
             w.writeheader()
         for r in failed:
             row = {k: r.get(k, "") for k in ("run_id", "task", "setting", "model_key", "end_status")}
-            if r.get("end_status") == "HARNESS_ERROR":  # not an agent failure: excluded from policy/mechanism
+            if r.get("end_status") == "HARNESS_ERROR" or r.get("excluded"):  # not an agent failure: excluded from policy/mechanism
                 row.update(judge_category="harness", judge_subcategory="harness_error", judge_rationale=r.get("harness_error", ""))
             else:
                 user = (f"Task: {prompts.get(r['task'], r['task'])}\nInterface: {r['setting']} (s1 GUI-only, s2 GUI + forest "
                         f"knowledge, s3 GUI+DMI)\nEnd status: {r.get('end_status')}\nSuccess check (expected vs observed): "
                         f"{json.dumps(r.get('check'), ensure_ascii=False)}\n\nExecution log:\n{run_log(sweep, r)}")
-                verdict, _ = llm(JUDGE_SYSTEM, user, None, SCHEMA, "failure_label")
+                verdict, _ = llm(JUDGE_SYSTEM, user, [], SCHEMA, "failure_label")
                 row.update(judge_category=verdict.get("category"), judge_subcategory=verdict.get("subcategory"),
                            judge_rationale=verdict.get("rationale"))
             w.writerow(row)

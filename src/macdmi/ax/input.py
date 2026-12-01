@@ -118,6 +118,16 @@ def window_id(pid: int, frame: tuple[float, float, float, float]) -> int:
     return best
 
 
+def screenshot_region(rect: tuple[float, float, float, float], out: str) -> str:
+    """PNG of a screen region in global points (what is on screen there: the window and any menu or
+    popover over it, as UFO2 captures its app window). Needs Screen Recording permission."""
+    x, y, w, h = (round(v) for v in rect)
+    r = subprocess.run(["screencapture", "-x", f"-R{x},{y},{w},{h}", out], capture_output=True)
+    if r.returncode:
+        raise PermissionError(f"screencapture failed ({r.stderr.decode().strip()}); is Screen Recording granted?")
+    return out
+
+
 def screenshot(pid: int, frame: tuple[float, float, float, float], out: str) -> str:
     """PNG of one window (needs Screen Recording permission). Returns the path."""
     r = subprocess.run(["screencapture", "-x", "-o", "-l", str(window_id(pid, frame)), out], capture_output=True)
