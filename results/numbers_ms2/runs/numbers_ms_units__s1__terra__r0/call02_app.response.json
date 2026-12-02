@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 in the Units column are selected.",
+ "Thought": "The Cell inspector provides the data format setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the number format, then apply bold, left alignment, and text wrapping.",
+ "Comment": "Opening cell formatting for the selected units."
+}

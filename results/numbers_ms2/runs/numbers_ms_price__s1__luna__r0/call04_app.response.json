@@ -1,0 +1,14 @@
+{
+ "Observation": "The Data Format menu is open for the selected Price cells, and Currency is available.",
+ "Thought": "Choose Currency, then use the Text formatting controls to set bold, right alignment, and 14 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm Currency is applied, then set bold, right alignment, and 14 pt in the Text tab.",
+ "Comment": "Applying Currency formatting to the selected prices."
+}

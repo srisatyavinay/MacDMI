@@ -1,0 +1,9 @@
+{
+ "Observation": "Table 1 has 6 rows and 5 columns. The Table sidebar shows 1 header row, 1 header column, and 0 footer rows.",
+ "Thought": "The Headers & Footer controls can change the existing table's header and footer counts.",
+ "CurrentSubtask": "Change Table 1 to have 2 header rows, 2 header columns, and 1 footer row, making its existing last row the footer.",
+ "Message": [
+  "Preserve the existing table data and total row and column counts."
+ ],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,7 @@
+{
+ "Observation": "Numbers shows a selected table with 6 rows and 5 columns. In the Table sidebar, Headers & Footer is set to 1 header row, 1 header column, and 0 footer rows.",
+ "Thought": "The table can be configured using the Headers & Footer controls in the Table sidebar. Set the requested counts so the final table row becomes a footer row.",
+ "CurrentSubtask": "Change the table to have 2 header rows and 2 header columns, and turn its last row into a footer row.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

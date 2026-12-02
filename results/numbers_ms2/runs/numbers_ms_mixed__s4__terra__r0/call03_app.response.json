@@ -1,0 +1,14 @@
+{
+ "Observation": "B2:B6 remain selected. Bold and wrapping are off, and the font size is 10 pt.",
+ "Thought": "Apply the two available formatting controls and the footer row through the navigation forest; find the font-size control as well.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply 14 pt, bold, wrapping, and one footer row, then verify.",
+ "Comment": "Checking the font-size control."
+}

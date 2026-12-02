@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells B2:B6 are bold, set to 14 pt, and Wrap text in cell is on. The Table inspector is not currently showing footer-row settings, and the table still appears to have no footer row.",
+ "Thought": "The formatting is visibly applied. I still need to set the table to one footer row so its last row becomes the footer.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that one footer row is set, then finish.",
+ "Comment": "Setting the table to one footer row."
+}

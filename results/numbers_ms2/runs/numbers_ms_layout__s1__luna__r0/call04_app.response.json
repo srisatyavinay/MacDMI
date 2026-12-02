@@ -1,0 +1,14 @@
+{
+ "Observation": "The Table inspector shows Header column count set to 2; Header row count is 1 and Footer row count is 0.",
+ "Thought": "The header column setting is already correct. I’ll open the header-row count menu and choose 2.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set Header row count to 2, then set Footer row count to 1 and verify both values.",
+ "Comment": "Opening the header row count menu."
+}

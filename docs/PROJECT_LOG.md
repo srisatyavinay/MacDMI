@@ -757,6 +757,40 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - Reword the footer tasks.
   - Rerun `numbers_ms` with these fixes.
 
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · Inserter rule, per-clause retrieval, footer wording; sweep `numbers_ms2` (Claude Code)
+- **Why:** the three causes found in `numbers_ms1` that the user approved fixing ("Go ahead").
+- **What:**
+  - **Inserter rule (RQ1 crawl fix):** a new key in `configs/apps/common.yaml`, `inserters: [Text, Comment, Pivot Table]`. These are toolbar buttons that insert and select a new object, so whatever appears after the press is that object's inspector. They are now leaves: the crawler records nothing they reveal (`crawl.py`), and `apply_rules` drops their stored children at republish (`build.py`).
+    - Only Numbers was republished (`build numbers --republish`, $0, no app).
+    - Numbers metrics: UNG edges 1782 → 1731, merge nodes 156 → 116, forest nodes 2101 → 1867, clones 916 → 489, core 1908 → 1449 nodes and 26,575 → 20,551 tokens, coverage 51.6% → 51.4%.
+    - Font size, Italic and Wrap text are now reached only through `Text(RadioButton)`.
+    - The forest ids changed, so numbers_ms1 ids do not apply to the new forest.
+    - Pages (Text 36 / Comment 42 descendants) and Keynote (Text 53) have the same pattern but were **not** republished: their stored topologies stay the ones main1 ran on. `T1` config-item counts now include `inserters`.
+    - `manual_effort.csv`: a Numbers "crawl fix" row of 15 min. This is the first timed iWork row, so T1's "Manual h" for Numbers now shows only this fix.
+  - **Per-clause retrieval (S4):** `retrieve.clauses()` splits a sub-task at commas, semicolons and "and"/"then"/"also". The whole query and each clause are ranked, and the rankings are merged round-robin into the top k. All are embedded in one call. `retrievals.jsonl` records the clauses.
+    - Offline check on the numbers_ms1 first sub-tasks against the republished forest (46 visit targets, $0.0006): recall@20 rose from 65% (whole query) to 78% (per clause).
+    - Remaining misses: "18 pt" does not retrieve "Font size"; the Percentage and Number data-format items are also missed.
+  - **Task wording:** `numbers_ms_layout` and `numbers_ms_mixed` now say "turn its/the table's last row into a footer row" instead of "add 1/one footer row". The checks are unchanged, so no checker re-verification was needed.
+  - **Plan `numbers_ms`:** now S1, S3 and S4 (36 runs). `numbers_ms2` ran with `--settings s1 s4`; S3 can be resumed into the same sweep.
+- **Verified:** `pytest` 49 passed (new per-clause assertions); dry run of `numbers_ms_layout` with S1 and S4 OK ($0, folder removed).
+- **Sweep `numbers_ms2`** (`--prompts v2 --settings s1 s4`; 24 runs, $0.65, about 25 min of Mac time, no harness errors). Report: `results/report_numbers_ms2/report.md`.
+  - SR: 6/6 in every cell.
+  - Normalized core steps, S1 → S4: Terra 4.50 → 2.17 (−52%), Luna 5.50 → 3.00 (−45%). In numbers_ms1 they were 5.50 → 5.33 and 5.50 → 9.00. The paper reports 4.94 → 1.60.
+  - Total calls per successful run: Terra 7.50 → 5.17, Luna 8.50 → 6.00. Tokens per task: Terra 56.2K → 43.4K, Luna 66.6K → 54.7K.
+  - One-shot (4 calls): Terra 2 of 6 (`price`, `layout`), Luna 1 of 6 (`layout`).
+  - S4 is still slower per run: Terra 34.4 → 40.7 s, Luna 31.0 → 34.9 s. Latency per AppAgent call rose 3.5 → 5.7 s (Luna 2.6 → 4.1 s), which outweighs the fewer calls.
+  - `header` is the only task where S4 needed more calls than S1 (Terra 6 vs 5, Luna 7 vs 5).
+  - Font size, Wrap text, italic, centered and bold were all visited through `Text(RadioButton)`; no text box was inserted.
+  - 7 of 12 S4 runs still made one `search_controls` call, for exactly the offline misses: "Font size" when the sub-task says "18 pt" (3 runs), and the Percentage/Number data-format items (4 runs).
+  - 1 visit failed: Luna left out `entry_ref_id` for Font size 1577, which is in a shared subtree (PARSE_ERROR); the next call recovered.
+  - Spend: the new key is at about $1.62 of its $10 limit; about $8.9 in total of $30.
+- **Open:**
+  - Republish Pages and Keynote with the inserter rule (changes main1's stored topologies).
+  - Run S3 on these tasks (resume `numbers_ms2` with `--settings s3`).
+  - Enrich the retrieval documents for edit fields and popup items (units, parent popup name) so that "18 pt" finds Font size.
+  - Repeats (×3) for variance: with one run per cell, these are smoke-level numbers.
+- **Files:** `configs/apps/common.yaml`, `src/macdmi/model/{crawl,build}.py`, `topologies/numbers/16.0/*`, `src/macdmi/runtime/retrieve.py`, `src/macdmi/eval/{runner,analysis}.py`, `tasks/iwork.yaml`, `tests/test_runtime.py`, `docs/results/manual_effort.csv`.
+
 ---
 
 ## Decisions
@@ -796,6 +830,7 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-02 | S4 embeddings: `openai/text-embedding-3-small` via OpenRouter (Claude Code's recommendation, accepted); first a real-LLM smoke test repeating the S1/S3 comparison on a small batch, then refine the S4 prompt | Sri Satya Vinay Venneti |
 | 2026-12-02 | New multi-step Numbers tasks: 6 multi-surface tasks, target pre-selected, no colours; smoke S1 vs S4 with Terra ×1 and Luna ×1 | Sri Satya Vinay Venneti |
 | 2026-12-02 | Port upstream DMI's AppAgent in-context examples (and visit rules) before the multi-step smoke (prompt v2; v1 kept for main1) | Sri Satya Vinay Venneti |
+| 2026-12-02 | After `numbers_ms1`: treat toolbar insert buttons as leaves and republish (Numbers), retrieve per clause, reword the footer tasks, then rerun `numbers_ms` (S1 vs S4, `numbers_ms2`) | Sri Satya Vinay Venneti |
 
 ---
 

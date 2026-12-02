@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells visibly appear bold at 14 pt, and “Wrap text in cell” is checked. The previous action set the table to one footer row, but the Text inspector is still open, so the footer-row setting is not yet visible for verification.",
+ "Thought": "The formatting requirements are confirmed. I’ll open the Table inspector to verify that one footer row is set before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Footer Rows setting in the Table inspector; finish if it shows one footer row.",
+ "Comment": "Verifying the table footer setting."
+}

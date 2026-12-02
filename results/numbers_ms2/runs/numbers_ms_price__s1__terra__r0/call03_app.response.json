@@ -1,0 +1,14 @@
+{
+ "Observation": "The price cells D2:D6 are selected, and their data format is Automatic.",
+ "Thought": "Choose Currency from the data format menu, then apply text formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency, then set bold, right alignment, and 14 pt in the Text inspector.",
+ "Comment": "Opening the data format menu."
+}

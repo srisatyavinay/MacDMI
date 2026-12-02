@@ -30,6 +30,7 @@ EMBED_MODEL = "openai/text-embedding-3-small"
 EMBED_PRICE = 0.02 / 1e6  # $ per input token on OpenRouter, 2026-12-02 (fallback when no cost is reported)
 CACHE_DIR = Path(__file__).resolve().parents[3] / ".cache" / "embeddings"
 DESC_CHARS = 80
+CLAUSE_SPLIT = re.compile(r"[,;]|\b(?:and|then|also)\b", re.I)
 RRF_K = 60  # reciprocal rank fusion constant (Cormack et al., 2009)
 STOP = frozenset("a an the to of in on and or for with this that is are be it its as by at from all every into your "
                  "you my me make set change please can i want would like".split())
@@ -48,6 +49,12 @@ def words(text: str) -> list[str]:
                 break
         out.append(w)
     return out
+
+
+def clauses(query: str) -> list[str]:
+    """The clauses of a multi-intent request, split at commas, semicolons and "and"/"then"/"also";
+    fragments without a content word are dropped."""
+    return [p.strip() for p in CLAUSE_SPLIT.split(query) if words(p)]
 
 
 class BM25:
@@ -139,25 +146,40 @@ class Retriever:
         desc = " ".join((n.get("description") or "").split())
         return f"{n['name']} ({n['control_type']}). {desc} Path: {' > '.join(names) or 'top level'}"
 
-    def search(self, query: str, k: int) -> tuple[list[tuple[int, float]], dict]:
-        """Top-k (id, score) for the query, plus the embedding call's usage. Score: cosine (dense), or the
-        reciprocal-rank-fusion score of the dense and BM25 rankings (hybrid; a document BM25 does not match
-        gets no BM25 term)."""
+    def scores(self, query: str, vec: np.ndarray | None) -> np.ndarray:
+        """Per document: cosine (dense), BM25, or the reciprocal-rank-fusion score of both rankings
+        (hybrid; a document BM25 does not match gets no BM25 term)."""
         if self.mode == "bm25":
-            scores, info = self.bm25.scores(query), {"tokens": 0, "cost": 0.0, "latency_s": 0.0}
+            return self.bm25.scores(query)
+        dense = self.vecs @ (vec / max(float(np.linalg.norm(vec)), 1e-9))
+        if self.mode == "dense":
+            return dense
+        lex, fused = self.bm25.scores(query), np.zeros_like(dense)
+        for s, mask in ((dense, np.ones(len(dense), bool)), (lex, lex > 0)):
+            rank = np.empty(len(s), dtype=np.float32)
+            rank[np.argsort(-s)] = np.arange(1, len(s) + 1)
+            fused += np.where(mask, 1.0 / (RRF_K + rank), 0.0)
+        return fused
+
+    def search(self, query: str, k: int) -> tuple[list[tuple[int, float]], dict]:
+        """Top-k (id, score) for the query, plus the embedding call's usage. A multi-intent query ("make it
+        bold, centred and 14 pt") is ranked whole and per clause, and the rankings are merged round-robin,
+        so every clause gets slots instead of the most frequent intent taking all k."""
+        parts = clauses(query)
+        qs = [query] + parts if len(parts) > 1 else [query]
+        if self.mode == "bm25":
+            vecs, info = [None] * len(qs), {"tokens": 0, "cost": 0.0, "latency_s": 0.0}
         else:
-            q, info = self.embed([query])
-            scores = self.vecs @ (q[0] / max(float(np.linalg.norm(q[0])), 1e-9))
-            if self.mode == "hybrid":
-                lex = self.bm25.scores(query)
-                fused = np.zeros_like(scores)
-                for s, mask in ((scores, np.ones(len(scores), bool)), (lex, lex > 0)):
-                    rank = np.empty(len(s), dtype=np.float32)
-                    rank[np.argsort(-s)] = np.arange(1, len(s) + 1)
-                    fused += np.where(mask, 1.0 / (RRF_K + rank), 0.0)
-                scores = fused
-        top = np.argsort(-scores)[:k]
-        return [(self.topo.id_map[self.uids[i]], round(float(scores[i]), 5)) for i in top], info
+            vecs, info = self.embed(qs)
+        ranked = [(lambda s: [(int(i), float(s[i])) for i in np.argsort(-s)[:k]])(self.scores(q, v))
+                  for q, v in zip(qs, vecs)]
+        out, seen = [], set()
+        for row in zip(*ranked):
+            for i, sc in row:
+                if i not in seen and len(out) < k:
+                    seen.add(i)
+                    out.append((self.topo.id_map[self.uids[i]], round(sc, 5)))
+        return out, {**info, "clauses": parts if len(parts) > 1 else []}
 
     def render(self, node_id: int) -> str:
         """`name(type)(desc:...)_id  path: A_1 > B_2 [entry_ref_id: [..]]`"""

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units data cells C2:C6 are selected. The Cell formatting controls are available in the navigation forest; the selected values currently appear unbolded and right-aligned.",
+ "Thought": "Apply Number format and the requested text formatting to the selected Units cells using the relevant functional controls. The controls are in shared inspector subtrees, so include their entry references.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1718,\"entry_ref_id\":[6]},{\"id\":1579,\"entry_ref_id\":[7]},{\"id\":1675,\"entry_ref_id\":[7]},{\"id\":1685,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the selected Units cells show Number format, bold text, left alignment, and wrapping; then finish.",
+ "Comment": "Applying number format, bold, left alignment, and wrap text to the selected Units cells."
+}

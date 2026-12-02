@@ -28,6 +28,10 @@ leaf_windows: [".*Colou?rs?", "Fonts"]
 # insert galleries (toolbar buttons): their thumbnails are recorded but not opened, since each one
 # inserts a new object whose inspector would be mapped again under every thumbnail
 galleries: [Table, Chart, Shape]
+# insert buttons (toolbar): pressing one inserts an object (text box, comment, pivot table) and selects it,
+# so what appears is that new object's inspector, reachable in a real document only through the object;
+# recorded as leaves, nothing they reveal is kept (found in sweep numbers_ms1: Font size routed via Text)
+inserters: [Text, Comment, Pivot Table]
 max_depth: 3
 settle: 0.8
 # forest / serialization (paper §3.2-3.3); open decisions 3, 8, 9 in docs/OS_DIFFERENCES.md

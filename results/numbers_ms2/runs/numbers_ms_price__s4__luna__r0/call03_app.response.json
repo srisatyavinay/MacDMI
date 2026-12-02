@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price cells D2:D6 are selected. The Cell inspector is open, and Data Format is currently Automatic; the selection still displays plain numeric values.",
+ "Thought": "Apply Currency through the modeled format control, then inspect the resulting screen and the text-formatting controls before changing bold, alignment, and size.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1719,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Currency was applied. Inspect the Text formatting controls and set bold only if it is not already on, right alignment only if not already selected, and font size to 14 pt.",
+ "Comment": "Applying Currency to the selected Price cells."
+}

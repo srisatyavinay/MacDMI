@@ -10358,42 +10358,6 @@
     "shape"
    ]
   },
-  "Sheet 1, Contains the source table associated with the current pivot table|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]": {
-   "name": "Sheet 1, Contains the source table associated with the current pivot table",
-   "control_type": "RadioButton",
-   "description": "Press this button to show the contents of the corresponding sheet in the canvas. Bring up the context menu for more sheet operations.",
-   "role": "AXRadioButton",
-   "subrole": "",
-   "identifier": "",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
-  "Table 1 Pivot|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]": {
-   "name": "Table 1 Pivot",
-   "control_type": "RadioButton",
-   "description": "Press this button to show the contents of the corresponding sheet in the canvas. Bring up the context menu for more sheet operations.",
-   "role": "AXRadioButton",
-   "subrole": "",
-   "identifier": "",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
-  "Pivot Options|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
-   "name": "Pivot Options",
-   "control_type": "RadioButton",
-   "description": "",
-   "role": "AXRadioButton",
-   "subrole": "AXSegment",
-   "identifier": "",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
   "Filter|RadioButton|[Unnamed]/Formatter/[Unnamed]": {
    "name": "Filter",
    "control_type": "RadioButton",
@@ -10401,42 +10365,6 @@
    "role": "AXRadioButton",
    "subrole": "AXSegment",
    "identifier": "",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
-  "(_NS:58)|Link|Formatter/[Unnamed]/(_NS:76)": {
-   "name": "Table 1",
-   "control_type": "Link",
-   "description": "Go to source table",
-   "role": "AXLink",
-   "subrole": "",
-   "identifier": "_NS:58",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
-  "(_NS:46)|Button|Formatter/[Unnamed]/(_NS:76)": {
-   "name": "Refresh",
-   "control_type": "Button",
-   "description": "Refresh the pivot table with the latest source data.",
-   "role": "AXButton",
-   "subrole": "",
-   "identifier": "_NS:46",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
-  "(_NS:97)|TextField|Pivot Options formatter/Formatter/[Unnamed]": {
-   "name": "",
-   "control_type": "TextField",
-   "description": "Search for fields to add to this pivot table.",
-   "role": "AXTextField",
-   "subrole": "AXSearchField",
-   "identifier": "_NS:97",
    "contexts": [
     "cell",
     "shape"
@@ -10614,18 +10542,6 @@
    "role": "AXMenuItem",
    "subrole": "",
    "identifier": "_popUpItemAction:",
-   "contexts": [
-    "cell",
-    "shape"
-   ]
-  },
-  "(_NS:97)|TextField|[Unnamed]/Formatter/[Unnamed]": {
-   "name": "",
-   "control_type": "TextField",
-   "description": "Search for fields to add to this pivot table.",
-   "role": "AXTextField",
-   "subrole": "AXSearchField",
-   "identifier": "_NS:97",
    "contexts": [
     "cell",
     "shape"
@@ -15468,16 +15384,7 @@
    "Column F|MenuItem|(TNToolbarItemAddCategory)/Add Category/[Unnamed]",
    "Column G|MenuItem|(TNToolbarItemAddCategory)/Add Category/[Unnamed]"
   ],
-  "(ToolbarItemPivotTable)|Button|[Unnamed]/(_NS:76)/Numbers": [
-   "Sheet 1, Contains the source table associated with the current pivot table|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]",
-   "Table 1 Pivot|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]",
-   "Pivot Options|RadioButton|[Unnamed]/Formatter/[Unnamed]",
-   "Filter|RadioButton|[Unnamed]/Formatter/[Unnamed]",
-   "(_NS:58)|Link|Formatter/[Unnamed]/(_NS:76)",
-   "(_NS:46)|Button|Formatter/[Unnamed]/(_NS:76)",
-   "(_NS:97)|TextField|Pivot Options formatter/Formatter/[Unnamed]",
-   "(_NS:1545)|MenuItem|(_NS:1521)/(_NS:1516)/(_NS:1448)"
-  ],
+  "(ToolbarItemPivotTable)|Button|[Unnamed]/(_NS:76)/Numbers": [],
   "(ToolbarItemTable)|Button|[Unnamed]/(_NS:76)/Numbers": [
    "Headers table, Gray column headers, light Gray row headers, Empty body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]",
    "Basic table, light Gray row headers, Empty body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]",
@@ -15517,44 +15424,7 @@
    "Page 5 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]",
    "Page 6 of 6|Button|[Unnamed]/[Unnamed]/[Unnamed]"
   ],
-  "(ToolbarItemText)|Button|[Unnamed]/(_NS:76)/Numbers": [
-   "Style|RadioButton|[Unnamed]/Formatter/[Unnamed]",
-   "(_NS:19)|PopUpButton|Formatter/[Unnamed]/(_NS:76)",
-   "Layout|RadioButton|[Unnamed]/Formatter/[Unnamed]",
-   "(_NS:38)|PopUpButton|Text formatter/Formatter/[Unnamed]",
-   "(_NS:234)|PopUpButton|Text formatter/Formatter/[Unnamed]",
-   "(_NS:205)|TextField|Text formatter/Formatter/[Unnamed]",
-   "(_NS:196)|Incrementor|Text formatter/Formatter/[Unnamed]",
-   "bold|CheckBox|(_NS:61)/Text formatter/Formatter",
-   "italic|CheckBox|(_NS:61)/Text formatter/Formatter",
-   "underline|CheckBox|(_NS:61)/Text formatter/Formatter",
-   "strikethrough|CheckBox|(_NS:61)/Text formatter/Formatter",
-   "(_NS:8)|Button|Text formatter/Formatter/[Unnamed]",
-   "(_NS:221)|PopUpButton|Text formatter/Formatter/[Unnamed]",
-   "(_NS:18)|PopUpButton|Text formatter/Formatter/[Unnamed]",
-   "Colors window|Button|Text formatter/Formatter/[Unnamed]",
-   "Fill preset picker|Button|Text formatter/Formatter/[Unnamed]",
-   "left|CheckBox|(_NS:76)/Text formatter/Formatter",
-   "centered|CheckBox|(_NS:76)/Text formatter/Formatter",
-   "right|CheckBox|(_NS:76)/Text formatter/Formatter",
-   "justified|CheckBox|(_NS:76)/Text formatter/Formatter",
-   "top|CheckBox|(_NS:9)/Text formatter/Formatter",
-   "middle|CheckBox|(_NS:9)/Text formatter/Formatter",
-   "bottom|CheckBox|(_NS:9)/Text formatter/Formatter",
-   "Decrease Indent|CheckBox|(_NS:35)/Text formatter/Formatter",
-   "Increase Indent|CheckBox|(_NS:35)/Text formatter/Formatter",
-   "(_NS:79)|DisclosureTriangle|Text formatter/Formatter/[Unnamed]",
-   "(_NS:101)|Incrementor|Text formatter/Formatter/[Unnamed]",
-   "(_NS:106)|TextField|Text formatter/Formatter/[Unnamed]",
-   "(_NS:27)|Incrementor|Text formatter/Formatter/[Unnamed]",
-   "(_NS:36)|TextField|Text formatter/Formatter/[Unnamed]",
-   "(_NS:156)|Incrementor|Text formatter/Formatter/[Unnamed]",
-   "(_NS:161)|TextField|Text formatter/Formatter/[Unnamed]",
-   "(_NS:118)|PopUpButton|Text formatter/Formatter/[Unnamed]",
-   "(_NS:51)|DisclosureTriangle|Text formatter/Formatter/[Unnamed]",
-   "(_NS:8)|PopUpButton|Text formatter/Formatter/[Unnamed]",
-   "(_NS:1545)|MenuItem|(_NS:1521)/(_NS:1516)/(_NS:1448)"
-  ],
+  "(ToolbarItemText)|Button|[Unnamed]/(_NS:76)/Numbers": [],
   "(ToolbarItemShape)|Button|[Unnamed]/(_NS:76)/Numbers": [
    "Text Box|Button|[Unnamed]/[Unnamed]/[Unnamed]",
    "Line|Button|[Unnamed]/[Unnamed]/[Unnamed]",
@@ -17713,22 +17583,7 @@
   "Column E|MenuItem|(TNToolbarItemAddCategory)/Add Category/[Unnamed]": [],
   "Column F|MenuItem|(TNToolbarItemAddCategory)/Add Category/[Unnamed]": [],
   "Column G|MenuItem|(TNToolbarItemAddCategory)/Add Category/[Unnamed]": [],
-  "Sheet 1, Contains the source table associated with the current pivot table|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]": [
-   "[NoText]|TextArea|[AXLayoutItem]/Sheet 1, White background/[Unnamed]",
-   "Sheet 1|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]",
-   "Categories|RadioButton|[Unnamed]/Formatter/[Unnamed]",
-   "Sort|RadioButton|[Unnamed]/Formatter/[Unnamed]",
-   "(_NS:8)|Button|Formatter/[Unnamed]/(_NS:76)",
-   "(_NS:8)|MenuButton|Categories formatter/Formatter/[Unnamed]"
-  ],
-  "Table 1 Pivot|RadioButton|Sheet navigator/[Unnamed]/[Unnamed]": [],
-  "Pivot Options|RadioButton|[Unnamed]/Formatter/[Unnamed]": [],
   "Filter|RadioButton|[Unnamed]/Formatter/[Unnamed]": [],
-  "(_NS:58)|Link|Formatter/[Unnamed]/(_NS:76)": [],
-  "(_NS:46)|Button|Formatter/[Unnamed]/(_NS:76)": [
-   "(_NS:97)|TextField|[Unnamed]/Formatter/[Unnamed]"
-  ],
-  "(_NS:97)|TextField|Pivot Options formatter/Formatter/[Unnamed]": [],
   "(_NS:1545)|MenuItem|(_NS:1521)/(_NS:1516)/(_NS:1448)": [],
   "Categories|RadioButton|[Unnamed]/Formatter/[Unnamed]": [],
   "Sort|RadioButton|[Unnamed]/Formatter/[Unnamed]": [
@@ -17772,7 +17627,6 @@
   "Column E|MenuItem|[Unnamed]/(_NS:8)/Categories formatter": [],
   "Column F|MenuItem|[Unnamed]/(_NS:8)/Categories formatter": [],
   "Column G|MenuItem|[Unnamed]/(_NS:8)/Categories formatter": [],
-  "(_NS:97)|TextField|[Unnamed]/Formatter/[Unnamed]": [],
   "Headers table, Gray column headers, light Gray row headers, Empty body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]": [],
   "Basic table, light Gray row headers, Empty body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]": [],
   "Plain table, Empty body cells|Button|[Unnamed]/[Unnamed]/[Unnamed]": [],

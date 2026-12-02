@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Convert the last row to a footer first, then apply formatting to the entire range so B6 retains it. | Actions: click_input(BK, {"button": "left"}) -> ok | Comment: Opening the footer-row count menu.
+Step 3: Thought: Set the footer-row count to one, then format the selected range. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Setting the last row as a footer.
+Step 4: Thought: Open the Text inspector to apply the requested text formatting to the selected cells. | Actions: click_input(AW, {"button": "left"}) -> ok | Comment: The last row is now a footer.
+Step 5: Thought: Because the selection has mixed typefaces, toggle bold off and back on to apply it uniformly, then set the size and enable wrapping. | Actions: click_input(BF, {"button": "left"}) -> ok; click_input(BF, {"button": "left"}) -> ok; set_edit_text(BD, {"text": "14"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BY, {"button": "left"}) -> ok | Comment: Applying uniform formatting to B2:B6.
+Step 6: Thought: The requested formatting and footer conversion are complete. | Actions: (no action) | Comment: Formatted B2:B6 and converted the last row to a footer.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

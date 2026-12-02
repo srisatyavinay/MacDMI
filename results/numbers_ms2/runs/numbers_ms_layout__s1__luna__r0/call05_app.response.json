@@ -1,0 +1,14 @@
+{
+ "Observation": "The header-row count menu is open, with options 0–5. The current header-row count is 1, and option 2 is available.",
+ "Thought": "I’ll set the header rows to 2, then use the Table inspector’s footer-row control to make one footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the footer row count to 1, then verify that both header counts are 2 and one footer row is enabled.",
+ "Comment": "Setting the header-row count to 2."
+}

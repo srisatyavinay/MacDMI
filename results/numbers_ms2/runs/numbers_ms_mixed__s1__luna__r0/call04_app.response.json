@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells B2:B6 remain highlighted. The Table sidebar shows Footer row count set to 1, so the footer row has been added. The Text tab is available.",
+ "Thought": "The footer row is in place. I’ll switch to the Text sidebar to format the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text controls, then set the selected Region cells to bold, 14 pt, and text wrapping on.",
+ "Comment": "Footer row added; opening text formatting."
+}

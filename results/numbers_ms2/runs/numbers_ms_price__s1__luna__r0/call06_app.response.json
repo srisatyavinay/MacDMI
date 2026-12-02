@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected price range D2:D6 is still highlighted. Currency is applied, and the Text formatting panel is open; bold is off, right alignment is off, and the font size is 10 pt.",
+ "Thought": "Apply bold and right alignment to the selected prices, then set the font size to 14 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BQ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected prices are bold, right-aligned, and 14 pt; then finish.",
+ "Comment": "Applying bold, right alignment, and 14 pt to the selected price cells."
+}

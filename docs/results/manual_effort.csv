@@ -1,2 +1,3 @@
 date,person,app,activity,minutes,notes
 2026-12-01,Claude Code,calculator,contexts,10,"configs/apps/calculator.yaml: 3 mode contexts via the View menu, collapse Decimal Places; written from one AX snapshot of Calculator 12.0"
+2026-12-02,Claude Code,numbers,crawl fix,15,"configs/apps/common.yaml: inserters [Text, Comment, Pivot Table] (toolbar buttons that insert an object; what they reveal is dropped); found from sweep numbers_ms1 trajectories (Font size routed via the toolbar Text button), applied by --republish"

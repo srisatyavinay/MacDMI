@@ -36,6 +36,7 @@ class CrawlConfig:
     openers: list[str] = field(default_factory=list)  # extra menu items that open windows
     leaf_windows: list[str] = field(default_factory=list)  # window-title regexes: controls recorded, not probed
     galleries: list[str] = field(default_factory=list)  # toolbar buttons whose revealed thumbnails are not probed
+    inserters: list[str] = field(default_factory=list)  # toolbar buttons that insert an object: what they reveal is not recorded
     max_depth: int = 3
     settle: float = 0.8
     budget_s: float | None = None        # per context; None = explore until no candidate is left
@@ -275,6 +276,8 @@ class Crawler:
         new = [x for x in after if x.uid not in before]
         leaf_sids = {hash(w) for w in self.app.windows() if self.cfg.leaf_window(w.attr("AXTitle", {}))}
         gallery = c.control_type == "Button" and c.name in self.cfg.galleries
+        if c.control_type == "Button" and c.name in self.cfg.inserters:
+            new = []
         children = []
         if new:
             stats["reveals"] += 1

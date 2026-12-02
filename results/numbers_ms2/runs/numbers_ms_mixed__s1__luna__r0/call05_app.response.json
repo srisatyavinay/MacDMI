@@ -1,0 +1,19 @@
+{
+ "Observation": "The Text sidebar is open for the selected Region cells. Bold is already on, the font size is 10 pt, and Wrap text in cell is off. The footer row was added in the prior steps.",
+ "Thought": "Set the font size to 14 pt and enable wrapping. Leave bold on, since it is already applied to the selection.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the size and wrapping state on the Text sidebar; then finish.",
+ "Comment": "Setting 14 pt and enabling text wrapping for the selected Region cells."
+}

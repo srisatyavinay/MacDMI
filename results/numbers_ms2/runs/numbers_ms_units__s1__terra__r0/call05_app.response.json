@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 remain selected, and their data format is Number.",
+ "Thought": "Open the Text inspector to set bold, left alignment, and wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply bold and left alignment, enable wrapping, and verify.",
+ "Comment": "Number format is applied to the selected Units cells."
+}

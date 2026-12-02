@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has 2 header columns, 2 header rows, 0 footer rows, 6 rows and 5 columns.",
+ "Thought": "Open the footer row count menu and set it to 1.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BJ",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select one footer row and verify the table size and data.",
+ "Comment": "Opening the footer row count menu."
+}

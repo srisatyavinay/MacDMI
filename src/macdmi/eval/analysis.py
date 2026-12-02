@@ -111,7 +111,7 @@ def config_items(app: str) -> str:
     steps and collapse entries, plus the shared blocklist/excluded-submenu/leaf-window/gallery rules."""
     cfg = load_config(app)
     own = len(cfg["contexts"]) + sum(len(c["steps"]) for c in cfg["contexts"]) + len(cfg.get("collapse", []))
-    shared = sum(len(cfg.get(k, [])) for k in ("blocklist", "excluded_submenus", "leaf_windows", "galleries"))
+    shared = sum(len(cfg.get(k, [])) for k in ("blocklist", "excluded_submenus", "leaf_windows", "galleries", "inserters"))
     return f"{own} + {shared} shared"
 
 

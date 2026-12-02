@@ -1,0 +1,19 @@
+{
+ "Observation": "The Region cells B2:B6 remain selected. They appear bold and the Wrap text in cell checkbox is on, but the font size field still shows 10 pt. The table currently has no footer rows.",
+ "Thought": "The prior visit did not change the selected cells' font size, so set the visible font-size field directly to 14 pt. Then I can switch to the Table inspector and set one footer row.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font-size field shows 14 pt, then set Footer Rows to 1 and verify the table's last row is a footer.",
+ "Comment": "Setting the selected Region cells to 14 pt."
+}

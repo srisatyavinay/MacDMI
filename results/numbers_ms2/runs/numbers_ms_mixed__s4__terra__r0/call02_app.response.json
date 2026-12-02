@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B6 are selected, and the table currently has no footer rows.",
+ "Thought": "Inspect the text formatting for the selected cells before changing toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, 14 pt, and wrapping; then make the last row a footer.",
+ "Comment": "Inspecting the selected cells’ text formatting."
+}

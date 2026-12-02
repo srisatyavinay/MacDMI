@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells D2:D6 are selected, and the data format menu is open.",
+ "Thought": "Choose Currency for the selected price cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text inspector, apply bold and right alignment, and set 14 pt.",
+ "Comment": "Applying currency formatting."
+}

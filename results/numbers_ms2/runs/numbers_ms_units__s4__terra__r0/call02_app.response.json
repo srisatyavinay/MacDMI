@@ -1,0 +1,19 @@
+{
+ "Observation": "Cells C2:C6 in the Units column are selected.",
+ "Thought": "The selection is already correct. I will locate the number format option and inspect the text formatting controls before changing toggles.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Cell data format Number\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set number format, bold, left alignment, and wrapping for the selected cells.",
+ "Comment": "Keeping the existing Units-cell selection."
+}

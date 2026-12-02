@@ -76,7 +76,7 @@ def plan_runs(plan: str, task_ids: list[str], chosen: list[str] | None = None) -
         return ([(t, s, "terra", 0) for t in S4_TASKS for s in ("s1", "s3", "s4")]
                 + [(t, s, "luna", 0) for t in S4_LUNA for s in ("s1", "s3", "s4")])
     if plan == "numbers_ms":
-        return [(t, s, m, 0) for m in ("terra", "luna") for t in MULTI_TASKS for s in ("s1", "s4")]
+        return [(t, s, m, 0) for m in ("terra", "luna") for t in MULTI_TASKS for s in ("s1", "s3", "s4")]
     if plan == "terra_none":
         return [(t, s, "terra_none", 0) for t in SMALL_TASKS for s in ("s1", "s3")]
     raise ValueError(f"unknown plan {plan!r}")

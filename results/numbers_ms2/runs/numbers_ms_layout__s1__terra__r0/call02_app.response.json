@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has 6 rows and 5 columns, with 1 header row, 1 header column, and no footer rows.",
+ "Thought": "Use the table formatting controls to change the header and footer counts without changing the table size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header columns and rows to 2, footer rows to 1, then verify the counts and data.",
+ "Comment": "Opening the header column count menu."
+}

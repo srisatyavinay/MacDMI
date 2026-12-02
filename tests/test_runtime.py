@@ -330,6 +330,9 @@ def test_retriever_ranks_leaves_with_paths_and_skips_blocked(executor):
     assert hits[0][0] == fid(executor, "Bold") and info["cost"] == 0.0
     line = r.render(hits[0][0])
     assert line.startswith("Bold(MenuItem)") and f"Format_{fid(executor, 'Format')}" in line
+    hits, info = r.search("Turn on columns, and make it bold", 2)  # one slot per clause, round-robin
+    assert info["clauses"] == ["Turn on columns", "make it bold"]
+    assert {fid(executor, "Columns"), fid(executor, "Bold")} <= {i for i, _ in r.search("columns and bold", 4)[0]}
 
 
 def test_s4_agent_retrieves_searches_and_visits(app, executor, tmp_path):
@@ -387,7 +390,7 @@ def test_numbers_ms_plan_and_tasks():
     from macdmi.eval.runner import MULTI_TASKS, plan_runs
     from macdmi.eval.tasks import load_tasks
     runs = plan_runs("numbers_ms", MULTI_TASKS)
-    assert len(runs) == 24 and {r[1] for r in runs} == {"s1", "s4"} and {r[2] for r in runs} == {"terra", "luna"}
+    assert len(runs) == 36 and {r[1] for r in runs} == {"s1", "s3", "s4"} and {r[2] for r in runs} == {"terra", "luna"}
     tasks = {t["id"]: t for t in load_tasks()[1]}
     assert all(tasks[t]["tier"] == "multi-surface" and tasks[t]["extra"] and len(tasks[t]["check"]) >= 3 for t in MULTI_TASKS)
     assert holds("all_num_eq", "14.0, 14", 14) and not holds("all_num_eq", "14.0, 12.0", 14)

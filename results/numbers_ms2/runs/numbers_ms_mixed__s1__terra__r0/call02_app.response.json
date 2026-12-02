@@ -1,0 +1,14 @@
+{
+ "Observation": "B2:B6 is selected, and the table currently has no footer rows.",
+ "Thought": "Convert the last row to a footer first, then apply formatting to the entire range so B6 retains it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set one footer row, then format B2:B6 and verify.",
+ "Comment": "Opening the footer-row count menu."
+}

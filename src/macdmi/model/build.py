@@ -49,12 +49,13 @@ def count_tokens(text: str) -> int:
 
 def crawl_config(cfg: dict, budget_s: float | None = None) -> CrawlConfig:
     return CrawlConfig(cfg["blocklist"], cfg["excluded_submenus"], cfg.get("openers", []), cfg.get("leaf_windows", []),
-                       cfg.get("galleries", []), cfg["max_depth"], cfg["settle"], budget_s)
+                       cfg.get("galleries", []), cfg.get("inserters", []), cfg["max_depth"], cfg["settle"], budget_s)
 
 
 def apply_rules(ung: dict, cfg: dict) -> tuple[dict, dict]:
     """The crawl-time rules applied to a stored UNG, so a config change needs no re-crawl: blocklisted
-    nodes are dropped, gallery thumbnails lose what opening them revealed. Returns (ung, newly blocked)."""
+    nodes are dropped, gallery thumbnails lose what opening them revealed, inserter buttons lose everything
+    they revealed. Returns (ung, newly blocked)."""
     ccfg = crawl_config(cfg)
     nodes, edges = dict(ung["nodes"]), {u: list(cs) for u, cs in ung["edges"].items()}
     blocked = {u: {"name": n["name"], "role": n.get("role"), "path": []} for u, n in nodes.items()
@@ -68,6 +69,8 @@ def apply_rules(ung: dict, cfg: dict) -> tuple[dict, dict]:
         if n["control_type"] == "Button" and n["name"] in ccfg.galleries:
             for t in edges.get(u, []):
                 edges[t] = []
+        if n["control_type"] == "Button" and n["name"] in ccfg.inserters:
+            edges[u] = []
     return reachable({"nodes": nodes, "edges": edges}), blocked
 
 

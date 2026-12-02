@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected units as numbers, make them bold, align them to the left, and wrap the text in the cells.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: The selection is already correct. I will locate the number format option and inspect the text formatting controls before changing toggles. | Actions: search_controls(, {"query": "Cell data format Number"}) -> ok {"ok": true, "query": "Cell data format Number", "hits": [1734, 1733, 1738, 1718, 1739, 1736, 1737, 756, 1732, 757]}; click_input(AW, {"button": "left"}) -> ok | Comment: Keeping the existing Units-cell selection.
+Step 3: Thought: Apply the four requested formats to the existing selection. | Actions: visit(, {"target_funcs": [{"id": 1718, "entry_ref_id": [6]}, {"id": 1579, "entry_ref_id": [7]}, {"id": 1675, "entry_ref_id": [7]}, {"id": 1685, "entry_ref_id") -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1718, "name": "Number", "pressed": ["Cell", "", "Number"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Number"], "ok": true, "seconds": 2.77}, {"index": 1, "kind": "control", "id": 1579, "name": "bold", "pressed": ["Text", "bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "bold"], "ok": true, "seconds":  | Comment: Applying number format, bold, left alignment, and wrapping.
+Step 4: Thought: Verify the selected cells' data format in the Cell inspector. | Actions: click_input(AV, {"button": "left"}) -> ok | Comment: Checking the data format without changing the selection.
+Step 5: Thought: All requested formatting has been verified on the existing selection. | Actions: (no action) | Comment: Formatted the selected Units cells as numbers, bold, left-aligned, and wrapped.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

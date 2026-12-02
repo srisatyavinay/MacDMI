@@ -1,0 +1,14 @@
+{
+ "Observation": "The Footer Rows menu is open with 0 selected; options 1 through 5 are visible. The header row and header column controls show 2.",
+ "Thought": "Choose 1 footer row so the table’s last row is designated as a footer, then verify the changed setting on the table.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the footer row count is 1 and the table has 2 header rows and 2 header columns, then finish.",
+ "Comment": "Setting the footer row count to 1."
+}

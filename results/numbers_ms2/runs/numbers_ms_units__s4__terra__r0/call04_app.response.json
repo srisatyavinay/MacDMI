@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Units cells are bold, left-aligned, and have text wrapping enabled. The number-format action was applied in the previous step.",
+ "Thought": "Verify the selected cells' data format in the Cell inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the number format, then finish.",
+ "Comment": "Checking the data format without changing the selection."
+}

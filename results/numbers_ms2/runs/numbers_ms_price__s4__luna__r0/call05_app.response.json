@@ -1,0 +1,24 @@
+{
+ "Observation": "The Price cells D2:D6 remain selected and display currency values. In the Text inspector, bold is off, right alignment is off, and the font size is 10 pt.",
+ "Thought": "Currency formatting was applied in the previous step. I’ll enable bold and right alignment, then set the selected cells’ font size to 14 pt.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BF",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BQ",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected Price cells show bold, right alignment, and 14 pt, then finish.",
+ "Comment": "Applying bold, right alignment, and 14 pt to the selected Price cells."
+}

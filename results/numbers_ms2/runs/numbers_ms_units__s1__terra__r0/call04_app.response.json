@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units cells C2:C6 are selected, and the data-format menu is open.",
+ "Thought": "Select Number, then use the text inspector to set the remaining formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text inspector, set bold and left alignment, and enable wrapping.",
+ "Comment": "Applying the Number format."
+}

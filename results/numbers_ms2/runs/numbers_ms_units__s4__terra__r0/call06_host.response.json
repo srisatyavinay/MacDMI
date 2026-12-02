@@ -1,0 +1,7 @@
+{
+ "Observation": "The selected Units cells are formatted as Number and appear bold and left-aligned. The AppAgent reports that wrapping is enabled.",
+ "Thought": "The requested formatting has been applied to the selected cells.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

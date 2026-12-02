@@ -1,0 +1,29 @@
+{
+ "Observation": "Price cells D2:D6 remain selected and display currency. The Text inspector shows 10 pt, bold off, and natural alignment.",
+ "Thought": "Apply bold, explicit right alignment, and 14 pt to the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BQ",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the formatting on the selected price cells.",
+ "Comment": "Applying bold, right alignment, and 14 pt."
+}

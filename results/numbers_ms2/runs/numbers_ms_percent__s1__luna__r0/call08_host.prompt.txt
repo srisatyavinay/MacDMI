@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show the selected margins as percentages, make them italic, center them, and set the font size to 16 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Keep the existing cell selection and switch to Cell formatting controls so the changes apply only to the selected Margin values. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Opening cell formatting for the selected Margin values.
+Step 3: Thought: Change the selected cells’ data format to Percentage first, then set text style, alignment, and font size without touching the header. | Actions: click_input(AY, {"button": "left", "double": false}) -> ok | Comment: Opening the data format menu for the selected Margin values.
+Step 4: Thought: Choose Percentage for the selected cells, then inspect the Cell sidebar for text styling, alignment, and font-size controls. | Actions: click_input(D, {"button": "left", "double": false}) -> ok | Comment: Applying Percentage format to the selected Margin values.
+Step 5: Thought: The number format is applied and the header remains outside the selection. Open Text formatting to set italic, center alignment, and 16 pt. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Opening text formatting for the selected Margin values.
+Step 6: Thought: Apply the requested text formatting to the selected values only: set font size to 16 pt, enable italic, and choose centered alignment. The header remains outside the selection. | Actions: set_edit_text(BD, {"text": "16 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BG, {"button": "left", "double": false}) -> ok; click_input(BP, {"button": "left", "double": false}) -> ok | Comment: Applying italic, centered alignment, and 16 pt to the selected Margin values.
+Step 7: Thought: The requested formatting is applied and visible on the selected cells. No further action is needed. | Actions: (no action) | Comment: Formatted the selected Margin cells as percentages, italicized and centered them, and set the font size to 16 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>
