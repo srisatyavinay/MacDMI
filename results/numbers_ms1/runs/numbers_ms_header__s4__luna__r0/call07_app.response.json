@@ -1,0 +1,24 @@
+{
+ "Observation": "Row 1 is selected across the five header cells. The Text inspector shows 10 pt; italic is already on. Center alignment is off, and text wrapping appears mixed for the row selection.",
+ "Thought": "Apply 18 pt, center alignment, and wrapping to the selected header row. Leave italic unchanged because it is already on.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"18 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that all five selected header cells now show italic, 18 pt, centered alignment, and wrapping on.",
+ "Comment": "Applying the remaining formatting to the selected header row."
+}

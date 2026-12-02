@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer-row count menu is open. The current value is 0, and the menu item 1 is available.",
+ "Thought": "Select 1 for the footer row count, then verify the updated value in the Table sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that header rows and columns are both 2 and footer rows are 1; then finish.",
+ "Comment": "Setting footer rows to 1."
+}

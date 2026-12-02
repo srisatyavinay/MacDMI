@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show the selected margins as percentages, make them italic, center them, and set the font size to 16 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: The requested formatting applies to the selected cells. I’ll locate Numbers’ cell number-format controls first, then apply percentage, italic, centered alignment, and 16 pt text and verify the result. | Actions: search_controls(, {"query": "Cell format data format percentage"}) -> ok {"ok": true, "query": "Cell format data format percentage", "hits": [1954, 1966, 934, 989, 1955, 891, 1037, 1125, 1032, 1968]} | Comment: Finding the cell percentage format control.
+Step 3: Thought: I’ll apply the percentage number format first, then inspect the cell formatting controls and current toggle states before applying italic, centered alignment, and 16 pt. | Actions: visit(, {"target_funcs": [{"id": 1954, "entry_ref_id": [6]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1954, "name": "Percentage", "pressed": ["Cell", "", "Percentage"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Percentage"], "ok": true, "seconds": 2.73}], "dropped": [], "seconds": 2.73} | Comment: Applying the percentage number format to the selected Margin cells.
+Step 4: Thought: Apply italic and center alignment using the matching Format menu controls, then locate the selected-cell font-size control and verify the result. | Actions: visit(, {"target_funcs": [{"id": 837}, {"id": 888}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 837, "name": "Italic", "pressed": ["Format", "Font", "Italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Format", "Font", "Italic"], "ok": true, "seconds": 2.67}, {"index": 1, "kind": "control", "id": 888, "name": "Align Center", "pressed": ["Format", "Text", "Align Center"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["For | Comment: Percentage format is applied; setting italic and centered alignment now.
+Step 5: Thought: The prior 16 pt search result was under Numbers settings, not the selected-cell text formatting. I’ll search for the font-size control used for cell text. | Actions: search_controls(, {"query": "Text font size selected cells"}) -> ok {"ok": true, "query": "Text font size selected cells", "hits": [1565, 286, 1566, 287, 1074, 78, 77, 1073, 126, 1958]} | Comment: Percentage, italic, and centered formatting are applied; locating the cell font-size control.
+Step 6: Thought: Use the selected-cell Font size field from the navigation forest and enter 16 pt, then check the resulting screen. | Actions: visit(, {"target_funcs": [{"id": 1565, "entry_ref_id": [7], "text": "16"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 1565, "name": "Font size", "pressed": ["Text", "Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 2.68}], "dropped": [], "seconds": 2.68} | Comment: Setting the selected cells' font size to 16 pt.
+Step 7: Thought: All requested formatting is present, so the sub-task is complete. | Actions: (no action) | Comment: Formatted the selected Margin cells as percentages, italic, centered, and 16 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

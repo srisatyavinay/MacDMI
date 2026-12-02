@@ -1,0 +1,315 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Numbers.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+- visit(Args: {"target_funcs": [...]}) — declarative access. ControlLabel must be "". target_funcs is a JSON array executed in order; each element is one of:
+    {"id": <number>}                                  click the functional control with that id in the navigation forest
+    {"id": <number>, "text": "<text>"}                for an Edit control: enter (overwrite) the text
+    {"id": <number>, "entry_ref_id": [<ref>, ...]}    for a control inside a shared subtree: the reference stub(s) to enter it, from the main tree inwards
+    {"shortcut_key": "<keys>"}                        e.g. "cmd+s"; use only when no control can do it
+  The executor navigates to each control from the current screen by itself (opening menus, inspector tabs, popovers), then clicks it or enters the text. Give only functional (leaf) controls; navigation (non-leaf) controls are ignored. Use visit for any control that appears in the navigation forest, whether or not it is on the screen now.
+- further_query(Args: {"ids": [<number>, ...]}) — return the full sub-structure below these forest nodes (for example all options of a popup); [-1] returns the whole forest.
+- select_lines(ControlLabel, Args: {"start": 1, "end": 2}): select lines (1-based, inclusive) of a text control on the current screen.
+- select_paragraphs(ControlLabel, Args: {"start": 1, "end": 1}): select non-empty paragraphs (1-based) of a text control.
+- select_controls(Args: {"labels": ["A", "B"]}): select one or several controls (e.g. objects on the canvas).
+- set_scrollbar_pos(ControlLabel, Args: {"vertical": 0..100, "horizontal": 0..100}): scroll the scroll area containing the control to a percentage.
+- get_texts(ControlLabel, Args: {}): read the full text of a control (active mode).
+- set_toggle_state(ControlLabel, Args: {"on": true}): set a checkbox / toggle to on or off.
+- set_texts(ControlLabel, Args: {"text": "..."}): set the value of a text control directly.
+- search_controls(Args: {"query": "..."}) — search the app's full navigation forest by meaning; the best-matching functional controls, with their ids and paths, are added to the retrieved controls shown from the next step on.
+
+## Navigation forest of Numbers (retrieved)
+You do not see the whole navigation forest. Each step's prompt has a section "Controls retrieved from the navigation forest": the functional (leaf) controls of Numbers that best match your sub-task, found by semantic search. Each is written as name(type)(desc:...)_id  path: Parent_id > ... > Parent_id; the path lists the navigation controls that lead to it (menus, inspector tabs, popovers). A control inside a shared subtree also shows [entry_ref_id: [...]]: pass it in its visit command. The list is ranked by similarity, not checked: read the names, descriptions and paths before choosing, and never visit a control only because it is first.
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- visit may not be combined with any other API in the same response (it may contain several commands and edit-text commands itself).
+- After a visit that changes what is on screen, observe the result in the next step before acting further.
+- Prefer visit over sequences of GUI clicks whenever the needed controls are in the navigation forest. If visit cannot do it, fall back to the GUI APIs.
+- The state and observation APIs act only on controls of the current screen, by their letter label; never pass forest ids to them.
+- If the control you need is not among the retrieved controls, call search_controls with the words Numbers would use for it (menu, tab or button names, or what you see on screen), not the user's wording. To list every option under a navigation control from a path (for example all items of a popup), call further_query with that path node's id. A missing control does not mean the app cannot do it: search again or use the GUI APIs.
+- Build target_funcs from functional controls only: the executor walks the path itself, so never list navigation controls or shortcut keys to "walk the path". When the sub-task needs several functional controls, declare them all in one target_funcs array in execution order instead of one per turn; put a prerequisite first (e.g. [{"id": 280}, {"id": 300}] when 300 only becomes enabled after 280).
+- Toggles (checkboxes, checkmarked menu items, style buttons such as bold) flip their current state: check their state in the screenshot or control list first, and do not access one that is already as wanted; to turn several off, access each that is on.
+- A modal dialog or sheet blocks controls outside it: confirm or close it before accessing others.
+- The forest may be incomplete, and a newly opened window may show default values you cannot know: access the modelled controls first, then decide the next step from what you observe.
+- If several ways can do the task, choose the most reliable one.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+## Examples
+Example 1
+User request: Please send an email to jack@example.com to thank him for his contribution to the open-source project. My name is Zac.
+Sub-task: Compose an email to Jack (jack@example.com) in the mail app thanking him for his open-source contribution, signed Zac.
+Response: {"Observation": "The mail app's main window is open; no new-message window is open yet.", "Thought": "The visit interface is unavailable, so I use the GUI APIs. The New Message button is in the control list; I click it to open a new message.", "Actions": [{"Function": "click_input", "ControlLabel": "A", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Enter the recipient. (2) Enter the subject. (3) Enter the body. (4) Send only if asked.", "Comment": "Opening a new message window."}
+Tip: If visit is unavailable (no navigation forest is given), use only the GUI APIs; a control that is not on the screen must be navigated to first.
+
+Example 2
+User request: Draft an email to Amy to ask her how she feels about the new project.
+Sub-task: Draft an email to amy@example.com in the mail app asking how she feels about the new project.
+Response: {"Observation": "A new-message window is open with To, Subject and body fields.", "Thought": "visit is available and the three fields are functional (Edit) controls in the forest, so I fill all three in one visit call.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 33, \"text\": \"amy@example.com\"}, {\"id\": 34, \"text\": \"Your thoughts on the new project\"}, {\"id\": 36, \"text\": \"Dear Amy,\\n\\nHow do you feel about the new project? Let me know of any concerns.\\n\\nBest regards\"}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "All fields filled in one visit; the user did not ask to send, so I finish after checking the screen."}
+Tip: Whether an edit needs Return to take effect depends on the control; for fields the executor presses Return itself.
+
+Example 3
+User request: Send Tom a message with the text of framework.txt.
+Sub-task: Extract the full text of framework.txt.
+Response: {"Observation": "framework.txt is open in the text editor; its text area is in the control list.", "Thought": "get_texts reads the whole text of the text area, which completes this sub-task.", "Actions": [{"Function": "get_texts", "ControlLabel": "C", "Args": "{}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Reading the document text."}
+Tip: A document's main text area can be read with get_texts.
+
+Example 4
+User request: Search for the word 'UFO' in the document.
+Sub-task: Search for the word 'UFO' in the document in the text editor.
+Response: {"Observation": "The find bar is open and 'UFO' is already typed.", "Thought": "The functional control Find Next has id 66 in the navigation forest; I access it directly with visit.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 66}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Searching; I finish once the result is on screen."}
+
+Example 5
+User request: Remind me to get the party dinner (5 people) ready before 5 PM today, with steps and notes.
+Sub-task: Add the task 'Get party dinner (5 people) ready before 5 PM today' in the reminders app, then add steps and notes.
+Response: {"Observation": "The reminders app is open with a field for a new reminder at the bottom.", "Thought": "visit is unavailable, so I type the task into the new-reminder field and press return, in one action sequence.", "Actions": [{"Function": "set_edit_text", "ControlLabel": "S", "Args": "{\"text\": \"Get party dinner (5 people) ready before 5 PM today\"}"}, {"Function": "keyboard_input", "ControlLabel": "", "Args": "{\"keys\": \"return\"}"}], "Status": "CONTINUE", "Plan": "(1) Open the new reminder's details. (2) Add the steps one by one. (3) Add the note.", "Comment": "Creating the reminder; details follow."}
+Tip: Add each step one by one.
+
+Example 6
+User request: Scroll to the middle of the slide list.
+Sub-task: Scroll to the middle of the slide list.
+Response: {"Observation": "Several slides are listed; the control list has a scroll bar labelled AE.", "Thought": "set_scrollbar_pos on the scroll bar's control moves straight to 50%.", "Actions": [{"Function": "set_scrollbar_pos", "ControlLabel": "AE", "Args": "{\"vertical\": 50}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Scrolling to the middle."}
+
+Example 7
+User request: Give the first slide the title 'Project Update'.
+Sub-task: Type the title 'Project Update' on the first slide.
+Response: {"Observation": "The first slide is visible; its title placeholder is on the canvas but not in the control list.", "Thought": "The placeholder has no label, so I click it by coordinates, about (0.35, 0.4) of the window, to activate it.", "Actions": [{"Function": "click_on_coordinates", "ControlLabel": "", "Args": "{\"x\": 0.35, \"y\": 0.4, \"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Type 'Project Update' into the activated title.", "Comment": "Activating the title placeholder."}
+Tip: Use click_on_coordinates only for something visible that is not in the control list.
+
+Example 8
+User request: Select the two text boxes visible on the slide.
+Sub-task: Select the two text boxes visible on the slide.
+Response: {"Observation": "Both text boxes are in the control list, labelled A and C.", "Thought": "select_controls selects several controls at once, more reliably than shift-clicking.", "Actions": [{"Function": "select_controls", "ControlLabel": "", "Args": "{\"labels\": [\"A\", \"C\"]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Selecting both text boxes."}
+Tip: Prefer select_controls to shortcut keys for multiple selection when the controls are in the list.
+
+Example 9
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The target object is not selected; the light green control is not on screen.", "Thought": "The object is not in the navigation forest, so I select it with a GUI click first. visit may not be combined with GUI APIs in one response, so the color comes next turn.", "Actions": [{"Function": "click_input", "ControlLabel": "BF", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Check the object is selected. (2) visit the light green control.", "Comment": "Selecting the object."}
+Tip: Select with the GUI APIs first, then use visit in the next response.
+
+Example 10
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The previous click selected the object, as the screenshot shows. The light green control is not on screen but is in the navigation forest.", "Thought": "I access the control directly with visit; there is no need to output a series of navigation clicks.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 1000}]}"}], "Status": "CONTINUE", "Plan": "Check that the text is light green, then finish.", "Comment": "Applying the color."}
+Tip: If the sub-task can be done through visit, call it directly instead of a series of navigation clicks; ControlLabel is "".
+
+=== USER ===
+## User request
+Show the selected margins as percentages, make them italic, center them, and set the font size to 16 pt.
+
+## Sub-task
+Format the selected margin cells as percentages, italicize and center their contents, and set the font size to 16 pt.
+
+## Step history
+Step 2: Thought: Find the cell percentage format and font-size controls before applying the requested formatting. | Actions: search_controls(, {"query": "cell data format percentage font size text"}) -> ok {"ok": true, "query": "cell data format percentage font size text", "hits": [1954, 77, 78, 1073, 1074, 1566, 287, 286, 1565, 840]} | Comment: The five margin cells are selected.
+Step 3: Thought: Apply percentage formatting, italic, centered alignment, and a 16 pt font to the selected cells. | Actions: visit(, {"target_funcs": [{"id": 1954, "entry_ref_id": [6]}, {"id": 837}, {"id": 888}, {"id": 286, "text": "16"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1954, "name": "Percentage", "pressed": ["Cell", "", "Percentage"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Percentage"], "ok": true, "seconds": 2.75}, {"index": 1, "kind": "control", "id": 837, "name": "Italic", "pressed": ["Format", "Font", "Italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Format", "Font | Comment: Applying the requested formats to the five margin cells.
+
+## Controls retrieved from the navigation forest
+Search "Format the selected margin cells as percentages, italicize and center their contents, and set the font size to 16 pt.":
+- Align Center(MenuItem)_888  path: Format_833 > Text_886
+- Fit(Button)(desc:Resize selected columns so that their widths match the cell with the widest cont...)_1125  path: Format_833 > Conditional Highlighting…_982 > Done_1000
+- Indent:(Incrementor)(desc:Set the amount of space between the selected text and the left margin.)_419  path: Text_229 > [unnamed]_410
+- Indent:(Incrementor)(desc:Set the amount of space between the selected text and the left margin.)_1700  path: [unnamed]_1691  [entry_ref_id: [7]]
+- Fit(Button)(desc:Resize selected rows so that their heights match the cell with the tallest conte...)_1122  path: Format_833 > Conditional Highlighting…_982 > Done_1000
+- Indent:(TextField)(desc:Set the amount of space between the selected text and the left margin.)_1699  path: [unnamed]_1691  [entry_ref_id: [7]]
+- Indent:(TextField)(desc:Set the amount of space between the selected text and the left margin.)_418  path: Text_229 > [unnamed]_410
+- Increase font size(Button)(desc:Make all text in the table larger.)_1074  path: Format_833 > Conditional Highlighting…_982 > Done_1000
+- Decrease font size(Button)(desc:Make all text in the table smaller.)_1073  path: Format_833 > Conditional Highlighting…_982 > Done_1000
+- Selected Styles(MenuItem)_2096  path: Border Styles_2093  [entry_ref_id: [6]]
+- Italic(MenuItem)_837  path: Format_833 > Font_834
+- Fit(Button)(desc:Resize selected columns so that their widths match the cell with the widest cont...)_129  path: (top level)
+- Underline(MenuItem)_838  path: Format_833 > Font_834
+- Bold(MenuItem)_836  path: Format_833 > Font_834
+- Smaller(MenuItem)_841  path: Format_833 > Font_834
+- Auto-Align Table Cell(MenuItem)_891  path: Format_833 > Text_886
+- centered(CheckBox)(desc:Align text to the center.)_385  path: Text_229
+- Bigger(MenuItem)_840  path: Format_833 > Font_834
+- centered(CheckBox)(desc:Align text to the center.)_1664  path: (top level)  [entry_ref_id: [7]]
+- 16 pt(MenuItem)_507  path: Numbers_477 > Settings…_479 > [unnamed]_502
+
+Search "cell data format percentage font size text":
+- Percentage(MenuItem)_1954  path: [unnamed]_1950  [entry_ref_id: [6]]
+- Decrease font size(Button)(desc:Make all text in the table smaller.)_77  path: (top level)
+- Increase font size(Button)(desc:Make all text in the table larger.)_78  path: (top level)
+- Font size(Incrementor)(desc:Set the font size.)_1566  path: (top level)  [entry_ref_id: [7]]
+- Font size(Incrementor)(desc:Set the font size.)_287  path: Text_229
+- Font size(TextField)(desc:Set the font size.)_286  path: Text_229
+- Font size(TextField)(desc:Set the font size.)_1565  path: (top level)  [entry_ref_id: [7]]
+
+## Control items on the current screen
+{label: "A", control_text: "A1", control_type: "Cell", datavalue: "Item"}
+{label: "B", control_text: "B1", control_type: "Cell", datavalue: "Region"}
+{label: "C", control_text: "C1", control_type: "Cell", datavalue: "Units"}
+{label: "D", control_text: "D1", control_type: "Cell", datavalue: "Price"}
+{label: "E", control_text: "E1", control_type: "Cell", datavalue: "Margin"}
+{label: "F", control_text: "A2", control_type: "Cell", datavalue: "Laptop"}
+{label: "G", control_text: "B2", control_type: "Cell", datavalue: "North"}
+{label: "H", control_text: "C2", control_type: "Cell", datavalue: "12"}
+{label: "I", control_text: "D2", control_type: "Cell", datavalue: "1250"}
+{label: "J", control_text: "E2", control_type: "Cell", datavalue: "25%"}
+{label: "K", control_text: "A3", control_type: "Cell", datavalue: "Monitor"}
+{label: "L", control_text: "B3", control_type: "Cell", datavalue: "South"}
+{label: "M", control_text: "C3", control_type: "Cell", datavalue: "30"}
+{label: "N", control_text: "D3", control_type: "Cell", datavalue: "320"}
+{label: "O", control_text: "E3", control_type: "Cell", datavalue: "40%"}
+{label: "P", control_text: "A4", control_type: "Cell", datavalue: "Server"}
+{label: "Q", control_text: "B4", control_type: "Cell", datavalue: "East"}
+{label: "R", control_text: "C4", control_type: "Cell", datavalue: "4"}
+{label: "S", control_text: "D4", control_type: "Cell", datavalue: "2400"}
+{label: "T", control_text: "E4", control_type: "Cell", datavalue: "18%"}
+{label: "U", control_text: "A5", control_type: "Cell", datavalue: "Mouse"}
+{label: "V", control_text: "B5", control_type: "Cell", datavalue: "West"}
+{label: "W", control_text: "C5", control_type: "Cell", datavalue: "150"}
+{label: "X", control_text: "D5", control_type: "Cell", datavalue: "89.5"}
+{label: "Y", control_text: "E5", control_type: "Cell", datavalue: "33%"}
+{label: "Z", control_text: "A6", control_type: "Cell", datavalue: "Tablet"}
+{label: "AA", control_text: "B6", control_type: "Cell", datavalue: "North"}
+{label: "AB", control_text: "C6", control_type: "Cell", datavalue: "25"}
+{label: "AC", control_text: "D6", control_type: "Cell", datavalue: "1575"}
+{label: "AD", control_text: "E6", control_type: "Cell", datavalue: "50%"}
+{label: "AE", control_text: "Column A reference tab", control_type: "MenuButton"}
+{label: "AF", control_text: "Column B reference tab", control_type: "MenuButton"}
+{label: "AG", control_text: "Column C reference tab", control_type: "MenuButton"}
+{label: "AH", control_text: "Column D reference tab", control_type: "MenuButton"}
+{label: "AI", control_text: "Column E reference tab", control_type: "MenuButton"}
+{label: "AJ", control_text: "Row 1 reference tab", control_type: "MenuButton"}
+{label: "AK", control_text: "Row 2 reference tab", control_type: "MenuButton"}
+{label: "AL", control_text: "Row 3 reference tab", control_type: "MenuButton"}
+{label: "AM", control_text: "Row 4 reference tab", control_type: "MenuButton"}
+{label: "AN", control_text: "Row 5 reference tab", control_type: "MenuButton"}
+{label: "AO", control_text: "Row 6 reference tab", control_type: "MenuButton"}
+{label: "AP", control_text: "Size: 38.3 points wide, 25.5 points tall, Position: 269.0 points from top, 342.6 points from left", control_type: "TextArea", datavalue: "Text"}
+{label: "AQ", control_text: "horizontal scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AR", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AS", control_text: "New sheet", control_type: "Button"}
+{label: "AT", control_text: "Sheet 1", control_type: "RadioButton", datavalue: "on"}
+{label: "AU", control_text: "Style", control_type: "RadioButton", datavalue: "off"}
+{label: "AV", control_text: "Text", control_type: "RadioButton", datavalue: "on"}
+{label: "AW", control_text: "Arrange", control_type: "RadioButton", datavalue: "off"}
+{label: "AX", control_text: "Body*", control_type: "PopUpButton"}
+{label: "AY", control_text: "Update", control_type: "Button"}
+{label: "AZ", control_text: "Style", control_type: "RadioButton", datavalue: "on"}
+{label: "BA", control_text: "Layout", control_type: "RadioButton", datavalue: "off"}
+{label: "BB", control_text: "Font family", control_type: "PopUpButton", datavalue: "Helvetica Neue"}
+{label: "BC", control_text: "Font typeface", control_type: "PopUpButton", datavalue: "Regular"}
+{label: "BD", control_text: "Font size", control_type: "TextField", datavalue: "16 pt"}
+{label: "BE", control_text: "Font size", control_type: "Incrementor", datavalue: "16.0"}
+{label: "BF", control_text: "bold", control_type: "CheckBox", datavalue: "off"}
+{label: "BG", control_text: "italic", control_type: "CheckBox", datavalue: "off"}
+{label: "BH", control_text: "underline", control_type: "CheckBox", datavalue: "off"}
+{label: "BI", control_text: "strikethrough", control_type: "CheckBox", datavalue: "off"}
+{label: "BJ", control_text: "Show more text options.", control_type: "Button"}
+{label: "BK", control_text: "None", control_type: "PopUpButton"}
+{label: "BL", control_text: "Choose a text color, gradient, or image fill.", control_type: "PopUpButton", datavalue: "Text Color"}
+{label: "BM", control_text: "Colors window", control_type: "Button"}
+{label: "BN", control_text: "Fill preset picker", control_type: "Button"}
+{label: "BO", control_text: "left", control_type: "CheckBox", datavalue: "on"}
+{label: "BP", control_text: "centered", control_type: "CheckBox", datavalue: "off"}
+{label: "BQ", control_text: "right", control_type: "CheckBox", datavalue: "off"}
+{label: "BR", control_text: "justified", control_type: "CheckBox", datavalue: "off"}
+{label: "BS", control_text: "top", control_type: "CheckBox", datavalue: "on"}
+{label: "BT", control_text: "middle", control_type: "CheckBox", datavalue: "off"}
+{label: "BU", control_text: "bottom", control_type: "CheckBox", datavalue: "off"}
+{label: "BV", control_text: "Decrease Indent", control_type: "CheckBox", datavalue: "off"}
+{label: "BW", control_text: "Increase Indent", control_type: "CheckBox", datavalue: "off"}
+{label: "BX", control_text: "", control_type: "DisclosureTriangle", datavalue: "on"}
+{label: "BY", control_text: "Set the amount of space before a paragraph.", control_type: "Incrementor", datavalue: "0.0"}
+{label: "BZ", control_text: "Set the amount of space before a paragraph.", control_type: "TextField", datavalue: "0 pt"}
+{label: "CA", control_text: "Set the amount of space after a paragraph.", control_type: "Incrementor", datavalue: "0.0"}
+{label: "CB", control_text: "Set the amount of space after a paragraph.", control_type: "TextField", datavalue: "0 pt"}
+{label: "CC", control_text: "Line spacing", control_type: "Incrementor", datavalue: "1.0"}
+{label: "CD", control_text: "Line spacing", control_type: "TextField", datavalue: "1"}
+{label: "CE", control_text: "Line spacing", control_type: "PopUpButton", datavalue: "Lines"}
+{label: "CF", control_text: "", control_type: "DisclosureTriangle", datavalue: "off"}
+{label: "CG", control_text: "None", control_type: "PopUpButton"}
+{label: "CH", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "CI", control_text: "View", control_type: "MenuButton"}
+{label: "CJ", control_text: "Insert", control_type: "MenuButton"}
+{label: "CK", control_text: "Add Category", control_type: "MenuButton"}
+{label: "CL", control_text: "Pivot Table", control_type: "Button"}
+{label: "CM", control_text: "Assistant", control_type: "Button"}
+{label: "CN", control_text: "Generate Image", control_type: "Button"}
+{label: "CO", control_text: "Super Resolution", control_type: "Button"}
+{label: "CP", control_text: "Content Hub", control_type: "Button"}
+{label: "CQ", control_text: "Table", control_type: "Button"}
+{label: "CR", control_text: "Chart", control_type: "Button"}
+{label: "CS", control_text: "Text", control_type: "Button"}
+{label: "CT", control_text: "Shape", control_type: "Button"}
+{label: "CU", control_text: "Media", control_type: "MenuButton"}
+{label: "CV", control_text: "Comment", control_type: "Button"}
+{label: "CW", control_text: "Zoom", control_type: "MenuButton"}
+{label: "CX", control_text: "Share", control_type: "Button"}
+{label: "CY", control_text: "Format", control_type: "RadioButton", datavalue: "on"}
+{label: "CZ", control_text: "Organize", control_type: "RadioButton", datavalue: "off"}
+{label: "DA", control_text: "Numbers", control_type: "MenuBarItem"}
+{label: "DB", control_text: "File", control_type: "MenuBarItem"}
+{label: "DC", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "DD", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "DE", control_text: "Table", control_type: "MenuBarItem"}
+{label: "DF", control_text: "Organize", control_type: "MenuBarItem"}
+{label: "DG", control_text: "Format", control_type: "MenuBarItem"}
+{label: "DH", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "DI", control_text: "View", control_type: "MenuBarItem"}
+{label: "DJ", control_text: "Window", control_type: "MenuBarItem"}
+{label: "DK", control_text: "Help", control_type: "MenuBarItem"}
+
+## Texts of data items (passive get_texts)
+[Item, Column header cell, Row header cell] Item, Column header cell, Row header cell
+[Region, Column header cell] Region, Column header cell
+[Units, Column header cell] Units, Column header cell
+[Price, Column header cell] Price, Column header cell
+[Margin, Column header cell] Margin, Column header cell
+[Laptop, Row header cell] Laptop, Row header cell
+[North] North
+[12] 12
+[1250] 1250
+[25%] 25%
+[Monitor, Row header cell] Monitor, Row header cell
+[South] South
+[30] 30
+[320] 320
+[40%] 40%
+[Server, Row header cell] Server, Row header cell
+[East] East
+[4] 4
+[2400] 2400
+[18%] 18%
+[Mouse, Row header cell] Mouse, Row header cell
+[West] West
+[150] 150
+[89.5] 89.5
+[33%] 33%
+[Tablet, Row header cell] Tablet, Row header cell
+[25] 25
+[1575] 1575
+[50%] 50%
+[TextArea] Text
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

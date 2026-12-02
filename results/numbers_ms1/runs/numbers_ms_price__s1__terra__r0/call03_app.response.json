@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells D2:D6 are selected, and the Cell formatting panel shows Automatic data format.",
+ "Thought": "Open the data format menu to choose currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose currency, then apply bold, right alignment, and 14 pt text.",
+ "Comment": "Opening the data format menu."
+}

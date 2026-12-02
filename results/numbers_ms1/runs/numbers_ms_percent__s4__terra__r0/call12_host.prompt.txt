@@ -1,0 +1,35 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show the selected margins as percentages, make them italic, center them, and set the font size to 16 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Find the cell percentage format and font-size controls before applying the requested formatting. | Actions: search_controls(, {"query": "cell data format percentage font size text"}) -> ok {"ok": true, "query": "cell data format percentage font size text", "hits": [1954, 77, 78, 1073, 1074, 1566, 287, 286, 1565, 840]} | Comment: The five margin cells are selected.
+Step 3: Thought: Apply percentage formatting, italic, centered alignment, and a 16 pt font to the selected cells. | Actions: visit(, {"target_funcs": [{"id": 1954, "entry_ref_id": [6]}, {"id": 837}, {"id": 888}, {"id": 286, "text": "16"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1954, "name": "Percentage", "pressed": ["Cell", "", "Percentage"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Percentage"], "ok": true, "seconds": 2.75}, {"index": 1, "kind": "control", "id": 837, "name": "Italic", "pressed": ["Format", "Font", "Italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Format", "Font | Comment: Applying the requested formats to the five margin cells.
+Step 4: Thought: Remove the unintended text box, then reselect the margin cells and set their font size. | Actions: click_input(AP, {"button": "left"}) -> ok; keyboard_input(, {"keys": "backspace"}) -> ok | Comment: Removing an accidentally inserted text box.
+Step 5: Thought: Exit text editing and delete the empty text box before reselecting the margin cells. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; keyboard_input(, {"keys": "backspace"}) -> ok | Comment: Removing the unintended empty text box.
+Step 6: Thought: Select the unintended text box as an object and delete it before adjusting the font size. | Actions: select_controls(, {}) -> ERROR {"code": "VERIFY_FAILED", "message": "controls [0] not selected"} | Comment: Removing the unintended text box.
+Step 7: Thought: Select the unintended object and inspect its selection before deleting it. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Selecting the unintended text object.
+Step 8: Thought: Delete the selected text box, then reselect the margin range to adjust its font size. | Actions: keyboard_input(, {"keys": "backspace"}) -> ok; click_input(J, {"button": "left"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok | Comment: Removing the unintended object and selecting the five margin cells.
+Step 9: Thought: Open the table’s Text inspector to set the font size without invoking the toolbar’s Text insertion button. | Actions: click_input(AW, {"button": "left"}) -> ok | Comment: Opening the text formatting inspector.
+Step 10: Thought: Set the visible font-size field directly to 16 pt and commit it. | Actions: set_edit_text(BE, {"text": "16"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Setting the selected margins to 16 pt.
+Step 11: Thought: All requested formatting is visible and confirmed in the inspector. | Actions: (no action) | Comment: Formatted the five selected margin cells as centered, italic 16 pt percentages.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

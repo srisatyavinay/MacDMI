@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B6 are selected, and the table has no footer row.",
+ "Thought": "Inspect the selected cells’ text formatting before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, 14 pt, and wrapping; then add a footer row while preserving existing data.",
+ "Comment": "Opening text formatting for the selected cells."
+}

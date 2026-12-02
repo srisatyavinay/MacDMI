@@ -1,0 +1,7 @@
+{
+ "Observation": "Table 1 is selected. The Table sidebar shows 1 header row, 1 header column, and 0 footer rows.",
+ "Thought": "The Headers & Footer controls can be used to set the requested table configuration.",
+ "CurrentSubtask": "Change Table 1 to have 2 header rows, 2 header columns, and 1 footer row.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells are visibly bold at 14 pt, and “Wrap text in cell” is checked. The table currently displays rows 1–6; I’ll verify the footer-row setting before finishing.",
+ "Thought": "The earlier step selected a footer count of 1, but the added footer row is not obvious in the current table view. I’ll inspect the Table settings to confirm the count.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Table inspector’s footer-row count and, if necessary, set it to one.",
+ "Comment": "Verifying the footer-row setting."
+}

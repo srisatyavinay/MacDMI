@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected units as numbers, make them bold, align them to the left, and wrap the text in the cells.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: The selection is correct. I can apply bold and left alignment through the retrieved functional controls, but the wrap toggle's current state and the number format control need inspection before changing them. | Actions: search_controls(, {"query": "Cell data format number format Number format cells as Number"}) -> ok {"ok": true, "query": "Cell data format number format Number format cells as Number", "hits": [1968, 1952, 1967, 1966, 1972, 1973, 1072, 989, 990, 934]} | Comment: Units cells are selected; locating the number-format control.
+Step 3: Thought: I need to inspect the Cell formatting controls before changing toggles, since I should not flip bold or wrap if already enabled. Switch the sidebar to Cell. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Opening Cell formatting options for the selected Units cells.
+Step 4: Thought: Set the selected cells' data format to Number using the functional Number menu item. Then inspect the resulting state before applying the remaining formatting. | Actions: visit(, {"target_funcs": [{"id": 1952, "entry_ref_id": [6]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1952, "name": "Number", "pressed": ["", "Number"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Number"], "ok": true, "seconds": 2.01}], "dropped": [], "seconds": 2.01} | Comment: Applying Number format to the selected Units cells.
+Step 5: Thought: I need to inspect the Text inspector so I can check the current bold and wrap states before toggling anything. I’ll open the Text tab first. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Number format applied; opening Text formatting options.
+Step 6: Thought: Turn on each of the three requested options using their visible controls. All three are currently off, so toggling them will set the desired state. | Actions: click_input(BF, {"button": "left", "double": false}) -> ok; click_input(BO, {"button": "left", "double": false}) -> ok; click_input(BY, {"button": "left", "double": false}) -> ok | Comment: Applying bold, left alignment, and cell text wrapping.
+Step 7: Thought: The screenshot confirms the requested text formatting is active, and the history records the Number format action succeeding. No further changes are needed. | Actions: (no action) | Comment: Formatted the selected Units cells as numbers, bold, left-aligned, and wrapped.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

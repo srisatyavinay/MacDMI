@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 remain selected, and their data format is Automatic.",
+ "Thought": "Choose Number from the data format menu without changing the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set Number format, then use Text controls for bold, left alignment, and wrapping.",
+ "Comment": "Opening the data format menu."
+}

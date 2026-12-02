@@ -1,0 +1,14 @@
+{
+ "Observation": "All five records remain, and the footer count is now zero. The Tablet Region cell appears to have lost bold formatting when its row became a body row.",
+ "Thought": "First restore bold formatting to the Tablet Region cell, then add a blank row and make it the footer.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AA",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Restore B6 bold; add a blank seventh row; set one footer row; verify.",
+ "Comment": "Selecting the Tablet Region cell to restore its formatting."
+}

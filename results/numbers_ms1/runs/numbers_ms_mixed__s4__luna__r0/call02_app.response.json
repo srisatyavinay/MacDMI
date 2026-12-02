@@ -1,0 +1,14 @@
+{
+ "Observation": "The Region body cells B2:B6 are currently selected. The Table inspector is open, and Footer row count is 0.",
+ "Thought": "I should set the selected cells’ text formatting and wrapping without changing the selection. First I’ll find the relevant formatting controls in Numbers’ navigation forest.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"text formatting font size bold and text wrapping for selected cells\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply bold and 14 pt to the selected Region cells, turn text wrapping on, set Footer Rows to 1, and verify the changes.",
+ "Comment": "Locating the cell text-format and wrapping controls."
+}

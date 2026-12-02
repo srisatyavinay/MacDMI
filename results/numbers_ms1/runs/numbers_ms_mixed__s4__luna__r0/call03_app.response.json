@@ -1,0 +1,14 @@
+{
+ "Observation": "The Region cells B2:B6 are selected. The Table inspector shows 0 footer rows; the selected range has not yet been formatted.",
+ "Thought": "I need the selected-cell font-size control, plus bold and wrapping controls. The existing results include bold and wrap, but not the correct 14 pt size field. I’ll locate it before applying the formatting and adding a footer row.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"font size text selected cells format cell text size\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate the font size field, then set 14 pt, bold, and wrap text on for the selected Region cells. Set the table footer row count to 1 and verify the result.",
+ "Comment": "Finding the selected-cell font size control."
+}

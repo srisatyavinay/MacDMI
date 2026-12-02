@@ -1,0 +1,14 @@
+{
+ "Observation": "The Header Rows menu is open, with the current value set to 1 and the option 2 visible.",
+ "Thought": "Choose 2 for the header row count, then adjust header columns and footer rows in the Table sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Set header columns to 2. (2) Set footer rows to 1. (3) Verify all requested counts.",
+ "Comment": "Setting header rows to 2."
+}

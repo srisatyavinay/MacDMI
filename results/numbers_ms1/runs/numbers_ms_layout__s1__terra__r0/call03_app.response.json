@@ -1,0 +1,14 @@
+{
+ "Observation": "The header column count menu is open, with 1 currently selected.",
+ "Thought": "Choose 2 header columns.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set 2 header rows and 1 footer row, then verify.",
+ "Comment": "Setting the header column count to 2."
+}

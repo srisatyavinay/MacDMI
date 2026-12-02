@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected table is open in the Table inspector. It currently has 1 header row, 1 header column, and 0 footer rows.",
+ "Thought": "The navigation forest provides the exact menu options for 2 header rows, 2 header columns, and 1 footer row. I will set all three directly through visit.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":761},{\"id\":769},{\"id\":777}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the table inspector reflects 2 header rows, 2 header columns, and 1 footer row.",
+ "Comment": "Setting the selected table’s header and footer counts."
+}

@@ -1,0 +1,26 @@
+key ok: limit 10, used 0.00409376, remaining 9.99590624
+24 runs planned, 0 already done; spent $0.0000
+numbers_ms_price__s1__terra__r0               OK   FINISH steps=8 $0.0624 total=$0.0624
+numbers_ms_price__s4__terra__r0               OK   FINISH steps=7 $0.0663 total=$0.1288
+numbers_ms_header__s1__terra__r0              OK   FINISH steps=5 $0.0346 total=$0.1634
+numbers_ms_header__s4__terra__r0              OK   FINISH steps=6 $0.0504 total=$0.2137
+numbers_ms_layout__s1__terra__r0              OK   FINISH steps=9 $0.0625 total=$0.2762
+numbers_ms_layout__s4__terra__r0              OK   FINISH steps=4 $0.0280 total=$0.3043
+numbers_ms_percent__s1__terra__r0             OK   FINISH steps=8 $0.0592 total=$0.3635
+numbers_ms_percent__s4__terra__r0             OK   FINISH steps=12 $0.1185 total=$0.4820
+numbers_ms_units__s1__terra__r0               OK   FINISH steps=8 $0.0591 total=$0.5411
+numbers_ms_units__s4__terra__r0               OK   FINISH steps=7 $0.0619 total=$0.6030
+numbers_ms_mixed__s1__terra__r0               OK   FINISH steps=13 $0.1092 total=$0.7122
+numbers_ms_mixed__s4__terra__r0               OK   FINISH steps=14 $0.1419 total=$0.8540
+numbers_ms_price__s1__luna__r0                OK   FINISH steps=8 $0.0067 total=$0.8607
+numbers_ms_price__s4__luna__r0                OK   FINISH steps=28 $0.0375 total=$0.8982
+numbers_ms_header__s1__luna__r0               OK   FINISH steps=6 $0.0048 total=$0.9030
+numbers_ms_header__s4__luna__r0               FAIL FINISH steps=9 $0.0098 total=$0.9128
+numbers_ms_layout__s1__luna__r0               OK   FINISH steps=9 $0.0066 total=$0.9194
+numbers_ms_layout__s4__luna__r0               OK   FINISH steps=4 $0.0030 total=$0.9225
+numbers_ms_percent__s1__luna__r0              OK   FINISH steps=8 $0.0063 total=$0.9287
+numbers_ms_percent__s4__luna__r0              OK   FINISH steps=8 $0.0080 total=$0.9368
+numbers_ms_units__s1__luna__r0                OK   FINISH steps=9 $0.0074 total=$0.9441
+numbers_ms_units__s4__luna__r0                OK   FINISH steps=8 $0.0080 total=$0.9522
+numbers_ms_mixed__s1__luna__r0                FAIL FINISH steps=9 $0.0079 total=$0.9600
+numbers_ms_mixed__s4__luna__r0                OK   FINISH steps=10 $0.0120 total=$0.9720

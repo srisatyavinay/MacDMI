@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer row count menu is open, with 0 currently selected.",
+ "Thought": "Select 1 to add a footer row, then verify the table.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the footer row and existing data.",
+ "Comment": "Setting the footer row count to one."
+}

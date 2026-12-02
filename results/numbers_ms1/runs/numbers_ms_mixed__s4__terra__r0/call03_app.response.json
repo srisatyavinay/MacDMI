@@ -1,0 +1,29 @@
+{
+ "Observation": "Cells B2:B6 are selected. Bold and wrapping are off, and the font size is 10 pt.",
+ "Thought": "Apply the requested formatting to the current selection.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BF",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BY",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify formatting, then add one footer row while preserving the data.",
+ "Comment": "Applying bold, 14 pt, and text wrapping to the selected cells."
+}

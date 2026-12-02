@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Units cells are formatted as Number, bold, and left-aligned. Wrap text in cell is off.",
+ "Thought": "Enable the remaining wrapping option.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1673,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify wrapping is enabled.",
+ "Comment": "Enabling text wrapping for the selected cells."
+}

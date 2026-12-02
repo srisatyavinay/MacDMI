@@ -1,0 +1,14 @@
+{
+ "Observation": "The Region cells B2:B6 are selected and visibly bold; the sidebar shows 14 pt and Wrap text in cell checked. The table still has no visible footer row.",
+ "Thought": "The formatting is complete. I’ll set the table’s footer-row count to one using the footer-row menu item, then verify that a footer row appears.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":777}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that one footer row is present; then finish.",
+ "Comment": "Adding one footer row to the table."
+}

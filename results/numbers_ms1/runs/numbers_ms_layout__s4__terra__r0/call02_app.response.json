@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected and currently has one header row, one header column, and no footer rows.",
+ "Thought": "The requested counts are available as menu controls, so I will set all three together.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":761},{\"id\":769},{\"id\":777}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the three counts.",
+ "Comment": "Setting the header and footer counts."
+}

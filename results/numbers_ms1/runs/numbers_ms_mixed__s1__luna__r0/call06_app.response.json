@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Region cells are B2:B6. The Text inspector shows bold on, font size 10 pt, and Wrap text in cell off. The prior steps selected a footer-row count of 1.",
+ "Thought": "Bold is already enabled for the selected cells. I’ll change the font size to 14 pt and turn on wrapping, then check the resulting state.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected cells show 14 pt, bold on, and text wrapping on; confirm the table has one footer row if visible.",
+ "Comment": "Setting the selected Region cells to 14 pt and enabling wrapping; bold is already on."
+}

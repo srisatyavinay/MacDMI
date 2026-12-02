@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Units cells appear bold, left-aligned, and wrapped; the Text inspector confirms those settings. The number format is not currently visible because the Text tab is open.",
+ "Thought": "Check the Cell inspector to confirm the selected cells' data format is Number before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the number format shown in the Cell inspector; if it is Number, finish.",
+ "Comment": "Checking the selected cells' number format."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer-count menu is open with options 0 through 5; the selected Region cells remain highlighted in the table.",
+ "Thought": "Choose 1 to add exactly one footer row. Then inspect the updated table and Cell formatting controls to set the selected cells’ text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the footer row was added, then set the selected Region cells to bold, 14 pt, and enable text wrapping.",
+ "Comment": "Choosing one footer row."
+}

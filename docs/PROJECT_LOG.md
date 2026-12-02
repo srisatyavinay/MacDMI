@@ -696,6 +696,67 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 - **Note:** "slides" in the request was taken to mean the report; the project has no slide deck.
 - **Verified:** `tectonic` build clean; all citations resolve; poster renders; `pytest` unaffected (no code changes).
 
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · Offline BM25 recall check for a possible S4 (retrieved topology) (Claude Code)
+- **What:** exploratory analysis of `main1` only; no code in `src/`, no Mac time, $0.
+  - Idea under discussion (not decided): S4 = GUI+DMI where the AppAgent gets the top-k retrieved forest controls instead of the whole core topology. Motivation: S3's per-call latency is 0.4 s higher than S1's (31K vs 6K prompt tokens), which cancels the 0.2 calls it saves, so Terra S3 is no faster (29.7 s vs 29.6 s per successful run).
+  - Check: a BM25 index over each app's full forest (one document per node: name ×2, description, up to 8 ancestor names; camel-case split, light suffix stemming). Ground truth: the 20 (task, control) pairs that S3 runs `visit`ed successfully (14 tasks; the other 6 tasks had no successful `visit`). Queries: the raw task instruction, and the first HostAgent `CurrentSubtask` of each S3 run.
+- **Result:** recall@5/10/20/50 = 55/65/65/75% (instruction) and 58/75/80/82% (subtask). The HostAgent's rewording helps; for example "set my slides upright instead of sideways" misses, while its subtask ("slide size to portrait") ranks the target first.
+  - Misses at k=20: one real synonym gap ("drop down list" vs Numbers' "Pop-Up Menu", rank about 200); two unnamed "2" items for the header-column count (ranks 8–51); "Select All", a helper step not named in the instruction; and Keynote's "Document" tab (P7 has no `visit` route anyway).
+- **Caveats:** a small sample, and the ground truth is biased towards controls that S3 agents found in the core topology.
+- **Files:** `docs/PROJECT_LOG.md` only. The script is in the session scratchpad (`bm25_recall.py`), not in the repo. The numbers are exploratory and are not in the report.
+- **Verified:** script run on `results/main1`; output reviewed by hand.
+- **Open:**
+  - Decide whether to build S4: retriever (BM25 / embeddings / hybrid), retrieval mode (pre-retrieval ± `search_controls`), k, and sweep size.
+  - If S4 goes into the report, move the recall check into `macdmi.eval.analysis`.
+
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · S4 (GUI+DMI with a retrieved forest slice) built; smoke batch blocked on Full Disk Access (Claude Code)
+- **What:** a fourth interface, S4. It is our extension, not the paper's design.
+  - The AppAgent gets the forest controls retrieved for each assigned sub-task (top 20), instead of the core topology. It also gets a `search_controls(query)` action (10 hits per call). `visit`, `further_query`, the state/observation APIs and the GUI slow path are as in S3.
+  - Hits are shown with the ids of their path nodes, plus `entry_ref_id` for controls in shared subtrees, following the paper's §3.3 argument against a flat list of controls.
+  - Every query's hits stay in the prompt for the whole run, deduplicated. Retrievals are logged to `retrievals.jsonl`. Embedding cost is added to the run's cost and the sweep budget.
+- **Retriever:** `openai/text-embedding-3-small` through OpenRouter, provider pinned, no fallbacks (user decision). Vectors are cached per app in `.cache/embeddings/` (gitignored); indexing all three apps cost about $0.002. Index: every functional control of the full forest (leaves and CheckBox toggles, the executor's own rule), blocklist excluded: 1,629 (Pages), 1,880 (Numbers), 1,870 (Keynote).
+  - Ranking: **hybrid**. Cosine similarity of the embeddings is fused with BM25 by reciprocal rank fusion (k=60).
+  - Reason: the offline recall check on the 20 controls that S3 visited in `main1` (subtask query, recall@10/20) gave dense alone 54/65%, BM25 alone 71/75% and hybrid 78/79%. Control documents are a few words long; dense alone ranked "Duplicate Selection" outside the top 200 for "duplicate the last two slides" (hybrid: rank 5–10).
+  - No method finds "Pop-Up Menu" for "drop down list" (rank > 150), so that case depends on the agent re-querying with `search_controls`.
+- **Prompt (S4 v1):** S3's prompt with the core topology replaced by a "retrieved" knowledge section. It says the list is partial and ranked by similarity, that the agent must read names and paths before choosing, and that it should search with the app's own words or `further_query` a path node. S1–S3 prompts were checked byte-identical to `main1`: same `prompts_sha` 93037461ddd6ec6b.
+- **Smoke plan `s4smoke` (user go-ahead):** S1, S3 and S4 interleaved per task, so that latency is compared under the same API conditions. Terra on 8 tasks (including `numbers_popup` and `pages_blank_page`, the retrieval stress cases) and Luna on 4: 36 runs, about $1.2 and about 25 min of Mac time.
+- **Blocked:** the $0 dry run failed at reset. `env.clear_recent_fonts` cannot write the Pages container ("Operation not permitted"), so Full Disk Access for the Claude Code host (VS Code) is missing again. Accessibility and Screen Recording are fine. Per the no-bypass rule nothing was skipped. The failed dry-run folder was removed so the run ids are not treated as done.
+- **Files:** `src/macdmi/runtime/retrieve.py` (new); `src/macdmi/agent/{prompts,actions,agents}.py`; `src/macdmi/eval/{runner,analysis}.py` (S4 label, colour = dataviz slot 4 `#f2a600`, validated); `tests/test_runtime.py` (3 new tests); `.gitignore` (`.cache/`).
+- **Verified:** `pytest` 47 passed. S1–S3 prompt identity was checked against `HEAD`. Recall scripts are in the session scratchpad.
+- **Open:** restore Full Disk Access, run the dry run, then `--plan s4smoke --sweep s4smoke1`. Then check the S4 trajectories and refine the S4 prompt (v2) with general rules only, not task-specific hints, and record v1 vs v2 separately.
+- **Later (2026-12-02):** Full Disk Access was restored. The `s4smoke` plan stays in code but was not run; it was superseded by the multi-surface Numbers smoke below.
+
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · Prompt v2, multi-surface Numbers tasks, smoke `numbers_ms1` (S1 vs S4) (Claude Code)
+- **Why:** on main1 the tasks are too shallow for DMI to save steps (Terra core steps 2.95 → 2.73). The paper's "8 → 4" is total calls including the fixed 3-call overhead; in core steps it is 4.94 → 1.60 (Fig. 5b).
+  - The upstream repo shows a second gap: our port left out upstream's 10 AppAgent in-context examples and most of the per-app `visit` rules (OS_DIFFERENCES §4c).
+  - Nothing else in upstream reduces steps: `RAG_*` is all `False`, and action sequences are on in both settings, as in ours.
+- **What:**
+  - **Prompt v2** (`--prompts v2`): `APP_EXAMPLES` for all settings, translated to macOS and generic apps; `VISIT_RULES_UPSTREAM` for S3/S4. v1 is unchanged and tested to keep main1's prompts sha. Runs record `prompt_version`, and resuming a sweep with other prompts is refused.
+  - **6 multi-surface Numbers tasks** (`numbers_ms_*`, `extra`, shared fixture; target pre-selected; no colours; 3–4 checks each). `scripts/verify_checkers.py` now also requires each check of a multi-surface task to fail on the fixture on its own. New check op `all_num_eq`.
+  - **Plan `numbers_ms`:** S1 and S4 × Terra and Luna × 1 = 24 runs.
+- **Verified:**
+  - `pytest` 49 passed.
+  - `verify_checkers.py` OK for all six: every sub-check fails on the fixture, and all pass after the AppleScript solution.
+  - Dry run OK ($0; folder removed).
+  - Sweep `numbers_ms1`: 24 runs, $0.97, no harness errors. The OpenRouter key is now a new key with a $10 limit.
+- **Results** (`results/report_numbers_ms1/report.md`):
+  - SR: Terra 6/6 in both S1 and S4. Luna 5/6 in both (S1 failed `mixed`, S4 failed `header`).
+  - Normalized core steps: Terra 5.50 (S1) vs 5.33 (S4); Luna 5.50 vs 9.00. The new tasks are as deep as the paper's for GUI-only (5.5 vs 4.94 core), but S4 did not cut steps.
+  - One-shot: `layout` (4 calls vs 9 in S1, both models): three popup items declared in one `visit`, the paper's pattern.
+  - Time per successful run: Terra 40.7 s (S1) vs 58.1 s (S4). Latency per AppAgent call 3.8 vs 5.6 s (Luna 2.75 vs 4.9 s), with reasoning tokens 16 vs 31 (Luna 62 vs 244). The DMI choice costs deliberation; the prompt is only 9.1K vs 11.9K tokens.
+- **Why S4 did not cut steps (from the trajectories):**
+  1. **Forest error: incidental-reveal path through the toolbar's Text button** (RQ1). The Text-inspector controls (`Font size` 286, `italic` 290, `centered` 385, …) also sit under `Text(Button)_229`, the toolbar button that *inserts a text box*. The crawl recorded them as its children because the click revealed the Text inspector. Visiting 286 therefore inserts a text box and formats it, not the cells. This caused Terra `percent` (12 calls: delete the text box, reselect) and Luna `price` (28 calls: lost selection, repeated). The correct path is `Text(RadioButton)_7 > Font size_1565`.
+  2. **Retrieval misses multi-intent sub-tasks.** For every task with a font size, "Font size" was not in the top 20 for the sub-task query: the other facets (bold, align, format) fill the list. Each run then spent one `search_controls` call (8 of 12 S4 runs searched). After that it ranked 1–2.
+  3. **"Inspect before toggling"** (upstream's toggle rule): S4 agents often spend a call opening the Text tab to read toggle states before visiting.
+  4. **Task wording:** "add one footer row" is ambiguous. Footer count 1 turns the last data row into a footer, so Terra (S1 and S4) undid it and added a 7th row (13–14 calls). The check (footer row count = 1) passes either way.
+- **Files:** `src/macdmi/agent/{prompts,agents}.py`, `src/macdmi/eval/{runner,checks}.py`, `scripts/verify_checkers.py`, `tasks/iwork.yaml`, `tests/test_runtime.py`, `docs/OS_DIFFERENCES.md` (§4c).
+- **Manual effort (RQ1 note):** the six tasks and their fixture and solutions are hand-written evaluation configuration, not crawl effort.
+- **Open (for the user to decide):**
+  - Forest fix: treat toolbar insert buttons as leaves, then `build --republish` ($0).
+  - Retrieval per clause of the sub-task.
+  - Reword the footer tasks.
+  - Rerun `numbers_ms` with these fixes.
+
 ---
 
 ## Decisions
@@ -731,6 +792,10 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-01 | **Cancel the Calculator crawl for now** (support code and `configs/apps/calculator.yaml` stay; crawl later with `build calculator`) | Sri Satya Vinay Venneti |
 | 2026-12-01 | Project report: academic-paper skill, IMRaD systems paper, IEEE citations, LaTeX/PDF, English-only abstract, **under 8 pages**; outline approved | Sri Satya Vinay Venneti |
 | 2026-12-01 | Author order on the report and poster: Sri Satya Vinay Venneti, Aiden Dsouza, Samir Khanna, Arshdeep Singh; revise both to cover every aspect of the project proposal | Sri Satya Vinay Venneti |
+| 2026-12-02 | Explore an S4 interface (GUI+DMI with a retrieved slice of the forest instead of the whole core topology) using **embedding-based retrieval** (vectors), not BM25; embedding model and paid runs still to be approved | Sri Satya Vinay Venneti |
+| 2026-12-02 | S4 embeddings: `openai/text-embedding-3-small` via OpenRouter (Claude Code's recommendation, accepted); first a real-LLM smoke test repeating the S1/S3 comparison on a small batch, then refine the S4 prompt | Sri Satya Vinay Venneti |
+| 2026-12-02 | New multi-step Numbers tasks: 6 multi-surface tasks, target pre-selected, no colours; smoke S1 vs S4 with Terra ×1 and Luna ×1 | Sri Satya Vinay Venneti |
+| 2026-12-02 | Port upstream DMI's AppAgent in-context examples (and visit rules) before the multi-step smoke (prompt v2; v1 kept for main1) | Sri Satya Vinay Venneti |
 
 ---
 

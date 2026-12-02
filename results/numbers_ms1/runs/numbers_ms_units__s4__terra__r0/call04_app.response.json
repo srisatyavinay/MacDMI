@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Units cells display in bold, left-aligned, and the data format is Number.",
+ "Thought": "Inspect the Text tab to check whether wrapping is already enabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check wrapping and enable it if needed.",
+ "Comment": "Checking text wrapping."
+}

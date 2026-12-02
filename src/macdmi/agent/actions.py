@@ -1,5 +1,6 @@
-"""Execute the AppAgent's actions: UFO2's GUI primitives (all settings) and, in the GUI+DMI setting,
-visit / further_query / state & observation interfaces. Every action returns a structured record."""
+"""Execute the AppAgent's actions: UFO2's GUI primitives (all settings) and, in the GUI+DMI settings,
+visit / further_query / state & observation interfaces (S4 adds search_controls). Every action returns a
+structured record."""
 from __future__ import annotations
 
 import json
@@ -14,6 +15,8 @@ from .observation import Observation
 GUI_FUNCS = {"click_input", "click_on_coordinates", "drag_on_coordinates", "set_edit_text", "keyboard_input",
              "type_text", "wheel_mouse_input"}
 DMI_FUNCS = {"visit", "further_query"} | set(interfaces.INTERFACES)
+ALLOWED = {"s1": GUI_FUNCS, "s2": GUI_FUNCS, "s3": GUI_FUNCS | DMI_FUNCS, "s4": GUI_FUNCS | DMI_FUNCS | {"search_controls"}}
+SEARCH_K = 10  # hits per search_controls call
 
 
 class ActionError(Exception):
@@ -37,16 +40,16 @@ def parse_args(raw) -> dict:
 
 
 class ActionRunner:
-    def __init__(self, app, setting: str, executor=None, serialize_cfg=None):
+    def __init__(self, app, setting: str, executor=None, serialize_cfg=None, search=None):
         self.app, self.setting, self.executor, self.scfg = app, setting, executor, serialize_cfg
+        self.search = search  # S4: query -> {"ok", "query", "hits": [[id, score], ...]} (agents.Retrieval.search)
 
     def check_turn(self, actions: list[dict]) -> str | None:
         """Paper §3.4: visit may not be mixed with other interfaces in one turn."""
         funcs = [a.get("Function", "") for a in actions]
         if "visit" in funcs and len(funcs) > 1:
             return "visit cannot be combined with other APIs in the same response; nothing was executed"
-        allowed = GUI_FUNCS | (DMI_FUNCS if self.setting == "s3" else set())
-        bad = [f for f in funcs if f not in allowed]
+        bad = [f for f in funcs if f not in ALLOWED[self.setting]]
         return f"unknown or unavailable API(s) {bad} in this setting; nothing was executed" if bad else None
 
     def run(self, action: dict, obs: Observation) -> dict:
@@ -149,7 +152,7 @@ class ActionRunner:
         time.sleep(0.4)
         return {"ok": True}
 
-    # ---- DMI (GUI+DMI setting only) --------------------------------------------------------------
+    # ---- DMI (GUI+DMI settings only) -------------------------------------------------------------
     def _visit(self, func, label, args, obs):
         return self.executor.visit(args.get("target_funcs", []))
 
@@ -162,6 +165,12 @@ class ActionRunner:
         except KeyError as e:
             raise ActionError("BAD_ID", str(e))
         return {"ok": True, "structure": text[:20000], "truncated": len(text) > 20000}
+
+    def _search_controls(self, func, label, args, obs):
+        query = str(args.get("query", "")).strip()
+        if not query:
+            raise ActionError("BAD_ARGS", "give a query")
+        return self.search(query, SEARCH_K)
 
     def _interface(self, func, label, args, obs):
         if func == "select_controls":

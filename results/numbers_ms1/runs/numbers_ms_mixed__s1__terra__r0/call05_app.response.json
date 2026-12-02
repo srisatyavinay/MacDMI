@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells are bold at 14 pt with wrapping enabled. Table 1 has six rows and no footer.",
+ "Thought": "Use the footer row count control, then verify that existing data remains intact and a footer was added.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the footer count to one and verify the table.",
+ "Comment": "Opening the footer row count menu."
+}

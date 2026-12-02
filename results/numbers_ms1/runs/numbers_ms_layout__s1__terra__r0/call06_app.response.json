@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 now has 2 header columns and 2 header rows; the footer row count is 0.",
+ "Thought": "Open the footer row count menu and choose 1.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BJ",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 1 footer row and verify the counts.",
+ "Comment": "Opening the footer row count menu."
+}

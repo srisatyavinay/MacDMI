@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer count is 1, but the table still has six rows, so the existing Tablet row was converted into the footer rather than a new row being added.",
+ "Thought": "Undo the footer conversion, add a blank seventh row, then designate that blank row as the footer to preserve all data rows.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+z\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Increase the row count to seven, set one footer row, and verify the data and formatting.",
+ "Comment": "Correcting the footer so the existing data remains in body rows."
+}

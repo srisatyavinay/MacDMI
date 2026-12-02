@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected cells B2:B6 are bold, 14 pt, and have text wrapping enabled. The table currently has six rows.",
+ "Thought": "Set the table’s footer row count to one, then verify the existing data and resulting row.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 777}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the footer row and existing table data.",
+ "Comment": "Setting one footer row."
+}

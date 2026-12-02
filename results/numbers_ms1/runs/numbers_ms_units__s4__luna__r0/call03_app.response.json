@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units data cells C2:C6 remain selected. The Format sidebar is currently on the Table tab, so the number format and Wrap text in cell states are not visible.",
+ "Thought": "I need to inspect the Cell formatting controls before changing toggles, since I should not flip bold or wrap if already enabled. Switch the sidebar to Cell.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Cell tab and apply Number format, bold, left alignment, and text wrapping only where needed.",
+ "Comment": "Opening Cell formatting options for the selected Units cells."
+}

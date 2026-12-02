@@ -1,0 +1,14 @@
+{
+ "Observation": "The Data Format menu is open for the selected Units cells, and Number is available.",
+ "Thought": "Choose Number, then use the Text tab for the remaining formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text tab, apply bold, left alignment, and text wrapping, then verify the formatting.",
+ "Comment": "Setting the selected Units cells to Number format."
+}

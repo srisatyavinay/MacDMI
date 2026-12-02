@@ -30,6 +30,9 @@ def holds(op: str, observed: str, expect) -> bool:
         return bool(items) and all(str(expect).lower() in x.lower() for x in items)
     if op == "same_items":  # the same items in any order (e.g. slide titles after duplicating)
         return sorted(x.strip() for x in observed.split(",")) == sorted(str(x) for x in expect)
+    if op == "all_num_eq":  # every item of a list equals the number (e.g. font sizes "14.0, 14.0")
+        items = [_num(x) for x in observed.split(",") if x.strip()]
+        return bool(items) and all(v is not None and abs(v - float(expect)) < 1e-6 for v in items)
     if op == "num_eq":
         v = _num(observed)
         return v is not None and abs(v - float(expect)) < 1e-6

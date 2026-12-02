@@ -1,0 +1,19 @@
+{
+ "Observation": "The Tablet Region cell B6 is 14 pt with wrapping on, but bold is off. All five records are present.",
+ "Thought": "Restore bold to B6, then inspect the table controls to add a blank row.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BF",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Add a blank seventh row, set it as the single footer, and verify the data and formatting.",
+ "Comment": "Restoring bold to the Tablet Region cell."
+}

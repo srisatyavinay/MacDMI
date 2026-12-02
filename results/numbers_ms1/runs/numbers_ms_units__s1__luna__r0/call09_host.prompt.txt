@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected units as numbers, make them bold, align them to the left, and wrap the text in the cells.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Open the Cell tab to set the selected cells' number format, then use the Text tab for bold, left alignment, and wrapping. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Opening Cell formatting for the selected Units cells.
+Step 3: Thought: Change the selected cells' data format to Number, then use the Text inspector for bold, left alignment, and text wrapping. | Actions: click_input(AY, {"button": "left", "double": false}) -> ok | Comment: Opening the Data Format options for the selected Units cells.
+Step 4: Thought: Choose Number, then use the Text tab for the remaining formatting. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Setting the selected Units cells to Number format.
+Step 5: Thought: Open the Text tab to configure bold, left alignment, and wrapping for the selected cells. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Opening Text formatting for the selected Units cells.
+Step 6: Thought: Enable bold, left alignment, and text wrapping for the selected cells. | Actions: click_input(BF, {"button": "left", "double": false}) -> ok; click_input(BO, {"button": "left", "double": false}) -> ok; click_input(BY, {"button": "left", "double": false}) -> ok | Comment: Applying bold, left alignment, and wrapping to the selected Units cells.
+Step 7: Thought: Check the Cell inspector to confirm the selected cells' data format is Number before finishing. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Checking the selected cells' number format.
+Step 8: Thought: All requested formatting is applied and visible in the inspector and selected cells. | Actions: (no action) | Comment: Formatted the selected Units cells as numbers, bold, left-aligned, and wrapped.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -318,3 +318,76 @@ def test_further_query_result_reaches_next_prompt_in_full(app, executor, tmp_pat
     run_task(ctx, "x")
     structure = json.loads((tmp_path / "a.jsonl").read_text().splitlines()[0])["result"]["structure"]
     assert structure and structure in llm.calls[2][1]  # the second AppAgent call's user text
+
+
+# ---- S4: retrieved forest slice (our extension) -------------------------------------------------------
+def test_retriever_ranks_leaves_with_paths_and_skips_blocked(executor):
+    from macdmi.runtime.retrieve import HashEmbedder, Retriever
+    r = Retriever(executor.topo, HashEmbedder(), cache_dir=None)
+    edges, nodes = executor.topo.forest["edges"], executor.topo.forest["nodes"]
+    assert all(not edges.get(u) for u in r.uids) and "Save" not in {nodes[u]["name"] for u in r.uids}
+    hits, info = r.search("Bold", 3)
+    assert hits[0][0] == fid(executor, "Bold") and info["cost"] == 0.0
+    line = r.render(hits[0][0])
+    assert line.startswith("Bold(MenuItem)") and f"Format_{fid(executor, 'Format')}" in line
+
+
+def test_s4_agent_retrieves_searches_and_visits(app, executor, tmp_path):
+    from macdmi.agent.agents import RETRIEVED, JsonlLog, RunContext, run_task
+    from macdmi.agent.llm import ScriptedLLM
+    from macdmi.runtime.retrieve import HashEmbedder, Retriever
+    host = {"Observation": "", "Thought": "", "CurrentSubtask": "turn on Columns", "Message": [], "Status": "ASSIGN"}
+    step = lambda acts, st: {"Observation": "", "Thought": "", "Actions": acts, "Status": st, "Plan": "", "Comment": ""}
+    search = {"Function": "search_controls", "ControlLabel": "", "Args": json.dumps({"query": "Bold"})}
+    visit = {"Function": "visit", "ControlLabel": "", "Args": json.dumps({"target_funcs": [{"id": fid(executor, "Columns")}]})}
+    llm = ScriptedLLM([host, step([search], "CONTINUE"), step([visit], "CONTINUE"), step([], "FINISH"),
+                       {**host, "Status": "FINISH"}])
+    ctx = RunContext("r5", app, "Fake", "s4", llm, tmp_path / "run", JsonlLog(tmp_path / "c.jsonl"),
+                     JsonlLog(tmp_path / "a.jsonl"), executor=executor, screenshots=False,
+                     retriever=Retriever(executor.topo, HashEmbedder(), cache_dir=None),
+                     retrievals=JsonlLog(tmp_path / "r.jsonl"))
+    out = run_task(ctx, "Turn on columns")
+    assert out["end_status"] == "FINISH" and app.columns == 1
+    first, second = llm.calls[1][1], llm.calls[2][1]
+    assert f"## {RETRIEVED}" in first and 'Search "turn on Columns"' in first and "Columns(" in first
+    assert 'Search "Bold"' not in first and 'Search "Bold"' in second
+    assert "Navigation forest of Fake (retrieved)" in llm.calls[1][0] and "Root_" not in llm.calls[1][0]
+    queries = [json.loads(l)["query"] for l in (tmp_path / "r.jsonl").read_text().splitlines()]
+    assert queries == ["turn on Columns", "Bold"]
+    calls = [json.loads(l) for l in (tmp_path / "c.jsonl").read_text().splitlines()]
+    assert calls[1]["sections"]["topology"] == 0 and calls[1]["sections"][f"user:{RETRIEVED}"] > 0
+
+
+def test_s4_prompt_and_api_gating(app):
+    from macdmi.agent.actions import ActionRunner
+    from macdmi.agent.prompts import app_system, host_system
+    s3, s4 = app_system("Fake", "s3", "Root_1[]", "{}"), app_system("Fake", "s4")
+    assert "search_controls" in s4 and "search_controls" not in s3
+    assert "core topology" not in s4 and 'node marked "..."' not in s4 and 'node marked "..."' in s3
+    assert "Root_1[]" not in s4 and "visit interface" in host_system("Fake", "s4")
+    assert "unavailable" in ActionRunner(app, "s3").check_turn([{"Function": "search_controls"}])
+    assert ActionRunner(app, "s4").check_turn([{"Function": "search_controls"}]) is None
+
+
+# ---- prompt v2 and the multi-surface Numbers plan -------------------------------------------------------
+def test_prompt_v2_adds_upstream_examples_and_rules_v1_unchanged():
+    import hashlib
+    from macdmi.agent import prompts as p
+    v1_sha = hashlib.sha256((p.APP_SYSTEM + p.HOST_SYSTEM + p.GUI_APIS + p.DMI_APIS + p.DMI_RULES).encode()).hexdigest()[:16]
+    assert v1_sha == "93037461ddd6ec6b"  # the prompts of sweep main1
+    for s in ("s1", "s2", "s3", "s4"):
+        v1, v2 = p.app_system("Fake", s, "Root_1[]", "{}"), p.app_system("Fake", s, "Root_1[]", "{}", "v2")
+        assert "## Examples" not in v1 and v2.startswith(v1.split("## Rules")[0]) and v2.endswith(p.APP_EXAMPLES)
+        assert (p.VISIT_RULES_UPSTREAM in v2) == (s in ("s3", "s4")) and p.VISIT_RULES_UPSTREAM not in v1
+    assert not any(a in p.APP_EXAMPLES for a in ("Pages", "Numbers", "Keynote"))  # no task solution leaks
+
+
+def test_numbers_ms_plan_and_tasks():
+    from macdmi.eval.checks import holds
+    from macdmi.eval.runner import MULTI_TASKS, plan_runs
+    from macdmi.eval.tasks import load_tasks
+    runs = plan_runs("numbers_ms", MULTI_TASKS)
+    assert len(runs) == 24 and {r[1] for r in runs} == {"s1", "s4"} and {r[2] for r in runs} == {"terra", "luna"}
+    tasks = {t["id"]: t for t in load_tasks()[1]}
+    assert all(tasks[t]["tier"] == "multi-surface" and tasks[t]["extra"] and len(tasks[t]["check"]) >= 3 for t in MULTI_TASKS)
+    assert holds("all_num_eq", "14.0, 14", 14) and not holds("all_num_eq", "14.0, 12.0", 14)

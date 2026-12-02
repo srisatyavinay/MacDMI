@@ -1,0 +1,36 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and add one footer row to the table.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Format the existing selection using the Text inspector before adding the footer. | Actions: click_input(AW, {"button": "left"}) -> ok | Comment: Opening text formatting for the selected Region cells.
+Step 3: Thought: Apply the three requested text settings to the existing selection. | Actions: click_input(BF, {"button": "left"}) -> ok; set_edit_text(BD, {"text": "14"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BY, {"button": "left"}) -> ok | Comment: Formatting the selected Region cells.
+Step 4: Thought: The text formatting is complete. Open the Table inspector to add a footer row. | Actions: click_input(AU, {"button": "left"}) -> ok | Comment: Opening table settings.
+Step 5: Thought: Use the footer row count control, then verify that existing data remains intact and a footer was added. | Actions: click_input(BK, {"button": "left"}) -> ok | Comment: Opening the footer row count menu.
+Step 6: Thought: Select 1 to add a footer row, then verify the table. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Setting the footer row count to one.
+Step 7: Thought: Undo the footer conversion, add a blank seventh row, then designate that blank row as the footer to preserve all data rows. | Actions: keyboard_input(, {"keys": "cmd+z"}) -> ok | Comment: Correcting the footer so the existing data remains in body rows.
+Step 8: Thought: Add a blank seventh row before making it the footer, preserving all existing body rows. | Actions: set_edit_text(BL, {"text": "7"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Adding a blank row for the footer.
+Step 9: Thought: Convert the new blank row into the single footer row. | Actions: click_input(BQ, {"button": "left"}) -> ok | Comment: Opening the footer row count menu.
+Step 10: Thought: Set the blank seventh row as the single footer row. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Adding one footer row without changing existing data.
+Step 11: Thought: The footer count is confirmed. Check the selected cells' text settings to verify all requested formatting. | Actions: click_input(BC, {"button": "left"}) -> ok | Comment: Checking the selected cells' text formatting.
+Step 12: Thought: All requested changes are verified. | Actions: (no action) | Comment: Formatted the selected Region cells and added one footer row while preserving the existing data.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

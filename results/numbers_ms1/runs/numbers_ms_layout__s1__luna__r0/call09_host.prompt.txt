@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the table to have 2 header rows and 2 header columns, and add 1 footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll adjust each count in the Headers & Footer section, starting with the header row count. | Actions: click_input(BI, {"button": "left", "double": false}) -> ok | Comment: Opening the header row count menu.
+Step 3: Thought: Choose 2 for the header row count, then adjust header columns and footer rows in the Table sidebar. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Setting header rows to 2.
+Step 4: Thought: I’ll change the header column count first, then choose 2 from its menu. | Actions: click_input(BH, {"button": "left", "double": false}) -> ok | Comment: Opening the header column count menu.
+Step 5: Thought: Select 2 header columns, then verify the sidebar and set the footer count to 1 if it has not already been set. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Setting header columns to 2.
+Step 6: Thought: Both header counts are already correct. I’ll open the footer row count menu and select 1. | Actions: click_input(BJ, {"button": "left", "double": false}) -> ok | Comment: Opening the footer row count menu.
+Step 7: Thought: Select 1 for the footer row count, then verify the updated value in the Table sidebar. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Setting footer rows to 1.
+Step 8: Thought: All three requested counts are visible and correct, so the task is complete. | Actions: (no action) | Comment: Set the selected table to 2 header rows, 2 header columns, and 1 footer row.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

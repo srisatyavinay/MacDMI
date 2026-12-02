@@ -62,6 +62,17 @@ Aligned with upstream UFO2 as configured in the DMI repo (`ufo/config/config_dev
 - **The screenshot is a screen region (macOS-specific).** It covers the focused window plus any open menu, popover or sheet that hangs past it (`screencapture -R`), like UFO2's capture of its window rectangle. A per-window capture (`screencapture -l`) does not line up with AX frames when a popup menu extends past the document window: boxes were shifted by about a row and to the right. `click_on_coordinates` fractions refer to this region.
 - **HostAgent image.** UFO2 gives the HostAgent a desktop screenshot; ours is the same region capture of the app. There is one app per task, so the rest of the desktop would add only noise.
 
+## 4c. AppAgent prompt: in-context examples and visit rules (port gap, found 2026-12-02)
+
+- **Prompt v1 (sweep `main1`) left out two parts of upstream's AppAgent prompt.** This is a gap in the port, not an OS difference, and it was not recorded before:
+  - the in-context examples (`ufo/prompts/examples/visual/app_agent_example_as.yaml`, 10 examples, given to every setting). They teach several targets in one `visit`, "no need to output a series of navigation operations", and "select with the GUI first, then visit";
+  - most of the per-app `visit` rules (`ufo/prompts/apps/*/api.yaml`, rules 0–12). v1's `DMI_APIS` keeps the format but not the rules: batch independent steps in one array, prerequisites first, toggle state, modal dialogs, incomplete forest.
+- **Prompt v2 (`--prompts v2`, from sweep `numbers_ms1`) restores both:**
+  - `APP_EXAMPLES` is added for every setting. The 10 examples are translated to this response schema and to macOS: letter labels, our API names (`texts` → `get_texts`, `scroll_to_percent` → `set_scrollbar_pos`), `{ENTER}` → `return`, and generic apps (mail, text editor, reminders). None is an iWork app, so no task solution leaks.
+  - `VISIT_RULES_UPSTREAM` is added for S3 and S4: a condensed port of rules 1–3, 6, 10–12. The Edit/Return rule is dropped because our executor presses Return after text in a field.
+  - The examples that put an action and `FINISH` in one response are written as `CONTINUE` with `Plan: <FINISH>`. This harness finishes only in an action-free response after observing, which keeps the paper's 4-call one-shot count (§5.3).
+- **v1 is unchanged and stays the default,** so `main1` remains reproducible (prompts sha `93037461ddd6ec6b`, tested). Runs record `prompt_version`, and `env.json` records the v2 sha.
+
 ## 5. Input
 
 - **Keys.** Upstream uses pywinauto `type_keys` (`{VK_CONTROL}` syntax). MacDMI posts Quartz `CGEvent`s to the app's pid, with a `cmd+shift+n` grammar (Cmd where Windows uses Ctrl).

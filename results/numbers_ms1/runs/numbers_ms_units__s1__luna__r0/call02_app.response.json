@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units data cells C2:C6 are selected. The right-hand Format inspector is currently on the Table tab; Cell and Text tabs are available.",
+ "Thought": "Open the Cell tab to set the selected cells' number format, then use the Text tab for bold, left alignment, and wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the number format to Number on the Cell tab; then open the Text tab, enable bold, left alignment, and text wrapping. Verify the resulting formatting.",
+ "Comment": "Opening Cell formatting for the selected Units cells."
+}

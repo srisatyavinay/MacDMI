@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Units cells (C2:C6) remain highlighted. The Cell inspector shows Data Format set to Automatic; the text formatting controls are not currently displayed.",
+ "Thought": "Set the selected cells' data format to Number using the functional Number menu item. Then inspect the resulting state before applying the remaining formatting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1952,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the number format, inspect current bold and wrap states, then enable any that are off and set left alignment.",
+ "Comment": "Applying Number format to the selected Units cells."
+}

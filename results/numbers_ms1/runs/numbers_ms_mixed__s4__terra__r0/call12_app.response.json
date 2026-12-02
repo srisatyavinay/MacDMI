@@ -1,0 +1,14 @@
+{
+ "Observation": "All five records are present in rows 2–6. Row 7 is blank, and the table inspector shows one footer row. The Region values appear bold.",
+ "Thought": "The separate footer is in place. Verify the selected Tablet Region cell retains 14-point text and wrapping after the row changes.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected Region cell’s formatting, then finish.",
+ "Comment": "The blank footer is separate from all five data records."
+}

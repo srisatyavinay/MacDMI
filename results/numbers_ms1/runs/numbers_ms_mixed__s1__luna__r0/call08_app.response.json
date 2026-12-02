@@ -1,0 +1,8 @@
+{
+ "Observation": "The Table inspector shows Footer row count set to 1. The selected Region cells were shown bold at 14 pt with “Wrap text in cell” enabled in the Text inspector.",
+ "Thought": "The requested formatting and footer row are in place and verified on screen.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Set the selected Region cells to bold, 14 pt, with text wrapping on, and added one footer row."
+}

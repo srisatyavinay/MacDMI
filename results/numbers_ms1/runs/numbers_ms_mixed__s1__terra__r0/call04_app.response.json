@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells B2:B6 are bold at 14 pt, and Wrap text in cell is on.",
+ "Thought": "The text formatting is complete. Open the Table inspector to add a footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Add one footer row and verify the table.",
+ "Comment": "Opening table settings."
+}

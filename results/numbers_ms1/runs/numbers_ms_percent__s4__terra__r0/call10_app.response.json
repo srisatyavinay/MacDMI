@@ -1,0 +1,19 @@
+{
+ "Observation": "The five margin cells are selected and show percentages. Italic and centered alignment are on; the font size is 10 pt.",
+ "Thought": "Set the visible font-size field directly to 16 pt and commit it.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BE",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected cells are 16 pt, then finish.",
+ "Comment": "Setting the selected margins to 16 pt."
+}

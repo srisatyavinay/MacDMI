@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has six rows, no footer, and the Tablet Region cell is now bold. All five records remain intact.",
+ "Thought": "Add a seventh blank row before converting it to a footer.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BK",
+   "Args": "{\"text\":\"7\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the new blank bottom row as the footer and verify the records and formatting.",
+ "Comment": "Adding a blank row below the Tablet record."
+}

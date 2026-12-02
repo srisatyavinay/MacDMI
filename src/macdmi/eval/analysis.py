@@ -21,10 +21,15 @@ from pathlib import Path
 from ..model.build import load_config
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
-SETTING_NAMES = {"s1": "GUI-only", "s2": "GUI-only + Nav.forest", "s3": "GUI+DMI"}
+SETTING_NAMES = {"s1": "GUI-only", "s2": "GUI-only + Nav.forest", "s3": "GUI+DMI", "s4": "GUI+DMI (retrieved)"}
+SETTINGS = tuple(SETTING_NAMES)
+DMI = ("s3", "s4")  # settings with visit (S4: retrieved forest slice instead of the core topology; our extension)
+KNOWLEDGE = {"s1": "/", "s2": "Nav.forest", "s3": "Nav.forest", "s4": "Retrieved forest"}
+RETRIEVED = "user:Controls retrieved from the navigation forest"
 MODEL_NAMES = {"terra": "GPT-6.1 Terra (medium)", "terra_none": "GPT-6.1 Terra (none)", "luna": "GPT-6 Luna (medium)"}
-# validated categorical slots 1-3 of the dataviz reference palette (all-pairs CVD-safe in light mode)
-COLORS = {"s1": "#257de0", "s2": "#f47230", "s3": "#00b894"}
+# validated categorical slots 1-4 of the dataviz reference palette (adjacent-pair CVD-safe in light mode; bars
+# carry value labels and a legend, which the slot 2-4 contrast warning requires)
+COLORS = {"s1": "#257de0", "s2": "#f47230", "s3": "#00b894", "s4": "#f2a600"}
 INK, INK2, GRID = "#1f1f1f", "#5c5c5c", "#e4e4e4"
 APPS = ("pages", "numbers", "keynote")
 CRAWL_APPS = APPS + ("calculator",)  # Calculator: crawled for RQ1 only, no tasks
@@ -175,7 +180,7 @@ def t3_main(d: Data) -> str:
     rows = []
     for mk, s in d.configs():
         x = summary(d.groups[(mk, s)])
-        rows.append([SETTING_NAMES["s3" if s == "s3" else "s1"], "Nav.forest" if s != "s1" else "/", MODEL_NAMES.get(mk, mk),
+        rows.append([SETTING_NAMES["s1" if s == "s2" else s], KNOWLEDGE[s], MODEL_NAMES.get(mk, mk),
                      f"{fmt(x['sr'], pct=True)} ({x['succ']}/{x['n']})", fmt(x["steps"]), fmt(x["time"], 1),
                      fmt(x["tokens"], 0), fmt(x["cost"], 4), fmt(x["cost_all"], 4), x["harness_errors"]])
     return table(["Interface", "Knowledge", "Model", "SR", "Steps", "Time (s)", "Tokens/task", "$/task (succ.)",
@@ -200,12 +205,12 @@ def normalized_core_steps(d: Data) -> dict:
 def s1_one_shot(d: Data) -> str:
     rows = []
     for mk, s in d.configs():
-        if s != "s3":
+        if s not in DMI:
             continue
         ok = [r for r in d.groups[(mk, s)] if r.get("success")]
         one = sum(1 for r in ok if r.get("steps") == 4)
-        rows.append([MODEL_NAMES.get(mk, mk), f"{one}/{len(ok)}", fmt(one / len(ok) if ok else None, pct=True)])
-    return table(["Model", "Successful GUI+DMI runs in 4 calls", "Share"], rows)
+        rows.append([MODEL_NAMES.get(mk, mk), SETTING_NAMES[s], f"{one}/{len(ok)}", fmt(one / len(ok) if ok else None, pct=True)])
+    return table(["Model", "Interface", "Successful runs in 4 calls", "Share"], rows)
 
 
 def t4_overhead(d: Data) -> str:
@@ -223,19 +228,19 @@ def t4_overhead(d: Data) -> str:
         pm = mean([c.get("prompt_tokens") for c in cs])
         prompt_mean[key] = pm
         rows.append([MODEL_NAMES.get(key[0], key[0]), SETTING_NAMES[key[1]], len(cs), fmt(pm, 0), fmt(sec("system"), 0),
-                     fmt(sec("topology"), 0), fmt(sec("user:Control items on the current screen"), 0),
+                     fmt(sec("topology") + sec(RETRIEVED), 0), fmt(sec("user:Control items on the current screen"), 0),
                      fmt(mean([c.get("image_tokens_est") for c in cs]), 0), fmt(sec("user:Step history"), 0),
                      fmt(sec("user:Texts of data items (passive get_texts)"), 0),
                      fmt(mean([(c.get("cached_tokens") or 0) / c["prompt_tokens"] for c in cs if c.get("prompt_tokens")]), pct=True),
                      fmt(mean([c.get("latency_s") for c in cs]), 1)])
     share = []
-    for mk in {k[0] for k in prompt_mean}:
-        if (mk, "s1") in prompt_mean and (mk, "s3") in prompt_mean:
-            extra = prompt_mean[(mk, "s3")] - prompt_mean[(mk, "s1")]
-            topo = mean([c["sections"].get("topology", 0) for c in by[(mk, "s3")]])
-            share.append(f"- {MODEL_NAMES.get(mk, mk)}: GUI+DMI adds {extra:.0f} prompt tokens per AppAgent call over "
+    for mk, s in sorted(k for k in prompt_mean if k[1] in DMI):
+        if (mk, "s1") in prompt_mean:
+            extra = prompt_mean[(mk, s)] - prompt_mean[(mk, "s1")]
+            topo = mean([c["sections"].get("topology", 0) + c["sections"].get(RETRIEVED, 0) for c in by[(mk, s)]])
+            share.append(f"- {MODEL_NAMES.get(mk, mk)}: {SETTING_NAMES[s]} adds {extra:.0f} prompt tokens per AppAgent call over "
                          f"GUI-only; {fmt(topo / extra if extra else None, pct=True)} of that is the navigation topology.")
-    return table(["Model", "Interface", "AppAgent calls", "Prompt tok/call", "Instructions", "Topology", "Control list",
+    return table(["Model", "Interface", "AppAgent calls", "Prompt tok/call", "Instructions", "Topology (S4: retrieved)", "Control list",
                   "Screenshot (est.)", "History", "Passive texts", "Cache hit", "Latency/call (s)"], rows) + \
         ("\n\n" + "\n".join(share) if share else "")
 
@@ -247,10 +252,10 @@ def t6_executor(d: Data) -> str:
     codes = Counter((c.get("error") or {}).get("code") for c in cmds if not c.get("ok"))
     parse = Counter((a.get("result") or {}).get("error", {}).get("code") for a in visits
                     if (a.get("result") or {}).get("error"))
-    s3 = [a for a in d.actions if run_cfg.get(a["run_id"], ("", ""))[1] == "s3" and a.get("function")]
-    gui = sum(1 for a in s3 if a["function"] in GUI_FUNCS)
+    dmi = [a for a in d.actions if run_cfg.get(a["run_id"], ("", ""))[1] in DMI and a.get("function")]
+    gui = sum(1 for a in dmi if a["function"] in GUI_FUNCS)
     ifaces = Counter((a["function"], "ok" if a.get("ok") else (a.get("error") or {}).get("code"))
-                     for a in s3 if a["function"] not in GUI_FUNCS | {"visit", "further_query"})
+                     for a in dmi if a["function"] not in GUI_FUNCS | {"visit", "further_query", "search_controls"})
     lines = [table(["visit calls", "commands executed", "commands ok", "retries (mean)", "fuzzy rescues", "surfaces closed",
                     "path length (mean)", "seconds/command (mean)"],
                    [[len(visits), len(cmds), sum(1 for c in cmds if c.get("ok")), fmt(mean([c.get("retries") for c in cmds])),
@@ -258,14 +263,16 @@ def t6_executor(d: Data) -> str:
                      fmt(mean([len(c.get("path", [])) for c in cmds])), fmt(mean([c.get("seconds") for c in cmds]))]]),
              "", "Command failures by code: " + (", ".join(f"{k}: {v}" for k, v in codes.most_common()) or "none"),
              "Rejected visit calls: " + (", ".join(f"{k}: {v}" for k, v in parse.most_common()) or "none"),
-             f"GUI (slow-path) actions in GUI+DMI runs: {gui} of {len(s3)} ({fmt(gui / len(s3) if s3 else None, pct=True)})",
+             f"GUI (slow-path) actions in GUI+DMI runs (S3 and S4): {gui} of {len(dmi)} ({fmt(gui / len(dmi) if dmi else None, pct=True)})",
              "State/observation interface calls: " + (", ".join(f"{f} {o}: {n}" for (f, o), n in ifaces.most_common()) or "none")]
     used = {a["run_id"] for a in visits}
-    for mk in sorted({mk for mk, st in run_cfg.values() if st == "s3"}):
-        rs = [r for r, (m, st) in run_cfg.items() if m == mk and st == "s3"]
+    searched = {a["run_id"] for a in d.actions if a.get("function") == "search_controls"}
+    for mk, s in sorted({v for v in run_cfg.values() if v[1] in DMI}):
+        rs = [r for r, v in run_cfg.items() if v == (mk, s)]
         n = sum(r in used for r in rs)
-        lines.append(f"GUI+DMI runs that called `visit` ({MODEL_NAMES.get(mk, mk)}): {n} of {len(rs)} "
-                     f"({fmt(n / len(rs) if rs else None, pct=True)})")
+        lines.append(f"{SETTING_NAMES[s]} runs that called `visit` ({MODEL_NAMES.get(mk, mk)}): {n} of {len(rs)} "
+                     f"({fmt(n / len(rs) if rs else None, pct=True)})"
+                     + (f"; called `search_controls`: {sum(r in searched for r in rs)}" if s == "s4" else ""))
     return "\n".join(lines)
 
 
@@ -304,7 +311,7 @@ def t5_failures(d: Data) -> str:
     if not rows_:
         return "_No failure labels yet (`python -m macdmi.eval.failures <sweep>`)._"
     rows = []
-    for s in ("s1", "s2", "s3"):
+    for s in SETTINGS:
         rs = [r for r in rows_ if r["setting"] == s]
         if not rs:
             continue
@@ -378,7 +385,7 @@ def _grouped(path: Path, title: str, ylabel: str, data: dict, value_fmt):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     models = list(data)
-    settings = [s for s in ("s1", "s2", "s3") if any(data[m].get(s) is not None for m in models)]
+    settings = [s for s in SETTINGS if any(data[m].get(s) is not None for m in models)]
     if not models or not settings:
         return
     fig, ax = plt.subplots(figsize=(1.9 * len(models) + 2.4, 3.6), dpi=200)
@@ -414,7 +421,7 @@ def f1_success(d: Data, out: Path):
 def f2_core_steps(d: Data, out: Path):
     ncs = normalized_core_steps(d)
     _grouped(out / "F2_core_steps.png", "Normalized core steps (tasks solved by every interface)", "Core LLM calls",
-             {m: {s: v for s, v in x.items() if s in ("s1", "s2", "s3")} for m, x in ncs.items()}, lambda v: f"{v:.2f}")
+             {m: {s: v for s, v in x.items() if s in SETTINGS} for m, x in ncs.items()}, lambda v: f"{v:.2f}")
 
 
 def f3_failures(d: Data, out: Path):
@@ -422,7 +429,7 @@ def f3_failures(d: Data, out: Path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     rows_ = failure_rows(d)
-    settings = [s for s in ("s3", "s1") if any(r["setting"] == s for r in rows_)]
+    settings = [s for s in ("s4", "s3", "s1") if any(r["setting"] == s for r in rows_)]
     if not settings:
         return
     fig, ax = plt.subplots(figsize=(6.4, 1.2 + 0.5 * len(settings)), dpi=200)
@@ -457,7 +464,8 @@ def report(sweeps: list[str], out: Path, topo_root: Path) -> Path:
     f2_core_steps(d, out)
     f3_failures(d, out)
     ncs = normalized_core_steps(d)
-    ncs_rows = [[MODEL_NAMES.get(m, m), len(x["tasks"]), *[fmt(x.get(s)) for s in ("s1", "s2", "s3")]] for m, x in ncs.items()]
+    shown = ["s1", "s2", "s3"] + (["s4"] if any("s4" in x for x in ncs.values()) else [])
+    ncs_rows = [[MODEL_NAMES.get(m, m), len(x["tasks"]), *[fmt(x.get(s)) for s in shown]] for m, x in ncs.items()]
     md = f"""# MacDMI results (sweeps: {', '.join(sweeps)}; {len(d.runs)} runs)
 
 ## RQ1 · T1 Build cost and size
@@ -478,7 +486,7 @@ SR over all runs; Steps, Time, Tokens and $/task over successful runs only.
 ## RQ2 · F2 Normalized core steps (paper Fig. 5b)
 Core steps = LLM calls − 3; averaged per task, then over the tasks solved by every interface of that model.
 
-{table(["Model", "Common tasks", "GUI-only", "GUI-only + Nav.forest", "GUI+DMI"], ncs_rows)}
+{table(["Model", "Common tasks", *[SETTING_NAMES[s] for s in shown]], ncs_rows)}
 
 ![F1](F1_success.png) ![F2](F2_core_steps.png)
 

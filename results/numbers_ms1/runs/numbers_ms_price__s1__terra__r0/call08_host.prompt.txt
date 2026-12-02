@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected prices as currency, make them bold, align them to the right, and set the font size to 14 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Use the Cell formatting panel to set currency. | Actions: click_input(AV, {"button": "left"}) -> ok | Comment: Opening cell formatting for the selected prices.
+Step 3: Thought: Open the data format menu to choose currency. | Actions: click_input(AY, {"button": "left"}) -> ok | Comment: Opening the data format menu.
+Step 4: Thought: Choose Currency for the selected cells. | Actions: click_input(C, {"button": "left"}) -> ok | Comment: Applying currency format.
+Step 5: Thought: The Text inspector contains the font and alignment settings. | Actions: click_input(AW, {"button": "left"}) -> ok | Comment: Currency formatting is applied; opening text settings.
+Step 6: Thought: Apply bold and right alignment, then set the font size to 14 pt. | Actions: click_input(BF, {"button": "left"}) -> ok; click_input(BQ, {"button": "left"}) -> ok; set_edit_text(BD, {"text": "14"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying bold, right alignment, and 14 pt font.
+Step 7: Thought: All requested formatting is applied and verified. | Actions: (no action) | Comment: Formatted the selected prices as currency, bold, right-aligned, and 14 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

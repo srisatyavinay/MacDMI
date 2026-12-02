@@ -4,8 +4,15 @@ and iWork. The three settings differ only in the knowledge and API sections (pap
   s1  GUI-only                   GUI APIs
   s2  GUI-only + Nav.forest      GUI APIs, plus the navigation forest as knowledge (no visit)
   s3  GUI + DMI                  GUI APIs (slow path) + visit / further_query / state & observation APIs
+  s4  GUI + DMI, retrieved       as s3, but instead of the core topology the AppAgent gets the forest controls
+                                 retrieved for its sub-task (embeddings) and a search_controls API (our extension)
+Prompt versions: v1 (main1) as above; v2 adds upstream's AppAgent in-context examples (all settings) and its
+per-app visit rules (S3/S4), which v1 left out (ufo/prompts/examples/visual/app_agent_example_as.yaml,
+ufo/prompts/apps/*/api.yaml; OS_DIFFERENCES §4c).
 """
 from __future__ import annotations
+
+import json
 
 HOST_SYSTEM = """- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
 - Your responsibilities:
@@ -84,22 +91,123 @@ The navigation tree/forest below shows how the app's controls lead to one anothe
 Reference stubs into shared subtrees: {entry_refs}
 {forest}"""
 
+SEARCH_API = """
+- search_controls(Args: {"query": "..."}) — search the app's full navigation forest by meaning; the best-matching functional controls, with their ids and paths, are added to the retrieved controls shown from the next step on."""
+
+RETRIEVED_KNOWLEDGE = """
+## Navigation forest of {app} (retrieved)
+You do not see the whole navigation forest. Each step's prompt has a section "Controls retrieved from the navigation forest": the functional (leaf) controls of {app} that best match your sub-task, found by semantic search. Each is written as name(type)(desc:...)_id  path: Parent_id > ... > Parent_id; the path lists the navigation controls that lead to it (menus, inspector tabs, popovers). A control inside a shared subtree also shows [entry_ref_id: [...]]: pass it in its visit command. The list is ranked by similarity, not checked: read the names, descriptions and paths before choosing, and never visit a control only because it is first."""
+
+S4_RULES = """
+- If the control you need is not among the retrieved controls, call search_controls with the words {app} would use for it (menu, tab or button names, or what you see on screen), not the user's wording. To list every option under a navigation control from a path (for example all items of a popup), call further_query with that path node's id. A missing control does not mean the app cannot do it: search again or use the GUI APIs."""
+
 FOREST_AS_KNOWLEDGE_NOTE = """
 The forest is reference knowledge only: there is no visit API in this setting, so reach controls step by step with the GUI APIs."""
 
 
-def app_system(app: str, setting: str, forest_text: str = "", entry_refs: str = "") -> str:
-    knowledge = ""
+# Upstream api.yaml rules 1-3, 6, 11, 12 (condensed; macOS: the executor already presses Return after edit text).
+VISIT_RULES_UPSTREAM = """
+- Build target_funcs from functional controls only: the executor walks the path itself, so never list navigation controls or shortcut keys to "walk the path". When the sub-task needs several functional controls, declare them all in one target_funcs array in execution order instead of one per turn; put a prerequisite first (e.g. [{"id": 280}, {"id": 300}] when 300 only becomes enabled after 280).
+- Toggles (checkboxes, checkmarked menu items, style buttons such as bold) flip their current state: check their state in the screenshot or control list first, and do not access one that is already as wanted; to turn several off, access each that is on.
+- A modal dialog or sheet blocks controls outside it: confirm or close it before accessing others.
+- The forest may be incomplete, and a newly opened window may show default values you cannot know: access the modelled controls first, then decide the next step from what you observe.
+- If several ways can do the task, choose the most reliable one."""
+
+# Upstream's AppAgent examples (the same file for every setting), translated to this response schema and to macOS:
+# letter labels, our API names and keys, and Status FINISH only in a response without actions (this harness
+# observes the last action before finishing). Apps are generic; none is Pages, Numbers or Keynote.
+_EXAMPLES = [
+    ("Please send an email to jack@example.com to thank him for his contribution to the open-source project. My name is Zac.",
+     "Compose an email to Jack (jack@example.com) in the mail app thanking him for his open-source contribution, signed Zac.",
+     {"Observation": "The mail app's main window is open; no new-message window is open yet.",
+      "Thought": "The visit interface is unavailable, so I use the GUI APIs. The New Message button is in the control list; I click it to open a new message.",
+      "Actions": [{"Function": "click_input", "ControlLabel": "A", "Args": "{\"button\": \"left\", \"double\": false}"}],
+      "Status": "CONTINUE", "Plan": "(1) Enter the recipient. (2) Enter the subject. (3) Enter the body. (4) Send only if asked.",
+      "Comment": "Opening a new message window."},
+     "If visit is unavailable (no navigation forest is given), use only the GUI APIs; a control that is not on the screen must be navigated to first."),
+    ("Draft an email to Amy to ask her how she feels about the new project.",
+     "Draft an email to amy@example.com in the mail app asking how she feels about the new project.",
+     {"Observation": "A new-message window is open with To, Subject and body fields.",
+      "Thought": "visit is available and the three fields are functional (Edit) controls in the forest, so I fill all three in one visit call.",
+      "Actions": [{"Function": "visit", "ControlLabel": "", "Args": json.dumps({"target_funcs": [
+          {"id": 33, "text": "amy@example.com"}, {"id": 34, "text": "Your thoughts on the new project"},
+          {"id": 36, "text": "Dear Amy,\n\nHow do you feel about the new project? Let me know of any concerns.\n\nBest regards"}]})}],
+      "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "All fields filled in one visit; the user did not ask to send, so I finish after checking the screen."},
+     "Whether an edit needs Return to take effect depends on the control; for fields the executor presses Return itself."),
+    ("Send Tom a message with the text of framework.txt.", "Extract the full text of framework.txt.",
+     {"Observation": "framework.txt is open in the text editor; its text area is in the control list.",
+      "Thought": "get_texts reads the whole text of the text area, which completes this sub-task.",
+      "Actions": [{"Function": "get_texts", "ControlLabel": "C", "Args": "{}"}],
+      "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Reading the document text."},
+     "A document's main text area can be read with get_texts."),
+    ("Search for the word 'UFO' in the document.", "Search for the word 'UFO' in the document in the text editor.",
+     {"Observation": "The find bar is open and 'UFO' is already typed.",
+      "Thought": "The functional control Find Next has id 66 in the navigation forest; I access it directly with visit.",
+      "Actions": [{"Function": "visit", "ControlLabel": "", "Args": json.dumps({"target_funcs": [{"id": 66}]})}],
+      "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Searching; I finish once the result is on screen."}, ""),
+    ("Remind me to get the party dinner (5 people) ready before 5 PM today, with steps and notes.",
+     "Add the task 'Get party dinner (5 people) ready before 5 PM today' in the reminders app, then add steps and notes.",
+     {"Observation": "The reminders app is open with a field for a new reminder at the bottom.",
+      "Thought": "visit is unavailable, so I type the task into the new-reminder field and press return, in one action sequence.",
+      "Actions": [{"Function": "set_edit_text", "ControlLabel": "S", "Args": json.dumps({"text": "Get party dinner (5 people) ready before 5 PM today"})},
+                  {"Function": "keyboard_input", "ControlLabel": "", "Args": json.dumps({"keys": "return"})}],
+      "Status": "CONTINUE", "Plan": "(1) Open the new reminder's details. (2) Add the steps one by one. (3) Add the note.",
+      "Comment": "Creating the reminder; details follow."}, "Add each step one by one."),
+    ("Scroll to the middle of the slide list.", "Scroll to the middle of the slide list.",
+     {"Observation": "Several slides are listed; the control list has a scroll bar labelled AE.",
+      "Thought": "set_scrollbar_pos on the scroll bar's control moves straight to 50%.",
+      "Actions": [{"Function": "set_scrollbar_pos", "ControlLabel": "AE", "Args": json.dumps({"vertical": 50})}],
+      "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Scrolling to the middle."}, ""),
+    ("Give the first slide the title 'Project Update'.", "Type the title 'Project Update' on the first slide.",
+     {"Observation": "The first slide is visible; its title placeholder is on the canvas but not in the control list.",
+      "Thought": "The placeholder has no label, so I click it by coordinates, about (0.35, 0.4) of the window, to activate it.",
+      "Actions": [{"Function": "click_on_coordinates", "ControlLabel": "", "Args": json.dumps({"x": 0.35, "y": 0.4, "button": "left", "double": False})}],
+      "Status": "CONTINUE", "Plan": "(1) Type 'Project Update' into the activated title.", "Comment": "Activating the title placeholder."},
+     "Use click_on_coordinates only for something visible that is not in the control list."),
+    ("Select the two text boxes visible on the slide.", "Select the two text boxes visible on the slide.",
+     {"Observation": "Both text boxes are in the control list, labelled A and C.",
+      "Thought": "select_controls selects several controls at once, more reliably than shift-clicking.",
+      "Actions": [{"Function": "select_controls", "ControlLabel": "", "Args": json.dumps({"labels": ["A", "C"]})}],
+      "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Selecting both text boxes."},
+     "Prefer select_controls to shortcut keys for multiple selection when the controls are in the list."),
+    ("Make the text of the target object light green.", "First select the object, then access the light green text color control.",
+     {"Observation": "The target object is not selected; the light green control is not on screen.",
+      "Thought": "The object is not in the navigation forest, so I select it with a GUI click first. visit may not be combined with GUI APIs in one response, so the color comes next turn.",
+      "Actions": [{"Function": "click_input", "ControlLabel": "BF", "Args": "{\"button\": \"left\", \"double\": false}"}],
+      "Status": "CONTINUE", "Plan": "(1) Check the object is selected. (2) visit the light green control.", "Comment": "Selecting the object."},
+     "Select with the GUI APIs first, then use visit in the next response."),
+    ("Make the text of the target object light green.", "First select the object, then access the light green text color control.",
+     {"Observation": "The previous click selected the object, as the screenshot shows. The light green control is not on screen but is in the navigation forest.",
+      "Thought": "I access the control directly with visit; there is no need to output a series of navigation clicks.",
+      "Actions": [{"Function": "visit", "ControlLabel": "", "Args": json.dumps({"target_funcs": [{"id": 1000}]})}],
+      "Status": "CONTINUE", "Plan": "Check that the text is light green, then finish.", "Comment": "Applying the color."},
+     "If the sub-task can be done through visit, call it directly instead of a series of navigation clicks; ControlLabel is \"\"."),
+]
+APP_EXAMPLES = "\n\n## Examples\n" + "\n\n".join(
+    f"Example {i}\nUser request: {req}\nSub-task: {sub}\nResponse: {json.dumps(resp, ensure_ascii=False)}"
+    + (f"\nTip: {tip}" if tip else "") for i, (req, sub, resp, tip) in enumerate(_EXAMPLES, 1))
+
+
+def app_system(app: str, setting: str, forest_text: str = "", entry_refs: str = "", version: str = "v1") -> str:
+    knowledge, apis, rules = "", GUI_APIS, ""
     if setting in ("s2", "s3"):
         knowledge = FOREST_KNOWLEDGE.format(app=app, forest=forest_text, entry_refs=entry_refs)
         if setting == "s2":
             knowledge += FOREST_AS_KNOWLEDGE_NOTE
-    apis = GUI_APIS + ("\n" + DMI_APIS if setting == "s3" else "")
-    return APP_SYSTEM.format(app=app, apis=apis, knowledge=knowledge, rules=DMI_RULES if setting == "s3" else "")
+    if setting in ("s3", "s4"):
+        apis, rules = GUI_APIS + "\n" + DMI_APIS, DMI_RULES
+    if setting == "s4":
+        knowledge = RETRIEVED_KNOWLEDGE.format(app=app)
+        apis = apis.replace("when the core topology is not enough", "(for example all options of a popup)") + SEARCH_API
+        rules = rules.replace('If the control you need is not in the navigation forest but may sit under a node marked "...", '
+                              'call further_query on that node first, then visit the returned id. ', "") + S4_RULES.format(app=app)
+    if version == "v2" and setting in ("s3", "s4"):
+        rules += VISIT_RULES_UPSTREAM
+    return APP_SYSTEM.format(app=app, apis=apis, knowledge=knowledge, rules=rules) + (APP_EXAMPLES if version == "v2" else "")
 
 
 def host_system(app: str, setting: str) -> str:
-    return HOST_SYSTEM.format(app=app, visit_note=VISIT_NOTE if setting == "s3" else "")
+    return HOST_SYSTEM.format(app=app, visit_note=VISIT_NOTE if setting in ("s3", "s4") else "")
 
 
 APP_SCHEMA = {

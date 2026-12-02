@@ -11,6 +11,11 @@ from macdmi.ax import input as inp
 from macdmi.eval.checks import APP_NAMES, run_checks
 from macdmi.eval.tasks import load_tasks, prepare
 
+def _range(rng: str, *props) -> str:
+    """AppleScript setting range-level properties of table 1 (multi-surface Numbers tasks)."""
+    return "tell table 1 of sheet 1\n" + "".join(f'set {k} of range "{rng}" to {v}\n' for k, v in props) + "end tell"
+
+
 SOLUTIONS = {
     "pages_bold_title": 'set font of paragraph 1 of body text to "HelveticaNeue-Bold"',
     "pages_font_courier": 'set font of every paragraph of body text to "CourierNewPSMT"',
@@ -40,6 +45,19 @@ SOLUTIONS = {
                      "end repeat\nend tell",
     "keynote_duplicate_last2": "duplicate slide 3\nduplicate slide 4",  # a copy goes to the end
     "keynote_portrait": "set width to 1080\nset height to 1920",
+    # multi-surface Numbers tasks: the range-level properties the agent sets through the inspector
+    "numbers_ms_price": _range("D2:D6", ("format", "currency"), ("font name", '"HelveticaNeue-Bold"'), ("alignment", "right"),
+                               ("font size", 14)),
+    "numbers_ms_header": _range("A1:E1", ("font name", '"HelveticaNeue-Italic"'), ("font size", 18), ("alignment", "center"),
+                                ("text wrap", "true")),
+    "numbers_ms_layout": "tell table 1 of sheet 1\nset header row count to 2\nset header column count to 2\n"
+                         "set footer row count to 1\nend tell",
+    "numbers_ms_percent": _range("E2:E6", ("format", "percent"), ("font name", '"HelveticaNeue-Italic"'), ("alignment", "center"),
+                                 ("font size", 16)),
+    "numbers_ms_units": _range("C2:C6", ("format", "number"), ("font name", '"HelveticaNeue-Bold"'), ("alignment", "left"),
+                               ("text wrap", "true")),
+    "numbers_ms_mixed": _range("B2:B6", ("font name", '"HelveticaNeue-Bold"'), ("font size", 14), ("text wrap", "true"))
+                        .replace("end tell", "set footer row count to 1\nend tell"),
 }
 
 
@@ -64,14 +82,17 @@ def main(ids):
             continue
         app = prepare(t, apps[t["app"]])
         before = run_checks(t["app"], t["check"])
+        # multi-surface tasks: every sub-change must be needed, so each check must fail on the fixture on its own
+        held = [d for d in before["details"] if d["ok"]] if t["tier"] == "multi-surface" else []
         if SOLUTIONS[t["id"]] == "gui":
             blank_page(app)
         else:
             apple.run(f'tell application "{APP_NAMES[t["app"]]}" to tell front document\n{SOLUTIONS[t["id"]]}\nend tell')
         after = run_checks(t["app"], t["check"])
-        ok = not before["success"] and after["success"]
+        ok = not before["success"] and after["success"] and not held
         bad += not ok
-        print(f"{'OK  ' if ok else 'BAD '} {t['id']:22s} fixture={before['success']} solved={after['success']}")
+        print(f"{'OK  ' if ok else 'BAD '} {t['id']:22s} fixture={before['success']} solved={after['success']}"
+              + (f" already-true-on-fixture={[d['script'] for d in held]}" if held else ""))
         if not ok:
             for d in after["details"] + before["details"]:
                 print("      ", d["script"], d["op"], d.get("expect"), "->", d["observed"])

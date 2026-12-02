@@ -1,0 +1,14 @@
+{
+ "Observation": "The five prices display as currency and bold, and the inspector shows 14 pt, but the current selection is a separate text box; right alignment is not enabled. I need to select the price cells themselves before applying/verifying the formatting.",
+ "Thought": "Drag through the Price column's five data cells to select D2:D6; then inspect the selection and apply any missing formatting there.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.4,\"start_y\":0.225,\"end_x\":0.4,\"end_y\":0.337}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that D2:D6 is selected. Apply currency, bold, right alignment, and 14 pt to that range as needed, then verify.",
+ "Comment": "Selecting the five price cells instead of the unrelated text box."
+}

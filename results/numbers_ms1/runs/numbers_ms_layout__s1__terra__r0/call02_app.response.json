@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected. It currently has 1 header column, 1 header row, and 0 footer rows.",
+ "Thought": "Use the header and footer count controls in the Table sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header columns and rows to 2, then footer rows to 1; verify the counts.",
+ "Comment": "Opening the header column count menu."
+}

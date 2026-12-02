@@ -24,3 +24,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Embedding vectors for S4 retrieval (rebuilt from the topologies)
+.cache/

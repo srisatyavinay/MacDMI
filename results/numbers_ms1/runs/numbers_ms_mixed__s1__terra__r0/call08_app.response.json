@@ -1,0 +1,19 @@
+{
+ "Observation": "The footer count is back to 0, all five data rows remain present, and the Region cells remain selected and bold.",
+ "Thought": "Add a blank seventh row before making it the footer, preserving all existing body rows.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BL",
+   "Args": "{\"text\":\"7\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the footer count to one and verify the result.",
+ "Comment": "Adding a blank row for the footer."
+}

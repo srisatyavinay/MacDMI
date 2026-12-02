@@ -1,0 +1,29 @@
+{
+ "Observation": "Cells B2:B6 are selected. The Text inspector shows 10 pt, bold off, and wrapping off.",
+ "Thought": "Apply the three requested text settings to the existing selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify formatting, then add one footer row in the Table inspector.",
+ "Comment": "Formatting the selected Region cells."
+}

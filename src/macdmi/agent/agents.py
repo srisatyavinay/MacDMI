@@ -4,6 +4,8 @@ Flow (paper §5.3): the HostAgent assigns the sub-task (1 call); the AppAgent ac
 FINISH after observing its last action (its final call is the verification); the HostAgent then
 confirms the whole request (1 call). So a task done with a single core AppAgent call takes 4 LLM
 calls, and core steps = steps - 3, as in the paper. The cap is 30 LLM calls per task.
+In S4 the AppAgent gets, instead of the core topology, the forest controls retrieved for each assigned
+sub-task plus those its search_controls calls found (Retrieval below; logged to retrievals.jsonl).
 """
 from __future__ import annotations
 
@@ -21,6 +23,8 @@ from .observation import observe, previous_image
 from .prompts import APP_SCHEMA, HOST_SCHEMA, app_system, host_system
 
 MAX_STEPS = 30
+TOP_K = 20  # S4: controls retrieved per assigned sub-task
+RETRIEVED = "Controls retrieved from the navigation forest"
 QUERY_FUNCS = {"further_query", "get_texts"}  # their output is shown in full in the next prompt
 MAX_REASSIGN = 2  # HostAgent re-assignments after the first sub-task; then the run ends (REASSIGN_CAP)
 CURRENT = "Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):"
@@ -51,7 +55,7 @@ class RunContext:
     run_id: str
     app: object
     app_name: str
-    setting: str                     # s1 | s2 | s3
+    setting: str                     # s1 | s2 | s3 | s4
     llm: object
     run_dir: Path
     calls: JsonlLog
@@ -60,10 +64,41 @@ class RunContext:
     entry_refs: str = ""
     executor: object = None
     serialize_cfg: object = None
+    retriever: object = None         # S4: runtime.retrieve.Retriever
+    retrievals: JsonlLog | None = None
+    prompt_version: str = "v1"       # v2: upstream examples + visit rules (prompts.py)
     max_steps: int = MAX_STEPS
     screenshots: bool = True
-    timing: dict = field(default_factory=lambda: {"llm_s": 0.0, "observe_s": 0.0, "action_s": 0.0})
+    timing: dict = field(default_factory=lambda: {"llm_s": 0.0, "observe_s": 0.0, "action_s": 0.0, "retrieve_s": 0.0})
     steps: int = 0
+    retrieval_cost: float = 0.0
+
+
+class Retrieval:
+    """S4: every query's hits, kept for the whole run and shown in each AppAgent prompt (deduplicated)."""
+
+    def __init__(self, ctx: RunContext):
+        self.ctx, self.blocks = ctx, {}
+
+    def search(self, query: str, k: int) -> dict:
+        t0 = time.time()
+        hits, info = self.ctx.retriever.search(query, k)
+        self.ctx.timing["retrieve_s"] += time.time() - t0
+        self.ctx.retrieval_cost += info["cost"]
+        if self.ctx.retrievals:
+            self.ctx.retrievals.write({"run_id": self.ctx.run_id, "step": self.ctx.steps, "query": query, "k": k,
+                                       "hits": hits, **info})
+        self.blocks[query] = [i for i, _ in hits]
+        return {"ok": True, "query": query, "hits": [i for i, _ in hits]}
+
+    def text(self) -> str:
+        seen, out = set(), []
+        for q, ids in self.blocks.items():
+            new = [i for i in ids if i not in seen]
+            seen.update(ids)
+            out.append(f"Search \"{q}\":\n" + ("\n".join(f"- {self.ctx.retriever.render(i)}" for i in new)
+                                                 or "(no new controls)"))
+        return "\n\n".join(out)
 
 
 def _history_text(history: list[dict]) -> str:
@@ -73,7 +108,7 @@ def _history_text(history: list[dict]) -> str:
     for h in history[-12:]:
         acts = "; ".join(f"{a['function']}({a.get('label', '')}, {json.dumps(a.get('args', {}), ensure_ascii=False)[:150]}) -> "
                          f"{'ok' if a['ok'] else 'ERROR ' + json.dumps(a.get('error'), ensure_ascii=False)[:200]}"
-                         + (f" {json.dumps(a.get('result'), ensure_ascii=False)[:400]}" if a.get("function") in ("visit", "further_query", "get_texts") else "")
+                         + (f" {json.dumps(a.get('result'), ensure_ascii=False)[:400]}" if a.get("function") in ("visit", "further_query", "get_texts", "search_controls") else "")
                          for a in h["actions"]) or "(no action)"
         out.append(f"Step {h['step']}: Thought: {h['thought'][:300]} | Actions: {acts} | Comment: {h['comment'][:200]}")
     return "\n".join(out)
@@ -114,8 +149,9 @@ def _host(ctx: RunContext, request: str, history: list[dict], phase: str) -> dic
 def run_task(ctx: RunContext, request: str) -> dict:
     """Run one task; returns the run's agent-side metrics (the success check is done by the caller)."""
     t_start = time.time()
-    runner = ActionRunner(ctx.app, ctx.setting, ctx.executor, ctx.serialize_cfg)
-    system = app_system(ctx.app_name, ctx.setting, ctx.topology_text, ctx.entry_refs)
+    retrieval = Retrieval(ctx) if ctx.setting == "s4" else None
+    runner = ActionRunner(ctx.app, ctx.setting, ctx.executor, ctx.serialize_cfg, retrieval and retrieval.search)
+    system = app_system(ctx.app_name, ctx.setting, ctx.topology_text, ctx.entry_refs, ctx.prompt_version)
     history: list[dict] = []
     end_status, final_comment = "STEP_CAP", ""
     prev_obs, prev_labels, reassigned, query_out = None, [], 0, ""
@@ -123,15 +159,18 @@ def run_task(ctx: RunContext, request: str) -> dict:
     subtask, messages = host.get("CurrentSubtask") or request, host.get("Message") or []
     if host.get("Status") == "FAIL":
         end_status = "HOST_FAIL"
+    elif retrieval:
+        retrieval.search(subtask, TOP_K)
     while end_status == "STEP_CAP" and ctx.steps < ctx.max_steps:
         app_status = None
         while ctx.steps < ctx.max_steps - 1:  # keep one call for the HostAgent's confirmation
             t0 = time.time()
-            obs = observe(ctx.app, ctx.run_dir, ctx.steps, screenshot=ctx.screenshots, passive=ctx.setting == "s3")
+            obs = observe(ctx.app, ctx.run_dir, ctx.steps, screenshot=ctx.screenshots, passive=ctx.setting in ("s3", "s4"))
             ctx.timing["observe_s"] += time.time() - t0
             sections = {"User request": request, "Sub-task": subtask, "Tips from the HostAgent": "\n".join(messages),
                         "Step history": _history_text(history),
                         "Full results of your last step's further_query / get_texts": query_out,
+                        RETRIEVED: retrieval.text() if retrieval else "",
                         "Control items on the current screen": obs.control_text(),
                         "Texts of data items (passive get_texts)": obs.passive_texts}
             images, files = [], dict(obs.files)
@@ -189,6 +228,8 @@ def run_task(ctx: RunContext, request: str) -> dict:
                 end_status = "REASSIGN_CAP"
                 break
             subtask, messages = host.get("CurrentSubtask") or subtask, host.get("Message") or []
+            if retrieval and subtask not in retrieval.blocks:
+                retrieval.search(subtask, TOP_K)
     return {"end_status": end_status, "steps": ctx.steps, "core_steps": max(0, ctx.steps - 3),
             "agent_seconds": round(time.time() - t_start, 2), **{k: round(v, 2) for k, v in ctx.timing.items()},
-            "final_comment": final_comment}
+            "final_comment": final_comment, "retrieval_cost": round(ctx.retrieval_cost, 8)}

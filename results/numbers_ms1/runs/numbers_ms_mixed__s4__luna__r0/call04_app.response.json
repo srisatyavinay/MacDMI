@@ -1,0 +1,14 @@
+{
+ "Observation": "The Region cells B2:B6 remain selected. The table currently has zero footer rows, and the selected cell text appears not bold.",
+ "Thought": "Apply bold, set the selected cells’ font size to 14 pt, turn on wrapping, and set the table footer row count to one. These controls are available in the navigation forest.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":836},{\"id\":286,\"text\":\"14\"},{\"id\":1673,\"entry_ref_id\":[7]},{\"id\":777}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the resulting formatting and footer row count; finish once the requested changes are visible.",
+ "Comment": "Applying the requested formatting and adding one footer row."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Units cells are C2:C6. The Cell inspector is open, and Data Format is currently Automatic.",
+ "Thought": "Change the selected cells' data format to Number, then use the Text inspector for bold, left alignment, and text wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Number from the Data Format menu. Then open Text, apply bold, left alignment, and wrap text; verify the settings.",
+ "Comment": "Opening the Data Format options for the selected Units cells."
+}

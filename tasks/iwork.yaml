@@ -310,3 +310,92 @@ tasks:
     setup: []
     check:
       - {script: "font of every paragraph of body text", op: all_contain, expect: PTSans-Narrow}
+
+  # ---- Multi-surface Numbers tasks (2026-12-02; `extra`, run by the numbers_ms plan, not in main1) ----------
+  # 3-4 changes on a pre-selected range or table, spread over the Format inspector's Cell / Text / Table tabs,
+  # popups and menus, so GUI-only needs several navigate-observe rounds where DMI can declare every target in
+  # one visit. No colours (swatches are not in the forest) and no toggles with an unknown default state. Every
+  # property is settable and readable through AppleScript; each check must fail on the fixture (wrap is off,
+  # alignment automatic, formats automatic) and all pass when solved (scripts/verify_checkers.py).
+  - id: numbers_ms_price
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Format the selected prices as currency, make them bold, align them to the right, and set the font size to 14 pt."
+    fixture: &ms_fixture |
+      tell table 1 of sheet 1
+        set row count to 6
+        set column count to 5
+        set data_ to {{"Item", "Region", "Units", "Price", "Margin"}, {"Laptop", "North", 12, 1250, 0.25}, {"Monitor", "South", 30, 320, 0.4}, {"Server", "East", 4, 2400, 0.18}, {"Mouse", "West", 150, 89.5, 0.33}, {"Tablet", "North", 25, 1575, 0.5}}
+        repeat with r from 1 to 6
+          repeat with c from 1 to 5
+            set value of cell c of row r to item c of item r of data_
+          end repeat
+        end repeat
+        set text wrap of every cell to false
+      end tell
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "D2:D6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "format of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_contain, expect: currency}
+      - {script: "font name of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_contain, expect: Bold}
+      - {script: "alignment of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_contain, expect: right}
+      - {script: "font size of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_num_eq, expect: 14}
+  - id: numbers_ms_header
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected header cells italic, set them to 18 pt, center them, and turn on text wrapping."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "A1:E1" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: Italic}
+      - {script: "font size of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_num_eq, expect: 18}
+      - {script: "alignment of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: center}
+      - {script: "text wrap of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: "true"}
+  - id: numbers_ms_layout
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Change the table to have 2 header rows and 2 header columns, and add 1 footer row."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "C3:C3" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "header row count of table 1 of sheet 1", op: num_eq, expect: 2}
+      - {script: "header column count of table 1 of sheet 1", op: num_eq, expect: 2}
+      - {script: "footer row count of table 1 of sheet 1", op: num_eq, expect: 1}
+  - id: numbers_ms_percent
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Show the selected margins as percentages, make them italic, center them, and set the font size to 16 pt."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "E2:E6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "format of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_contain, expect: percent}
+      - {script: "font name of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_contain, expect: Italic}
+      - {script: "alignment of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_contain, expect: center}
+      - {script: "font size of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_num_eq, expect: 16}
+  - id: numbers_ms_units
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Format the selected units as numbers, make them bold, align them to the left, and wrap the text in the cells."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "C2:C6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "format of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: number}
+      - {script: "font name of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: Bold}
+      - {script: "alignment of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: left}
+      - {script: "text wrap of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: "true"}
+  - id: numbers_ms_mixed
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected regions bold at 14 pt with text wrapping on, and add one footer row to the table."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "B2:B6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: all_contain, expect: Bold}
+      - {script: "font size of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: all_num_eq, expect: 14}
+      - {script: "text wrap of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: all_contain, expect: "true"}
+      - {script: "footer row count of table 1 of sheet 1", op: num_eq, expect: 1}

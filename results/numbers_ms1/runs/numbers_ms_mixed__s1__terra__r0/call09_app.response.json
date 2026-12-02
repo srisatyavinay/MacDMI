@@ -1,0 +1,14 @@
+{
+ "Observation": "A blank seventh row is present, the five data rows remain intact, and the footer count is 0.",
+ "Thought": "Convert the new blank row into the single footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BQ",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select one footer row and verify the table.",
+ "Comment": "Opening the footer row count menu."
+}
