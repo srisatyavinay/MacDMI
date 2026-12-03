@@ -55,6 +55,7 @@ PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis --crawl-only      # RQ1 
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis final/complex --paper paper/generated --paper-tag Complex   # paper outputs (also final/simple ... --paper-tag Simple)
 cd paper && tectonic macdmi.tex                                          # project report PDF (acmart, IEEE refs)
 .venv/bin/python paper/poster/build_poster.py                            # 30x40 in poster from the course template -> paper/poster/macdmi_poster.pptx
+PYTHONPATH=src .venv/bin/python paper/poster/poster_figures.py           # final-round poster charts -> paper/poster/figures/ (for macdmi_poster_final.pptx)
 PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP server (stdio)
 ```
 

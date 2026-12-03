@@ -1107,6 +1107,19 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - `docs/RESULTS.md`, `docs/results/{final_complex,final_simple,crawl_summary.md}`, `docs/OS_DIFFERENCES.md`
   - `CLAUDE.md`
 
+### 2026-12-03 · uncommitted · Poster updated with the final-round results (Claude Code for Sri Satya Vinay Venneti)
+- What: `paper/poster/macdmi_poster_final.pptx` (the hand-made Google Slides draft, still on the `main1` numbers) was updated in place to the final round (`final/complex` + `final/simple`, 480 runs).
+  - **Charts, all new, PNG at poster-scale type:** (a) normalized core steps S1–S4 for multi-surface vs single-surface tasks, both models ("gain follows navigation depth"); (b) prompt tokens per AppAgent call vs core steps on multi-surface tasks (retrieval: S3→S4 moves left at about the same height); stability redrawn in the same style, with colours that no longer reuse the S1–S3 palette.
+  - **Text:** abstract, RQ2 (adds retrieval), Setup (30 tasks, 4 interfaces with S1–S4 definitions, 480 runs; the OSWorld-W/iWork-20 wording is gone), Solution bullets (34 shared rules, S4 retrieval), Evaluation stats (−42% Terra steps vs Office −43.5%; 7.2→2.9 core steps; −28% cost per successful run; 31K→11K prompt tokens S3→S4) with four insight bullets under the charts, Stability/failures (7 Luna failures: policy without DMI, control-not-document verification under DMI; 444/466 visit commands, 17% one-step, 44% GUI actions in S3/S4), and Next steps split into "Fix what we found" and "Future directions" with a new key takeaway.
+  - Layout: Problem shortened (32 pt) so Setup has room; Next steps widened (8.1 in), Stability narrowed (10.2 in).
+- Why: the user asked for the poster to show the new evaluation with insightful analysis of the plots and updated next steps.
+- Files: `paper/poster/macdmi_poster_final.pptx`, `paper/poster/poster_figures.py` (new: draws the charts from `Data`/`normalized_core_steps`/`stability_results` and prints every number the poster quotes), `paper/poster/figures/*.png`, `CLAUDE.md` (command).
+- Verified: `poster_figures.py` printouts match `docs/results/final_{complex,simple}/report.md`; the pptx passes `validate.py` (against the draft); rendered with Quick Look and inspected (no overflow or overlap).
+- Follow-up (user request): the stability bullet now also explains the French bars ("In French, IDs mostly survive (70–87%) but name-matched paths drop to 15–30%"); the stats row moved down 0.3 in; PDF re-exported.
+- Follow-up 2 (user request, after the replay result proved hard to explain): plain-language wording. Stability chart (b) is now "Routes that work from a fresh start" (no "core"); the bullet reads "Right control, wrong route" and gives the cause (the crawler credits a click with anything that appears after it, including side effects of edits and of earlier clicks; `crawl.py` diffs before/after snapshots and `restore` checks only the visible controls). Also: "mostly policy" for the non-DMI failures (the `pages_ms_body` S2 failure was labelled mechanism), the abstract's second gap, the first Next-steps item and the key takeaway use "routes". Re-exported the PDF and checked the render.
+- PDF: `paper/poster/macdmi_poster_final.pdf`, exported by Microsoft PowerPoint (AppleScript `save as PDF`); one 30×40 in page, Gill Sans embedded; the render was inspected.
+- Open: the poster text itself is typed (from the printed numbers), not generated; `build_poster.py`/`macdmi_poster.pptx` are still the old `main1` generator and output.
+
 ---
 
 ## Decisions
