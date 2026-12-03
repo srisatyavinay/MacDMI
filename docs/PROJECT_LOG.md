@@ -791,6 +791,30 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - Repeats (×3) for variance: with one run per cell, these are smoke-level numbers.
 - **Files:** `configs/apps/common.yaml`, `src/macdmi/model/{crawl,build}.py`, `topologies/numbers/16.0/*`, `src/macdmi/runtime/retrieve.py`, `src/macdmi/eval/{runner,analysis}.py`, `tasks/iwork.yaml`, `tests/test_runtime.py`, `docs/results/manual_effort.csv`.
 
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · Token totals of `numbers_ms2`, Mac-time accounting, plan for a second evaluation round (Claude Code)
+- **Token totals** (`numbers_ms2`, from `runs.jsonl`; prompt plus completion, cached tokens included):
+  - Terra: S1 337,452 vs S4 260,244 (−23%).
+  - Luna: S1 399,753 vs S4 328,020 (−18%).
+  - Both models: 737,205 vs 588,264.
+  - S4's retrieval queries added 292 (Terra) and 307 (Luna) embedding tokens. The index had been embedded and cached by the offline recall check.
+  - Reasoning tokens rose in S4: Terra 413 → 586, Luna 3,458 → 5,218.
+- **Mac time used so far** (from logged data):
+  - Crawls 2.7 h (`crawl_seconds`: Pages 35, Numbers 74, Keynote 55 min).
+  - All sweeps 2.5 h (`main1` 93 min, `numbers_ms1` 23, `numbers_ms2` 17, smokes and pilot about 20).
+  - Stability runs and checker verification were not timed, about 0.5 h.
+  - Total about 5.5 h of the 6 h limit.
+- **Measured wall time per run** (reset, agent and check): old tasks 36 s (`main1`); complex tasks 39 s (S1) and 43 s (S4) (`numbers_ms2`).
+- **`main1` design, for the record:** Terra S1 and S3 ×3 and S2 ×1 on 20 tasks; Luna S1 and S3 ×1 on 8 tasks (no S2).
+- **Plan for the second round** (presented 2026-12-02; not started; awaiting the user's choices):
+  - Drop `numbers_freeze_ab`. The task is marked in `tasks/iwork.yaml`, the raw runs are kept, and the analysis skips it. RQ3 then has no agent failures left, so the paper, poster and RESULTS text must be revised and the exclusion disclosed.
+  - S4 on the 19 remaining old tasks (plan `main_s4`), recommended with prompt v1 and the `main1` forests (the Numbers forest restored from git into `results/topologies_main1/`), so that it is comparable with `main1`.
+  - 6 complex tasks each for Pages and Keynote, designed offline against the existing forests (no recrawl) and approved by the user before live checker verification.
+  - Republish Pages and Keynote with the inserter rule.
+  - Plan `complex`: 18 tasks × S1–S4, reusing the `numbers_ms2` runs as repeat 0. Then tests, dry runs, a pilot of 8 runs, the sweeps, and two separate reports (old tasks; complex tasks).
+  - Estimates (15% margin): preparation 0.75 h / $0.5; `main_s4` 0.8 h / $2.4; `complex` A (Terra ×3) 3.8 h / $11.6, B (Terra ×2) 2.8 h / $7.7, C (Terra ×1) 1.7 h / $3.7.
+  - Needs a new Mac allowance; option B also needs the OpenRouter key limit raised ($8.4 left on the current key).
+  - Open questions: the repeat count; the prompt and forest version for S4 on the old tasks; reusing `numbers_ms2`; new limits.
+
 ---
 
 ## Decisions
@@ -831,6 +855,8 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-02 | New multi-step Numbers tasks: 6 multi-surface tasks, target pre-selected, no colours; smoke S1 vs S4 with Terra ×1 and Luna ×1 | Sri Satya Vinay Venneti |
 | 2026-12-02 | Port upstream DMI's AppAgent in-context examples (and visit rules) before the multi-step smoke (prompt v2; v1 kept for main1) | Sri Satya Vinay Venneti |
 | 2026-12-02 | After `numbers_ms1`: treat toolbar insert buttons as leaves and republish (Numbers), retrieve per clause, reword the footer tasks, then rerun `numbers_ms` (S1 vs S4, `numbers_ms2`) | Sri Satya Vinay Venneti |
+| 2026-12-02 | **Drop `numbers_freeze_ab`** from the evaluation (its two S3 failures came from `visit` blindly toggling a checkmarked menu item); no executor fix | Sri Satya Vinay Venneti |
+| 2026-12-02 | Second round (later): no recrawl; the old tasks keep their `main1` S1–S3 results and only get S4; new complex tasks for Pages and Keynote like the Numbers ones; complex tasks run in S1, S2, S3 and S4 | Sri Satya Vinay Venneti |
 
 ---
 
