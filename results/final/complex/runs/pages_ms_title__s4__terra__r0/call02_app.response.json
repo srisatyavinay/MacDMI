@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected. Its current font is Helvetica Neue Regular, 11 pt, and bold is off.",
+ "Thought": "Georgia and Bold are available as formatting controls. I will apply both to the selected heading, then set its size and inspect facing pages.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":169},{\"id\":342}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set 28 pt, enable facing pages, and verify.",
+ "Comment": "Applying Georgia Bold to the selected heading."
+}

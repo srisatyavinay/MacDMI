@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open, with Baskerville currently selected; Georgia is not visible in the current portion of the list.",
+ "Thought": "I’ll use the open font menu’s type-to-select behavior to jump to Georgia, then continue with the remaining formatting and document settings.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"g\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia in the font menu, set the heading to Bold and 28 pt, then enable facing pages in Document settings and verify the changes.",
+ "Comment": "Jumping to Georgia in the font list."
+}

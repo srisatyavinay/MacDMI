@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Sort the rows of the table by Price, from highest to lowest.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: A column sort command may directly sort the entire table by the selected Price column. I will find that command. | Actions: search_controls(, {"query": "Sort Descending"}) -> ok {"ok": true, "query": "Sort Descending", "hits": [216, 218, 217, 577, 575, 576, 574, 230, 914, 233]} | Comment: Looking for the descending sort command.
+Step 3: Thought: The Price column’s reference menu may offer a direct descending sort of the table. | Actions: click_input(K, {"button": "left"}) -> ok | Comment: Opening the Price column menu.
+Step 4: Thought: The Organize inspector provides sorting controls. I will open the sort column chooser. | Actions: visit(, {"target_funcs": [{"id": 218}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 218, "name": "Add a Column…", "pressed": ["Organize", "Sort", "Add a Column…"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Organize", "Sort", "Add a Column…"], "ok": true, "seconds": 3.09}], "dropped": [], "seconds": 3.1} | Comment: Opening the sort column chooser.
+Step 5: Thought: Choose Price as the sort key, then set descending order. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Adding Price as the sort column.
+Step 6: Thought: Open the order menu to choose descending. | Actions: click_input(AA, {"button": "left"}) -> ok | Comment: Changing the Price sort order.
+Step 7: Thought: Select Descending, then apply the sort to the entire table. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Choosing descending Price order.
+Step 8: Thought: The descending sort took effect for the entire table. | Actions: (no action) | Comment: Sorted Table 1 by Price from highest to lowest.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

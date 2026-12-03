@@ -1,0 +1,14 @@
+{
+ "Observation": "All body text is selected, and the Font family control currently shows Baskerville.",
+ "Thought": "Open the font family menu, then select Courier New from the available fonts.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New in the opened font menu and verify the font changed.",
+ "Comment": "Opening the font family menu for the selected document text."
+}

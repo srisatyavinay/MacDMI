@@ -1,0 +1,19 @@
+{
+ "Observation": "Table 1 is visible with the Price header in cell B1 and rows for Pen (2.5) and Book (12). The Format inspector is open.",
+ "Thought": "Select the Price column header, then switch to Organize to access the table's sort controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BZ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Organize controls, choose Price as the sort column, and sort descending (highest to lowest).",
+ "Comment": "Selecting the Price header and opening Organize."
+}

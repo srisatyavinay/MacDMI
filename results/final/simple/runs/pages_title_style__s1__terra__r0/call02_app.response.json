@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains “Quarterly report” on the first line, followed by three lines of body text.",
+ "Thought": "Select only the first line, then apply the requested character formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply 20 pt, bold, and red to the selected text, then verify.",
+ "Comment": "Selecting the first line without the remaining text."
+}

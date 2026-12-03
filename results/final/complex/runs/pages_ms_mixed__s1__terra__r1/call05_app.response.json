@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is visibly enlarged, and Facing Pages is currently off.",
+ "Thought": "Enable Facing Pages in the Document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on.",
+ "Comment": "Turning on Facing Pages."
+}

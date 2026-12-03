@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, and the second slide is currently selected. The first slide is visible as the top thumbnail in the navigator.",
+ "Thought": "Select the first slide before applying a slide transition. The top thumbnail's row is labelled A, so I will select it and then inspect the Animate controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Verify that slide 1 is selected. (2) Open Animate and apply Dissolve as its slide transition.",
+ "Comment": "Selecting the first slide."
+}

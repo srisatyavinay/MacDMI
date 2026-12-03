@@ -1,0 +1,14 @@
+{
+ "Observation": "The target line “Next steps are listed below.” is selected. The text inspector shows Baskerville, Regular, 11 pt, with bold off.",
+ "Thought": "Change the font family first using the visible font-family control, then verify the available choices before applying the remaining formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, turn on bold, set the size to 16 pt, then open Document settings and enable Facing Pages.",
+ "Comment": "Opening the font family menu for the selected line."
+}

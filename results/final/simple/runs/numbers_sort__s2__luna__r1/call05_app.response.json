@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open and currently has no sort rule; the table has Price values 2.5 and 12.",
+ "Thought": "Add a sort column and choose Price, then set descending order and run the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price as the sort column, set highest-to-lowest order, and apply Sort Now.",
+ "Comment": "Opening the sort-column menu."
+}

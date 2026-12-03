@@ -1,0 +1,29 @@
+{
+ "Observation": "The font menu is open with Galvji highlighted; Georgia is farther down the alphabetical list.",
+ "Thought": "Move down to Georgia and select it.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia, set Bold and 28 pt, then enable facing pages.",
+ "Comment": "Navigating to Georgia."
+}

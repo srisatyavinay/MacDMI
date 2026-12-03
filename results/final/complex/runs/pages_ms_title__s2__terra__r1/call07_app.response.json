@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading is visibly enlarged and bold. The document settings show Facing Pages is off.",
+ "Thought": "Turn on Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is enabled.",
+ "Comment": "Enabling facing pages."
+}

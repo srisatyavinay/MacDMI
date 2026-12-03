@@ -1,0 +1,7 @@
+{
+ "Observation": "Table 1 has columns Item, Price, and Qty. Pen is priced at 2.5 and Book at 12.",
+ "Thought": "Sorting Price in descending order should place Book above Pen while preserving each row’s data.",
+ "CurrentSubtask": "Sort the table rows by Price from highest to lowest.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

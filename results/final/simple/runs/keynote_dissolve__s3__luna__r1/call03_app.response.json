@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 1 is selected. The Format inspector is open, and the Animate inspector tab is available.",
+ "Thought": "Open the Animate inspector to access slide transition settings, then select Dissolve.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Animate panel and apply the Dissolve transition to the selected first slide.",
+ "Comment": "Opening the Animate inspector."
+}

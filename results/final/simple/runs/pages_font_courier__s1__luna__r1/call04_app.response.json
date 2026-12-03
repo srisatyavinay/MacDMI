@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open, the document text remains selected, and Courier New is visible as menu item AE.",
+ "Thought": "Choose Courier New for the selected text, then verify the font field and document appearance after the menu closes.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AE",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Courier New is applied to the selected document text.",
+ "Comment": "Selecting Courier New for all selected text."
+}

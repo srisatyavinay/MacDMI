@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected heading remains selected. Georgia is applied, while the typeface is Regular, the size is 11 pt, and Bold is off.",
+ "Thought": "Apply Bold and change the font size to 28 pt, then verify those changes before enabling Facing Pages in document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Bold and 28 pt on the selected heading. Then open Document settings, turn on Facing Pages, and verify the setting.",
+ "Comment": "Applying Bold and setting the selected heading to 28 pt."
+}

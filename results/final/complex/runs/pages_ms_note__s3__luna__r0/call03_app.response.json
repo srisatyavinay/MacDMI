@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is only “Next steps are listed below.” The formatting controls show Helvetica Neue, Regular, 11 pt, and bold off.",
+ "Thought": "Apply Courier New, 16 pt, and bold to the current selection only. Then inspect the Facing Pages setting before changing it, since its current state is not visible yet.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151},{\"id\":348},{\"id\":346,\"text\":\"16\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected line formatting. Open Document settings and turn on Facing Pages if it is currently off, then verify the setting.",
+ "Comment": "Applying the requested font, bold weight, and size to the selected line."
+}

@@ -1,0 +1,36 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the font size of the second paragraph ('Sales grew in every region this quarter.') to 24 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll place the insertion point in the second paragraph, select that line only, then set its font size to 24 pt. | Actions: click_on_coordinates(, {"x": 0.116, "y": 0.19, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Selecting the second paragraph text.
+Step 3: Thought: I should avoid applying 24 pt to a potentially overbroad selection. I’ll use Find to select the exact sentence, then set its size. | Actions: keyboard_input(, {"keys": "cmd+f"}) -> ok | Comment: Opening Find to target the exact sentence.
+Step 4: Thought: Run the search for the sentence, then inspect whether Pages selects or navigates to the matching text before applying the font size. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Searching for the exact second-paragraph sentence.
+Step 5: Thought: The sentence is already entered. I’ll press Return to run the search, then inspect the document selection before changing its font size. | Actions: keyboard_input(, {"keys": "return"}) -> ok | Comment: Running the exact-sentence search.
+Step 6: Thought: The Return key left the query in the search field, so I’ll click Next to navigate to its match in the document. Then I can select the sentence and set its font size. | Actions: click_input(F, {"button": "left", "double": false}) -> ok | Comment: Navigating to the matching sentence.
+Step 7: Thought: The search has located the sentence. I’ll close the Find & Replace window using its red close control, then inspect the document and apply the font size to the match. | Actions: click_on_coordinates(, {"x": 0.025, "y": 0.15, "button": "left", "double": false}) -> ok | Comment: Closing Find & Replace to return to the matched sentence in the document.
+Step 8: Thought: I’ll explicitly select only the second paragraph by clicking its line and using Home then Shift+End, then set the font size to 24 pt. | Actions: click_on_coordinates(, {"x": 0.18, "y": 0.19, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok; set_edit_text(O, {"text": "24 pt"}) -> ok | Comment: Selecting the sentence and applying 24 pt.
+Step 9: Thought: Undo the last formatting change first, then inspect the restored document before carefully reselecting only the target sentence. | Actions: keyboard_input(, {"keys": "cmd+z"}) -> ok | Comment: Undoing the broad formatting change before retrying the precise paragraph selection.
+Step 10: Thought: I’ll click near the start of the target line and select to the line end using macOS line-navigation shortcuts. I’ll inspect the selection before applying 24 pt. | Actions: click_on_coordinates(, {"x": 0.095, "y": 0.19, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "cmd+left"}) -> ok; keyboard_input(, {"keys": "shift+cmd+right"}) -> ok | Comment: Precisely selecting the target line before formatting.
+Step 11: Thought: The target text is selected, so I can set its font size directly to 24 pt using the labeled font size field. | Actions: set_edit_text(O, {"text": "24 pt"}) -> ok | Comment: Setting the selected sentence to 24 pt.
+Step 12: Thought: The target paragraph has the requested size, and the screenshot confirms the change. | Actions: (no action) | Comment: Set the second paragraph to 24 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

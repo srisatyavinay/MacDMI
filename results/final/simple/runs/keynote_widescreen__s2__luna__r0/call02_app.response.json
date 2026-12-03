@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open with the Format inspector visible. The Document tab is available in the toolbar inspector controls.",
+ "Thought": "Open the Document inspector, where the presentation slide-size setting is located.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the slide size setting and select Wide (16:9); verify the updated size.",
+ "Comment": "Opening document settings to change the slide size."
+}

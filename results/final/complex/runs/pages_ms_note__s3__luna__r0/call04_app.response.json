@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line visibly appears in Courier New Bold at 16 pt. Facing Pages is not yet displayed, so its current setting must be checked in Document settings.",
+ "Thought": "The text formatting is applied to the selected line. I’ll open the Document inspector to check whether Facing Pages is already enabled before toggling it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document settings and turn on Facing Pages if it is off.",
+ "Comment": "Font formatting is complete; opening Document settings to verify Facing Pages."
+}

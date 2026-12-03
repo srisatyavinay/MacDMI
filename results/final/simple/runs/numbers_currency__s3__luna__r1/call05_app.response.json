@@ -1,0 +1,14 @@
+{
+ "Observation": "B2 and B3 are selected together, but the Format sidebar is on the Table tab. Currency formatting is available in the shared Cell inspector subtree.",
+ "Thought": "The previous visit failed because the Currency control is in a shared subtree. Enter it through the Cell inspector reference, then choose Currency.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1719,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that B2 and B3 display as currency, then finish.",
+ "Comment": "Applying the Currency cell format through the Cell inspector."
+}

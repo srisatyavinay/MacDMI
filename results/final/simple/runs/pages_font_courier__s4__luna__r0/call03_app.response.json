@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body text is selected, and the Format sidebar shows Baskerville as the current font family. Courier New is available in the Font family menu.",
+ "Thought": "The text selection is already active. I will choose Courier New from the font-family control to apply it to the selected document text.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font family now displays Courier New and that the document text remains selected or visibly updated, then finish.",
+ "Comment": "Applying Courier New to the selected text."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The presentation has two slides, with slide 2 at the end.",
+ "Thought": "Select the last slide before adding a new one so the new slide appears at the end.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a slide layout if prompted, then verify the new slide is last.",
+ "Comment": "Adding a slide after slide 2."
+}

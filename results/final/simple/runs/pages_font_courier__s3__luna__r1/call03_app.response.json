@@ -1,0 +1,14 @@
+{
+ "Observation": "All body text is selected, and the font family currently shows Baskerville. Courier New is available in the font-family controls.",
+ "Thought": "The font-family navigation node is truncated, so I’ll query its children to locate the Courier New functional control, then select it.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New from the font-family options and verify the change on screen.",
+ "Comment": "Locating the Courier New font option."
+}

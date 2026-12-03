@@ -1,0 +1,19 @@
+{
+ "Observation": "The Body text contains four paragraphs, and the target sentence is paragraph 2. The font size field currently shows 11 pt.",
+ "Thought": "Select only the second paragraph, then set its font size to 24 pt in the visible size field.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "D",
+   "Args": "{\"start\":2,\"end\":2}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the target paragraph is selected and its font size shows 24 pt, then finish.",
+ "Comment": "Applying 24 pt to the selected second paragraph."
+}

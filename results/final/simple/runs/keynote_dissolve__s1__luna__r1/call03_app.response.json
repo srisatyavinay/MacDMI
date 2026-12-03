@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected, and the Format sidebar is open. The Animate tab is visible.",
+ "Thought": "Open the Animate sidebar to configure the slide transition.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Dissolve as the first slide's transition, then verify it is applied.",
+ "Comment": "Opening the Animate settings for the selected first slide."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort inspector is open and set to sort the entire table, but no sort column has been added.",
+ "Thought": "Add Price as the sort column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price, set descending order, and verify the rows.",
+ "Comment": "Opening the sort-column menu."
+}

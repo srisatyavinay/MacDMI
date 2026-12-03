@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected first line is 20 pt and bold, but its current color is coral.",
+ "Thought": "Use the Colors window to choose a standard red rather than the coral preset.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[422]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set a standard red, then verify the formatting.",
+ "Comment": "Checking the custom text-color controls."
+}

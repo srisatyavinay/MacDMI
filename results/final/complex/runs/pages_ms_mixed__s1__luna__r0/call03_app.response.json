@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently shows fonts from G through K; Baskerville is not in the visible portion.",
+ "Thought": "Use the open font menu’s type-to-select behavior to jump to Baskerville, then check the resulting font controls.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Baskerville\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Baskerville from the menu, set the typeface to SemiBold and size to 18 pt, then turn on facing pages in document or view settings and verify the result.",
+ "Comment": "Jumping to Baskerville in the open font menu."
+}

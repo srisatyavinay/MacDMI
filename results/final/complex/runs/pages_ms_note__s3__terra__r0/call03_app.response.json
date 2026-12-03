@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected; it is currently Helvetica Neue Regular, 11 pt.",
+ "Thought": "Apply the requested font family, bold typeface, and size without disturbing the selection.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 151}, {\"id\": 342}, {\"id\": 346, \"text\": \"16\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the formatting, then enable facing pages in document settings.",
+ "Comment": "Formatting the selected line."
+}

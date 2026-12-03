@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected “Quarterly report” heading now uses Georgia, but the typeface is Regular and the size is 11 pt. The Format sidebar is open, and the Document tab is visible.",
+ "Thought": "Set the selected heading to bold and 28 pt, then inspect the typeface selector and document settings for the facing-pages option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Bold typeface variant, verify the size and bold state, then open Document settings and enable facing pages.",
+ "Comment": "Applying bold and 28 pt, then opening the typeface selector."
+}

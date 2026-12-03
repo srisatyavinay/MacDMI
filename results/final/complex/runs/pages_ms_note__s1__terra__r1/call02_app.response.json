@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. Its current font is Baskerville Regular, 11 pt.",
+ "Thought": "Choose the requested font family first.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, set bold and 16 pt, then enable facing pages.",
+ "Comment": "Opening the font family menu."
+}

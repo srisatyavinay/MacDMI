@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected sentence is set to Baskerville SemiBold, and the Font size field currently shows 11 pt. The View menu is available in the menu bar.",
+ "Thought": "Set the size field to 18 pt, then open View to locate the facing-pages option.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"18 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the facing-pages option from the View menu and verify it is enabled.",
+ "Comment": "Setting the selected sentence to 18 pt and opening View."
+}

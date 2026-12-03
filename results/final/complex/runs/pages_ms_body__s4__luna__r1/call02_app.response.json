@@ -1,0 +1,14 @@
+{
+ "Observation": "Two body paragraphs are selected in the document. The Format sidebar shows Baskerville, Regular, 11 pt, with italic off.",
+ "Thought": "The selected paragraphs can be formatted directly. I’ll choose Times New Roman and turn italic on through their functional controls, then set the font size to 14 pt in the sidebar.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":312},{\"id\":350}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font and italic state, then set the selected text to 14 pt and confirm the result.",
+ "Comment": "Applying Times New Roman and italic to the selected paragraphs."
+}

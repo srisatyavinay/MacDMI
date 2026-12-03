@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” remains selected. Its current formatting is Helvetica Neue Regular, 11 pt, with bold off.",
+ "Thought": "Apply Georgia, the Bold typeface, and 28 pt to the existing selection before changing document settings.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":169},{\"id\":342},{\"id\":346,\"text\":\"28\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font settings, then enable and verify facing pages.",
+ "Comment": "Formatting the selected heading."
+}

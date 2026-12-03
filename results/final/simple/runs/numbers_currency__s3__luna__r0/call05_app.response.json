@@ -1,0 +1,19 @@
+{
+ "Observation": "Only B3 is selected; B2 and B3 are visible, and the Cell inspector is currently not active.",
+ "Thought": "The earlier drag did not select the range. I’ll select B2, then extend the selection down one cell with Shift+Down before applying Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify B2:B3 are selected, then apply the Currency cell format and confirm the values display as currency.",
+ "Comment": "Selecting the two price cells together."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open and Futura is listed.",
+ "Thought": "Select Futura, then set its typeface and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Medium Italic and set the size to 24 pt.",
+ "Comment": "Selecting Futura."
+}

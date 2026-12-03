@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open near Helvetica; Georgia is above the visible items.",
+ "Thought": "Scroll upward in the font menu to reveal Georgia.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "B",
+   "Args": "{\"wheel_dist\": 3}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Georgia, set Bold and 28 pt, then enable facing pages.",
+ "Comment": "Looking for Georgia in the font menu."
+}

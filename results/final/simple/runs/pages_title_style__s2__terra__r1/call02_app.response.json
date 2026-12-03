@@ -1,0 +1,39 @@
+{
+ "Observation": "The document begins with “Quarterly report,” followed by three other lines. The body is currently 11 pt and not bold.",
+ "Thought": "Select only the first line, then apply its size and bold formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply red text color and verify the selected line.",
+ "Comment": "Selecting the first line and setting its size and weight."
+}

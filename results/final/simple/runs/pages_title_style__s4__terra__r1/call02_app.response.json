@@ -1,0 +1,14 @@
+{
+ "Observation": "The first paragraph is “Quarterly report”; the remaining paragraphs contain the report body.",
+ "Thought": "Select only the first paragraph before applying character formatting.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "D",
+   "Args": "{\"start\": 1, \"end\": 1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 20 pt, bold, and red; verify the result.",
+ "Comment": "Selecting the first paragraph."
+}

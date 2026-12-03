@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select only the first line in the body before applying any formatting, as requested. | Actions: select_lines(D, {"start": 1, "end": 1}) -> ok | Comment: Selecting the first line only.
+Step 3: Thought: Set the selected line to 20 pt and turn bold on. Then I’ll apply red text color and verify the result. | Actions: set_edit_text(O, {"text": "20 pt"}) -> ok; set_toggle_state(Q, {"on": true}) -> ok | Comment: Setting the selected line to 20 pt and bold.
+Step 4: Thought: Open the color preset picker for the selected text and inspect the available colors before choosing red. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Opening the text color preset picker.
+Step 5: Thought: Choose the vivid red 51 preset for the selected first line, then verify the resulting color on screen. | Actions: click_input(K, {"button": "left", "double": false}) -> ok | Comment: Applying the red text color.
+Step 6: Thought: The requested formatting is visibly applied to the selected first line. No further changes are needed. | Actions: (no action) | Comment: Formatted the first line as 20 pt, bold, and red.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

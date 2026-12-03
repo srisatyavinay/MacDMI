@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu remains open and currently shows entries from PT Mono through Symbol; Times New Roman is not yet visible.",
+ "Thought": "Continue down the open font list slightly so the T entries, including Times New Roman, come into view.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AG",
+   "Args": "{\"wheel_dist\":-5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman from the font menu, then apply Italic and set the font size to 14 pt. Verify the selected paragraphs reflect the requested formatting.",
+ "Comment": "Scrolling further through the font list toward Times New Roman."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open and Georgia is visible as menu item F. The heading remains selected.",
+ "Thought": "I’ll choose Georgia, then verify the font/weight/size before opening document layout settings for facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Georgia, Bold, and 28 pt are applied. Then open the document layout controls, enable facing pages, and verify the setting.",
+ "Comment": "Selecting Georgia for the selected heading."
+}

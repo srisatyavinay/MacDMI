@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted. Baskerville is selected, the size field shows 18 pt, and the font-style menu is open with SemiBold available. Facing Pages was already enabled.",
+ "Thought": "Choose SemiBold from the open style menu; then verify the resulting formatting on screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected sentence is set to Baskerville SemiBold at 18 pt, with Facing Pages enabled, then finish.",
+ "Comment": "Selecting SemiBold for the highlighted sentence."
+}

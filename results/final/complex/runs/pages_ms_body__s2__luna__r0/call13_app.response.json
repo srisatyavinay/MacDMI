@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu remains open and is scrolled through the S fonts to Tahoma; Times New Roman is farther down.",
+ "Thought": "Scroll the open menu slightly downward to bring Times New Roman into view, then select it.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AG",
+   "Args": "{\"wheel_dist\":-4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman when it appears; then set Italic and 14 pt and verify the selected paragraphs.",
+ "Comment": "Scrolling farther down the alphabetized font list."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected; it is 11 pt and not bold.",
+ "Thought": "Set the selected text to 20 pt and turn on bold using the font controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"20\"},{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text color to red and verify the formatting.",
+ "Comment": "Applying 20 pt and bold to the selected first line."
+}

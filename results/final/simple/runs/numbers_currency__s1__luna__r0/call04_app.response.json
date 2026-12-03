@@ -1,0 +1,14 @@
+{
+ "Observation": "The Data Format menu is open, and B2:B3 remain selected. Currency is available as a menu item.",
+ "Thought": "Choose Currency for the selected price cells, then verify the displayed formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that B2 and B3 display as currency, then finish.",
+ "Comment": "Applying the Currency format to B2:B3."
+}

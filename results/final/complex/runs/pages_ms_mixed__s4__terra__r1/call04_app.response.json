@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected sentence is Baskerville Regular at 11 pt. The typeface forest does not list SemiBold, but the actual font menu may differ.",
+ "Thought": "Set the requested size and inspect the live typeface menu.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check for SemiBold, then enable facing pages.",
+ "Comment": "Setting the size and inspecting available Baskerville styles."
+}

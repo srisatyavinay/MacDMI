@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 2 is selected, and the title text area contains “Timeline.” The insertion point is at the end of the title; the Text inspector tab is available.",
+ "Thought": "Select the title line itself so the font size and italic formatting apply to the whole word, then use the Text inspector controls.",
+ "Actions": [
+  {
+   "Function": "select_lines",
+   "ControlLabel": "D",
+   "Args": "{\"start\":1,\"end\":1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected title text to 60 pt and italic, then verify the formatting on screen.",
+ "Comment": "Selecting the title text before applying its formatting."
+}

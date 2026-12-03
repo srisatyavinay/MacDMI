@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2, containing “4,” is selected. Its text does not appear bold.",
+ "Thought": "Use the Bold control to apply bold formatting to the selected cell’s text.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1579,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected cell’s text is bold, then finish.",
+ "Comment": "Applying bold to the selected cell."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort panel shows Price as the sort column, Descending as the order, and Sort Entire Table as the scope. The header remains in the table’s header row; the data is not yet sorted (Book/12 appears before Pen/2.5).",
+ "Thought": "The desired sort settings are configured. I’ll click Sort Now to apply them to the table data, leaving the header row intact.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the row order after sorting, then finish.",
+ "Comment": "Applying descending sort by Price."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-style menu is open for selected text “Quarterly report.” Futura is the current font family, and “Medium Italic” is available.",
+ "Thought": "Select the requested Futura Medium Italic typeface, then set the selected text size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text size to 24 pt and verify the result on screen.",
+ "Comment": "Choosing Futura Medium Italic."
+}

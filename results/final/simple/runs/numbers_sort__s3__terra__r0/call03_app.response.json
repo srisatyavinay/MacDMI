@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price column is selected; the rows remain in their original order.",
+ "Thought": "Open the selected column’s context menu to choose descending sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending sort and verify the rows.",
+ "Comment": "Opening the Price column menu."
+}

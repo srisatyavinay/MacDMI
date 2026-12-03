@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected. The Format sidebar shows Font family Avenir Next, typeface Regular, and size 11 pt.",
+ "Thought": "The selection is already active. I’ll change its font family to Futura, then choose Medium Italic and set the size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Futura from the font family menu, then set Medium Italic and 24 pt; verify the changes on screen.",
+ "Comment": "Opening the font family menu."
+}

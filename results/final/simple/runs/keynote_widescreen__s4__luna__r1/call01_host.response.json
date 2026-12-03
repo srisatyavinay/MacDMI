@@ -1,0 +1,7 @@
+{
+ "Observation": "Keynote is open with a presentation showing two slides. The Style inspector is selected; the slide is currently displayed in a 4:3 shape.",
+ "Thought": "The request is a presentation-wide slide size change that can be completed in Keynote.",
+ "CurrentSubtask": "Change the presentation’s slide size to Wide (16:9).",
+ "Message": [],
+ "Status": "ASSIGN"
+}

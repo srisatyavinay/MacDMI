@@ -1,0 +1,14 @@
+{
+ "Observation": "The second slide is open and the title text “Timeline” is active with an insertion caret. The Text inspector is available but not selected.",
+ "Thought": "To format the whole title rather than only future typing, select all text in the active title first. Then use the Text inspector controls for 60 pt and italic.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply 60 pt and italic to the selected title text using the Text inspector, then verify the result.",
+ "Comment": "Selecting all of “Timeline” before formatting."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is highlighted, and the Text sidebar’s Font family control currently shows Baskerville.",
+ "Thought": "The text selection is in place. Open the Font family control in the Text sidebar and choose Courier New.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New from the font family menu and verify the font change.",
+ "Comment": "Opening the Font family menu."
+}

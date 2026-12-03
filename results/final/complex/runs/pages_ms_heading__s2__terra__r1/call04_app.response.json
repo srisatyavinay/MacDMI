@@ -1,0 +1,24 @@
+{
+ "Observation": "The font menu is open with Farah highlighted; Futura follows Farisi in the alphabetical list.",
+ "Thought": "Move down twice to Futura and select it.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the typeface to Medium Italic and size to 24 pt, then verify.",
+ "Comment": "Selecting Futura."
+}

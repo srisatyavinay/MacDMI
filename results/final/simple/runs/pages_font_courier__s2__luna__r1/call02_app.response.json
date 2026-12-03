@@ -1,0 +1,14 @@
+{
+ "Observation": "The document is open with the Text sidebar showing the Font family control set to Baskerville. The body text is active, with the insertion point at its end.",
+ "Thought": "Select all text in the document first, then use the Font family control in the Text sidebar to choose Courier New.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the document text is selected, then choose Courier New from the Font family control in the Text sidebar and verify the change.",
+ "Comment": "Selecting all document text."
+}

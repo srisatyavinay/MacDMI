@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence now uses Baskerville Regular at 11 pt.",
+ "Thought": "Open the typeface menu to choose SemiBold.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold, set 18 pt, then enable facing pages.",
+ "Comment": "Choosing the Baskerville typeface."
+}

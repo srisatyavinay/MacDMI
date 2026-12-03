@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected paragraphs are highlighted in the document, and the Text sidebar shows Baskerville, Regular, and 11 pt.",
+ "Thought": "I’ll change the font family through the sidebar’s font-family control, then set Italic and 14 pt while preserving the existing selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman from the font family menu; set Italic and 14 pt; verify the sidebar values.",
+ "Comment": "Opening the font family selector."
+}

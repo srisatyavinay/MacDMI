@@ -1,0 +1,19 @@
+{
+ "Observation": "The document body is active and the font size field shows 11 pt. The target sentence appears selected in the document.",
+ "Thought": "Set the font size field to 24 pt, then verify the result on the screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the target paragraph now displays at 24 pt, then finish.",
+ "Comment": "Applying 24 pt to the selected text."
+}

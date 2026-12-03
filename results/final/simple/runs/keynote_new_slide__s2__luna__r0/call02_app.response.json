@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, and slide 2 is selected; it is currently the last slide.",
+ "Thought": "I’ll use the Add Slide control to insert a slide after the selected last slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a slide layout from the Add Slide menu, then verify the new slide appears at the end.",
+ "Comment": "Opening the slide layout chooser."
+}

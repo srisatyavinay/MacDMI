@@ -1,0 +1,14 @@
+{
+ "Observation": "All 17 words in the document body are visibly selected. The Text sidebar’s Font family control currently shows Baskerville.",
+ "Thought": "The selection is active, so I open the font family picker to choose Courier New for the selected text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New in the font picker, then verify the Font family control and selected document text reflect the change.",
+ "Comment": "Opening the font family picker for the selected text."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected (the toolbar indicates 5 words). The Format sidebar shows Helvetica Neue, Regular, 11 pt, and bold off. The Document sidebar tab is available; facing-pages state is not currently visible.",
+ "Thought": "Apply Courier New and bold to the selected text using the font controls, then set the point size and inspect the Document settings before changing Facing Pages so I don't inadvertently turn it off if it is already enabled.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151},{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 16 pt, verify the font formatting, then inspect Document settings and enable Facing Pages only if it is currently off.",
+ "Comment": "Applying Courier New and bold to the selected line."
+}

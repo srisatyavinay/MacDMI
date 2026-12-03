@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 2 is selected and the title text “Timeline” is visible on the canvas. The Format sidebar is currently on Style; the Text tab is available.",
+ "Thought": "Open the Text formatting controls so I can set the title’s font size and italic style.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the title text to 60 pt and italic, then verify the formatting.",
+ "Comment": "Opening the Text formatting controls."
+}

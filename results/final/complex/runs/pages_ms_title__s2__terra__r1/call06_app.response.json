@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected heading now uses Georgia Regular at 11 pt.",
+ "Thought": "Apply bold and set the selected text to 28 pt, then open document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Turn on facing pages and verify the result.",
+ "Comment": "Applying bold and 28 pt, then opening document settings."
+}

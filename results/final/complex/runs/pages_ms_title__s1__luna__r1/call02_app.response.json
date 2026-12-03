@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is “Quarterly report” (2 words). The Text formatting panel is open; the current font is Baskerville Regular at 11 pt, with Bold off. The Document tab is visible for the facing-pages setting.",
+ "Thought": "I’ll change the selected heading’s font family first, then set bold and 28 pt. After formatting, I’ll open the Document settings to enable facing pages and verify the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Georgia; set Bold and 28 pt; open Document settings and turn on facing pages; verify both changes.",
+ "Comment": "Opening the font family selector for the selected heading."
+}

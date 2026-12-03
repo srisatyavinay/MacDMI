@@ -1,0 +1,14 @@
+{
+ "Observation": "The first line remains selected, and the inspector confirms it is 20 pt and bold. The Text Color menu is open with Text Color selected; the text itself is still black.",
+ "Thought": "I’ll open the text color controls and choose red, then verify the resulting color on the selected first line.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red color from the text color picker, then confirm the first line appears red while the other lines remain unchanged.",
+ "Comment": "Opening the text color picker for the selected line."
+}

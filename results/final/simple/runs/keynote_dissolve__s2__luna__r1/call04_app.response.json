@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 1 is selected and the Transitions pane is open. It currently shows No Transition Effect and an Add an Effect button.",
+ "Thought": "To apply Dissolve, open the transition effect chooser.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Dissolve from the transition effects, then verify it is applied to slide 1.",
+ "Comment": "Opening the transition effect chooser."
+}

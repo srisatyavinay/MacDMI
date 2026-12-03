@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is “Quarterly report” (2 words), and the Bold checkbox is off.",
+ "Thought": "The selected text is not bold. I’ll turn on the Bold control in the text formatting inspector.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Bold is now on, then finish.",
+ "Comment": "Applying bold to the selected text."
+}

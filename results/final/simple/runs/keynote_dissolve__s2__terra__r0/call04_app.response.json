@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected, and the transition picker shows Dissolve.",
+ "Thought": "Choose Dissolve from the transition list.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Dissolve is applied.",
+ "Comment": "Applying the Dissolve transition."
+}

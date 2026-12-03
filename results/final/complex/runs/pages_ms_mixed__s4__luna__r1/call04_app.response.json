@@ -1,0 +1,14 @@
+{
+ "Observation": "Facing Pages is on, and the sentence “Sales grew in every region this quarter.” remains selected. The Document sidebar is open; I need to switch to the Text formatting controls to change its font.",
+ "Thought": "I’ll find the Text sidebar’s font family, typeface style and size controls, then apply Baskerville SemiBold and 18 pt to the selected sentence.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Text sidebar font family typeface style and font size controls\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Use the Text sidebar controls to set Baskerville SemiBold and 18 pt, then verify the result.",
+ "Comment": "Facing Pages is already enabled; locating the selected text’s formatting controls."
+}

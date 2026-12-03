@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. It is already Baskerville Regular at 11 pt.",
+ "Thought": "Baskerville is already applied. Set the size to 18 pt, then inspect the available typefaces.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"18\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold, then enable facing pages.",
+ "Comment": "Setting the selected sentence to 18 pt."
+}

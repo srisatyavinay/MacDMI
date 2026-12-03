@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is visibly bold and enlarged, and the typeface menu is open with Bold checked. The size field shows 16 pt.",
+ "Thought": "Confirm the Bold typeface choice for the selected line, then turn on Facing Pages in the document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Document settings, enable Facing Pages, and verify the setting.",
+ "Comment": "Confirming Bold for the selected line."
+}

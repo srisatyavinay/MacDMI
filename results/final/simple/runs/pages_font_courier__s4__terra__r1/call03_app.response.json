@@ -1,0 +1,14 @@
+{
+ "Observation": "All document body text is selected, and the font is currently Baskerville.",
+ "Thought": "Apply Courier New using the font family control.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text now uses Courier New.",
+ "Comment": "Applying Courier New to the selected document text."
+}

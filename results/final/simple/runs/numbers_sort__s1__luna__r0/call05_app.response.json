@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open. The table is set to sort the entire table, but no sort column has been added yet.",
+ "Thought": "I’ll add Price as the sort column, then set its direction to highest-to-lowest and apply the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price from the column menu, set descending order, then click Sort Now and verify the rows.",
+ "Comment": "Opening the sort-column menu."
+}

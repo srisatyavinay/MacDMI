@@ -1,0 +1,24 @@
+{
+ "Observation": "Slide 2’s title text “Timeline” is active in text-editing mode. The font size is 80 pt and italic is off.",
+ "Thought": "Select the entire title so both formatting changes apply to all of “Timeline,” then set the size to 60 pt and turn italic on.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"60\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the title is italic and 60 pt, then finish.",
+ "Comment": "Applying 60 pt and italic formatting to the selected title."
+}

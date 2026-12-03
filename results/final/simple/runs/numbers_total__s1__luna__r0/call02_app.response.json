@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has a header row and two data rows; its Rows field is set to 3, so one more row is needed.",
+ "Thought": "Increase the table row count to 4 to create a new bottom row, then fill A4 with Total and B4 with a sum of the prices in B2:B3.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AK",
+   "Args": "{\"text\":\"4\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter “Total” in column A of the new bottom row, then enter a formula in column B that sums the prices above it, and verify the result.",
+ "Comment": "Adding a fourth table row."
+}

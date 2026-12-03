@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted. The previous screenshot shows its font as Baskerville SemiBold, but the size is 11 pt rather than the requested 18 pt. In the current Document inspector, Facing Pages is off.",
+ "Thought": "I should enable Facing Pages, then return to the text formatting controls and correct the size, verifying the result afterward.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on, then set the selected sentence to 18 pt in the text formatting inspector and verify the displayed font and size.",
+ "Comment": "Turning on Facing Pages."
+}

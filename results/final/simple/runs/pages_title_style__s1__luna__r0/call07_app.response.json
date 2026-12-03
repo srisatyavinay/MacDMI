@@ -1,0 +1,29 @@
+{
+ "Observation": "Only “Quarterly report” is selected; the sidebar shows 11 pt, bold off, and the current text color is black.",
+ "Thought": "The first-line selection is now precise. Set its font size to 20 pt and bold, then open the text color picker to choose red.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red text color and verify that only “Quarterly report” is formatted.",
+ "Comment": "Applying 20 pt and bold to the selected first line, then opening the text color picker."
+}

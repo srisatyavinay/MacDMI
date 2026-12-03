@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open and Futura is highlighted at the bottom of the visible list.",
+ "Thought": "Select Futura, then inspect the typeface and size controls before applying the requested style and point size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the font controls after choosing Futura, then set Medium Italic and 24 pt and verify the result.",
+ "Comment": "Selecting Futura as the font family."
+}

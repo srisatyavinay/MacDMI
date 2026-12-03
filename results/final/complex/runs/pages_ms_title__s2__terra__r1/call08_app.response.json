@@ -1,0 +1,14 @@
+{
+ "Observation": "Facing Pages is on, and the heading remains selected. The prior steps applied Georgia, bold, and 28 pt.",
+ "Thought": "Verify the selected heading’s font settings in the Format inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the heading’s font, weight, and size, then finish.",
+ "Comment": "Facing pages is enabled; checking the heading formatting."
+}

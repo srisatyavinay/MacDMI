@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, and slide 2 is selected.",
+ "Thought": "A new slide will be inserted after the selected last slide.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":557}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a third slide was added at the end.",
+ "Comment": "Adding a slide after slide 2."
+}

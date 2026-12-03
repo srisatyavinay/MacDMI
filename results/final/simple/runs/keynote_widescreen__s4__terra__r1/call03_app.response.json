@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows Slide Size set to Standard (4:3).",
+ "Thought": "The slide-size popup is in the navigation forest; I will inspect its options.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[1412]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Wide (16:9) and verify the setting.",
+ "Comment": "Checking the slide-size options."
+}

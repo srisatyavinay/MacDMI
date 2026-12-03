@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body text is selected, and the font-family control currently shows Baskerville. Courier New is available as functional control 151 in the font-family navigation tree.",
+ "Thought": "Apply Courier New to the selected text, then verify the resulting font on screen.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the font-family control now shows Courier New, then finish.",
+ "Comment": "Applying Courier New to the selected document text."
+}

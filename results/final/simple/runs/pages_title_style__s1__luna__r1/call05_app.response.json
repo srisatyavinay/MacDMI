@@ -1,0 +1,14 @@
+{
+ "Observation": "The Text Color menu is open, with “Text Color” checked. The selected title remains bold and 20 pt; its text is still black.",
+ "Thought": "Close the fill-type menu by choosing the checked Text Color item, then open the color well to select red.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the text color well, choose red, and verify the title’s color.",
+ "Comment": "Returning to the text color controls."
+}

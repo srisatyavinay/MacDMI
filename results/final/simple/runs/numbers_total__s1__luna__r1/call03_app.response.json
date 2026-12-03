@@ -1,0 +1,34 @@
+{
+ "Observation": "The table now has four rows. Row 4 is blank, and the price values above it are in B2 and B3.",
+ "Thought": "Enter Total in A4, then place a SUM formula in B4 that adds the prices above.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Total\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"tab\"}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"=SUM(B2:B3)\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that A4 shows Total and B4 calculates the sum, then finish.",
+ "Comment": "Filling the bottom row with the label and sum formula."
+}

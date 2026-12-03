@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected line now uses Courier New and Bold, but the font size is still 11 pt. The Document tab is visible for the Facing Pages setting.",
+ "Thought": "Set the selected text's font size using the visible Font size field, then inspect Document settings to check Facing Pages before changing it.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size changed to 16 pt, then open Document settings and turn on Facing Pages if it is off.",
+ "Comment": "Setting the selected line to 16 pt."
+}

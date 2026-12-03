@@ -1,0 +1,34 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected sentence Baskerville SemiBold at 18 pt, and turn on facing pages.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the selected sentence’s font family first using the Text sidebar, then choose its typeface and size. Afterward, check the document or view settings for facing pages. | Actions: click_input(M, {"button": "left", "double": false}) -> ok | Comment: Opening the font-family menu for the selected sentence.
+Step 3: Thought: Use the open font menu’s type-to-select behavior to jump to Baskerville, then check the resulting font controls. | Actions: type_text(, {"text": "Baskerville"}) -> ok | Comment: Jumping to Baskerville in the open font menu.
+Step 4: Thought: Choose Baskerville from the open font menu, then inspect the sidebar controls to set the typeface and size. | Actions: click_input(O, {"button": "left", "double": false}) -> ok | Comment: Choosing Baskerville as the selected sentence’s font family.
+Step 5: Thought: Choose SemiBold from the font typeface menu, then set the size to 18 pt. After verifying those settings, use View to enable facing pages. | Actions: click_input(O, {"button": "left", "double": false}) -> ok | Comment: Opening Baskerville typeface options.
+Step 6: Thought: Choose SemiBold, then set the selected sentence’s size to 18 pt and enable facing pages in the View settings. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Choosing SemiBold for the selected sentence.
+Step 7: Thought: Set the size field to 18 pt, then open View to locate the facing-pages option. | Actions: set_edit_text(P, {"text": "18 pt"}) -> ok; click_input(BP, {"button": "left", "double": false}) -> ok | Comment: Setting the selected sentence to 18 pt and opening View.
+Step 8: Thought: Dismiss the menu and open the document settings in the toolbar, where Pages typically provides the Facing Pages control. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; click_on_coordinates(, {"x": 0.975, "y": 0.028, "button": "left", "double": false}) -> ok | Comment: The sentence formatting is set; opening document settings for Facing Pages.
+Step 9: Thought: The font formatting has already been applied and observed. I’ll turn on Facing Pages using its checkbox. | Actions: click_input(AD, {"button": "left", "double": false}) -> ok | Comment: Turning on Facing Pages.
+Step 10: Thought: Facing Pages is visibly enabled, and the requested sentence formatting has already been completed. | Actions: (no action) | Comment: Set the selected sentence to Baskerville SemiBold at 18 pt and enabled Facing Pages.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

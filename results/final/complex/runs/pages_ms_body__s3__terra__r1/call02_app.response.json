@@ -1,0 +1,14 @@
+{
+ "Observation": "The two middle paragraphs are selected, currently in Baskerville Regular at 11 pt.",
+ "Thought": "I will find the Times New Roman font control without disturbing the selection.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Times New Roman, italic, and 14 pt, then verify.",
+ "Comment": "Looking up the font family control."
+}

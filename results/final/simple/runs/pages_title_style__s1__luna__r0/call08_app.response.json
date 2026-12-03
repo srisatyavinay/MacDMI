@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected and visibly bold at 20 pt. The Text Color menu is open, but the text is still black.",
+ "Thought": "Choose the Text Color menu item to expose its color controls, then select red and verify the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose red from the text color picker and verify that only the selected first line is red.",
+ "Comment": "Opening the text color controls for the selected line."
+}

@@ -1,0 +1,33 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the document.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Choose the requested font family first. | Actions: click_input(M, {"button": "left"}) -> ok | Comment: Opening the font family menu.
+Step 3: Thought: Use type-ahead to navigate to Georgia in the open font menu. | Actions: keyboard_input(, {"keys": "g"}) -> ok | Comment: Navigating to Georgia.
+Step 4: Thought: Scroll the font list down to reveal Georgia. | Actions: wheel_mouse_input(AF, {"wheel_dist": -4}) -> ok | Comment: Navigating to Georgia.
+Step 5: Thought: Select Georgia for the heading. | Actions: click_input(AF, {"button": "left"}) -> ok | Comment: Applying Georgia.
+Step 6: Thought: Turn on bold and set the selected text to 28 pt. | Actions: click_input(R, {"button": "left"}) -> ok; set_edit_text(P, {"text": "28"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying bold and 28 pt to the selected heading.
+Step 7: Thought: Open the document settings to find facing pages. | Actions: click_input(BI, {"button": "left"}) -> ok | Comment: Heading formatting is complete; opening document settings.
+Step 8: Thought: Enable the Facing Pages checkbox. | Actions: click_input(AD, {"button": "left"}) -> ok | Comment: Turning on facing pages.
+Step 9: Thought: Both requested changes have been applied and the facing-pages setting is confirmed. | Actions: (no action) | Comment: Formatted the selected heading as Georgia Bold at 28 pt and enabled facing pages.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

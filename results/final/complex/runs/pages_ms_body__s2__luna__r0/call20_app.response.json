@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently shows fonts from Helvetica through Krungthep; Times New Roman is farther down the alphabetized list.",
+ "Thought": "The last scroll moved the visible list earlier in the alphabet, so I’ll scroll in the opposite direction to advance toward Times New Roman.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\":100}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Continue through the font list until Times New Roman is visible, select it, then apply italic and 14 pt and verify the result.",
+ "Comment": "Scrolling toward the T entries."
+}

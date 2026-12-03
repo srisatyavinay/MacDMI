@@ -1,0 +1,4954 @@
+{
+ "app": "com.apple.Pages",
+ "version": "16.0",
+ "crawl_seconds": 2113.0,
+ "budget_s": null,
+ "contexts": [
+  {
+   "name": "text",
+   "probes": 276,
+   "reveals": 164,
+   "edges": 2977,
+   "restore_escape": 73,
+   "restore_close": 32,
+   "restore_undo": 67,
+   "restore_reselect": 185,
+   "restore_cmdz": 179,
+   "restore_reset": 20,
+   "candidates": 50,
+   "unexplored": 14,
+   "errors": [
+    "time budget exhausted"
+   ],
+   "reset_reasons": [
+    {
+     "after": "Column C reference tab",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Column D reference tab",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Caption",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Title",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Header row count",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Decrease font size",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Increase font size",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Line type",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Colors window",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Outline Table Title",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Show horizontal gridlines in body columns",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Show horizontal gridlines in header columns",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Show vertical gridlines in body rows",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Show vertical gridlines in header rows",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Alternating Row Color",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Show vertical gridlines in footer rows",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:10)|PopUpButton|Table formatter/Formatter/(_NS:460)",
+      "(_NS:101)|Incrementor|Table formatter/Formatter/(_NS:460)",
+      "(_NS:104)|PopUpButton|Table formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "",
+     "missing": [],
+     "extra": [
+      "[NoText]|TextArea|[AXLayoutItem]/[AXPage]/Document"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Title",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/(_NS:460)",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/(_NS:460)",
+      "(_NS:32)|PopUpButton|Style formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Caption",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [
+      "(PageButton-0)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(PageButton-1)|RadioButton|Formatter/(_NS:460)/(_NS:345)",
+      "(_NS:24)|CheckBox|Style formatter/Formatter/(_NS:460)",
+      "(_NS:26)|CheckBox|Style formatter/Formatter/(_NS:460)",
+      "(_NS:32)|PopUpButton|Style formatter/Formatter/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Equilateral triangle",
+     "missing": [],
+     "extra": [
+      "[NoText]|TextArea|[AXLayoutItem]/[AXPage]/Document"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    }
+   ],
+   "probe_log": [
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "escape"
+    },
+    {
+     "name": "Text",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Body",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "escape"
+    },
+    {
+     "name": "New style",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "escape"
+    },
+    {
+     "name": "Style",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Layout",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 24,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "#",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Column",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Gutter",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Equal column width",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 2,
+     "revealed": 6,
+     "restore": "undo"
+    },
+    {
+     "name": "Stroke pattern",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 12,
+     "restore": "undo"
+    },
+    {
+     "name": "More",
+     "role": "AXRadioButton",
+     "depth": 1,
+     "revealed": 7,
+     "restore": "undo"
+    },
+    {
+     "name": "Keep lines on same page",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Update",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Keep with next paragraph",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Start paragraph on a new page",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Prevent widow & orphan lines",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "undo"
+    },
+    {
+     "name": "Font family",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 248,
+     "restore": "escape"
+    },
+    {
+     "name": "Font typeface",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 14,
+     "restore": "escape"
+    },
+    {
+     "name": "bold",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "italic",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "underline",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "strikethrough",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 11,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "reselect"
+    },
+    {
+     "name": "Outline",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "cmdz"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 10,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Shadow",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 10,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Colors window",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 11,
+     "restore": "reselect"
+    },
+    {
+     "name": "Fill preset picker",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "None",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "escape"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 18,
+     "restore": "escape"
+    },
+    {
+     "name": "Colors window",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 11,
+     "restore": "close"
+    },
+    {
+     "name": "Fill preset picker",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 29,
+     "restore": "escape"
+    },
+    {
+     "name": "cyan blue 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "light cyan 87",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "green 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "light yellow 91",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "red 67",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "magenta pink 69",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "cyan blue 53",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "vibrant cyan 72",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "green 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "yellow 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "red 51",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "magenta pink 44",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "cyan blue 38",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "cyan 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "green 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "yellow orange 70",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark red 30",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark cyan blue 25",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark cyan 33",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark green 32",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "orange 52",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark red 22",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark magenta pink 19",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "White 100",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Gray 84",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Gray 57",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Gray 37",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 14,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected Black 0",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 13,
+     "restore": "none"
+    },
+    {
+     "name": "left",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "centered",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "cmdz"
+    },
+    {
+     "name": "right",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "cmdz"
+    },
+    {
+     "name": "justified",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Increase Indent",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 1,
+     "revealed": 7,
+     "restore": "undo"
+    },
+    {
+     "name": "Line spacing",
+     "role": "AXPopUpButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 4,
+     "restore": "escape"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "None",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 1,
+     "restore": "escape"
+    },
+    {
+     "name": "New style",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 13,
+     "restore": "escape"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 1,
+     "revealed": 4,
+     "restore": "escape"
+    },
+    {
+     "name": "",
+     "role": "AXCheckBox",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "undo"
+    },
+    {
+     "name": "Drop Cap Options",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 12,
+     "restore": "undo"
+    },
+    {
+     "name": "Straight",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Contour",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Background Shape",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 7,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Drop Cap Preset",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "escape"
+    },
+    {
+     "name": "3 lines, 1 character",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected 3 lines, 1 character",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Page 1",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Page 2",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "cmdz"
+    },
+    {
+     "name": "2 lines, 1 character, 1 raised line",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected 2 lines, 1 character, 1 raised line",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "4 lines, 1 character, contour text wrapping",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected 4 lines, 1 character, contour text wrapping",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "3 lines, 1 character, 1 raised line",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected 3 lines, 1 character, 1 raised line",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "3 lines, 1 character, 1 raised line, 50 percent outdent",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected 3 lines, 1 character, 1 raised line, 50 percent outdent",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "3 lines, 1 character, background shape, 80 percent character scale, 20 percent corner radius",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "selected 3 lines, 1 character, background shape, 80 percent character scale, 20 percent corner radius",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "View",
+     "role": "AXMenuButton",
+     "depth": 1,
+     "revealed": 11,
+     "restore": "escape"
+    },
+    {
+     "name": "Add Page",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Insert",
+     "role": "AXMenuButton",
+     "depth": 1,
+     "revealed": 16,
+     "restore": "escape"
+    },
+    {
+     "name": "Table",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 10,
+     "restore": "escape"
+    },
+    {
+     "name": "Headers table, Gray column headers, light Gray row headers, Empty body cells",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 52,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Column A reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 30,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Column B reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 30,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Column C reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Column D reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Row 1 reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Row 2 reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Row 3 reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Row 4 reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Row 5 reference tab",
+     "role": "AXMenuButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Table",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Cell",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 19,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Arrange",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 33,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Gray column headers, light Gray row headers, Empty body cells, Empty row footers",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "cyan blue column headers, Empty row headers, Empty body cells, light Gray row footers",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "green column headers, Empty row headers, Empty body cells, light Gray row footers",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark red column headers, Empty row headers, Empty body cells, light Gray row footers",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "yellow orange column headers, Empty row headers, Empty body cells, light Gray row footers",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Empty column headers, Empty row headers, Empty body cells, Empty row footers",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Page 1",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Page 2",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Caption",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 9,
+     "restore": "reset"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Header column count",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Header row count",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Footer row count",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Decrease font size",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Increase font size",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Line type",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Colors window",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Fill preset picker",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 29,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Outline Table Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Show horizontal gridlines in body columns",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Show horizontal gridlines in header columns",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Show vertical gridlines in body rows",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Show vertical gridlines in header rows",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Alternating Row Color",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Fit",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Basic table, light Gray row headers, Empty body cells",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 53,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Plain table, Empty body cells",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 53,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Headers and footers table, Gray column headers, light Gray row headers, Empty body cells, Empty row footers",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 53,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Show vertical gridlines in footer rows",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Page 1 of 6",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Page 2 of 6",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Page 3 of 6",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Page 4 of 6",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Page 5 of 6",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Page 6 of 6",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Chart",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 23,
+     "restore": "escape"
+    },
+    {
+     "name": "2D Charts",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "3D Charts",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 8,
+     "restore": "escape"
+    },
+    {
+     "name": "3D Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 25,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Stacked Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Stacked Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Stacked Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 23,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Pie Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 21,
+     "restore": "reselect"
+    },
+    {
+     "name": "3D Line Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "Interactive",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "escape"
+    },
+    {
+     "name": "Interactive Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 33,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Interactive Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 33,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Interactive Bubble Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 27,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Interactive Scatter Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 26,
+     "restore": "cmdz"
+    },
+    {
+     "name": "2D Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 30,
+     "restore": "reselect"
+    },
+    {
+     "name": "Chart",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Axis",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 26,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 6,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 cyan blue 69, Series 2 cyan blue 53, Series 3 cyan blue 38, Series 4 dark cyan blue 25, Series 5 dark cyan blue 17, Series 6 dark cyan blue 8",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 green 70, Series 2 cyan 38, Series 3 green 52, Series 4 vibrant cyan 72, Series 5 dark green 32, Series 6 cyan 52",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 vibrant yellow orange 73, Series 2 orange 63, Series 3 red orange 45, Series 4 dark red 30, Series 5 dark red 22, Series 6 dark red 16",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 dark magenta pink 32, Series 2 dark magenta 33, Series 3 magenta pink 51, Series 4 purple 50, Series 5 dark magenta pink 22, Series 6 purple 65",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 dark grayish cyan blue 34, Series 2 grayish cyan blue 50, Series 3 Gray 67, Series 4 dark Gray 11, Series 5 grayish cyan blue 58, Series 6 dark Gray 20",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Border",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Legend",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Caption",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reselect"
+    },
+    {
+     "name": "Font family",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 248,
+     "restore": "reselect"
+    },
+    {
+     "name": "Font typeface",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 14,
+     "restore": "reselect"
+    },
+    {
+     "name": "Decrease font size",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Increase font size",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 11,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Outside Corners Only",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 26,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 30,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Pie Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 22,
+     "restore": "reselect"
+    },
+    {
+     "name": "Wedges",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 17,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Stacked Bar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 30,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Stacked Column Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 30,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Donut Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 23,
+     "restore": "reselect"
+    },
+    {
+     "name": "Segments",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 22,
+     "restore": "reselect"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Legend",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Mixed Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 30,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Stacked Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Radar Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 32,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "depth": 3,
+     "revealed": 2,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXRadioButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D 2-Axis Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 30,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Area Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Bubble Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Line Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 23,
+     "restore": "reselect"
+    },
+    {
+     "name": "2D Scatter Chart, Series 1 cyan blue 53, Series 2 green 70, Series 3 Gray 57, Series 4 vibrant yellow orange 73, Series 5 dark red 32, Series 6 dark magenta pink 28",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 23,
+     "restore": "reselect"
+    },
+    {
+     "name": "Text",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "top",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "middle",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "bottom",
+     "role": "AXCheckBox",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Shape",
+     "role": "AXButton",
+     "depth": 1,
+     "revealed": 15,
+     "restore": "escape"
+    },
+    {
+     "name": "Text Box",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Line",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 18,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Solid stroke, 2.00 points, Black 0",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Solid stroke, 2.00 points, cyan 55",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Chalk, 3.00 points, dark red 30",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Chalk, 3.00 points, Black 0",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Solid stroke, 2.00 points, grayish cyan 55",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Rounded dash stroke, 3.00 points, Black 0",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Solid stroke, 2.00 points, Black 0",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 7,
+     "restore": "cmdz"
+    },
+    {
+     "name": "",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Connection Line",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 18,
+     "restore": "reselect"
+    },
+    {
+     "name": "Rounded Rectangle",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 23,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Black 0, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "cyan blue 53, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "green 70, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "dark red 30, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "yellow orange 70, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "magenta pink 44, No stroke",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Title",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reset"
+    },
+    {
+     "name": "Caption",
+     "role": "AXCheckBox",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "reset"
+    },
+    {
+     "name": "Circle",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Equilateral triangle",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 26,
+     "restore": "reset"
+    },
+    {
+     "name": "Pentagon",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Square",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Diamond",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Terminator",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Parallelogram",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Arrow",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 24,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Draw with Pen",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Browse Content Hub",
+     "role": "AXButton",
+     "depth": 2,
+     "revealed": 83,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "close"
+    },
+    {
+     "name": "Shapes",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Suggestions",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Basic",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 17,
+     "restore": "close"
+    },
+    {
+     "name": "Geometry",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 27,
+     "restore": "close"
+    },
+    {
+     "name": "Objects",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 18,
+     "restore": "close"
+    },
+    {
+     "name": "Animals",
+     "role": "AXButton",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    }
+   ],
+   "seconds": 1500.8,
+   "baseline": [
+    "(ToolbarItemAddPage)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemChart)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemComment)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemCreateImage)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemMediaLibrary)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemShape)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemSuperResolution)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemTable)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemText)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemZoom)|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+    "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+    "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+    "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)",
+    "(_NS:196)|Incrementor|Text formatter/Formatter/(_NS:460)",
+    "(_NS:205)|TextField|Text formatter/Formatter/(_NS:460)",
+    "(_NS:221)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:234)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:26)|CheckBox|Text formatter/Formatter/(_NS:460)",
+    "(_NS:26)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:27)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:38)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:51)|DisclosureTriangle|Text formatter/Formatter/(_NS:460)",
+    "(_NS:79)|DisclosureTriangle|Text formatter/Formatter/(_NS:460)",
+    "(_NS:8)|Button|Text formatter/Formatter/(_NS:460)",
+    "(_NS:8)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:97)|TextField|(_NS:68)/Text formatter/Formatter",
+    "Colors window|Button|Text formatter/Formatter/(_NS:460)",
+    "Decrease Indent|CheckBox|(_NS:35)/Text formatter/Formatter",
+    "Document|RadioButton|[Unnamed]/[Unnamed]/(_NS:345)",
+    "Drop Cap Preset|Button|Text formatter/Formatter/(_NS:460)",
+    "Fill preset picker|Button|Text formatter/Formatter/(_NS:460)",
+    "Format|RadioButton|[Unnamed]/[Unnamed]/(_NS:345)",
+    "Increase Indent|CheckBox|(_NS:35)/Text formatter/Formatter",
+    "Insert|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "Layout|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "Media|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "More|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "Share|Button|[Unnamed]/(_NS:345)/Pages",
+    "Style|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "Text|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "View|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "[NoText]|PopUpButton|(_NS:460)/(_NS:345)/Pages",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "bold|CheckBox|(_NS:61)/Text formatter/Formatter",
+    "centered|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "italic|CheckBox|(_NS:61)/Text formatter/Formatter",
+    "justified|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "left|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "right|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "strikethrough|CheckBox|(_NS:61)/Text formatter/Formatter",
+    "underline|CheckBox|(_NS:61)/Text formatter/Formatter"
+   ]
+  },
+  {
+   "name": "text",
+   "probes": 117,
+   "skipped_done": 36,
+   "reveals": 51,
+   "edges": 557,
+   "restore_escape": 36,
+   "restore_close": 58,
+   "restore_undo": 26,
+   "restore_reselect": 20,
+   "restore_cmdz": 35,
+   "restore_reset": 6,
+   "candidates": 50,
+   "unexplored": 0,
+   "errors": [
+    "probe 'Comment': AXError: AX error -25206 on AXPress",
+    "replay: 'Mail Merge' not on screen",
+    "replay: 'Mail Merge' not on screen",
+    "replay: 'Mail Merge' not on screen",
+    "replay: 'Mail Merge' not on screen",
+    "replay: 'Mail Merge' not on screen",
+    "replay: '(_NS:3603)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)' not on screen"
+   ],
+   "reset_reasons": [
+    {
+     "after": "Back",
+     "missing": [],
+     "extra": [
+      "(_NS:233)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+      "(_NS:244)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+      "(_NS:278)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+      "(_NS:284)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+      "(_NS:292)|Button|(_NS:210)/(_NS:31)/(_NS:460)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Toggle sidebar",
+     "missing": [],
+     "extra": [
+      "[NoText]|Button|[Unnamed]/(_NS:460)/(_NS:345)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Toggle sidebar",
+     "missing": [],
+     "extra": [
+      "[NoText]|Button|[Unnamed]/(_NS:460)/(_NS:345)"
+     ],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Format",
+     "missing": [
+      "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+      "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+      "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+      "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)"
+     ],
+     "extra": [],
+     "overlay": false,
+     "windows": [
+      1,
+      1
+     ]
+    },
+    {
+     "after": "Document Body",
+     "missing": [
+      "(ToolbarItemAddPage)|Button|[Unnamed]/(_NS:345)/Pages",
+      "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:345)/Pages",
+      "(ToolbarItemChart)|Button|[Unnamed]/(_NS:345)/Pages",
+      "(ToolbarItemComment)|Button|[Unnamed]/(_NS:345)/Pages",
+      "(ToolbarItemCreateImage)|Button|[Unnamed]/(_NS:345)/Pages"
+     ],
+     "extra": [],
+     "overlay": true,
+     "windows": [
+      1,
+      1
+     ]
+    }
+   ],
+   "probe_log": [
+    {
+     "name": "Media",
+     "role": "AXMenuButton",
+     "uid": "Media|MenuButton|[Unnamed]/(_NS:345)/Pages",
+     "depth": 1,
+     "revealed": 18,
+     "restore": "escape"
+    },
+    {
+     "name": "Comment",
+     "role": "AXButton",
+     "uid": "(ToolbarItemComment)|Button|[Unnamed]/(_NS:345)/Pages",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Back",
+     "role": "AXButton",
+     "uid": "(_NS:298)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Forward",
+     "role": "AXButton",
+     "uid": "(_NS:292)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "none"
+    },
+    {
+     "name": "Track Changes",
+     "role": "AXButton",
+     "uid": "(_NS:284)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+     "depth": 2,
+     "revealed": 23,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Back",
+     "role": "AXButton",
+     "uid": "(_NS:1192)|Button|(_NS:1008)/(_NS:31)/(_NS:460)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Forward",
+     "role": "AXButton",
+     "uid": "(_NS:1190)|Button|(_NS:1008)/(_NS:31)/(_NS:460)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Toggle sidebar",
+     "role": "AXButton",
+     "uid": "(_NS:1188)|Button|(_NS:1008)/(_NS:31)/(_NS:460)",
+     "depth": 3,
+     "revealed": 10,
+     "restore": "reset"
+    },
+    {
+     "name": "Comment",
+     "role": "AXButton",
+     "uid": "(_NS:1171)|Button|(_NS:1008)/(_NS:31)/(_NS:460)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Change tracking options",
+     "role": "AXMenuButton",
+     "uid": "(_NS:1079)|MenuButton|(_NS:1008)/(_NS:31)/(_NS:460)",
+     "depth": 3,
+     "revealed": 17,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Tracking",
+     "role": "AXButton",
+     "uid": "(_NS:1010)|Button|(_NS:1008)/(_NS:31)/(_NS:460)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Toggle sidebar",
+     "role": "AXButton",
+     "uid": "(_NS:278)|Button|(_NS:210)/(_NS:31)/(_NS:460)",
+     "depth": 2,
+     "revealed": 15,
+     "restore": "reset"
+    },
+    {
+     "name": "Format",
+     "role": "AXRadioButton",
+     "uid": "Format|RadioButton|[Unnamed]/[Unnamed]/(_NS:345)",
+     "depth": 1,
+     "revealed": 0,
+     "restore": "reset"
+    },
+    {
+     "name": "Document",
+     "role": "AXRadioButton",
+     "uid": "Document|RadioButton|[Unnamed]/[Unnamed]/(_NS:345)",
+     "depth": 1,
+     "revealed": 26,
+     "restore": "undo"
+    },
+    {
+     "name": "Document",
+     "role": "AXRadioButton",
+     "uid": "Document|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Section",
+     "role": "AXRadioButton",
+     "uid": "Section|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 10,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXDisclosureTriangle",
+     "uid": "(_NS:42)|DisclosureTriangle|Section formatter/Formatter/(_NS:460)",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "uid": "(_NS:8)|Button|Section formatter/Formatter/(_NS:460)",
+     "depth": 3,
+     "revealed": 43,
+     "restore": "undo"
+    },
+    {
+     "name": "Match previous section",
+     "role": "AXCheckBox",
+     "uid": "(_NS:152)|CheckBox|Section formatter/Formatter/(_NS:460)",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Create a new section",
+     "role": "AXMenuButton",
+     "uid": "(_NS:55)|MenuButton|Section formatter/Formatter/(_NS:460)",
+     "depth": 3,
+     "revealed": 2,
+     "restore": "undo"
+    },
+    {
+     "name": "Bookmarks",
+     "role": "AXRadioButton",
+     "uid": "Bookmarks|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Add Bookmark",
+     "role": "AXButton",
+     "uid": "(_NS:19)|Button|(_NS:80)/Formatter/(_NS:460)",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "undo"
+    },
+    {
+     "name": "Paper selection",
+     "role": "AXPopUpButton",
+     "uid": "(_NS:301)|PopUpButton|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 11,
+     "restore": "undo"
+    },
+    {
+     "name": "Portrait selected",
+     "role": "AXButton",
+     "uid": "(_NS:338)|Button|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Landscape",
+     "role": "AXButton",
+     "uid": "(_NS:247)|Button|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Header",
+     "role": "AXCheckBox",
+     "uid": "(_NS:113)|CheckBox|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Footer",
+     "role": "AXCheckBox",
+     "uid": "(_NS:147)|CheckBox|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Document Body",
+     "role": "AXCheckBox",
+     "uid": "(_NS:104)|CheckBox|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "reset"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "uid": "(action-button-2)|Button|(_NS:87)/(_NS:345)/Pages",
+     "depth": 3,
+     "revealed": 23,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Convert",
+     "role": "AXButton",
+     "uid": "(action-button-1)|Button|(_NS:87)/(_NS:345)/Pages",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "cmdz"
+    },
+    {
+     "name": "Facing Pages",
+     "role": "AXCheckBox",
+     "uid": "(_NS:157)|CheckBox|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "undo"
+    },
+    {
+     "name": "Hyphenate document",
+     "role": "AXCheckBox",
+     "uid": "(_NS:233)|CheckBox|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Show ligatures",
+     "role": "AXCheckBox",
+     "uid": "(_NS:440)|CheckBox|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "undo"
+    },
+    {
+     "name": "Mail Merge",
+     "role": "AXButton",
+     "uid": "(_NS:451)|Button|Document formatter/Formatter/(_NS:460)",
+     "depth": 2,
+     "revealed": 7,
+     "restore": "undo"
+    },
+    {
+     "name": "Settings…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:2199)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)",
+     "depth": 1,
+     "revealed": 23,
+     "restore": "close"
+    },
+    {
+     "name": "Show Template Chooser",
+     "role": "AXRadioButton",
+     "uid": "Show Template Chooser|RadioButton|(_NS:39)/[Unnamed]/(_NS:8)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use template:",
+     "role": "AXRadioButton",
+     "uid": "Use template:|RadioButton|(_NS:39)/[Unnamed]/(_NS:8)",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "close"
+    },
+    {
+     "name": "Auto",
+     "role": "AXMenuButton",
+     "uid": "(_NS:74)|MenuButton|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 10,
+     "restore": "close"
+    },
+    {
+     "name": "Use My Card from Contacts to populate sender information",
+     "role": "AXCheckBox",
+     "uid": "Use My Card from Contacts to populate sender information|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Set font and size for new Basic documents",
+     "role": "AXCheckBox",
+     "uid": "Set font and size for new Basic documents|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 5,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(_NS:8)|PopUpButton|(_NS:107)/(_NS:42)/Pages",
+     "depth": 3,
+     "revealed": 248,
+     "restore": "close"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "uid": "(_NS:149)|Button|(_NS:107)/(_NS:42)/Pages",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "OK",
+     "role": "AXButton",
+     "uid": "(_NS:96)|Button|(_NS:107)/(_NS:42)/Pages",
+     "depth": 3,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Always create Basic documents in Screen View",
+     "role": "AXCheckBox",
+     "uid": "Always create Basic documents in Screen View|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Curves default to Bézier",
+     "role": "AXCheckBox",
+     "uid": "(_NS:19)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show suggestions when editing table cells",
+     "role": "AXCheckBox",
+     "uid": "(_NS:53)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Paste YouTube and Vimeo links as web videos",
+     "role": "AXCheckBox",
+     "uid": "(_NS:168)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Optimize media for iPhone and iPad",
+     "role": "AXCheckBox",
+     "uid": "(_NS:179)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Optimize media for older devices",
+     "role": "AXCheckBox",
+     "uid": "(_NS:185)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use Touch ID",
+     "role": "AXCheckBox",
+     "uid": "(_NS:29)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(_NS:57)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 2,
+     "revealed": 9,
+     "restore": "close"
+    },
+    {
+     "name": "Allow external assistants to connect to Pages",
+     "role": "AXCheckBox",
+     "uid": "Allow external assistants to connect to Pages|CheckBox|[Unnamed]/[Unnamed]/(_NS:8)",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Learn More",
+     "role": "AXButton",
+     "uid": "Learn More|Button|[Unnamed]/[Unnamed]/(_NS:42)",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Not Now",
+     "role": "AXButton",
+     "uid": "Not Now|Button|[Unnamed]/[Unnamed]/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Continue",
+     "role": "AXButton",
+     "uid": "Continue|Button|[Unnamed]/[Unnamed]/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Copy URL",
+     "role": "AXButton",
+     "uid": "Copy URL|Button|[Unnamed]/[Unnamed]/(_NS:8)",
+     "depth": 2,
+     "revealed": 1,
+     "restore": "close"
+    },
+    {
+     "name": "Copied",
+     "role": "AXButton",
+     "uid": "Copied|Button|[Unnamed]/[Unnamed]/(_NS:8)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "General",
+     "role": "AXButton",
+     "uid": "General|Button|[Unnamed]/(_NS:42)/Pages",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Rulers",
+     "role": "AXButton",
+     "uid": "Rulers|Button|[Unnamed]/(_NS:42)/Pages",
+     "depth": 2,
+     "revealed": 10,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(_NS:77)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 3,
+     "restore": "close"
+    },
+    {
+     "name": "Show guides at object center",
+     "role": "AXCheckBox",
+     "uid": "(_NS:38)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show guides at object edges",
+     "role": "AXCheckBox",
+     "uid": "(_NS:52)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show size and position when moving objects",
+     "role": "AXCheckBox",
+     "uid": "(_NS:129)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Show vertical ruler whenever rulers are shown",
+     "role": "AXCheckBox",
+     "uid": "(_NS:153)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Display ruler units as percentage",
+     "role": "AXCheckBox",
+     "uid": "(_NS:121)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Place origin at center of ruler",
+     "role": "AXCheckBox",
+     "uid": "(_NS:60)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use haptic feedback when snapping to guides",
+     "role": "AXCheckBox",
+     "uid": "(_NS:137)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Auto-Correction",
+     "role": "AXButton",
+     "uid": "Auto-Correction|Button|[Unnamed]/(_NS:42)/Pages",
+     "depth": 2,
+     "revealed": 17,
+     "restore": "close"
+    },
+    {
+     "name": "Correct spelling automatically",
+     "role": "AXCheckBox",
+     "uid": "(_NS:22)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Capitalize words automatically",
+     "role": "AXCheckBox",
+     "uid": "(_NS:8)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically detect lists",
+     "role": "AXCheckBox",
+     "uid": "(_NS:367)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically add links to webpages and emails",
+     "role": "AXCheckBox",
+     "uid": "(_NS:373)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically add links to phone numbers",
+     "role": "AXCheckBox",
+     "uid": "(_NS:379)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Superscript numerical suffixes",
+     "role": "AXCheckBox",
+     "uid": "(_NS:385)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically format fractions",
+     "role": "AXCheckBox",
+     "uid": "(_NS:391)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Use smart quotes and dashes",
+     "role": "AXCheckBox",
+     "uid": "(_NS:87)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Symbol and text substitution",
+     "role": "AXCheckBox",
+     "uid": "(_NS:397)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(_NS:30)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "close"
+    },
+    {
+     "name": "Replace",
+     "role": "AXButton",
+     "uid": "Replace|Button|(_NS:268)/(_NS:265)/(_NS:409)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "With",
+     "role": "AXButton",
+     "uid": "With|Button|(_NS:268)/(_NS:265)/(_NS:409)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Ignored Words…",
+     "role": "AXButton",
+     "uid": "(_NS:426)|Button|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(_NS:299)|PopUpButton|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 8,
+     "restore": "close"
+    },
+    {
+     "name": "add",
+     "role": "AXButton",
+     "uid": "add|Button|(_NS:251)/[Unnamed]/(_NS:8)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "remove",
+     "role": "AXButton",
+     "uid": "remove|Button|(_NS:251)/[Unnamed]/(_NS:8)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Automatically apply link style",
+     "role": "AXCheckBox",
+     "uid": "(_NS:450)|CheckBox|[Unnamed]/(_NS:8)/(_NS:42)",
+     "depth": 3,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Page Setup…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:2160)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)",
+     "depth": 1,
+     "revealed": 10,
+     "restore": "escape"
+    },
+    {
+     "name": "OK",
+     "role": "AXButton",
+     "uid": "(PSOK)|Button|(_NS:178)/(_NS:170)/(_NS:345)",
+     "depth": 2,
+     "revealed": 15,
+     "restore": "none"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(PSFormatForPopup)|PopUpButton|(_NS:107)/(_NS:178)/(_NS:170)",
+     "depth": 2,
+     "revealed": 3,
+     "restore": "escape"
+    },
+    {
+     "name": "",
+     "role": "AXPopUpButton",
+     "uid": "(PaperSizeMenu)|PopUpButton|(_NS:107)/(_NS:178)/(_NS:170)",
+     "depth": 2,
+     "revealed": 12,
+     "restore": "escape"
+    },
+    {
+     "name": "Portrait",
+     "role": "AXRadioButton",
+     "uid": "(PortraitButton)|RadioButton|(_NS:107)/(_NS:178)/(_NS:170)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Landscape",
+     "role": "AXRadioButton",
+     "uid": "(LandscapeButton)|RadioButton|(_NS:107)/(_NS:178)/(_NS:170)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "uid": "(PSCancel)|Button|(_NS:178)/(_NS:170)/(_NS:345)",
+     "depth": 2,
+     "revealed": 15,
+     "restore": "none"
+    },
+    {
+     "name": "Find…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:346)|MenuItem|(_NS:342)/(_NS:338)/(_NS:232)",
+     "depth": 1,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Find and Replace options",
+     "role": "AXMenuButton",
+     "uid": "(_NS:8)|MenuButton|(_NS:122)/Pages",
+     "depth": 2,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Previous",
+     "role": "AXButton",
+     "uid": "Previous|Button|(_NS:37)/(_NS:122)/Pages",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Next",
+     "role": "AXButton",
+     "uid": "Next|Button|(_NS:37)/(_NS:122)/Pages",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Manage Bookmark Suggestions…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:492)|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)",
+     "depth": 1,
+     "revealed": 4,
+     "restore": "close"
+    },
+    {
+     "name": "Paragraph Styles",
+     "role": "AXButton",
+     "uid": "Paragraph Styles|Button|(_NS:51)/(_NS:46)/(_NS:40)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "close"
+    },
+    {
+     "name": "Done",
+     "role": "AXButton",
+     "uid": "(_NS:112)|Button|(_NS:13)/(_NS:345)/Pages",
+     "depth": 2,
+     "revealed": 15,
+     "restore": "none"
+    },
+    {
+     "name": "Web Video…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:1930)|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)",
+     "depth": 1,
+     "revealed": 4,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "uid": "(_NS:143)|Button|(_NS:138)/(_NS:345)/Pages",
+     "depth": 2,
+     "revealed": 15,
+     "restore": "none"
+    },
+    {
+     "name": "Equation…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:1991)|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)",
+     "depth": 1,
+     "revealed": 5,
+     "restore": "escape"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "uid": "(_NS:219)|Button|(_NS:210)/(_NS:345)/Pages",
+     "depth": 2,
+     "revealed": 15,
+     "restore": "none"
+    },
+    {
+     "name": "Replace Fonts…",
+     "role": "AXMenuItem",
+     "uid": "(_NS:628)|MenuItem|(_NS:570)/(_NS:563)/(_NS:559)",
+     "depth": 1,
+     "revealed": 6,
+     "restore": "reselect"
+    },
+    {
+     "name": "",
+     "role": "AXButton",
+     "uid": "[NoText]|Button|(_NS:23)/(_NS:20)/(_NS:111)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Font",
+     "role": "AXButton",
+     "uid": "Font|Button|(_NS:23)/(_NS:20)/(_NS:111)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Replace With",
+     "role": "AXButton",
+     "uid": "Replace With|Button|(_NS:23)/(_NS:20)/(_NS:111)",
+     "depth": 2,
+     "revealed": 0,
+     "restore": "reselect"
+    },
+    {
+     "name": "Cancel",
+     "role": "AXButton",
+     "uid": "(_NS:8)|Button|(_NS:165)/(_NS:345)/Pages",
+     "depth": 2,
+     "revealed": 2,
+     "restore": "reselect"
+    }
+   ],
+   "seconds": 612.0,
+   "resumed": true,
+   "baseline": [
+    "(ToolbarItemAddPage)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemChart)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemComment)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemCreateImage)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemMediaLibrary)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemShape)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemSuperResolution)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemTable)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemText)|Button|[Unnamed]/(_NS:345)/Pages",
+    "(ToolbarItemZoom)|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "(_NS:157)|Incrementor|(_NS:68)/Text formatter/Formatter",
+    "(_NS:171)|TextField|(_NS:68)/Text formatter/Formatter",
+    "(_NS:18)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:186)|Incrementor|(_NS:68)/Text formatter/Formatter",
+    "(_NS:19)|PopUpButton|Formatter/(_NS:460)/(_NS:345)",
+    "(_NS:196)|Incrementor|Text formatter/Formatter/(_NS:460)",
+    "(_NS:205)|TextField|Text formatter/Formatter/(_NS:460)",
+    "(_NS:221)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:234)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:26)|CheckBox|Text formatter/Formatter/(_NS:460)",
+    "(_NS:26)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:27)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:38)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:51)|DisclosureTriangle|Text formatter/Formatter/(_NS:460)",
+    "(_NS:79)|DisclosureTriangle|Text formatter/Formatter/(_NS:460)",
+    "(_NS:8)|Button|Text formatter/Formatter/(_NS:460)",
+    "(_NS:8)|PopUpButton|Text formatter/Formatter/(_NS:460)",
+    "(_NS:97)|TextField|(_NS:68)/Text formatter/Formatter",
+    "Colors window|Button|Text formatter/Formatter/(_NS:460)",
+    "Decrease Indent|CheckBox|(_NS:35)/Text formatter/Formatter",
+    "Document|RadioButton|[Unnamed]/[Unnamed]/(_NS:345)",
+    "Drop Cap Preset|Button|Text formatter/Formatter/(_NS:460)",
+    "Fill preset picker|Button|Text formatter/Formatter/(_NS:460)",
+    "Format|RadioButton|[Unnamed]/[Unnamed]/(_NS:345)",
+    "Increase Indent|CheckBox|(_NS:35)/Text formatter/Formatter",
+    "Insert|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "Layout|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "Media|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "More|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "Share|Button|[Unnamed]/(_NS:345)/Pages",
+    "Style|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "Text|RadioButton|[Unnamed]/Formatter/(_NS:460)",
+    "View|MenuButton|[Unnamed]/(_NS:345)/Pages",
+    "[NoText]|PopUpButton|(_NS:460)/(_NS:345)/Pages",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "[NoText]|TextArea|Document/(_NS:21)/(_NS:460)",
+    "bold|CheckBox|(_NS:61)/Text formatter/Formatter",
+    "centered|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "italic|CheckBox|(_NS:61)/Text formatter/Formatter",
+    "justified|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "left|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "right|CheckBox|(_NS:76)/Text formatter/Formatter",
+    "strikethrough|CheckBox|(_NS:61)/Text formatter/Formatter",
+    "underline|CheckBox|(_NS:61)/Text formatter/Formatter"
+   ]
+  }
+ ],
+ "blocked": {
+  "(ToolbarItemAssistant)|Button|[Unnamed]/(_NS:345)/Pages": {
+   "name": "Assistant",
+   "role": "AXButton",
+   "path": []
+  },
+  "(ToolbarItemCreateImage)|Button|[Unnamed]/(_NS:345)/Pages": {
+   "name": "Generate Image",
+   "role": "AXButton",
+   "path": []
+  },
+  "(ToolbarItemSuperResolution)|Button|[Unnamed]/(_NS:345)/Pages": {
+   "name": "Super Resolution",
+   "role": "AXButton",
+   "path": []
+  },
+  "(ToolbarItemMediaLibrary)|Button|[Unnamed]/(_NS:345)/Pages": {
+   "name": "Content Hub",
+   "role": "AXButton",
+   "path": []
+  },
+  "(ToolbarItemZoom)|MenuButton|[Unnamed]/(_NS:345)/Pages": {
+   "name": "Zoom",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Share|Button|[Unnamed]/(_NS:345)/Pages": {
+   "name": "Share",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:3557)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)": {
+   "name": "Services",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages"
+   ]
+  },
+  "Add to Music as a Spoken Track|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Add to Music as a Spoken Track",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Ask Claude|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Ask Claude",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Convert Text to Simplified Chinese|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Convert Text to Simplified Chinese",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Convert Text to Traditional Chinese|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Convert Text to Traditional Chinese",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "EasyFind: Find Selection...|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "EasyFind: Find Selection...",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Make New Sticky Note|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Make New Sticky Note",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Open|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Open",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Show in Finder|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Show in Finder",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Show Info in Finder|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Show Info in Finder",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Open man Page in Terminal|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Open man Page in Terminal",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Search man Page Index in Terminal|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Search man Page Index in Terminal",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Look Up in Dictionary|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Look Up in Dictionary",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Search With Google|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Search With Google",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Activity Monitor|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Activity Monitor",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Allocations & Leaks|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Allocations & Leaks",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "File Activity|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "File Activity",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "System Trace|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "System Trace",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Time Profile Active Application|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Time Profile Active Application",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Time Profile App Under Mouse|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Time Profile App Under Mouse",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Time Profile Entire System|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Time Profile Entire System",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Toggle Instruments Recording|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Toggle Instruments Recording",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "Services Settings…|MenuItem|(_NS:3561)/(_NS:3557)/(_NS:3547)": {
+   "name": "Services Settings…",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages",
+    "Services"
+   ]
+  },
+  "(_NS:2208)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)": {
+   "name": "Hide Pages",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages"
+   ]
+  },
+  "(_NS:2225)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)": {
+   "name": "Hide Others",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages"
+   ]
+  },
+  "(_NS:2231)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)": {
+   "name": "Show All",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages"
+   ]
+  },
+  "(_NS:2215)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)": {
+   "name": "Quit Pages",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages"
+   ]
+  },
+  "(NSAlternateQuitMenuItem)|MenuItem|(_NS:3547)/(_NS:3543)/(_NS:3538)": {
+   "name": "Quit and Keep Windows",
+   "role": "AXMenuItem",
+   "path": [
+    "Pages"
+   ]
+  },
+  "(_NS:2180)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "New…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:3230)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "New…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2139)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Open…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:3577)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Open Recent",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "crawl_pages.pages —  macdmi|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "crawl_pages.pages —  macdmi",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "crawl_pages.pages —  results|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "crawl_pages.pages —  results",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "pages_bold_title.pages —  scratch|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "pages_bold_title.pages —  scratch",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "pages_title_style.pages|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "pages_title_style.pages",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "pages_size_24.pages|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "pages_size_24.pages",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "pages_font_courier.pages|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "pages_font_courier.pages",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "pages_bold_title.pages —  verify|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "pages_bold_title.pages —  verify",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "fx.pages|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "fx.pages",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "t.pages|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "t.pages",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "AC_InClass_Nov30|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "AC_InClass_Nov30",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "Clear Menu|MenuItem|(_NS:3581)/(_NS:3577)/(_NS:3573)": {
+   "name": "Clear Menu",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Open Recent"
+   ]
+  },
+  "(_NS:2146)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Close",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "Close All|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Close All",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2153)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Save",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2173)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Save As…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "Duplicate|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Duplicate",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "Rename…|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Rename…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "Move To…|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Move To…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "Revert To|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Revert To",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "Browse All Versions…|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Browse All Versions…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Share…|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Share…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:3589)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Export To",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2705)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "PDF…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:2711)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "Word…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:2721)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "EPUB…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:2716)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "Plain Text…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:3074)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "Rich Text Format…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:3291)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "Images…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:2726)|MenuItem|(_NS:3593)/(_NS:3589)/(_NS:3573)": {
+   "name": "Pages ’09…",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Export To"
+   ]
+  },
+  "(_NS:3505)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Publish to Apple Books",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:3308)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Reduce File Size…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:3603)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Advanced",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2627)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Set Password…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:2166)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Print…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:276)|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)": {
+   "name": "Delete",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit"
+   ]
+  },
+  "(_NS:280)|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)": {
+   "name": "Clear All",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit"
+   ]
+  },
+  "(_NS:362)|MenuItem|(_NS:342)/(_NS:338)/(_NS:232)": {
+   "name": "Hide Find Panel",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "Find"
+   ]
+  },
+  "(_NS:475)|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)": {
+   "name": "Speech",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit"
+   ]
+  },
+  "(_NS:483)|MenuItem|(_NS:479)/(_NS:475)/(_NS:232)": {
+   "name": "Start Speaking",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "Speech"
+   ]
+  },
+  "(_NS:487)|MenuItem|(_NS:479)/(_NS:475)/(_NS:232)": {
+   "name": "Stop Speaking",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "Speech"
+   ]
+  },
+  "Open in Accessibility Reader|MenuItem|(_NS:479)/(_NS:475)/(_NS:232)": {
+   "name": "Open in Accessibility Reader",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "Speech"
+   ]
+  },
+  "(_NSMenuItemAutoFillIdentifier)|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)": {
+   "name": "AutoFill",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit"
+   ]
+  },
+  "Contact…|MenuItem|[Unnamed]/(_NSMenuItemAutoFillIdentifier)/(_NS:232)": {
+   "name": "Contact…",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "AutoFill"
+   ]
+  },
+  "Passwords…|MenuItem|[Unnamed]/(_NSMenuItemAutoFillIdentifier)/(_NS:232)": {
+   "name": "Passwords…",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "AutoFill"
+   ]
+  },
+  "Credit Card…|MenuItem|[Unnamed]/(_NSMenuItemAutoFillIdentifier)/(_NS:232)": {
+   "name": "Credit Card…",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit",
+    "AutoFill"
+   ]
+  },
+  "Start Dictation|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)": {
+   "name": "Start Dictation",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit"
+   ]
+  },
+  "Emoji & Symbols|MenuItem|(_NS:232)/(_NS:3613)/(_NS:3538)": {
+   "name": "Emoji & Symbols",
+   "role": "AXMenuItem",
+   "path": [
+    "Edit"
+   ]
+  },
+  "(_NS:1911)|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)": {
+   "name": "Generate Image",
+   "role": "AXMenuItem",
+   "path": [
+    "Insert"
+   ]
+  },
+  "Generate Shape|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)": {
+   "name": "Generate Shape",
+   "role": "AXMenuItem",
+   "path": [
+    "Insert"
+   ]
+  },
+  "(_NS:1916)|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)": {
+   "name": "Image Playground…",
+   "role": "AXMenuItem",
+   "path": [
+    "Insert"
+   ]
+  },
+  "(_NS:1943)|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)": {
+   "name": "Record Audio",
+   "role": "AXMenuItem",
+   "path": [
+    "Insert"
+   ]
+  },
+  "Assistant|MenuItem|[Unnamed]/Related Name/[Unnamed]": {
+   "name": "Assistant",
+   "role": "AXMenuItem",
+   "path": [
+    "Insert",
+    "Mail Merge Field",
+    "More Fields",
+    "Related Name"
+   ]
+  },
+  "(_NS:2016)|MenuItem|(_NS:1713)/(_NS:3616)/(_NS:3538)": {
+   "name": "Choose File",
+   "role": "AXMenuItem",
+   "path": [
+    "Insert"
+   ]
+  },
+  "(_NS:843)|MenuItem|(_NS:821)/(_NS:814)/(_NS:559)": {
+   "name": "Delete Row",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table"
+   ]
+  },
+  "(_NS:848)|MenuItem|(_NS:821)/(_NS:814)/(_NS:559)": {
+   "name": "Delete Column",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table"
+   ]
+  },
+  "(_NS:1030)|MenuItem|(_NS:821)/(_NS:814)/(_NS:559)": {
+   "name": "Autofill Cells",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table"
+   ]
+  },
+  "(_NS:1038)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1047)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill Right",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1054)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill Left",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1061)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill Down",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1065)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill Up",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1070)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill from Row Above",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1074)|MenuItem|(_NS:1034)/(_NS:1030)/(_NS:821)": {
+   "name": "Autofill from Column Before",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Table",
+    "Autofill Cells"
+   ]
+  },
+  "(_NS:1453)|MenuItem|(_NS:1381)/(_NS:1374)/(_NS:559)": {
+   "name": "Generate from Image",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Image"
+   ]
+  },
+  "(_NS:1461)|MenuItem|(_NS:1381)/(_NS:1374)/(_NS:559)": {
+   "name": "Super Resolution",
+   "role": "AXMenuItem",
+   "path": [
+    "Format",
+    "Image"
+   ]
+  },
+  "(_NS:1549)|MenuItem|(_NS:559)/(_NS:3619)/(_NS:3538)": {
+   "name": "Advanced",
+   "role": "AXMenuItem",
+   "path": [
+    "Format"
+   ]
+  },
+  "(_NS:2391)|MenuItem|(_NS:3626)/(_NS:3622)/(_NS:3538)": {
+   "name": "Send Backward",
+   "role": "AXMenuItem",
+   "path": [
+    "Arrange"
+   ]
+  },
+  "(_NS:2401)|MenuItem|(_NS:3626)/(_NS:3622)/(_NS:3538)": {
+   "name": "Send to Back",
+   "role": "AXMenuItem",
+   "path": [
+    "Arrange"
+   ]
+  },
+  "(_NS:2888)|MenuItem|(_NS:3636)/(_NS:3632)/(_NS:3626)": {
+   "name": "Center",
+   "role": "AXMenuItem",
+   "path": [
+    "Arrange",
+    "Align Objects"
+   ]
+  },
+  "(_NS:2549)|MenuItem|(_NS:3626)/(_NS:3622)/(_NS:3538)": {
+   "name": "Lock",
+   "role": "AXMenuItem",
+   "path": [
+    "Arrange"
+   ]
+  },
+  "(_NS:2559)|MenuItem|(_NS:3626)/(_NS:3622)/(_NS:3538)": {
+   "name": "Unlock",
+   "role": "AXMenuItem",
+   "path": [
+    "Arrange"
+   ]
+  },
+  "(_NS:79)|MenuItem|(_NS:64)/(_NS:59)/(_NS:3665)": {
+   "name": "Hide Inspector",
+   "role": "AXMenuItem",
+   "path": [
+    "View",
+    "Inspector"
+   ]
+  },
+  "(_NS:2731)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Hide Word Count",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:3251)|MenuItem|(_NS:3677)/(_NS:3673)/(_NS:3665)": {
+   "name": "Hide Guides",
+   "role": "AXMenuItem",
+   "path": [
+    "View",
+    "Guides"
+   ]
+  },
+  "(_NS:3106)|MenuItem|(_NS:3677)/(_NS:3673)/(_NS:3665)": {
+   "name": "Hide Page Template Guides",
+   "role": "AXMenuItem",
+   "path": [
+    "View",
+    "Guides"
+   ]
+  },
+  "(_NS:2691)|MenuItem|(_NS:3687)/(_NS:3683)/(_NS:3665)": {
+   "name": "Hide Comments",
+   "role": "AXMenuItem",
+   "path": [
+    "View",
+    "Comments & Changes"
+   ]
+  },
+  "(_NS:3220)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Hide Smart Annotations",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:2993)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Hide Participant Cursors",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:2500)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Zoom",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:3314)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Enter Full Screen",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:2277)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Hide Toolbar",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:3713)|MenuBarItem|(_NS:3538)/Pages": {
+   "name": "Window",
+   "role": "AXMenuBarItem",
+   "path": []
+  },
+  "(_NS:2127)|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Minimize",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Minimize All|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Minimize All",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "(_NS:2271)|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Zoom",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Zoom All|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Zoom All",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Fill|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Fill",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Center|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Center",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Move & Resize|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Move & Resize",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Halves|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Halves",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Left|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Left",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Right|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Right",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Top|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Top",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Bottom|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Bottom",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Quarters|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Quarters",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Top Left|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Top Left",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Top Right|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Top Right",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Bottom Left|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Bottom Left",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Bottom Right|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Bottom Right",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Arrange|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Arrange",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Left & Right|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Left & Right",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Left & Quarters|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Left & Quarters",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Right & Left|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Right & Left",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Right & Quarters|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Right & Quarters",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Top & Bottom|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Top & Bottom",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Top & Quarters|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Top & Quarters",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Bottom & Top|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Bottom & Top",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Bottom & Quarters|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Bottom & Quarters",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Return to Previous Size|MenuItem|[Unnamed]/Move & Resize/(_NS:3717)": {
+   "name": "Return to Previous Size",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Move & Resize"
+   ]
+  },
+  "Full Screen Tile|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Full Screen Tile",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Left of Screen|MenuItem|[Unnamed]/Full Screen Tile/(_NS:3717)": {
+   "name": "Left of Screen",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Full Screen Tile"
+   ]
+  },
+  "Right of Screen|MenuItem|[Unnamed]/Full Screen Tile/(_NS:3717)": {
+   "name": "Right of Screen",
+   "role": "AXMenuItem",
+   "path": [
+    "Window",
+    "Full Screen Tile"
+   ]
+  },
+  "Move to Vpad|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Move to Vpad",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "(_NS:2121)|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Bring All to Front",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Arrange in Front|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Arrange in Front",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Remove Window from Set|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Remove Window from Set",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Show Previous Tab|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Show Previous Tab",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Show Next Tab|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Show Next Tab",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Move Tab to New Window|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Move Tab to New Window",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "Merge All Windows|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "Merge All Windows",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "crawl_pages.pages|MenuItem|(_NS:3717)/(_NS:3713)/(_NS:3538)": {
+   "name": "crawl_pages.pages",
+   "role": "AXMenuItem",
+   "path": [
+    "Window"
+   ]
+  },
+  "(_NS:3723)|MenuBarItem|(_NS:3538)/Pages": {
+   "name": "Help",
+   "role": "AXMenuBarItem",
+   "path": []
+  },
+  "(_NS:2341)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "Pages Help",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "(_NS:3414)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "Keyboard Shortcuts",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "(_NS:3207)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "Formulas and Functions Help",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "(_NS:2970)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "What’s New in Pages",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "(_NS:3180)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "Welcome to Pages",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "(_NS:3483)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "About Premium Features",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "(_NS:3408)|MenuItem|(_NS:3727)/(_NS:3723)/(_NS:3538)": {
+   "name": "Service and Support",
+   "role": "AXMenuItem",
+   "path": [
+    "Help"
+   ]
+  },
+  "Last Saved — Today, 23:56|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 23:56",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "(_NS:283)|MenuItem|(_NS:239)/View/[Unnamed]": {
+   "name": "Hide Comments",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:290)|MenuItem|(_NS:239)/View/[Unnamed]": {
+   "name": "Hide Smart Annotations",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "(_NS:321)|MenuItem|(_NS:239)/View/[Unnamed]": {
+   "name": "Hide Word Count",
+   "role": "AXMenuItem",
+   "path": [
+    "View"
+   ]
+  },
+  "No Document|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "No Document",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Center|Button|(_NS:111)/(_NS:290)/Cell formatter": {
+   "name": "Center",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:8)|Button|Arrange formatter/Formatter/(_NS:460)": {
+   "name": "Lock",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:21)|Button|Arrange formatter/Formatter/(_NS:460)": {
+   "name": "Unlock",
+   "role": "AXButton",
+   "path": []
+  },
+  "Last Saved — Today, 00:10|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 00:10",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Generate Shape|Button|[Unnamed]/[Unnamed]/(ToolbarItemShape)": {
+   "name": "Generate Shape",
+   "role": "AXButton",
+   "path": [
+    "Shape"
+   ]
+  },
+  "Last Saved — Today, 00:17|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 00:17",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 00:19|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 00:19",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "(_NS:29)|CheckBox|(_NS:68)/Pages": {
+   "name": "close",
+   "role": "AXCheckBox",
+   "path": []
+  },
+  "Generate Shape|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+   "name": "Generate Shape",
+   "role": "AXButton",
+   "path": []
+  },
+  "Search|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+   "name": "Search",
+   "role": "AXButton",
+   "path": [
+    ""
+   ]
+  },
+  "Generate Image|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+   "name": "Generate Image",
+   "role": "AXButton",
+   "path": []
+  },
+  "Lock|Button|[Unnamed]/[Unnamed]/[Unnamed]": {
+   "name": "Lock",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:2699)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "Save as Template…",
+   "role": "AXMenuItem",
+   "path": []
+  },
+  "(_NS:1319)|MenuItem|(_NS:1293)/(_NS:1286)/(_NS:559)": {
+   "name": "Save to My Shapes",
+   "role": "AXMenuItem",
+   "path": []
+  },
+  "(_NS:3298)|MenuItem|(_NS:3665)/(_NS:3661)/(_NS:3538)": {
+   "name": "Customize Toolbar…",
+   "role": "AXMenuItem",
+   "path": []
+  },
+  "Column A reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column A reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column B reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column B reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column C reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column C reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column D reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column D reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 1 reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 1 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 2 reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 2 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 3 reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 3 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 4 reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 4 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 5 reference tab|MenuButton|[Unnamed]/Table 1, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 5 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column A reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column A reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column B reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column B reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column C reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column C reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Column D reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Column D reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 1 reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 1 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 2 reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 2 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 3 reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 3 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 4 reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 4 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Row 5 reference tab|MenuButton|[Unnamed]/Table 1, Caption: Empty caption, 5 rows, 4 columns/[AXPage]": {
+   "name": "Row 5 reference tab",
+   "role": "AXMenuButton",
+   "path": []
+  },
+  "Generate Image|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Generate Image",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Generate Shape|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Generate Shape",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Choose Photo or Video|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Choose Photo or Video",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Image Playground|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Image Playground",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Choose Music|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Choose Music",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Record Audio|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Record Audio",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Choose File|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Choose File",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Take Photo|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Take Photo",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Scan Documents|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Scan Documents",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Add Sketch|MenuItem|(TMAMediaSubmenuIdentifier)/Media/[Unnamed]": {
+   "name": "Add Sketch",
+   "role": "AXMenuItem",
+   "path": [
+    "Media"
+   ]
+  },
+  "Last Saved — Today, 02:34|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 02:34",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:35|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 02:35",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "(_NS:367)|PopUpButton|Document formatter/Formatter/(_NS:460)": {
+   "name": "Printer selection",
+   "role": "AXPopUpButton",
+   "path": []
+  },
+  "(_NS:158)|CheckBox|Section formatter/Formatter/(_NS:460)": {
+   "name": "Hide on first page of section",
+   "role": "AXCheckBox",
+   "path": []
+  },
+  "Last Saved — Today, 02:36|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 02:36",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "Last Saved — Today, 02:37|MenuItem|[Unnamed]/Revert To/(_NS:3573)": {
+   "name": "Last Saved — Today, 02:37",
+   "role": "AXMenuItem",
+   "path": [
+    "File",
+    "Revert To"
+   ]
+  },
+  "(_NS:3432)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "New",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(_NS:3158)|MenuItem|(_NS:3573)/(_NS:3569)/(_NS:3538)": {
+   "name": "New from Template Chooser…",
+   "role": "AXMenuItem",
+   "path": [
+    "File"
+   ]
+  },
+  "(PSHelp)|Button|(_NS:178)/(_NS:170)/(_NS:345)": {
+   "name": "Help",
+   "role": "AXButton",
+   "path": []
+  },
+  "Printers & Scanners Settings…|MenuItem|(PSFormatForPopupDropdown)/(PSFormatForPopup)/(_NS:107)": {
+   "name": "Printers & Scanners Settings…",
+   "role": "AXMenuItem",
+   "path": [
+    ""
+   ]
+  },
+  "(_NS:109)|Button|(_NS:13)/(_NS:345)/Pages": {
+   "name": "Help",
+   "role": "AXButton",
+   "path": []
+  },
+  "(_NS:205)|Button|(_NS:210)/(_NS:345)/Pages": {
+   "name": "Help",
+   "role": "AXButton",
+   "path": []
+  }
+ },
+ "config": {
+  "threshold": 50,
+  "core_depth": 6,
+  "max_depth": 3,
+  "settle": 0.8,
+  "collapse": [
+   "Font",
+   "Font Size",
+   "Paragraph Styles",
+   "Character Styles",
+   "Font family",
+   "Browse Content Hub",
+   "Colors window"
+  ]
+ },
+ "metrics": {
+  "ung_nodes": 1723,
+  "ung_edges": 1820,
+  "merge_nodes": 25,
+  "back_edges_removed": 0,
+  "unreachable_dropped": 694,
+  "forest_nodes": 1831,
+  "clones": 127,
+  "shared_subtrees": 1,
+  "ref_stubs": 7,
+  "core_nodes": 1528,
+  "core_tokens": 18715,
+  "full_tokens": 28682,
+  "tokens_per_control": 12.25,
+  "observed_controls": 2643,
+  "blocked_controls": 227,
+  "coverage": 0.6519,
+  "controls_with_ax_errors": 29,
+  "candidates": 50,
+  "unexplored_candidates": 0,
+  "probes": 393,
+  "resets": 26,
+  "crawl_errors": 8,
+  "failed_contexts": 0
+ },
+ "republished": "2026-12-01 04:09"
+}

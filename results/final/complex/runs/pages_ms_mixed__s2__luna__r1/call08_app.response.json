@@ -1,0 +1,14 @@
+{
+ "Observation": "Facing Pages is visibly enabled in the Document inspector. The selected sentence remains highlighted, but its font family, weight, and size are not shown in the current panel.",
+ "Thought": "Keep Facing Pages untouched. Switch to the Format inspector to verify the selected sentence’s typeface, weight, and size, then correct any mismatch.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AX",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selected sentence’s font settings. If needed, set Baskerville SemiBold at 18 pt, then confirm the settings and that Facing Pages remains enabled.",
+ "Comment": "Opening text formatting controls while preserving the enabled Facing Pages setting."
+}

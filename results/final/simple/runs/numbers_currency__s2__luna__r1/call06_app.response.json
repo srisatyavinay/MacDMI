@@ -1,0 +1,14 @@
+{
+ "Observation": "The Data Format menu is open. B2 and B3 appear selected together, and the current format is Automatic.",
+ "Thought": "Choose Currency from the open format menu to apply it to both selected price cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that B2 and B3 display currency formatting and no other cells changed.",
+ "Comment": "Applying the Currency format to the selected price cells."
+}

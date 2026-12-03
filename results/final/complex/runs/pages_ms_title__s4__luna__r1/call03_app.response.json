@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading is now visibly Georgia Bold, but its size is still 11 pt. The Document inspector is available for enabling Facing Pages.",
+ "Thought": "Set the selected heading’s font size to 28 pt, then inspect the result before enabling Facing Pages through the document controls.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size is 28 pt, then turn on Facing Pages in the Document inspector and verify it is enabled.",
+ "Comment": "Georgia Bold is applied; setting the font size to 28 pt."
+}

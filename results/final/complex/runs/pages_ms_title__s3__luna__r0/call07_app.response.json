@@ -1,0 +1,14 @@
+{
+ "Observation": "The Format inspector is open on Style, and the Georgia Bold 28 pt heading formatting is visible. Facing Pages is not currently displayed, so its setting cannot be verified here.",
+ "Thought": "Open the Document inspector to check the Facing Pages checkbox state. I will not change the heading formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document layout settings; if Facing Pages is off, enable it, then verify the resulting state.",
+ "Comment": "Opening Document settings to verify Facing Pages."
+}

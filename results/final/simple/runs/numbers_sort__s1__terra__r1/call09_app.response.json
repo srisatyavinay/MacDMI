@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price sort direction menu is open, with Ascending selected.",
+ "Thought": "Select Descending to sort from highest to lowest.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply the sort if needed and verify the row order.",
+ "Comment": "Setting Price to descending order."
+}

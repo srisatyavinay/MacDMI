@@ -1,0 +1,14 @@
+{
+ "Observation": "The document is visible and the font size has reverted to 11 pt after undo. The target sentence is on its own line, but the prior selection included text beyond it.",
+ "Thought": "I’ll select only the visible target sentence by dragging across its line, then set its size to 24 pt and verify the result.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.093,\"start_y\":0.19,\"end_x\":0.304,\"end_y\":0.19}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that only the target sentence is selected, then enter 24 pt in the font-size field and verify the applied size.",
+ "Comment": "Selecting only the target sentence."
+}

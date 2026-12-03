@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line now uses Courier New, Regular, 11 pt. Bold is off.",
+ "Thought": "Apply bold and set the font size while preserving the line selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font changes, then enable facing pages in Document settings.",
+ "Comment": "Applying bold and 16 pt to the selected line."
+}

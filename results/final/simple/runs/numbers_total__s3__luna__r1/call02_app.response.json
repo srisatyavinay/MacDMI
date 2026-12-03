@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has a header row and two data rows; the inspector shows 3 rows. Column A contains item names and column B is Price.",
+ "Thought": "Increase the table row count to 4 to create a new bottom row, then fill its A and B cells with the label and sum formula.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AK",
+   "Args": "{\"text\":\"4\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the new row appears, then enter Total in its column A cell and a formula summing B2:B3 in its column B cell.",
+ "Comment": "Adding a table row."
+}

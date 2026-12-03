@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected text is already set to Futura Medium Italic; the Font size field still shows 11 pt.",
+ "Thought": "Set the font size field to 24 pt, then verify the updated value on screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"24 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size now displays 24 pt and finish.",
+ "Comment": "Applying 24 pt to the selected text."
+}

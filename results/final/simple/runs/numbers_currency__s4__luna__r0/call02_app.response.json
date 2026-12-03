@@ -1,0 +1,14 @@
+{
+ "Observation": "The table is visible with B2 (2.5) and B3 (12) in column B. The Table inspector is open, but neither target cell is selected.",
+ "Thought": "Select the two target cells together before applying the currency format.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"E\",\"H\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply the Currency format to the selected cells, then verify the result.",
+ "Comment": "Selecting B2 and B3."
+}

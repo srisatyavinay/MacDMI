@@ -1,0 +1,19 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. Its font is Baskerville Regular, 11 pt.",
+ "Thought": "Baskerville is already applied. Set the size and inspect the available typefaces.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold, then enable facing pages in Document settings.",
+ "Comment": "Setting the selected sentence to 18 pt and opening the typeface menu."
+}

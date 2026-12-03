@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected, and bold is off.",
+ "Thought": "Click the bold control to apply bold to the selected text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that bold is on.",
+ "Comment": "Applying bold to the selection."
+}

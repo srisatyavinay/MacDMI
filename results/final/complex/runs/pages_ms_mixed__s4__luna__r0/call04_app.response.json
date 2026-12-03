@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. The text inspector currently shows Helvetica Neue Regular at 11 pt, and the Document inspector tab is available.",
+ "Thought": "Choose Baskerville as the font family first; then I can inspect its available typeface variants before setting the size and enabling Facing Pages.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":130}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check Baskerville’s available typeface variants, set SemiBold and 18 pt, then open Document settings and enable Facing Pages.",
+ "Comment": "Selecting Baskerville for the selected sentence."
+}

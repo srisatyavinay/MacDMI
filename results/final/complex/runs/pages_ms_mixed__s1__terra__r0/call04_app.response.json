@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted, and Baskerville is visible in the font menu.",
+ "Thought": "Choose Baskerville without disturbing the sentence selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font style to SemiBold and size to 18 pt, then enable facing pages.",
+ "Comment": "Applying Baskerville."
+}

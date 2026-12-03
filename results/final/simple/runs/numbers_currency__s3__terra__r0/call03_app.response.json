@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2 and B3 are selected in Table 1.",
+ "Thought": "Apply the Currency data format to the selected cells.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1719,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that both cells display as currency.",
+ "Comment": "Applying currency formatting."
+}

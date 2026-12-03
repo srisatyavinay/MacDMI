@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” remains selected, and Facing Pages is on. The Document sidebar is currently open.",
+ "Thought": "I’ll switch to the Format sidebar to access the selected sentence’s font controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AX",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text sidebar, then set the font family to Baskerville, the typeface to SemiBold, and the size to 18 pt. Verify the formatting before finishing.",
+ "Comment": "Opening the Format sidebar for the selected sentence."
+}

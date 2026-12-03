@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has a Price column, with 2.5 above 12; it is not sorted descending.",
+ "Thought": "A column sort command may directly sort the entire table by the selected Price column. I will find that command.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Sort Descending\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select the Price column, apply descending sort, and verify the row order.",
+ "Comment": "Looking for the descending sort command."
+}

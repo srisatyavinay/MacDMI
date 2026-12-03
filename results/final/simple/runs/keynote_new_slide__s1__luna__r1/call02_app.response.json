@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide navigator shows two slides, with slide 2 selected. The Add Slide button is visible.",
+ "Thought": "Since the last slide is selected, adding a slide now will place it at the end of the presentation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a new slide was added at the end.",
+ "Comment": "Adding a slide after the selected final slide."
+}

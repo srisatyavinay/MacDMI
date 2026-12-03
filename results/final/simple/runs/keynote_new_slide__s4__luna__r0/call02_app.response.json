@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, and slide 2 is selected, so adding a slide now will place it at the end.",
+ "Thought": "Use the Slide menu's functional New Slide item, which creates a slide after the currently selected last slide.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":557}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the new slide appears at the end, then finish.",
+ "Comment": "Adding a slide after the selected final slide."
+}

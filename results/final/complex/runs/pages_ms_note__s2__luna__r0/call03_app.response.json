@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and scrolled around G–K; Courier New is not currently visible.",
+ "Thought": "I can use the menu’s type-to-select behavior to jump to Courier New, then continue with the other formatting and Facing Pages setting.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Courier New\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New if highlighted; set Bold and 16 pt; enable Facing Pages in Document settings; verify the changes.",
+ "Comment": "Jumping to Courier New in the open font menu."
+}

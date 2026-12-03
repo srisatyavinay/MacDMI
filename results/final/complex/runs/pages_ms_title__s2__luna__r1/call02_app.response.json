@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading “Quarterly report” is highlighted. The Text inspector is open with font Baskerville, typeface Regular, size 11 pt, and Bold off. Facing Pages is not yet enabled.",
+ "Thought": "I’ll change the selected heading’s font family first, then set bold and size. Afterward I’ll enable Facing Pages in the document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Choose Georgia as the font family. (2) Set Bold and 28 pt. (3) Open Document settings and turn on Facing Pages. (4) Verify the result.",
+ "Comment": "Opening the font family selector."
+}

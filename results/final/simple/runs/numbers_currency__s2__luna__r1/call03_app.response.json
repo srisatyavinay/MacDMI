@@ -1,0 +1,19 @@
+{
+ "Observation": "B2 is selected, and B3 is directly below it in the Price column. The Table inspector is open; the Cell tab is available.",
+ "Thought": "Extend the selection to include B3 by dragging across the two price cells, then open the Cell format controls to set Currency.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.18,\"start_y\":0.219,\"end_x\":0.18,\"end_y\":0.246}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency in the Cell data format control and verify both B2 and B3 have currency formatting.",
+ "Comment": "Selecting both price cells and opening cell formatting."
+}

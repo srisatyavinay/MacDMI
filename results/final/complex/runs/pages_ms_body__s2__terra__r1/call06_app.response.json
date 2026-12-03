@@ -1,0 +1,14 @@
+{
+ "Observation": "Times New Roman is visible in the font menu, and the target paragraphs remain selected.",
+ "Thought": "Select the requested font family without changing the paragraph selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the typeface to Italic and the size to 14 pt, then verify.",
+ "Comment": "Choosing Times New Roman."
+}

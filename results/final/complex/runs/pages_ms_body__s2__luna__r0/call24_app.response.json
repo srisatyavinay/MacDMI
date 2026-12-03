@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently shows fonts through Tahoma; Times New Roman is not yet visible. The selected paragraphs remain highlighted in the document.",
+ "Thought": "Continue down the alphabetized font list until Times New Roman is visible, then select it and apply the remaining formatting.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AG",
+   "Args": "{\"wheel_dist\":-5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman when visible, then set italic and 14 pt and verify the result.",
+ "Comment": "Scrolling the font list past Tahoma."
+}

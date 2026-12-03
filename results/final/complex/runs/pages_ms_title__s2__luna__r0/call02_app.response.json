@@ -1,0 +1,14 @@
+{
+ "Observation": "The heading text “Quarterly report” is selected. The text-formatting sidebar shows Helvetica Neue, Regular, and 11 pt; Facing Pages is not currently visible.",
+ "Thought": "I’ll change the selected text’s font family first, then set the weight and size. After verifying those changes, I’ll open the document settings and enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Georgia from the font family menu. Set Bold and 28 pt, then open Document settings and turn on Facing Pages; verify the result.",
+ "Comment": "Opening the font-family chooser for the selected heading."
+}

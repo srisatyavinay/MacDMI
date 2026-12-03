@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open, with Baskerville visible and selected/highlighted in the list.",
+ "Thought": "Choose Baskerville from the open font menu, then inspect the sidebar controls to set the typeface and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Set Baskerville SemiBold and 18 pt in the Text sidebar. (2) Turn on facing pages in document or view settings. (3) Verify both changes.",
+ "Comment": "Choosing Baskerville as the selected sentence’s font family."
+}

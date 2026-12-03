@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line is using Courier New, but the typeface is Regular and the size is 11 pt. The Format sidebar is open; the Document tab is available.",
+ "Thought": "Set the selected line to bold and 16 pt, then open Document settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font controls updated. Open the Document tab, turn on facing pages, and verify the setting.",
+ "Comment": "Applying bold and 16 pt to the selected line."
+}

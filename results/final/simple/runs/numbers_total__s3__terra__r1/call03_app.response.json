@@ -1,0 +1,34 @@
+{
+ "Observation": "Table 1 now has a blank fourth row. Prices are in B2 and B3.",
+ "Thought": "Enter the label in A4 and a SUM formula in B4.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Total\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"tab\"}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"=SUM(B2:B3)\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the new row and calculated total.",
+ "Comment": "Entering the total label and sum formula."
+}

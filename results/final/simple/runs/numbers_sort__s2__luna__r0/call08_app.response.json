@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort rule is set to sort the entire table by Price in descending order. The rows appear in that order already, but the Sort Now command has not yet been applied.",
+ "Thought": "Apply the configured sort with Sort Now, then verify the table remains in highest-to-lowest Price order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the table rows are sorted by descending Price.",
+ "Comment": "Applying the configured Price sort."
+}

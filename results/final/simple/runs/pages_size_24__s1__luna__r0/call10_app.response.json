@@ -1,0 +1,19 @@
+{
+ "Observation": "The exact sentence is highlighted in the document after using Find, and the font-size field currently shows 11 pt.",
+ "Thought": "The Find match appears to be the active text selection. I’ll apply 24 pt to that match using the font-size field.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the target sentence is now 24 pt and no other text was changed.",
+ "Comment": "Applying 24 pt to the highlighted Find match."
+}

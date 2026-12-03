@@ -1,0 +1,29 @@
+{
+ "Observation": "The Find & Replace window is closed. The matching sentence is highlighted on the page, and the font size field currently shows 11 pt.",
+ "Thought": "I’ll explicitly select only the second paragraph by clicking its line and using Home then Shift+End, then set the font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.18,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the second paragraph now displays at 24 pt, then finish.",
+ "Comment": "Selecting the sentence and applying 24 pt."
+}

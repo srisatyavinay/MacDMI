@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected heading “Quarterly report” is highlighted. The Text formatting panel shows Helvetica Neue, Regular, 11 pt, and bold off; the Document tab is also visible.",
+ "Thought": "I’ll set the size and enable bold, then open the font-family menu to choose Georgia. After that I’ll use the Document layout controls to turn on facing pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Georgia from the open font-family menu; verify the typeface and size, then open Document and Layout settings and enable facing pages.",
+ "Comment": "Setting the selected heading’s size and bold, then opening the font chooser."
+}

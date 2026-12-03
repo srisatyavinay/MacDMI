@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body is active with the insertion point at the end of the text; the font currently shows Baskerville.",
+ "Thought": "Select all text in the active document body, then set its font to Courier New using the font control.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text's font to Courier New, then verify the result.",
+ "Comment": "Selecting all body text."
+}

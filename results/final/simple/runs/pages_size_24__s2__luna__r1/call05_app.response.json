@@ -1,0 +1,24 @@
+{
+ "Observation": "The document is back to 11 pt, but the current selection is “Costs stayed flat.” (3 words), not the requested second paragraph. The target sentence is visible directly above it.",
+ "Thought": "I need to select the target sentence itself. I’ll click its line (not the line below), then select to the line end and verify the selected text before applying the size again.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.18,\"y\":0.188,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the selected text is exactly “Sales grew in every region this quarter.”; then set the font size to 24 pt and verify the result.",
+ "Comment": "Selecting the target sentence precisely."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. The font family is already Baskerville, the typeface is Regular, and the size is 11 pt.",
+ "Thought": "Set the selected text to 18 pt, then open the typeface menu to choose SemiBold.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"18 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold from the typeface menu, then enable Facing Pages in the document settings and verify the result.",
+ "Comment": "Setting the selected sentence’s font size and opening the typeface choices."
+}

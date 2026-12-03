@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line is now in Courier New, Regular, 11 pt.",
+ "Thought": "Apply bold and set the selected line to 16 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open document settings and enable facing pages.",
+ "Comment": "Applying bold and 16 pt to the selected line."
+}

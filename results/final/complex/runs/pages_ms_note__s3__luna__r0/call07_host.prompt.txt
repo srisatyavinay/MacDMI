@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected line as Courier New Bold, 16 pt, and turn on facing pages.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I need to change only the selected line. First I’ll inspect the font-family options so I can choose Courier New; I’ll set bold and size, then enable Facing Pages in document settings. | Actions: further_query(, {"ids": [82]}) -> ok {"ok": true, "structure": "Fontfamily(desc:Choose the font family.)_82[AcademyEngravedLET(desc:Academy Engraved LET|MenuItem|...)_87,AdelleSansDevanagari(desc:Adelle Sans Devanagari|MenuIte...)_88,AkayaKanadaka(desc:AkayaKanadaka|MenuItem|(_NS:45...)_89,AkayaTelivigala(desc:AkayaTelivigala|MenuItem|(_NS:...)_90,AlBayan(desc:Al Bayan|MenuItem|(_NS:45)/(_N...)_91,AlNile(desc:Al Nile|MenuItem|(_NS:45 | Comment: Checking the font-family choices before applying the formatting.
+Step 3: Thought: Apply Courier New, 16 pt, and bold to the current selection only. Then inspect the Facing Pages setting before changing it, since its current state is not visible yet. | Actions: visit(, {"target_funcs": [{"id": 151}, {"id": 348}, {"id": 346, "text": "16"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 151, "name": "Courier New", "pressed": ["Font family", "Courier New"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font family", "Courier New"], "ok": true, "seconds": 2.24}, {"index": 1, "kind": "control", "id": 348, "name": "bold", "pressed": ["bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["bold"], "ok": true, "seconds | Comment: Applying the requested font, bold weight, and size to the selected line.
+Step 4: Thought: The text formatting is applied to the selected line. I’ll open the Document inspector to check whether Facing Pages is already enabled before toggling it. | Actions: click_input(BI, {"button": "left", "double": false}) -> ok | Comment: Font formatting is complete; opening Document settings to verify Facing Pages.
+Step 5: Thought: The font formatting has been verified on the selected line. I’ll turn on the Facing Pages checkbox in document settings. | Actions: set_toggle_state(AD, {"on": true}) -> ok | Comment: Enabling Facing Pages.
+Step 6: Thought: The requested formatting and document setting are in place; no further change is needed. | Actions: (no action) | Comment: Formatted the selected line as Courier New Bold, 16 pt, and confirmed Facing Pages is on.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

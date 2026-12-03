@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line now shows Courier New Bold, while the font size remains 11 pt. Facing Pages is not yet enabled.",
+ "Thought": "Set the selected line's font size to 16 pt using the visible font-size field, then enable Facing Pages after checking the updated state.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size changed to 16 pt, then turn on Facing Pages.",
+ "Comment": "Courier New Bold is applied; setting the size to 16 pt."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a header row and two data rows; the bottom data row is row 3, and cell C3 is selected.",
+ "Thought": "Add a row below the selected bottom row using the Table menu command. Then I can enter “Total” in A4 and the sum formula in B4.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":522}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Observe the new bottom row, then enter “Total” in column A and a formula in column B that sums the prices above it.",
+ "Comment": "Adding a row below the table’s current last row."
+}

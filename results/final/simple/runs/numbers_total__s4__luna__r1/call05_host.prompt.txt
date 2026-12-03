@@ -1,0 +1,28 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a new row at the bottom of the table with 'Total' in column A and, in column B, a formula that sums the prices above it.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Insert a row below the last table row, then enter the label and sum formula in the new bottom row. | Actions: visit(, {"target_funcs": [{"id": 522}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 522, "name": "Add Row Below", "pressed": ["Table", "Add Row Below"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Table", "Add Row Below"], "ok": true, "seconds": 2.2}], "dropped": [], "seconds": 2.2} | Comment: Adding a row below the current last row.
+Step 3: Thought: Enter “Total” in A4 and a SUM formula in B4 that includes the prices above. | Actions: click_input(J, {"button": "left", "double": false}) -> ok; type_text(, {"text": "Total"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(K, {"button": "left", "double": false}) -> ok; type_text(, {"text": "=SUM(B2:B3)"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Entering the row label and sum formula.
+Step 4: Thought: The requested row and formula are in place and the displayed result is correct. | Actions: (no action) | Comment: Added the Total row and summed the prices above it in column B.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

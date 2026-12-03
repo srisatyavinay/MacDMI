@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is still selected, and Facing Pages is checked. The Document inspector is open, so the text-formatting controls are not currently available.",
+ "Thought": "Switch to the Format inspector while preserving the selected sentence, then set the font family and weight and verify the 18 pt size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AX",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the text-format controls, apply Baskerville SemiBold at 18 pt, and confirm the formatting while Facing Pages remains on.",
+ "Comment": "Opening the Format inspector for the selected sentence."
+}

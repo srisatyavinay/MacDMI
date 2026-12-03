@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading remains highlighted, and Georgia is visible at the top of the font menu.",
+ "Thought": "Choose Georgia for the selected heading.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the heading to Bold and 28 pt, then enable facing pages.",
+ "Comment": "Selecting Georgia."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is visibly Courier New, bold, and 16 pt. In the Document settings, Facing Pages is currently off.",
+ "Thought": "The text formatting is already applied. I will enable the currently-off Facing Pages checkbox.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "AD",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on, then finish.",
+ "Comment": "Turning on Facing Pages."
+}

@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected line is now Courier New, regular, 11 pt.",
+ "Thought": "Apply bold and change the font size to 16 pt, then open document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Turn on facing pages and verify the settings.",
+ "Comment": "Applying bold and 16 pt, then opening document settings."
+}

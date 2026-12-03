@@ -1,0 +1,19 @@
+{
+ "Observation": "The body text is visible, and the target sentence appears selected after the latest selection action. The font size field still shows 11 pt.",
+ "Thought": "Apply 24 pt to the current selection and then verify the displayed size and formatting on screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the target sentence is now 24 pt and that surrounding paragraphs were not changed.",
+ "Comment": "Applying 24 pt to the selected target sentence."
+}

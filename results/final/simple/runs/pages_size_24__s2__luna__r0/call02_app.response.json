@@ -1,0 +1,24 @@
+{
+ "Observation": "The Pages document shows four separate paragraphs. The second paragraph, “Sales grew in every region this quarter.”, is visible, and the font size field currently shows 11 pt.",
+ "Thought": "I’ll place the insertion point in the second paragraph, select that line only, then set its font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.116,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected paragraph to 24 pt, then verify the result.",
+ "Comment": "Selecting the second paragraph text."
+}

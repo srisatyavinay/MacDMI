@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price header cell is selected and the Organize inspector is open. The Categories tab is active; the Sort tab is available, and the table currently shows Pen (2.5) before Book (12).",
+ "Thought": "Open the Sort controls, then configure sorting by Price in descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Sort controls and set Price to descending, then verify the row order.",
+ "Comment": "Opening the Sort tab."
+}

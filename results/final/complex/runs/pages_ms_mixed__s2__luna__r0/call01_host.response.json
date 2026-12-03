@@ -1,0 +1,7 @@
+{
+ "Observation": "Pages is open with “Sales grew in every region this quarter.” selected. The Text formatting sidebar is visible, currently showing Helvetica Neue, Regular, and 11 pt.",
+ "Thought": "The selected sentence can be formatted from the Text sidebar. Facing pages is a document layout setting, so enable it in the document settings as well.",
+ "CurrentSubtask": "Set the selected sentence to Baskerville SemiBold at 18 pt, and turn on facing pages.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

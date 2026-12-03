@@ -1,0 +1,34 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected text Futura Medium Italic, 24 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: The selection is already active. I’ll change its font family to Futura, then choose Medium Italic and set the size to 24 pt. | Actions: click_input(M, {"button": "left", "double": false}) -> ok | Comment: Opening the font family menu.
+Step 3: Thought: I need to scroll the open font list to the Futura entries and select that family before choosing Medium Italic and 24 pt. | Actions: wheel_mouse_input(Z, {"wheel_dist": -8}) -> ok | Comment: Scrolling the font-family menu toward Futura.
+Step 4: Thought: Scroll farther down in the open font menu to reach Futura. | Actions: wheel_mouse_input(AF, {"wheel_dist": -15}) -> ok | Comment: Scrolling the font list toward Futura.
+Step 5: Thought: Continue scrolling down in the open font list until the Futura family appears, then select Futura and apply Medium Italic and 24 pt. | Actions: wheel_mouse_input(AF, {"wheel_dist": -15}) -> ok | Comment: Scrolling the font list toward Futura.
+Step 6: Thought: Choose Futura, then inspect the font-style controls to select Medium Italic and set 24 pt. | Actions: click_input(V, {"button": "left", "double": false}) -> ok | Comment: Selecting the Futura font family.
+Step 7: Thought: Choose the Medium Italic typeface first, then set the selected text size to 24 pt and verify both settings. | Actions: click_input(O, {"button": "left", "double": false}) -> ok | Comment: Opening the typeface menu.
+Step 8: Thought: Select the requested Futura Medium Italic typeface, then set the selected text size to 24 pt. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Choosing Futura Medium Italic.
+Step 9: Thought: The requested font family and style are already applied. I’ll change the selected text’s size to 24 pt and commit the value. | Actions: set_edit_text(P, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Setting the selected text to 24 pt.
+Step 10: Thought: The requested font family, typeface, and size are all visibly applied to the selected text. | Actions: (no action) | Comment: Formatted “Quarterly report” as Futura Medium Italic at 24 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

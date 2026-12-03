@@ -1,0 +1,19 @@
+{
+ "Observation": "The document has four paragraphs in the body, with the insertion point at the end.",
+ "Thought": "Select all body text before applying the font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Courier New to the selected text and verify.",
+ "Comment": "Selecting the document text."
+}

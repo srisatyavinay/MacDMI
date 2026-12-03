@@ -1,0 +1,10 @@
+{
+ "Observation": "The heading “Quarterly report” is selected in the document. The Text inspector is open and currently shows Baskerville, Regular, 11 pt.",
+ "Thought": "The selected heading can be formatted from the Text inspector. Facing pages is a document layout setting, likely available in the Document controls.",
+ "CurrentSubtask": "Format the selected heading as Georgia Bold at 28 pt, then turn on facing pages for the document.",
+ "Message": [
+  "Use the Text inspector’s font, style, and size controls for the selected heading.",
+  "Find the document layout setting for facing pages and enable it."
+ ],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is Baskerville SemiBold at 18 pt. The facing-pages setting is not currently visible.",
+ "Thought": "Open the Document inspector to check the current facing-pages state before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check and enable Facing Pages if it is off.",
+ "Comment": "The sentence formatting is applied; checking document settings."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text “Quarterly report” now shows Futura, Medium Italic, and italic enabled. Its font size is still 11 pt.",
+ "Thought": "Only the size remains. I’ll set the selected text’s visible Font size field to 24 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"24 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected text’s Font size field shows 24 pt, then finish.",
+ "Comment": "Setting the selected text to 24 pt."
+}

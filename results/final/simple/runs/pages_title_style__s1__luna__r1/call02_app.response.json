@@ -1,0 +1,24 @@
+{
+ "Observation": "The report is visible in the document body, with “Quarterly report” as the first line and the text-formatting controls in the right sidebar.",
+ "Thought": "I’ll select just the first line before changing its formatting, leaving the rest of the report untouched.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.14,\"y\":0.173,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply 20 pt, bold, and red to the selected first line, then verify the result.",
+ "Comment": "Selecting the first line only."
+}

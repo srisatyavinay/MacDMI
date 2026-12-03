@@ -1,0 +1,9 @@
+{
+ "Observation": "Numbers shows a table with Item, Price, and Qty columns. Pen has price 2.5 and Book has price 12; the Book row should come first when sorted by Price from highest to lowest.",
+ "Thought": "The request is a straightforward descending sort by the Price column, keeping each row’s values together.",
+ "CurrentSubtask": "Sort the table rows by Price, from highest to lowest.",
+ "Message": [
+  "Use the Price column’s sorting controls and ensure the header row is not sorted with the data."
+ ],
+ "Status": "ASSIGN"
+}

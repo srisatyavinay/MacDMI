@@ -1,0 +1,14 @@
+{
+ "Observation": "Price is set as the sort column and Descending (3, 2, 1...) is selected. The rows currently appear in descending Price order, but Sort Now has not yet been applied.",
+ "Thought": "Apply the configured sort using Sort Now. I’ll verify the resulting row order afterward.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the table rows are ordered by Price from highest to lowest, then finish.",
+ "Comment": "Applying the descending Price sort."
+}

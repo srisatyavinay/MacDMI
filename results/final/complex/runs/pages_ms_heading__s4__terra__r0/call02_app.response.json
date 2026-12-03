@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected; its current font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "Apply the requested font family and typeface using the available font controls, then set the size.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":164},{\"id\":341}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 24 pt and verify the formatting.",
+ "Comment": "Applying Futura Medium Italic to the selected text."
+}

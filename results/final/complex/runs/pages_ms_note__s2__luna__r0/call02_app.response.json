@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. The Format sidebar shows Helvetica Neue, Regular, 11 pt, and Bold off; facing pages is not currently visible.",
+ "Thought": "I’ll change the selected line’s font family first, then set bold and 16 pt. After that I’ll open Document settings to enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New in the font-family menu, apply Bold and 16 pt, then open Document settings and turn on Facing Pages; verify the result.",
+ "Comment": "Opening the font-family menu for the selected line."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open with Baskerville selected; Georgia is not currently visible.",
+ "Thought": "Use type-ahead to navigate to Georgia in the open font menu.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"g\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia, apply bold and 28 pt, then enable facing pages.",
+ "Comment": "Navigating to Georgia."
+}

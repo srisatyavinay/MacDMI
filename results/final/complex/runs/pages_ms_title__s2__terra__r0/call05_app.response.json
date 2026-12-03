@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected heading is Georgia Regular at 11 pt; bold is off.",
+ "Thought": "Apply bold and set the selected heading to 28 pt, then open document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the heading formatting, then turn on facing pages in Document settings.",
+ "Comment": "Applying bold and 28 pt to the selected heading."
+}

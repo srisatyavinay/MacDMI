@@ -1,0 +1,24 @@
+{
+ "Observation": "The table is visible with B2 containing 2.5 and B3 containing 12. The Format sidebar is currently on Table settings.",
+ "Thought": "Select B2 and extend the selection down one row to include B3, then switch to the Cell formatting controls to set the data format to currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Cell formatting pane and choose Currency for the selected cells; verify the change on screen.",
+ "Comment": "Selecting B2:B3 and opening cell formatting settings."
+}

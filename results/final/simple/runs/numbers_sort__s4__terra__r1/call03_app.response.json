@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has Price in column B, with Pen at 2.5 and Book at 12.",
+ "Thought": "The Price column’s reference menu should offer a descending sort that moves entire rows.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Price column menu and apply descending sort, then verify the rows.",
+ "Comment": "Selecting the Price column."
+}

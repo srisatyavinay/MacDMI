@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. Facing Pages is currently off, and the heading formatting is already visible as Georgia, Bold, 28 pt.",
+ "Thought": "The heading formatting is confirmed from the previous step. I’ll enable Facing Pages in the document settings, then verify it is on.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is now on, then finish.",
+ "Comment": "Enabling Facing Pages."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table shows the target price values in B2 (2.5) and B3 (12). The table is selected, and the Format sidebar is on Table settings.",
+ "Thought": "Select B2 and extend the selection to B3, then change the selected cells' data format to Currency using the Cell format controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Extend the selection from B2 through B3, open the Cell inspector, choose the Currency data format, and verify both cells display as currency.",
+ "Comment": "Selecting the first price cell."
+}

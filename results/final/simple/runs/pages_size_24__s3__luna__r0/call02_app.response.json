@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body contains four paragraphs, and the font size field currently shows 11 pt. The target sentence is paragraph 2.",
+ "Thought": "Select only the second paragraph in the Body text area before changing its font size.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "D",
+   "Args": "{\"start\":2,\"end\":2}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the second paragraph is selected, then set its font size to 24 pt and confirm the result.",
+ "Comment": "Selecting the target paragraph."
+}

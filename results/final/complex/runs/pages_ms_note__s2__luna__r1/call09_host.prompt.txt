@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected line as Courier New Bold, 16 pt, and turn on facing pages.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Change the font family first using the visible font-family control, then verify the available choices before applying the remaining formatting. | Actions: click_input(M, {"button": "left", "double": false}) -> ok | Comment: Opening the font family menu for the selected line.
+Step 3: Thought: Choose Courier New for the selected line, then continue with bold, 16 pt, and facing pages. | Actions: click_input(AE, {"button": "left", "double": false}) -> ok | Comment: Selecting Courier New for the highlighted line.
+Step 4: Thought: The family change succeeded. I’ll apply bold and 16 pt to the selected line, then open the typeface menu to choose its Bold face. Facing pages is a document setting and will be handled after this. | Actions: click_input(R, {"button": "left", "double": false}) -> ok; set_edit_text(P, {"text": "16 pt"}) -> ok; click_input(O, {"button": "left", "double": false}) -> ok | Comment: Applying bold and 16 pt, and opening typeface options.
+Step 5: Thought: Confirm the Bold typeface choice for the selected line, then turn on Facing Pages in the document settings. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Confirming Bold for the selected line.
+Step 6: Thought: The line formatting is complete and limited to the highlighted line. Open Document settings to locate the Facing Pages option. | Actions: click_input(BI, {"button": "left", "double": false}) -> ok | Comment: Opening document settings to turn on Facing Pages.
+Step 7: Thought: The line formatting is already complete. Toggle the visible Facing Pages checkbox and then verify that it is on. | Actions: click_input(AD, {"button": "left", "double": false}) -> ok | Comment: Turning on Facing Pages.
+Step 8: Thought: The requested line formatting was completed in the prior steps, and the current screen confirms Facing Pages is enabled. No further changes are needed. | Actions: (no action) | Comment: Formatted only the selected line as Courier New Bold, 16 pt, and enabled Facing Pages.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

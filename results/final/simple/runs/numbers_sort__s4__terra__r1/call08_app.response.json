@@ -1,0 +1,14 @@
+{
+ "Observation": "Price is the sort key, with Sort Entire Table selected; the order is currently ascending.",
+ "Thought": "Open the order menu to choose descending.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AA",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending, apply the sort, and verify the row order.",
+ "Comment": "Setting the Price sort order."
+}

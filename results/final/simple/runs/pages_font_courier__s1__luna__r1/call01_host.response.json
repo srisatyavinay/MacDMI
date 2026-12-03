@@ -1,0 +1,9 @@
+{
+ "Observation": "Pages shows a document with four lines of text, and the Text formatting sidebar is open. The current font is Baskerville.",
+ "Thought": "The request can be completed in Pages by selecting all document text and changing its font to Courier New.",
+ "CurrentSubtask": "Change the font of all the text in the document to Courier New.",
+ "Message": [
+  "Select all text in the document, then use the Font field in the Text sidebar to choose Courier New. Verify the change applies to all text."
+ ],
+ "Status": "ASSIGN"
+}

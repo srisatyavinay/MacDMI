@@ -1,0 +1,14 @@
+{
+ "Observation": "The last existing slide, slide 2, is selected.",
+ "Thought": "The New Slide command will insert a slide after the selected last slide.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":557}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the new slide appears at the end.",
+ "Comment": "Adding a new slide after slide 2."
+}

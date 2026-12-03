@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected sentence, “Sales grew in every region this quarter.”, is highlighted. The Text sidebar shows Baskerville, Regular, and 11 pt; the View menu is available.",
+ "Thought": "Set the selected text to 18 pt and choose SemiBold from the typeface menu, then use the view settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold in the typeface menu, then enable facing pages using the document’s view or page settings and verify the result.",
+ "Comment": "Setting the selected sentence’s size and opening the typeface choices."
+}

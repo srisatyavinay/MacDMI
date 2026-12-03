@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 1 is selected and the Animate sidebar is showing Transitions with no effect applied. The Add an Effect button is available.",
+ "Thought": "Open the transition effect chooser, then select Dissolve.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Dissolve from the transition effect chooser and verify it is applied.",
+ "Comment": "Opening the transition effects list."
+}

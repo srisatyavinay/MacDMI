@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2 and B3 are selected together; the selection summary shows two values with a sum of 14.5. The Currency menu item is available in the navigation forest.",
+ "Thought": "Apply the Currency format to the selected range using the functional Currency menu item.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1719,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that B2 and B3 display currency formatting, then finish.",
+ "Comment": "Applying Currency format to the selected cells."
+}

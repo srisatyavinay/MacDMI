@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body text is selected. The current font is Baskerville, and the font-family control is available.",
+ "Thought": "I need the Courier New option under the font-family control, so I’ll inspect its menu options before selecting it.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New from the font-family menu, then verify the applied font.",
+ "Comment": "Looking up the Courier New option in the font-family menu."
+}

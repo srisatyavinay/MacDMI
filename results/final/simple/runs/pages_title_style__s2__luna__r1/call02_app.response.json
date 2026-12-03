@@ -1,0 +1,24 @@
+{
+ "Observation": "The document body shows “Quarterly report” on the first line, followed by the rest of the paragraph text. The formatting controls currently show 11 pt, regular, and black.",
+ "Thought": "I’ll select only the first line by placing the caret in it, moving to the start of the line, then extending the selection to its end. I’ll verify the selection before applying formatting.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.15,\"y\":0.173,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that only “Quarterly report” is selected. Then set the selection to 20 pt, bold, and red, and verify the result.",
+ "Comment": "Selecting the first line only."
+}

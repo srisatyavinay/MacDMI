@@ -1,0 +1,14 @@
+{
+ "Observation": "The transition effect chooser is open for the selected first slide. Dissolve appears as a recent effect and again in the effect list.",
+ "Thought": "Choose the visible recent Dissolve option, then verify that the inspector reflects the transition.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Dissolve is applied to the first slide.",
+ "Comment": "Selecting Dissolve for the first slide."
+}

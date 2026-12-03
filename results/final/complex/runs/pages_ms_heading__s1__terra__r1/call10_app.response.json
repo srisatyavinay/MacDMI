@@ -1,0 +1,14 @@
+{
+ "Observation": "Futura is visible in the open font menu, and the text remains selected.",
+ "Thought": "Select the Futura family.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the typeface to Medium Italic and the size to 24 pt, then verify.",
+ "Comment": "Selecting Futura."
+}

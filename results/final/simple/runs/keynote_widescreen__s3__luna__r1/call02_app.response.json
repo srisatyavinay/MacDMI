@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open with the Format inspector selected; the Document inspector contains the slide-size control in the navigation forest.",
+ "Thought": "Use the modeled slide-size control through visit. This will navigate to the Document inspector and access the slide-size selector.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1412}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Observe the slide-size selector and choose Wide (16:9), then verify the change.",
+ "Comment": "Opening the presentation slide-size selector."
+}

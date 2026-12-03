@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently shows fonts from Arial through Bodoni; Futura is farther down the list. The selected text remains highlighted.",
+ "Thought": "I need to scroll the open font list to the Futura entries and select that family before choosing Medium Italic and 24 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "Z",
+   "Args": "{\"wheel_dist\":-8}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura from the scrolled font list, then set the style to Medium Italic and size to 24 pt; verify the applied formatting.",
+ "Comment": "Scrolling the font-family menu toward Futura."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Column B (Price) is selected; the rows are currently Pen 2.5 and Book 12.",
+ "Thought": "The selected column’s reference tab should expose its sort commands.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending sort and verify the rows.",
+ "Comment": "Opening the Price column menu."
+}

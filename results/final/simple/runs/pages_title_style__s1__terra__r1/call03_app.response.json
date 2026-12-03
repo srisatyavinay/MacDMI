@@ -1,0 +1,29 @@
+{
+ "Observation": "Only “Quarterly report” is selected; it is currently 11 pt and not bold.",
+ "Thought": "Apply the requested size and bold formatting, then open the color presets.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose red and verify the formatting.",
+ "Comment": "Applying 20 pt and bold, and opening the color picker."
+}

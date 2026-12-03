@@ -1,0 +1,9 @@
+{
+ "Observation": "The selected text spans the paragraphs “Sales grew in every region this quarter.” and “Costs stayed flat.” The Format sidebar currently shows Helvetica Neue Regular at 11 pt.",
+ "Thought": "The selected paragraphs need their font family, style, and size changed.",
+ "CurrentSubtask": "Set the selected paragraphs to Times New Roman Italic at 14 pt.",
+ "Message": [
+  "Preserve the existing selection and apply the formatting only to it."
+ ],
+ "Status": "ASSIGN"
+}

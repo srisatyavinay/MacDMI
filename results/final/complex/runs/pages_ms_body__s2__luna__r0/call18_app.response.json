@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu remains open and is showing entries from PT Sans through Tahoma; Times New Roman is farther down the list.",
+ "Thought": "Scroll the open font menu a little farther and inspect the next batch of entries rather than repeating a large scroll.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\":-6}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Continue scrolling the font list until Times New Roman is visible, select it, then apply Italic and 14 pt and verify the formatting.",
+ "Comment": "Scrolling farther down the alphabetized font list."
+}

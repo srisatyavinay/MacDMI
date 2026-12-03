@@ -1,0 +1,19 @@
+{
+ "Observation": "Table 1 shows B2 as 2.5 and B3 as 12.",
+ "Thought": "Select the two adjacent price cells before applying currency formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply the Currency cell format and verify the result.",
+ "Comment": "Selecting B2:B3."
+}

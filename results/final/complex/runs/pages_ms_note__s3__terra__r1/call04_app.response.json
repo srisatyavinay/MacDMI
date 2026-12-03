@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line now shows Courier New, Bold, 16 pt. The Document inspector is closed.",
+ "Thought": "Open the Document inspector to check the current facing-pages state before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check Facing Pages and enable it if off.",
+ "Comment": "Text formatting is applied; checking the document setting."
+}

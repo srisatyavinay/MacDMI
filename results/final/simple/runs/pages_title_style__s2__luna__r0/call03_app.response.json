@@ -1,0 +1,24 @@
+{
+ "Observation": "“Quarterly report” is selected in the document, and the Text inspector shows 11 pt, bold off, and the current text color black.",
+ "Thought": "The selection is limited to the requested first-line text. Set its size to 20 pt and enable bold, then open the text-color control to choose red.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red text color from the opened color control, then verify the selection is 20 pt, bold, and red.",
+ "Comment": "Setting the selected text to 20 pt and bold, and opening the text-color choices."
+}

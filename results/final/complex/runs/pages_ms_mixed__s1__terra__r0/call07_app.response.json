@@ -1,0 +1,19 @@
+{
+ "Observation": "The sentence remains selected, with Baskerville SemiBold applied at 11 pt.",
+ "Thought": "Set the selected sentence’s font size to 18 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size, then enable facing pages in document settings.",
+ "Comment": "Setting the selected sentence to 18 pt."
+}

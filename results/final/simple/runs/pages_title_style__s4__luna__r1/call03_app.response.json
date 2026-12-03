@@ -1,0 +1,19 @@
+{
+ "Observation": "The first line, “Quarterly report,” is selected. The font size is 11 pt and bold is off; the text color appears black.",
+ "Thought": "Set the selected line to 20 pt and turn bold on. Then I’ll apply red text color and verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "Q",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply red to the selected first line and verify its formatting.",
+ "Comment": "Setting the selected line to 20 pt and bold."
+}

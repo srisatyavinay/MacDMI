@@ -1,0 +1,19 @@
+{
+ "Observation": "The presentation has two slides, with slide 2 at the end.",
+ "Thought": "Select the last slide, then use Add Slide so the new slide is inserted after it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a slide layout and verify the new slide appears at the end.",
+ "Comment": "Adding a slide after slide 2."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, and the second slide is selected. The toolbar also has an Add Slide button.",
+ "Thought": "The selected slide is already the last slide. I'll use Slide > New Slide to add a slide after it, leaving the existing slides unchanged.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":557}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that a new slide was added after slide 2, then finish.",
+ "Comment": "Adding a new slide after the selected last slide."
+}

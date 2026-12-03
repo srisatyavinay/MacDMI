@@ -1,0 +1,33 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select only the first line using the document-start and line-end shortcuts. | Actions: click_input(D, {"button": "left"}) -> ok; keyboard_input(, {"keys": "cmd+up"}) -> ok; keyboard_input(, {"keys": "cmd+shift+right"}) -> ok | Comment: Selecting the first line.
+Step 3: Thought: Apply the requested size and bold formatting, then open the color presets. | Actions: set_edit_text(O, {"text": "20"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(Q, {"button": "left"}) -> ok; click_input(Y, {"button": "left"}) -> ok | Comment: Applying 20 pt and bold, and opening the color picker.
+Step 4: Thought: Choose the red preset for the selected text. | Actions: click_input(K, {"button": "left"}) -> ok | Comment: Applying red to the first line.
+Step 5: Thought: Choose the stronger red preset to match the requested red. | Actions: click_input(Z, {"button": "left"}) -> ok | Comment: Opening the color presets.
+Step 6: Thought: The requested formatting is already applied; no further changes are needed. | Actions: (no action) | Comment: Formatted “Quarterly report” as 20 pt, bold, and red.
+Step 8: Thought: The requested color and existing formatting are already applied. | Actions: (no action) | Comment: The first line is red, bold, and 20 pt.
+Step 10: Thought: Choose the stronger red swatch in the next row while retaining the existing text formatting. | Actions: click_input(P, {"button": "left"}) -> ok | Comment: Applying the stronger red swatch.
+Step 11: Thought: The stronger red swatch was applied without changing the existing size or bold formatting. | Actions: (no action) | Comment: Changed “Quarterly report” to strong red while retaining 20 pt bold formatting.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

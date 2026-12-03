@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open around the A fonts; the selected text remains highlighted.",
+ "Thought": "Futura is farther down the alphabetical list, so scroll down in the menu.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AC",
+   "Args": "{\"wheel_dist\": -40}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, then set Medium Italic and 24 pt.",
+ "Comment": "Scrolling through the font list."
+}

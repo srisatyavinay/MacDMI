@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages document contains body text, and the Text inspector shows the current font as Baskerville. The insertion point is at the end of the body text.",
+ "Thought": "I need to select all document text before changing the font, so I focus the body and use Select All. Then I can apply Courier New to the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that all document text is selected, then set the font family to Courier New and verify the result.",
+ "Comment": "Selecting the document text before applying the font."
+}

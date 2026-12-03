@@ -1,0 +1,14 @@
+{
+ "Observation": "The Organize sidebar is open on the Categories tab. The table has a Price column with Pen at 2.5 and Book at 12; the Sort tab is visible.",
+ "Thought": "Open the Sort tab to set the table’s sort column and descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price as the sort column and highest-to-lowest order, then verify the rows.",
+ "Comment": "Opening the table sorting controls."
+}

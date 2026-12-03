@@ -1,0 +1,24 @@
+{
+ "Observation": "The document body contains four separate lines, and the insertion point is at the end of the last line. The Text formatting sidebar is open; font size is 11 pt, bold is off, and text color is black.",
+ "Thought": "I need to select only the first line before changing formatting. I’ll focus the body, move to the document start, and extend the selection to the end of that line.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected line to 20 pt, bold, and red, then verify the formatting.",
+ "Comment": "Selecting only “Quarterly report” before applying its formatting."
+}

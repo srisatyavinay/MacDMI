@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort order menu is open. Ascending is currently selected, and Descending (3, 2, 1...) is available. The sort scope is set to Sort Entire Table; the header row remains the table header.",
+ "Thought": "I’ll choose descending, then verify the sort settings and apply the sort. The table’s header is a designated header row, so it will remain above the data.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Descending is selected, then click Sort Now and verify the rows are sorted.",
+ "Comment": "Selecting descending order for Price."
+}

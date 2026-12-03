@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Quarterly report” heading is visibly Georgia, bold, and 28 pt. The Bold menu is open with Bold checked. The document settings toolbar button is visible but not labelled.",
+ "Thought": "The heading formatting is in place. I’ll open the document settings to locate the facing-pages option.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.975,\"y\":0.028,\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and enable facing pages in the document settings, then verify it is on.",
+ "Comment": "Heading formatting is confirmed; opening document settings."
+}

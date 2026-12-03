@@ -1,0 +1,24 @@
+{
+ "Observation": "The document has four lines, with “Quarterly report” first. The body text is currently 11 pt and regular.",
+ "Thought": "Select only the first line, then apply its character formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 20 pt, bold and red, then verify.",
+ "Comment": "Selecting the first line without selecting the remaining text."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body contains four paragraphs, with “Quarterly report” as the first line. The insertion point is currently at the end of the last line, and the formatting controls show 11 pt, bold off, and black text color.",
+ "Thought": "Select only the first line in the body before changing its formatting, so the remaining paragraphs are unaffected.",
+ "Actions": [
+  {
+   "Function": "select_lines",
+   "ControlLabel": "D",
+   "Args": "{\"start\":1,\"end\":1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected line to 20 pt and bold, then choose red text color and verify the result.",
+ "Comment": "Selecting only “Quarterly report.”"
+}

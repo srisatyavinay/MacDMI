@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a Price column (B) with values 2.5 and 12. The Format sidebar is open, and the Organize sidebar tab is available.",
+ "Thought": "To sort rows by the Price values, select a cell in the Price column and open the Organize controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open Organize controls, choose a descending sort by Price, and verify the row order.",
+ "Comment": "Selecting a cell in the Price column."
+}

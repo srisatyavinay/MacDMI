@@ -1,0 +1,29 @@
+{
+ "Observation": "The body text is active and the Text formatting sidebar is open. The Font size field shows 11 pt and bold is off. The document text is highlighted in the screenshot, so I’ll apply the requested size and bold, then inspect the color options.",
+ "Thought": "The selection was intended to cover only the first line. I’ll set its size and bold using the sidebar, then open Text Color to choose red.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red text color from the color controls and verify the first line formatting.",
+ "Comment": "Setting the selected text to 20 pt and bold, then opening Text Color."
+}

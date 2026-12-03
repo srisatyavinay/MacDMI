@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is configured to sort the entire table by Price in descending order, but the visible rows are still Book (12) followed by Pen (2.5), which is ascending.",
+ "Thought": "The descending rule is set but has not yet been applied. I’ll click Sort Now, then verify the row order on the next screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "X",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the table rows are ordered by Price from highest to lowest.",
+ "Comment": "Applying the descending Price sort."
+}

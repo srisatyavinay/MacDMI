@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected paragraphs remain highlighted and the font menu is open near Tahoma.",
+ "Thought": "Times New Roman is farther down the font menu, so scroll down.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Locating Times New Roman in the font list."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is displayed in Courier New Bold at 16 pt. Facing Pages is not yet visibly enabled; the Document inspector tab is available.",
+ "Thought": "The Facing Pages checkbox is a functional control in the navigation forest, so I can enable it directly with visit.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the document inspector to confirm Facing Pages is enabled, then finish.",
+ "Comment": "Turning on Facing Pages."
+}

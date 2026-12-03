@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected (7 words). The Text sidebar shows Helvetica Neue, Regular, and 11 pt; the Document sidebar is available for page settings.",
+ "Thought": "Set the selected sentence’s font family first using the Text sidebar, then choose its typeface and size. Afterward, check the document or view settings for facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Baskerville from the font-family menu, then set SemiBold and 18 pt. Turn on facing pages in the document or view settings and verify the result.",
+ "Comment": "Opening the font-family menu for the selected sentence."
+}

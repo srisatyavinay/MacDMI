@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price sort-order menu is open, with Ascending currently selected and Descending available.",
+ "Thought": "Select Descending, then apply the sort to the entire table.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Sort Now and verify the row order.",
+ "Comment": "Choosing descending Price order."
+}

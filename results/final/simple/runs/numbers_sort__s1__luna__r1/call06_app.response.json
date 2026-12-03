@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-column chooser is open with Item, Price, and Qty options. The table currently has Pen priced at 2.5 above Book priced at 12.",
+ "Thought": "Select Price as the sort column, then configure descending order and apply the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the Price sort order to descending (highest to lowest), click Sort Now, and verify the table order.",
+ "Comment": "Choosing Price as the sort column."
+}

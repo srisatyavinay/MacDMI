@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open, and the Document inspector is not selected. The slide appears to have a 4:3 aspect ratio.",
+ "Thought": "Open the presentation’s Document settings to access the slide-size control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) in the slide-size settings and verify the result.",
+ "Comment": "Opening Document settings."
+}

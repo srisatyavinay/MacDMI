@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected and currently uses Baskerville Regular, 11 pt.",
+ "Thought": "The requested font family, typeface, and size are available as functional controls, so I will apply them in order.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":164},{\"id\":341},{\"id\":346,\"text\":\"24\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text’s formatting.",
+ "Comment": "Applying Futura Medium Italic at 24 pt."
+}

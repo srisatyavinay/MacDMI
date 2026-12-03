@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. Its font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "Apply Courier New and its Bold typeface to the existing selection, then set the size and check facing pages.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151},{\"id\":342}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 16 pt, then enable facing pages.",
+ "Comment": "Applying Courier New Bold to the selected line."
+}

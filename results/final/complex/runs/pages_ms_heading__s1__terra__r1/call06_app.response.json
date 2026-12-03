@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is still highlighted, but the font family is Sama Gurmukhi, not Futura.",
+ "Thought": "The previous menu selection chose the wrong family. Reopen the font menu and locate Futura explicitly.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, then Medium Italic and 24 pt; verify the result.",
+ "Comment": "Correcting the font family."
+}

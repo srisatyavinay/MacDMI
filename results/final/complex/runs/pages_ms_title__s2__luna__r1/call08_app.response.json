@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading now displays in Georgia Bold at 28 pt. The Format inspector is open, and the Document tab is available.",
+ "Thought": "The requested text formatting is confirmed. I’ll open the document settings to find and enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate the Facing Pages setting in the Document inspector, enable it, and verify it is on.",
+ "Comment": "Heading formatting is confirmed; opening document settings."
+}

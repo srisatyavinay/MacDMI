@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected. Its current size is 11 pt and bold is off.",
+ "Thought": "Apply 20 pt and bold to the selection, then set its text color.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"20\"},{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to red and verify the formatting.",
+ "Comment": "Applying the size and bold formatting."
+}

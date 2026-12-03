@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text spans the two paragraphs “Sales grew in every region this quarter.” and “Costs stayed flat.” The Format sidebar shows Helvetica Neue, Regular, 11 pt, and italic off.",
+ "Thought": "Set the selected text’s font family via the font-family menu, then verify the result before setting italic and size.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":312}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Times New Roman is applied. Then turn on italic and set the font size to 14 pt, and check the final formatting.",
+ "Comment": "Choosing Times New Roman for the selected paragraphs."
+}

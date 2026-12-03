@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected paragraphs show Times New Roman in the font family control, but typeface is Regular and size is 11 pt. Italic and 14 pt still need applying.",
+ "Thought": "The font family choice has taken effect. I’ll turn on Italic and change the size field to 14 pt, keeping the current selection intact.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"14 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the sidebar shows Italic and 14 pt applied to the selected paragraphs.",
+ "Comment": "Applying Italic and 14 pt."
+}

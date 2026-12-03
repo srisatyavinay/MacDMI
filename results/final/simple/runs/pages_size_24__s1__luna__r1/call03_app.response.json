@@ -1,0 +1,19 @@
+{
+ "Observation": "The insertion point was placed in the target paragraph. The font size control still shows 11 pt, and the target line is visible as the second line of body text.",
+ "Thought": "I’ll select only the target paragraph’s line from its beginning to its end, then verify the selection before changing its size.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that only “Sales grew in every region this quarter.” is selected, set its font size to 24 pt, and verify the change.",
+ "Comment": "Selecting the target paragraph text only."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is Futura Medium, 24 pt; italic is not yet applied.",
+ "Thought": "Select the Medium Italic typeface.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":341}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the typeface and size.",
+ "Comment": "Applying Medium Italic."
+}

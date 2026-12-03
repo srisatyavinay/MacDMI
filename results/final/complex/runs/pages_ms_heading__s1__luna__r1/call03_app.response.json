@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open with the current typeface, Baskerville, selected. Futura is farther down the alphabetic list and not currently visible.",
+ "Thought": "Use the menu's type-to-select behavior to jump to Futura, then inspect the available typeface choices before setting the size.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Futura\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, set the style to Medium Italic and the size to 24 pt, then verify the formatting.",
+ "Comment": "Jumping to Futura in the font menu."
+}

@@ -1,0 +1,34 @@
+{
+ "Observation": "The second slide is selected and its title text “Timeline” is active in the Text formatting panel. The font size is 80 pt and italic is off.",
+ "Thought": "Select the full title text before changing formatting so both settings apply to the entire word. Then set its size to 60 pt and enable italic.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"60\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the title is 60 pt and italic, then finish.",
+ "Comment": "Applying 60 pt and italic formatting to the full title."
+}

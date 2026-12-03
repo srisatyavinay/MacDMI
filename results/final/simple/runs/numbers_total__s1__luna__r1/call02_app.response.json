@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a header and two data rows (rows 1–3); the Rows setting is currently 3.",
+ "Thought": "Increase the table row count to 4 to create a new bottom row, then enter Total in A4 and a SUM formula in B4.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AK",
+   "Args": "{\"text\":\"4\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the extra row appears, then fill A4 with Total and B4 with a sum of the prices above.",
+ "Comment": "Increasing the table to four rows."
+}

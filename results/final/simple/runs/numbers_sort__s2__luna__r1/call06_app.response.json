@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-column menu is open with Item, Price, and Qty; the table currently shows Pen at 2.5 and Book at 12.",
+ "Thought": "Choose Price as the sort column, then set the direction to highest-to-lowest and apply the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the Price sort direction to descending, run Sort Now, and verify the rows are reordered.",
+ "Comment": "Selecting Price as the sort column."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The document text is back to 11 pt after undo. The target sentence appears on its own line, with the other paragraphs below it.",
+ "Thought": "To avoid the earlier selection extending into later paragraphs, I’ll select only the visible target sentence by dragging from its start to its end, then check the selection before changing the font size.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.092,\"start_y\":0.19,\"end_x\":0.303,\"end_y\":0.19}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that only “Sales grew in every region this quarter.” is selected, apply 24 pt, and verify the other paragraphs remain unchanged.",
+ "Comment": "Selecting only the target sentence."
+}

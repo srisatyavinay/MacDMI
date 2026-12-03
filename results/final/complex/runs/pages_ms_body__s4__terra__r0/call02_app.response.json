@@ -1,0 +1,14 @@
+{
+ "Observation": "Two paragraphs are selected; their current font is Helvetica Neue Regular, 11 pt, and italic is off.",
+ "Thought": "Apply Times New Roman and italic to the existing selection, then set its size.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 312}, {\"id\": 350}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 14 pt and verify the formatting.",
+ "Comment": "Applying Times New Roman and italic to the selected text."
+}

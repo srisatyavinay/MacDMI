@@ -1,0 +1,29 @@
+{
+ "Observation": "The font-size field shows 24 pt, but the visible formatting change affects the end of the target sentence and the following paragraphs. The target sentence needs to be selected more precisely.",
+ "Thought": "I’ll undo the previous formatting, click near the beginning of the target sentence, and select to the end of its line so the following paragraphs aren’t included.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+z\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.12,\"y\":0.205,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selection, set its font size to 24 pt, and verify the formatting.",
+ "Comment": "Undoing the overly broad formatting and selecting only the target sentence."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The table shows B2 (2.5) and B3 (12), but neither price cell is selected; the previous multi-select attempt failed with an AX error.",
+ "Thought": "Select B2, then extend the selection down one row with Shift+Down. After confirming the selection, I can apply Currency format in the Cell inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that B2:B3 are selected, then apply Currency format using the Cell inspector and verify the result.",
+ "Comment": "Selecting the two price cells using keyboard range selection."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 2 is currently selected. Slide 1 is visible as the top thumbnail in the navigator.",
+ "Thought": "Select the first slide, then use the Animate inspector to apply its transition.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open Animate for slide 1 and choose the Dissolve transition; verify it is applied.",
+ "Comment": "Selecting slide 1."
+}

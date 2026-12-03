@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open, and the slide appears to be in a standard aspect ratio. The Document inspector is available.",
+ "Thought": "The slide size is normally controlled in the Document inspector, rather than through Change Theme.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide size menu, select Wide (16:9), and verify the change.",
+ "Comment": "Opening the Document inspector."
+}

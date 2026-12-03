@@ -1,0 +1,14 @@
+{
+ "Observation": "The table contains Price values 2.5 and 12. The Organize sidebar is open on Categories, with a Sort tab visible.",
+ "Thought": "Select Sort in the sidebar to access sorting rules for the selected Price column, then configure descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the sort column to Price and the order to highest-to-lowest, then verify the row order.",
+ "Comment": "Opening the Sort controls."
+}

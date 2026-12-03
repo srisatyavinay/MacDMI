@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is formatted as Courier New Bold, 16 pt. Facing Pages is currently off.",
+ "Thought": "Enable the Facing Pages checkbox.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is enabled.",
+ "Comment": "Turning on facing pages."
+}

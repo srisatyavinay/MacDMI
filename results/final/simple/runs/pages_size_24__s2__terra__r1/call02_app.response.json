@@ -1,0 +1,29 @@
+{
+ "Observation": "The document has four paragraphs, and the target is the second. The font size currently shown is 11 pt.",
+ "Thought": "I will select only the second paragraph using keyboard navigation from the start of the document.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 24 pt and verify the result.",
+ "Comment": "Selecting the second paragraph."
+}

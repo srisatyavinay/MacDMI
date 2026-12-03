@@ -1,0 +1,34 @@
+{
+ "Observation": "The body text is visible, and the font-size field currently shows 11 pt. The target sentence is the second line of the body text.",
+ "Thought": "I’ll select the target paragraph’s line from its start to its end, then enter 24 pt in the font-size field.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.2,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraph now displays at 24 pt, then finish.",
+ "Comment": "Applying 24 pt to the selected second paragraph."
+}

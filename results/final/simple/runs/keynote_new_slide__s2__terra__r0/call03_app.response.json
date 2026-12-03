@@ -1,0 +1,14 @@
+{
+ "Observation": "The last slide is selected and the Add a Slide layout chooser is open.",
+ "Thought": "Choose the Title & Bullets layout, matching the preceding slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the new slide appears at the end.",
+ "Comment": "Adding a new slide after slide 2."
+}

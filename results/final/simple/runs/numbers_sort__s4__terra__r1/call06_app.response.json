@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected, with Price in column B. The Organize sidebar is open on Categories.",
+ "Thought": "The Sort sidebar has an Add a Column control for choosing the sort key.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":218}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price, set descending order, and verify the resulting rows.",
+ "Comment": "Opening the sort-column chooser."
+}

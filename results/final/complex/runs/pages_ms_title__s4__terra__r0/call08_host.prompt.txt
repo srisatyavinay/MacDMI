@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the document.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Georgia and Bold are available as formatting controls. I will apply both to the selected heading, then set its size and inspect facing pages. | Actions: visit(, {"target_funcs": [{"id": 169}, {"id": 342}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 169, "name": "Georgia", "pressed": ["Font family", "Georgia"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font family", "Georgia"], "ok": true, "seconds": 2.22}, {"index": 1, "kind": "control", "id": 342, "name": "Bold", "pressed": ["Font typeface", "Bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font typeface", "Bold"] | Comment: Applying Georgia Bold to the selected heading.
+Step 3: Thought: I will locate the font size control in the navigation forest before setting it. | Actions: search_controls(, {"query": "Font size"}) -> ok {"ok": true, "query": "Font size", "hits": [347, 346, 1073, 1072, 871, 1076, 909, 1047, 882, 1064]} | Comment: Georgia Bold is applied.
+Step 4: Thought: Set the selected heading's font size to 28 pt, then inspect the document's facing-pages setting. | Actions: visit(, {"target_funcs": [{"id": 346, "text": "28"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 346, "name": "Font size", "pressed": ["Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font size"], "ok": true, "seconds": 2.14}], "dropped": [], "seconds": 2.14} | Comment: Setting the heading to 28 pt.
+Step 5: Thought: Open the Document inspector to check the existing checkbox state before changing it. | Actions: click_input(BI, {"button": "left"}) -> ok | Comment: Heading formatting is complete; checking document settings.
+Step 6: Thought: Enable the Facing Pages checkbox using its navigation control. | Actions: visit(, {"target_funcs": [{"id": 793}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 793, "name": "Facing Pages", "pressed": ["Facing Pages"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Facing Pages"], "ok": true, "seconds": 1.49}], "dropped": [], "seconds": 1.49} | Comment: Enabling facing pages.
+Step 7: Thought: The requested formatting and document setting are complete. | Actions: (no action) | Comment: Formatted the selected heading in Georgia Bold at 28 pt and enabled facing pages.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>
