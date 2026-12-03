@@ -1163,6 +1163,10 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
     - `validate.py --original` passes.
     - The PowerPoint PDF render was inspected: no overflow, Gill Sans is embedded, one 2160×2880 pt page.
     - Every quoted number was checked against the `poster_figures.py` printout.
+- Follow-up 8 (user request):
+  - The poster text has no semicolons left; the sentences were split or joined with "and". It never had em dashes; the en dashes in ranges (35–74) and the minus signs (−42%) stay.
+  - The second Reflection point is now an open question, with no claim from our data: "Agents own computers now (Dots, Muse, Claude Duet). Drop the GUI? Integrate something like DMI? We need to rethink the OS interface for agents."
+  - Re-exported the PDF; `validate.py` passes; the render was inspected.
 - PDF: `paper/poster/macdmi_poster_final.pdf`, exported by Microsoft PowerPoint (AppleScript `save as PDF`); one 30×40 in page, Gill Sans embedded; the render was inspected.
 - Open: the poster text itself is typed (from the printed numbers), not generated; `build_poster.py`/`macdmi_poster.pptx` are still the old `main1` generator and output.
 
