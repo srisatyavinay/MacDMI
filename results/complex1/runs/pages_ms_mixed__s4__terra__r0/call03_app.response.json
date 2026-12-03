@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected sentence is now Baskerville Regular at 11 pt.",
+ "Thought": "I need the available typeface and font size controls before applying the remaining formatting.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[331]}"
+  },
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply SemiBold and 18 pt, then enable facing pages.",
+ "Comment": "Baskerville is applied to the selected sentence."
+}

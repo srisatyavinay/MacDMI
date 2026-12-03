@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected Milestones shape is 200 pt wide, with 22 pt non-italic text.",
+ "Thought": "Set the selected shape’s text size and italic style, then open Arrange to change its width.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the width to 400 pt and verify the formatting.",
+ "Comment": "Applying 40 pt italic text and opening the size controls."
+}

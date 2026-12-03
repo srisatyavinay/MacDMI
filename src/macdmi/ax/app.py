@@ -6,9 +6,8 @@ import time
 from pathlib import Path
 
 import Quartz
-from AppKit import NSRunningApplication
 
-from .element import AXError, Element
+from .element import AXError, Element, running
 
 
 class App:
@@ -16,7 +15,7 @@ class App:
         self.bundle_id = bundle_id
 
     def _running(self):
-        apps = NSRunningApplication.runningApplicationsWithBundleIdentifier_(self.bundle_id)
+        apps = running(self.bundle_id)
         return apps[0] if apps else None
 
     def is_running(self) -> bool:

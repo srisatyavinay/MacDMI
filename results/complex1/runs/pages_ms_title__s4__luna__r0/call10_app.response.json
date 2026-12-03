@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document sidebar is open, but Facing Pages is off and disabled. Document Body is checked, which appears to prevent changing the facing-pages setting in this document mode.",
+ "Thought": "I’ll turn off Document Body to switch to page-layout mode, where Facing Pages can be enabled. Then I’ll inspect whether the checkbox becomes available.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "T",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages is enabled after switching off Document Body, then turn it on if available.",
+ "Comment": "Switching the document out of body-text mode to access Facing Pages."
+}

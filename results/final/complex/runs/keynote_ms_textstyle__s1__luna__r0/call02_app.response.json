@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected. The Format sidebar is on Style; Text and Arrange tabs are available.",
+ "Thought": "Open the Text controls to apply bold, italic, and 40 pt formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Use the Text controls to set bold, italic, and 40 pt; then use Arrange controls to set the shape width to 400 pt and verify.",
+ "Comment": "Opening Text formatting controls."
+}

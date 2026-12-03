@@ -1,0 +1,14 @@
+{
+ "Observation": "Margin cells E2:E6 are selected, and the Cell inspector shows Automatic data format.",
+ "Thought": "Open the data format menu and choose Percentage.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Percentage, then use the Text inspector to set italic, centered alignment, and 16 pt.",
+ "Comment": "Opening the data format menu."
+}

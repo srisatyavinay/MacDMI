@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected cells already display bold, 14 pt, and Wrap text in cell is on. The table currently has six rows visible, with row 6 as the last row. The previous attempt to set Footer Rows through visit failed because the control was not reachable from the Text inspector.",
+ "Thought": "The text formatting is already in place. I’ll switch to the Table inspector so the footer row count control can be accessed, then set it to one.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set Footer Rows to 1 in the Table inspector, then verify that row 6 is the footer.",
+ "Comment": "Opening the Table inspector to configure the last row as a footer."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The two body paragraphs beginning “Sales grew in every region this quarter” and “Costs stayed flat” are selected. The Format sidebar shows Helvetica Neue, Regular, and 11 pt, with italic off.",
+ "Thought": "I’ll change the selected text’s font family first, then set its italic style and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman from the font-family menu, then set Italic and 14 pt and verify the result.",
+ "Comment": "Opening the font-family menu."
+}

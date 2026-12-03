@@ -1,0 +1,14 @@
+{
+ "Observation": "Help search found the menu command “Show Slide Numbers on All Slides.” Looping and shape opacity were set earlier.",
+ "Thought": "Apply the presentation-wide slide-number command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers are shown, then finish.",
+ "Comment": "Enabling slide numbers on all slides."
+}

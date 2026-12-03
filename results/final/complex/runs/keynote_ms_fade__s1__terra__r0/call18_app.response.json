@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 15°, but the Slide Number checkbox is disabled and remains off after repeated attempts.",
+ "Thought": "The document inspector may contain the presentation-wide switch needed to enable slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect document settings and enable slide numbers if available.",
+ "Comment": "Checking the presentation-wide settings."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open, with Helvetica Neue selected; Futura is not currently visible.",
+ "Thought": "Type the font name to navigate to Futura in the menu.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"f\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, then set Medium Italic and 24 pt.",
+ "Comment": "Navigating to the requested font family."
+}

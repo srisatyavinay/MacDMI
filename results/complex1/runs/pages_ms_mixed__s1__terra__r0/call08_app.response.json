@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence was shown as Baskerville SemiBold at 18 pt. Document settings show Facing Pages off.",
+ "Thought": "Enable the Facing Pages checkbox.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on.",
+ "Comment": "Turning on facing pages."
+}

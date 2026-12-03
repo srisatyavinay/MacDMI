@@ -1,0 +1,24 @@
+{
+ "Observation": "The Edit menu is open, and Select All is disabled because document text does not currently have focus. The document contains four paragraphs of text.",
+ "Thought": "I’ll dismiss the menu, focus the document text area, and use the standard Select All shortcut. Then I can apply the font settings to the selection.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.42,\"y\":0.15,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that all document text is selected, then set the font family to Avenir Next, typeface to Medium, and size to 13 pt.",
+ "Comment": "Focusing the document and selecting all text."
+}

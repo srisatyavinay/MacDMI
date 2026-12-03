@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s opacity now reads 50%. The slide-number and slideshow-loop settings are not shown in the current inspector.",
+ "Thought": "The opacity change is confirmed. I’ll enable slide numbers on all slides and slideshow looping through their functional controls in the navigation forest.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":563},{\"id\":1404}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that slide numbers and slideshow looping are enabled, then finish.",
+ "Comment": "Opacity is set to 50%; applying the slide-number and loop settings."
+}

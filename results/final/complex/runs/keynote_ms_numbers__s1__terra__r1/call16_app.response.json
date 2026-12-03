@@ -1,0 +1,8 @@
+{
+ "Observation": "The selected Milestones shape is at 50% opacity, and slide number 1 is visible. Looping was enabled earlier.",
+ "Thought": "All requested settings are in place.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Enabled slide numbers and slideshow looping; the selected shape is 50% opaque."
+}

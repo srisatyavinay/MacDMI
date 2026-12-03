@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is 400 pt wide and its text is 40 pt. Bold and italic are both off.",
+ "Thought": "Turn on both text style controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 2118, \"entry_ref_id\": [4]}, {\"id\": 2119, \"entry_ref_id\": [4]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify both styles are enabled.",
+ "Comment": "Applying bold and italic."
+}

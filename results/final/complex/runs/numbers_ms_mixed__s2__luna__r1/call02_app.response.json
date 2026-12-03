@@ -1,0 +1,14 @@
+{
+ "Observation": "A range in the table is selected, and the Table inspector is open. The Footer row count is currently 0; the Text inspector tab is available.",
+ "Thought": "I’ll set one footer row using the Table inspector, then format the selected cells through the Text inspector without changing the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose one footer row. Then use the Text inspector to enable bold, set 14 pt, and turn on text wrapping; verify the resulting settings.",
+ "Comment": "Opening the Footer row count menu."
+}

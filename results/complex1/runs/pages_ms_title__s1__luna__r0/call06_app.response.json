@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected “Quarterly report” heading is set to Georgia Bold, but the font size is still 11 pt. The Document tab is visible.",
+ "Thought": "Set the selected heading to 28 pt, then open Document settings to turn on facing pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find the facing pages setting in Document settings, enable it, and verify the result.",
+ "Comment": "Set the heading size to 28 pt and opening Document settings."
+}

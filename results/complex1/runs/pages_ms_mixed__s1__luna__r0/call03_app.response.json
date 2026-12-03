@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open and currently shows entries around G–K; Baskerville is not visible.",
+ "Thought": "Use the menu’s type-to-select behavior to jump to Baskerville, then continue with the typeface, size, and Document settings.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"b\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Baskerville from the menu; set SemiBold and 18 pt in the Text sidebar; enable facing pages in Document settings; verify the changes.",
+ "Comment": "Jumping to the Baskerville entry in the open font menu."
+}

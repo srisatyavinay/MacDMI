@@ -1,0 +1,14 @@
+{
+ "Observation": "The table is visible with cell B2 (“North”) selected. The Table inspector shows 0 footer rows; the Cell inspector is available but not currently selected.",
+ "Thought": "I should inspect the selected cell’s formatting controls and their current toggle states before changing bold and wrapping. The footer row can be set after that.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Cell inspector state, then set the selected cell bold at 14 pt with wrapping on, and set the table footer row count to 1.",
+ "Comment": "Opening the Cell inspector to check formatting options."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape now has a visible reflection. Its angle is 0° in the Arrange inspector.",
+ "Thought": "Set the angle to 30°, then open the Text inspector.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the text size to 36 pt, then enable automatic playback on opening.",
+ "Comment": "Reflection is enabled; setting rotation and opening text settings."
+}

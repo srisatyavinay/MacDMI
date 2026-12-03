@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected price cells D2:D6 are currency-formatted. In the Text inspector, bold is off, right alignment is off, and the font size is 10 pt.",
+ "Thought": "Turn on bold and right alignment, then change the selected cells’ font size to 14 pt.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BF",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BQ",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the requested formatting is reflected on the selected prices, then finish.",
+ "Comment": "Applying bold, right alignment, and 14 pt sizing to the selected prices."
+}

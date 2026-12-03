@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. Facing Pages is currently off, and the sentence is no longer selected; the checkbox is visible as control AC.",
+ "Thought": "I’ll try enabling Facing Pages now that the text selection has been cleared.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages turned on; if so, finish.",
+ "Comment": "Enabling Facing Pages."
+}

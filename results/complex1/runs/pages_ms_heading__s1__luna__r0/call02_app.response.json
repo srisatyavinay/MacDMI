@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is two words. The Format sidebar shows Helvetica Neue, Regular, and 11 pt.",
+ "Thought": "Change the font family first, then set the requested typeface and size, verifying the resulting values.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Futura, then set the typeface to Medium Italic and the size to 24 pt; verify the settings.",
+ "Comment": "Opening the font family picker."
+}

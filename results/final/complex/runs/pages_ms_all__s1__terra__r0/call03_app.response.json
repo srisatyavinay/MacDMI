@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and the font menu is open at Helvetica Neue.",
+ "Thought": "Jump to Avenir Next in the font menu.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next, then set Medium and 13 pt.",
+ "Comment": "Navigating to the requested font."
+}

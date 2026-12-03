@@ -1,0 +1,14 @@
+{
+ "Observation": "The font picker is open, and Avenir Next is visible as control AB. The document text remains selected.",
+ "Thought": "Choose Avenir Next, then set its Medium style and 13 pt size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to the Medium typeface, then set the font size to 13 pt and verify the result.",
+ "Comment": "Selecting Avenir Next for all selected document text."
+}

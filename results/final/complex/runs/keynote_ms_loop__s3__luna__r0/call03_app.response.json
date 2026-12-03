@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape has reflection enabled. The Style inspector is open; its Text tab is available, but the text formatting state is not yet visible.",
+ "Thought": "Reflection is confirmed on. I’ll open the Text inspector to check italic and size before changing them, then enable the two slideshow options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the selected shape’s text formatting state and set italic and 28 pt if needed. Then enable slideshow looping and restart when idle, and observe the result.",
+ "Comment": "Reflection is on; opening Text formatting to inspect the current settings."
+}

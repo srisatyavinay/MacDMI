@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. “Loop slideshow” is unchecked, and the selected shape’s 50% opacity was confirmed in the previous screenshot.",
+ "Thought": "Enable slideshow looping, then locate the control for showing slide numbers on all slides and verify both settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Loop slideshow is checked. Then use the slide or document controls to show slide numbers on all slides and verify the setting.",
+ "Comment": "Enabling slideshow looping."
+}

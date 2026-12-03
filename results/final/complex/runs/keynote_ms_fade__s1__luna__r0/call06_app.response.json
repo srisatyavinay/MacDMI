@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. The selected shape adjustments were verified in the previous step; the visible Document settings do not contain a slide-number option.",
+ "Thought": "Use the Slide menu to locate the command for displaying slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Slide menu and enable slide numbers on all slides; verify the result.",
+ "Comment": "Opening the Slide menu to find the slide-number command."
+}

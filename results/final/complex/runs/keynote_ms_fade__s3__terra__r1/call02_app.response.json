@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, with opacity at 100%.",
+ "Thought": "Set its opacity first, then inspect the size controls before changing its height.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":34,\"text\":\"40%\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Arrange settings, set height and rotation, then show slide numbers.",
+ "Comment": "Setting the selected shape’s opacity to 40%."
+}

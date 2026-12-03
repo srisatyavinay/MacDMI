@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change all the text to Avenir Next Medium at 13 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I should select the document text before applying the formatting. I’ll focus the Body area and select all its text, then set the font family, typeface, and size. | Actions: click_input(D, {"button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "cmd+a"}) -> ok | Comment: Selecting all text in the body before applying the requested font.
+Step 3: Thought: The selected text is ready for formatting. I’ll set its font family to Avenir Next, typeface to Medium, and size to 13 pt using the available functional controls. | Actions: visit(, {"target_funcs": [{"id": 114}, {"id": 340}, {"id": 1088}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 114, "name": "Avenir Next", "pressed": ["Font family", "Avenir Next"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font family", "Avenir Next"], "ok": true, "seconds": 2.25}, {"index": 1, "kind": "control", "id": 340, "name": "Medium", "pressed": ["Font typeface", "Medium"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font ty | Comment: Applying Avenir Next Medium at 13 pt to the selected text.
+Step 4: Thought: The previous formatting visit appears to have left Preferences onscreen, so I should close this window and return to the document before deciding whether the requested formatting took effect. | Actions: click_on_coordinates(, {"x": 0.026, "y": 0.018, "button": "left", "double": false}) -> ok | Comment: Closing Preferences to inspect the document.
+Step 5: Thought: The previous formatting visit changed the family and typeface but did not set the selected text's size. I’ll enter 13 pt in the visible Font size field. | Actions: set_edit_text(P, {"text": "13 pt"}) -> ok | Comment: Setting the selected text size to 13 pt.
+Step 6: Thought: The font family, typeface, and size are all visibly set as requested on the selected document text. | Actions: (no action) | Comment: Applied Avenir Next Medium at 13 pt to all document text.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

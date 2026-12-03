@@ -1,0 +1,7 @@
+{
+ "Observation": "The blue “Milestones” shape is selected on the slide. The Format sidebar is open with the Style tab selected; the Arrange tab is visible at the top.",
+ "Thought": "The selected shape needs its width, height, and rotation adjusted in the Arrange controls.",
+ "CurrentSubtask": "Set the selected shape to 300 pt wide and 200 pt tall, and rotate it to 30°.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

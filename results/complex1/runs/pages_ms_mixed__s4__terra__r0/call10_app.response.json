@@ -1,0 +1,14 @@
+{
+ "Observation": "The formatted sentence remains selected, and Facing Pages is off and disabled.",
+ "Thought": "Clear the text selection with an arrow key, then check whether the document controls become available.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages once the document controls are available.",
+ "Comment": "Clearing the text selection."
+}

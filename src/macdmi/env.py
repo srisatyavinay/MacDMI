@@ -119,8 +119,20 @@ def _fresh(app: App, fixture_body: str | None, path: Path | None, steps: list[di
     build_fixture(app.bundle_id, fixture_body, path)
     app.launch(str(path), reopen=False)  # build_fixture left it open; opening it again re-reads the file
     dismiss_strays(app, {path.stem, path.name})
+    if app.bundle_id == "com.apple.Pages":
+        require_page_view()
     for s in steps or []:
         apply_step(app, s)
+
+
+def require_page_view() -> None:
+    """Pages must open documents in page view: in Screen View (the preference
+    TPOpenNewBasicDocumentsInScreenView, switched off 2026-12-03) a document has no pages, and Page Break,
+    Add Page and Document > Facing Pages are disabled. AppleScript then reports 0 pages."""
+    n = int(apple.run('tell application "Pages" to count pages of front document'))
+    if n < 1:
+        raise RuntimeError("Pages opened the document in Screen View (0 pages); set "
+                           "TPOpenNewBasicDocumentsInScreenView to false in Pages' container preferences")
 
 
 def dismiss_strays(app: App, keep_titles: set[str], timeout: float = 10.0) -> None:

@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation. The slide is selected, and the Format sidebar is showing Style controls.",
+ "Thought": "The requested playback behaviors are presentation-wide settings, so the AppAgent should locate the slideshow or document playback settings and enable all three options.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop the slideshow, and restart the show when it is idle.",
+ "Message": [
+  "Look in the presentation-wide settings, such as the Document sidebar or slideshow settings, rather than the selected slide’s formatting controls. Verify all three playback options are enabled."
+ ],
+ "Status": "ASSIGN"
+}

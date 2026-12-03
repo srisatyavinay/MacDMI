@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is in Baskerville at 18 pt, and the typeface menu is open with SemiBold available.",
+ "Thought": "Select SemiBold, then open the document settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open document settings and enable facing pages.",
+ "Comment": "Applying SemiBold to the selected sentence."
+}

@@ -1,0 +1,34 @@
+{
+ "Observation": "The selected Milestones shape is visibly translucent, and Arrange shows a height of 120 pt and rotation of 0°. Constrain proportions is off.",
+ "Thought": "Set the requested height and angle, then open document settings for slide numbers.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers and verify the settings.",
+ "Comment": "Setting the shape’s height and rotation."
+}

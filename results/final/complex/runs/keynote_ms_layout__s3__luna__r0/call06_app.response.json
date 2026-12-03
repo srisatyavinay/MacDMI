@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is visible at 30° with a reflection, and Automatically play upon open is on. The Document inspector is active, so the text-size control is currently unavailable.",
+ "Thought": "Select the Milestones shape again so its Text inspector controls become reachable, then set and verify the font size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text size to 36 pt through the Text inspector, then verify it and finish.",
+ "Comment": "Reselecting Milestones to access its text formatting controls."
+}

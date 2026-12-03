@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has one header row and one header column; the header row is selected.",
+ "Thought": "Set the header column count to two before formatting the row.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":536}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Format the header row and verify the changes.",
+ "Comment": "Setting two header columns."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape is visible. In the Text inspector, bold and italic are both off and the font size is 22 pt.",
+ "Thought": "Set the font size to 40 pt and turn on bold and italic. Then I’ll use the Arrange inspector to set the shape width to 400 pt and verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open Arrange for the selected shape, set its width to 400 pt, and verify the formatting and width.",
+ "Comment": "Applying 40 pt bold italic text formatting."
+}

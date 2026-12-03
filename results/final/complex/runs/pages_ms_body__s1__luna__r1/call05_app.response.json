@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently shows entries from Cambay Devanagari through Gill Sans; Times New Roman is farther down.",
+ "Thought": "Continue scrolling the font list until Times New Roman is visible, then select it and apply italic and 14 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AE",
+   "Args": "{\"wheel_dist\":-12}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman when it appears, then set italic and 14 pt and verify the result.",
+ "Comment": "Scrolling farther down the font menu toward Times New Roman."
+}

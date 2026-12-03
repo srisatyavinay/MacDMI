@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected on the slide, and the Format sidebar is currently on Style.",
+ "Thought": "I’ll open the Text controls to set the shape’s text formatting, then use Arrange to adjust its width.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the text to italic and 40 pt, then set the shape width to 400 pt and verify the changes.",
+ "Comment": "Opening text formatting for the selected Milestones shape."
+}

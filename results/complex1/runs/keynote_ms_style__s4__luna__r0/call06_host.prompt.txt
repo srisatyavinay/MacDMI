@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, set its opacity to 60%, and rotate it to 45°.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enable Reflection and set the selected shape’s opacity to 60% using the visible controls. Rotation is in the Arrange inspector, which I’ll handle after observing these changes. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok; set_edit_text(AC, {"text": "60%"}) -> ok | Comment: Enabled reflection and set opacity to 60%.
+Step 3: Thought: The reflection and opacity are already in the requested state. I’ll open Arrange to locate the rotation control. | Actions: click_input(H, {"button": "left", "double": false}) -> ok | Comment: Opening Arrange for rotation.
+Step 4: Thought: Set the selected shape’s angle to 45° in the visible angle text field, then verify the updated value. | Actions: set_edit_text(AA, {"text": "45°"}) -> ok | Comment: Setting the shape rotation to 45°.
+Step 5: Thought: The requested reflection, opacity, and rotation have all been applied and observed; no further action is needed. | Actions: (no action) | Comment: Reflection added, opacity set to 60%, and rotation set to 45°.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

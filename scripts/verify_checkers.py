@@ -58,6 +58,39 @@ SOLUTIONS = {
                                ("text wrap", "true")),
     "numbers_ms_mixed": _range("B2:B6", ("font name", '"HelveticaNeue-Bold"'), ("font size", 14), ("text wrap", "true"))
                         .replace("end tell", "set footer row count to 1\nend tell"),
+    # multi-surface Pages and Keynote tasks
+    "pages_ms_title": 'set font of paragraph 1 of body text to "Georgia-Bold"\nset size of paragraph 1 of body text to 28\n'
+                      "set facing pages to true",
+    "pages_ms_body": 'set font of paragraphs 2 thru 3 of body text to "TimesNewRomanPS-ItalicMT"\n'
+                     "set size of paragraphs 2 thru 3 of body text to 14",
+    "pages_ms_note": 'set font of paragraph 4 of body text to "CourierNewPS-BoldMT"\nset size of paragraph 4 of body text to 16\n'
+                     "set facing pages to true",
+    "pages_ms_all": 'set font of every paragraph of body text to "AvenirNext-Medium"\nset size of every paragraph of body text to 13',
+    "pages_ms_heading": 'set font of paragraph 1 of body text to "Futura-MediumItalic"\nset size of paragraph 1 of body text to 24',
+    "pages_ms_mixed": 'set font of paragraph 2 of body text to "Baskerville-SemiBold"\nset size of paragraph 2 of body text to 18\n'
+                      "set facing pages to true",
+    "keynote_ms_geometry": "tell shape 1 of slide 1\nset width to 300\nset height to 200\nset rotation to 30\nend tell",
+    "keynote_ms_style": "tell shape 1 of slide 1\nset reflection showing to true\nset opacity to 60\nset rotation to 45\nend tell",
+    "keynote_ms_text": 'tell shape 1 of slide 1\nset font of object text to "HelveticaNeue-Bold"\nset size of object text to 36\n'
+                       "set opacity to 70\nend tell",
+    "keynote_ms_playback": "set auto play to true\nset auto loop to true\nset auto restart to true",
+    "keynote_ms_textgeo": 'tell shape 1 of slide 1\nset font of object text to "HelveticaNeue-Italic"\nset size of object text to 40\n'
+                          "set width to 400\nend tell",
+    "keynote_ms_mixed": "tell shape 1 of slide 1\nset reflection showing to true\nset size of object text to 28\nend tell\n"
+                        "set auto loop to true",
+    # second-round replacements
+    "numbers_ms_headcols": _range("A1:E1", ("font name", '"HelveticaNeue-BoldItalic"'), ("font size", 18), ("alignment", "center"))
+                           .replace("end tell", "set header column count to 2\nend tell"),
+    "keynote_ms_numbers": "set slide numbers showing to true\nset auto loop to true\nset opacity of shape 1 of slide 1 to 50",
+    "keynote_ms_layout": "tell shape 1 of slide 1\nset rotation to 30\nset reflection showing to true\nset size of object text to 36\n"
+                         "end tell\nset auto play to true",
+    "keynote_ms_textstyle": 'tell shape 1 of slide 1\nset font of object text to "HelveticaNeue-BoldItalic"\n'
+                            "set size of object text to 40\nset width to 400\nend tell",
+    "keynote_ms_show": "set auto play to true\nset auto loop to true\nset auto restart to true\nset slide numbers showing to true",
+    "keynote_ms_fade": "tell shape 1 of slide 1\nset opacity to 40\nset rotation to 15\nset height to 250\nend tell\n"
+                       "set slide numbers showing to true",
+    "keynote_ms_loop": 'tell shape 1 of slide 1\nset reflection showing to true\nset font of object text to "HelveticaNeue-Italic"\n'
+                       "set size of object text to 28\nend tell\nset auto loop to true\nset auto restart to true",
 }
 
 

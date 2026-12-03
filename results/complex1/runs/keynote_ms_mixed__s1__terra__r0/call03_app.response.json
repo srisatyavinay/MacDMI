@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape visibly has a reflection, and its font size is 22 pt.",
+ "Thought": "Set the selected shape’s font size to 28 pt, then open the document settings for slideshow looping.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slideshow looping and verify the settings.",
+ "Comment": "Reflection is visible; changing the text size and opening document settings."
+}

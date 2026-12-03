@@ -1,0 +1,19 @@
+{
+ "Observation": "Loop slideshow is enabled, and the Milestones shape remains selected. The presentation has one slide.",
+ "Thought": "Slide-number visibility is likely controlled in the slide formatting inspector. Select the slide rather than the shape and open Format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide number in the slide inspector and verify it appears.",
+ "Comment": "Opening slide formatting for the only slide."
+}

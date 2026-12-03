@@ -1,0 +1,24 @@
+{
+ "Observation": "The Format sidebar shows mixed font settings, 28 pt, and Bold off; the page text appears selected broadly rather than just the heading. The Document tab is available for the Facing Pages setting.",
+ "Thought": "I should narrow the selection to the heading before applying font settings. I’ll place the insertion point in the heading and select that line using line-boundary shortcuts, then verify the selection before changing its formatting.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\": 0.15, \"y\": 0.14, \"button\": \"left\", \"double\": false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that only “Quarterly report” is selected; set Georgia, Bold, and 28 pt if needed. Then open Document settings, enable Facing Pages, and verify the setting.",
+ "Comment": "Selecting only the heading before applying its formatting."
+}

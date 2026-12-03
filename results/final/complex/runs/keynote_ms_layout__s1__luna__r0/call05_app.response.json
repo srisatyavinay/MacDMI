@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is rotated 30°. The Text inspector is open and its font size field currently shows 22 pt.",
+ "Thought": "Set the selected shape’s text size to 36 pt, then verify the change before configuring presentation playback.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size, then open Document settings and enable automatic playback when the presentation is opened.",
+ "Comment": "Setting the Milestones text to 36 pt."
+}

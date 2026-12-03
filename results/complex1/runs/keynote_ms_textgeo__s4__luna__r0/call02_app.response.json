@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected on the slide. The Format inspector is currently on Style; the Text and Arrange tabs are available.",
+ "Thought": "I’ll locate the functional controls for text size and shape width, then apply italic formatting, set the size and width, and verify the result.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"font size for selected text\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find the font-size and Arrange width controls; set italic, 40 pt and 400 pt wide, then verify the changes.",
+ "Comment": "Looking up the text-size control."
+}

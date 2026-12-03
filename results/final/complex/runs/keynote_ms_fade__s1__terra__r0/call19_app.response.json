@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 15°, and the presentation contains one slide. The slide-number checkbox previously appeared disabled.",
+ "Thought": "The Slide menu may offer a command to show slide numbers across the presentation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Slide menu for a slide-number command, then verify the shape settings.",
+ "Comment": "Looking for a slide-number command."
+}

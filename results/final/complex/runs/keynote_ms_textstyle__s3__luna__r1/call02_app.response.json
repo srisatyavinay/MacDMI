@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected. The inspector is currently on Style; the Text tab is available.",
+ "Thought": "I’ll open the Text inspector to check the selected text’s current formatting before changing its bold, italic, and size settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Text inspector state, apply bold and italic at 40 pt, then set the selected shape width to 400 pt and verify the result.",
+ "Comment": "Opening the selected shape’s Text settings."
+}

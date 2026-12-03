@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer-row count menu is open. Header rows and header columns are each set to 2, while footer rows are currently 0.",
+ "Thought": "Set the footer-row count to 1 so the table’s last row becomes its footer, then verify the updated table.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that one footer row is enabled and the bottom row is styled as the footer.",
+ "Comment": "Selecting one footer row."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Data Format menu is open for the selected Units cells, with Number available.",
+ "Thought": "Choose Number as the data format, then continue with text styling and wrapping in the sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "After applying Number, enable bold, set left alignment, and turn on text wrapping for the selected cells; verify the result.",
+ "Comment": "Applying Number format to the selected Units cells."
+}

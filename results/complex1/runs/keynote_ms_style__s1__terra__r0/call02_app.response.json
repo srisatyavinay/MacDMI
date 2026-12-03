@@ -1,0 +1,29 @@
+{
+ "Observation": "The Milestones shape is selected. Reflection is off and opacity is 100%.",
+ "Thought": "Enable reflection and set opacity, then open Arrange to set the rotation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"60%\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set rotation to 45° and verify the changes.",
+ "Comment": "Applying reflection and 60% opacity."
+}

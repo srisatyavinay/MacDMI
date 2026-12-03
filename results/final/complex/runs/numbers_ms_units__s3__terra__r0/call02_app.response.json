@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 in the Units column are selected.",
+ "Thought": "Apply the Number cell format to the existing selection, then inspect the text settings before changing toggles.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1718,\"entry_ref_id\":[6]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect text settings, apply bold and left alignment, and enable wrapping.",
+ "Comment": "Formatting the selected Units cells as numbers."
+}

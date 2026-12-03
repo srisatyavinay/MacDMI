@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape has a visible reflection beneath it, and its font-size field shows 28 pt. The Text inspector is open; slideshow looping remains to be enabled.",
+ "Thought": "The Loop slideshow checkbox is a functional control in the navigation forest. I’ll enable it, then verify its state on screen.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Loop slideshow is enabled, then finish.",
+ "Comment": "Enabling slideshow looping."
+}

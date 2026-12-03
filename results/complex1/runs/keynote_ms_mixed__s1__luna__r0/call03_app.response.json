@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected blue “Milestones” shape shows a reflection beneath it. Its text size is 22 pt in the Text inspector, and the Document inspector tab is available.",
+ "Thought": "Reflection appears applied from the prior step. Set the selected shape’s font size to 28 pt, then open Document settings to find slideshow playback options.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate the slideshow playback setting in Document settings and enable looping; verify the enabled state.",
+ "Comment": "Set the selected shape’s text to 28 pt and opened Document settings."
+}

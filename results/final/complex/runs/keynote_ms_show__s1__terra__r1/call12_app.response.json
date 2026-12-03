@@ -1,0 +1,14 @@
+{
+ "Observation": "Automatic play, looping, and idle restart are enabled. The only slide still has its Slide Number option off.",
+ "Thought": "The Slide menu may offer a presentation-wide command for slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbering, then verify it.",
+ "Comment": "Checking the Slide menu for numbering options."
+}

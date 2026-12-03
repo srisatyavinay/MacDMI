@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open with the Format sidebar showing slide-object styling. The Document tab is available in the toolbar.",
+ "Thought": "Playback options are presentation-wide, so I’ll open Document settings and inspect the slideshow controls there.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Document settings for the three playback options, enable any that are off, and verify all three are on.",
+ "Comment": "Opening presentation-wide Document settings."
+}

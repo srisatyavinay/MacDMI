@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows all three requested slideshow settings off; the idle duration is 15 minutes.",
+ "Thought": "Enable the three settings and leave the idle duration unchanged.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 1403, \"entry_ref_id\": [128]}, {\"id\": 1404, \"entry_ref_id\": [128]}, {\"id\": 1405, \"entry_ref_id\": [128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify all three settings are enabled.",
+ "Comment": "Enabling automatic playback, looping, and idle restart."
+}

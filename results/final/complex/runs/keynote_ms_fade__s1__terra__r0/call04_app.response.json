@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is 250 pt tall and rotated 15°. The opacity was set in the previous step.",
+ "Thought": "Open the document settings to enable slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers and verify the setting.",
+ "Comment": "Opening document settings."
+}

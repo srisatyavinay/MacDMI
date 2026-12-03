@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected. The Table inspector shows 1 header row, 1 header column, and 0 footer rows; the table has six rows.",
+ "Thought": "Set the header row and column counts to 2 and the footer row count to 1. Numbers will designate the table’s last row as the footer.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":61},{\"id\":53},{\"id\":68}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the inspector shows 2 header rows, 2 header columns, and 1 footer row; then finish.",
+ "Comment": "Applying the requested header and footer counts."
+}

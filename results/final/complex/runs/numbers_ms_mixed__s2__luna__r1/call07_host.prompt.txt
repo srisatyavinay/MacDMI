@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll set one footer row using the Table inspector, then format the selected cells through the Text inspector without changing the selection. | Actions: click_input(BK, {"button": "left", "double": false}) -> ok | Comment: Opening the Footer row count menu.
+Step 3: Thought: Choose one footer row as requested. Then use the Text inspector to apply bold, 14 pt, and wrapping to the selected cells. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Setting the table to have one footer row.
+Step 4: Thought: The footer-row setting is complete. I’ll switch to the Text inspector to set bold, font size 14 pt, and wrapping for the selected cells. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Opening the Text inspector for the selected cells.
+Step 5: Thought: Keep bold enabled, change the selected cells’ font size to 14 pt, and enable wrapping. Then verify the formatting and footer setting on the updated screen. | Actions: set_edit_text(BD, {"text": "14 pt"}) -> ok; click_input(BY, {"button": "left", "double": false}) -> ok | Comment: Setting the selected cells to 14 pt and enabling text wrapping; bold was already on.
+Step 6: Thought: The requested formatting and footer-row setting are complete; the updated screen confirms the text formatting, and the history confirms the one-footer-row selection. | Actions: (no action) | Comment: Applied bold 14 pt text with wrapping to the selected cells and set one footer row.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B6 are selected, and the table currently has no footer rows.",
+ "Thought": "Convert the existing last row to a footer first, then format all five Region cells so the footer conversion cannot override their formatting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select B2:B6 if necessary, then apply bold, 14 pt, and wrapping.",
+ "Comment": "Setting one footer row."
+}

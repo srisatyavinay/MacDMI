@@ -1,0 +1,14 @@
+{
+ "Observation": "A confirmation dialog warns that converting to a page-layout document will remove the document body, including body text and inline objects. Facing Pages has not been enabled.",
+ "Thought": "The conversion would destroy document content, and the user did not authorize that loss. Cancel the conversion to preserve the document rather than proceed with a destructive prerequisite.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the dialog’s dismissal and determine whether Facing Pages can be enabled without converting or removing document content; otherwise report that it cannot safely be enabled in the current document mode.",
+ "Comment": "Canceling the destructive conversion to preserve the document."
+}

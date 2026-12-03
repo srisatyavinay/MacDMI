@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape’s text appears larger and italic. The Arrange inspector shows a width of 200 pt and unconstrained proportions.",
+ "Thought": "Set the width to 400 pt, then verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the width and text formatting.",
+ "Comment": "Setting the shape width to 400 pt."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is on. The slide number option in the slide inspector appeared disabled, and the presentation has one slide.",
+ "Thought": "The slide layout may need a slide-number placeholder before it can be shown on the slide. Open the layout editor.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Edit the slide layout to enable its slide-number placeholder, then verify the slide number.",
+ "Comment": "Looping is enabled; investigating the slide layout."
+}

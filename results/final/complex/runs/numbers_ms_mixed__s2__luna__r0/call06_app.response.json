@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells now show bold 14 pt text with wrapping enabled. I still need to verify the footer-row setting.",
+ "Thought": "The prior steps set the footer-row count to 1, but the current Text pane does not show that setting. I’ll check the Table pane before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the Table pane shows a footer-row count of 1, then finish.",
+ "Comment": "Checking the footer-row setting."
+}

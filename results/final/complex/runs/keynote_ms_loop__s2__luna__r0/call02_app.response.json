@@ -1,0 +1,19 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and the Style inspector shows Reflection off. The Text inspector tab is available.",
+ "Thought": "Turn on reflection for the selected shape, then open its Text inspector to set italic and 28 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text to italic and 28 pt, then enable loop slideshow and restart when idle in the Document inspector. Verify the settings before finishing.",
+ "Comment": "Enabled the selected shape’s reflection and opened the Text inspector."
+}

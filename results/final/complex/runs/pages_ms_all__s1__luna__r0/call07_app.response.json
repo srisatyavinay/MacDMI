@@ -1,0 +1,14 @@
+{
+ "Observation": "The Avenir Next typeface menu is open; Medium is available, while the size field behind the menu still shows 11 pt.",
+ "Thought": "Choose Medium for the selected document text, then inspect the updated controls to set and verify the size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text size to 13 pt and verify that Avenir Next Medium and 13 pt are applied.",
+ "Comment": "Selecting the Medium typeface."
+}

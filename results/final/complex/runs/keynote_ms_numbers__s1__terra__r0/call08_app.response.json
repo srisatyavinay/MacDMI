@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is on. The only slide’s Slide Number checkbox appeared disabled, and no number is visible.",
+ "Thought": "The slide layout may need a slide-number placeholder before it can be shown on the slide. I’ll inspect the layout.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide layout, enable its slide number, and verify it appears on the slide.",
+ "Comment": "Checking the slide layout for its number placeholder."
+}

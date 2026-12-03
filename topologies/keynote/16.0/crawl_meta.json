@@ -8389,18 +8389,18 @@
  },
  "metrics": {
   "ung_nodes": 1123,
-  "ung_edges": 1703,
-  "merge_nodes": 205,
+  "ung_edges": 1675,
+  "merge_nodes": 177,
   "back_edges_removed": 0,
   "unreachable_dropped": 0,
-  "forest_nodes": 2192,
-  "clones": 1392,
-  "shared_subtrees": 11,
-  "ref_stubs": 74,
-  "core_nodes": 1566,
-  "core_tokens": 24843,
-  "full_tokens": 34745,
-  "tokens_per_control": 15.86,
+  "forest_nodes": 2138,
+  "clones": 1289,
+  "shared_subtrees": 10,
+  "ref_stubs": 71,
+  "core_nodes": 1512,
+  "core_tokens": 24102,
+  "full_tokens": 34014,
+  "tokens_per_control": 15.94,
   "observed_controls": 1353,
   "blocked_controls": 231,
   "coverage": 0.83,
@@ -8412,5 +8412,5 @@
   "crawl_errors": 13,
   "failed_contexts": 0
  },
- "republished": "2026-12-01 04:09"
+ "republished": "2026-12-02 21:50"
 }

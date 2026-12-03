@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape has reflection enabled. Its text is already italic, and the Font size field shows 22 pt.",
+ "Thought": "Italic is confirmed on, so I’ll leave it unchanged and set the selected text’s font size to 28 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the size change, then enable Loop slideshow and Restart show if idle, checking their current states before toggling.",
+ "Comment": "Setting the selected shape’s text size to 28 pt."
+}

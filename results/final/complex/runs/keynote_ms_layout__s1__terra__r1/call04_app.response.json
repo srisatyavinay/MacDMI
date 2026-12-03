@@ -1,0 +1,24 @@
+{
+ "Observation": "The Milestones shape is rotated 30° and its reflection is visible. Its font size is currently 22 pt.",
+ "Thought": "Set the selected shape’s font size to 36 pt, then open the document settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable automatic playback when the presentation opens, then verify.",
+ "Comment": "Setting the text size and opening document settings."
+}

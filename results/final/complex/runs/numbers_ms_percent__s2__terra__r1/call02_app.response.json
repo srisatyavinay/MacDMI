@@ -1,0 +1,14 @@
+{
+ "Observation": "Margin values E2:E6 are selected, excluding the header.",
+ "Thought": "Open the Cell inspector to change their data format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set percentage format, then italic, centered, 16 pt text.",
+ "Comment": "Opening cell formatting for the selected values."
+}

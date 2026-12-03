@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu has no presentation-wide slide-number command. The slide’s Slide Number checkbox remains unchecked.",
+ "Thought": "A presentation-wide slide-number option may be under Keynote settings, so I will inspect the Keynote menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AE",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbers, then verify the slide.",
+ "Comment": "Checking Keynote settings for slide-number visibility."
+}

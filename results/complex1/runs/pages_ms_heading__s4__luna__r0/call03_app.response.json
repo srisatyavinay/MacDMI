@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected two-word text now shows Futura and Medium Italic in the Format panel; its size remains 11 pt.",
+ "Thought": "The font family and typeface changes took effect. I’ll set the visible font-size field to 24 pt, then verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text's font size is 24 pt and the family and typeface remain Futura Medium Italic.",
+ "Comment": "Setting the selected text size to 24 pt."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading is highlighted, and the font menu is open near Helvetica Neue.",
+ "Thought": "Georgia is just above the visible portion of the font list, so scroll upward.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\": 4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia, apply bold and 28 pt, then enable facing pages.",
+ "Comment": "Locating Georgia in the font menu."
+}

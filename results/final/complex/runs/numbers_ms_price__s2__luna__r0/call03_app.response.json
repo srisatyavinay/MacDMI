@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected price cells D2:D6 remain highlighted. The Cell tab is open, and Data Format is currently Automatic.",
+ "Thought": "Set the selected cells’ data format to Currency using the visible Data Format menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency, then use the Text sidebar controls to apply bold, right alignment, and 14 pt font size. Verify the formatting afterward.",
+ "Comment": "Opening the selected cells’ data-format options."
+}

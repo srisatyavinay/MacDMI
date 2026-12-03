@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open, but the right inspector is showing slide formatting. The document-level autoplay, loop, and idle-restart options are available in the navigation forest.",
+ "Thought": "Use the modeled document-level checkboxes directly, entering the shared presentation-settings subtree, to enable all three requested options.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1403,\"entry_ref_id\":[128]},{\"id\":1404,\"entry_ref_id\":[128]},{\"id\":1405,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the resulting presentation settings and verify the idle-restart interval if it is required.",
+ "Comment": "Enabling autoplay on open, loop slideshow, and restart when idle."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table inspector confirms 2 header rows and 2 header columns. Footer row count is still 0.",
+ "Thought": "Open the Footer row count menu and choose 1.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BJ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select 1 footer row, then verify the footer count and table appearance.",
+ "Comment": "Opening the footer-row count menu."
+}

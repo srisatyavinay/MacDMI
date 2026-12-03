@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has one footer row, and B2:B6 remain selected. The footer cell appears bold while the other selected cells do not.",
+ "Thought": "Inspect the selected cells’ text formatting before applying a consistent style.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, 14 pt, and wrapping for the selected range; verify the result.",
+ "Comment": "The existing last row is now a footer row."
+}

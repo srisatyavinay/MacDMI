@@ -1,0 +1,7 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation, and the slide navigator is visible on the left.",
+ "Thought": "All requested playback and slide-number options should be configured in this presentation’s settings. Assign the full task to the Keynote AppAgent.",
+ "CurrentSubtask": "Set the presentation to play automatically when it is opened, loop, and restart when idle, and show slide numbers on all slides.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

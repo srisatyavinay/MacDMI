@@ -1,0 +1,34 @@
+{
+ "Observation": "The selected Milestones shape has 22 pt text; bold and italic are off.",
+ "Thought": "Apply the requested text formatting, then adjust the shape width.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the width to 400 pt and verify the formatting.",
+ "Comment": "Applying bold, italic, and 40 pt text, then opening Arrange."
+}

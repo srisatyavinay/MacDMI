@@ -1,0 +1,9 @@
+{
+ "Observation": "The document contains four short paragraphs, apparently selected. The Text sidebar shows Baskerville Regular at 11 pt.",
+ "Thought": "The entire document should be formatted with the requested font family, weight, and size.",
+ "CurrentSubtask": "Change all text in the document to Avenir Next Medium at 13 pt.",
+ "Message": [
+  "Ensure the formatting applies to every paragraph in the document."
+ ],
+ "Status": "ASSIGN"
+}

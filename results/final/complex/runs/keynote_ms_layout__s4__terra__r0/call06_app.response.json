@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 30°, its reflection is visible, and the previous inspector showed 36 pt. Automatically play upon open is currently off.",
+ "Thought": "Enable the automatic playback checkbox.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1403,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify automatic playback is enabled.",
+ "Comment": "Enabling playback when the presentation opens."
+}

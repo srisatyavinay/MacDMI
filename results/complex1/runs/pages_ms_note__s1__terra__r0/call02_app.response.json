@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. Its current font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "Preserve the selection and change the font via the Format sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, apply bold and 16 pt, then enable facing pages.",
+ "Comment": "Opening the font family menu."
+}

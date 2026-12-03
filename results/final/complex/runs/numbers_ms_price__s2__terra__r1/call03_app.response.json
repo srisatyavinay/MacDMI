@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells D2:D6 are selected without the Price header, and the Cell inspector shows Automatic format.",
+ "Thought": "Open the data format menu to choose Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency, then set bold, right alignment, and 14 pt in the Text inspector.",
+ "Comment": "Opening the data format menu."
+}

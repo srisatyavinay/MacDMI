@@ -1,0 +1,9 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. The Text sidebar shows Helvetica Neue Regular at 11 pt, and Screen View is on.",
+ "Thought": "The selected line needs font formatting, and facing pages must be enabled in the document settings.",
+ "CurrentSubtask": "Format the selected line as Courier New Bold, 16 pt, and turn on facing pages.",
+ "Message": [
+  "Preserve the existing text selection while applying the font changes."
+ ],
+ "Status": "ASSIGN"
+}

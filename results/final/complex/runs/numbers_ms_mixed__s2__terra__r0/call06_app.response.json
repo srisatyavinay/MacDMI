@@ -1,0 +1,14 @@
+{
+ "Observation": "B2:B6 remains selected, the font size shows 14 pt, and the typeface menu is open.",
+ "Thought": "Choose Bold for the whole selected range, including the footer cell.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify bold, size, and wrapping on the selection.",
+ "Comment": "Applying Bold to all selected Region cells."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected. The Style sidebar shows opacity at 100%, and the Text tab is available.",
+ "Thought": "Set the selected shape’s opacity using its visible percentage field, then inspect the result before formatting its text.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"70%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the opacity change, then use the Text controls to set the font size to 36 pt and bold formatting; verify both before finishing.",
+ "Comment": "Setting the selected shape’s opacity to 70%."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The document is in Screen View, and Facing Pages is disabled. The View menu offers Exit Screen View.",
+ "Thought": "Exit Screen View to enable page-layout settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages and verify the setting.",
+ "Comment": "Exiting Screen View."
+}

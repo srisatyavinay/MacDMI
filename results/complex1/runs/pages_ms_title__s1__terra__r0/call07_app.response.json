@@ -1,0 +1,14 @@
+{
+ "Observation": "The heading appears formatted, but Facing Pages is still off and the document settings appear disabled while text is selected.",
+ "Thought": "Deselect the heading to see whether the document settings become available.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages, then verify its state.",
+ "Comment": "Checking whether deselecting the heading enables document settings."
+}

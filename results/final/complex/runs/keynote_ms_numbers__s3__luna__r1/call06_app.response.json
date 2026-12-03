@@ -1,0 +1,8 @@
+{
+ "Observation": "The Document inspector shows “Loop slideshow” on, and slide number 1 is visible at the bottom of the slide. The selected shape’s opacity was previously confirmed at 50%.",
+ "Thought": "All three requested settings are confirmed, so the task is complete.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Slide numbers are shown, slideshow looping is enabled, and the selected shape is 50% opaque."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has 1 header row, 1 header column, and 0 footer rows. The Header row count control is visible in the Table inspector.",
+ "Thought": "I’ll change the row count controls in the inspector, checking the available options after opening each popup.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 header rows, set the header column count to 2, and set the footer row count to 1; verify the table updates.",
+ "Comment": "Opening the Header row count menu."
+}

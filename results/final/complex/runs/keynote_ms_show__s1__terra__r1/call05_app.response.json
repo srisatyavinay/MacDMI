@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide selected. Automatic playback, looping, and idle restart are enabled.",
+ "Thought": "Open the slide Format inspector to find the slide-number option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide number and verify it appears.",
+ "Comment": "Opening slide formatting."
+}

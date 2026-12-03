@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is open in the Text inspector. Its font size is 22 pt, and bold and italic are both off. The Layout tab is available for changing the shape width.",
+ "Thought": "I should locate the actual text-formatting font-size control in Keynote’s navigation forest before applying the changes. The currently visible bold and italic controls are also available directly, and the width control is available through the Layout inspector.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size text formatting set selected text font size\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the text size to 40 pt and enable bold and italic. Then set the selected shape width to 400 pt and verify the result.",
+ "Comment": "Finding the text font-size control before changing the selected shape."
+}

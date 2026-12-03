@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the text in the selected shape bold at 36 pt, and set the shape's opacity to 70%.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the selected shape’s opacity to 70%, then open the Text inspector to adjust its text formatting. | Actions: set_edit_text(AC, {"text": "70%"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(G, {"button": "left", "double": false}) -> ok | Comment: Setting opacity to 70% and opening text formatting controls.
+Step 3: Thought: Set the font size to 36 pt and turn bold on, then check the updated screen. | Actions: set_edit_text(O, {"text": "36 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(Q, {"button": "left", "double": false}) -> ok | Comment: Applying 36 pt bold formatting to the selected shape’s text.
+Step 4: Thought: The text requirements are complete. I’ll open the Style inspector to verify that the selected shape’s opacity is 70%. | Actions: click_input(F, {"button": "left", "double": false}) -> ok | Comment: Bold at 36 pt is confirmed; checking the shape opacity.
+Step 5: Thought: Both requested formatting changes are visibly confirmed, so no further action is needed. | Actions: (no action) | Comment: Confirmed bold 36 pt text and 70% shape opacity.
+Step 7: Thought: Both requested settings are already correct, so no changes are needed. | Actions: (no action) | Comment: Verified bold 36 pt text and 70% opacity.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

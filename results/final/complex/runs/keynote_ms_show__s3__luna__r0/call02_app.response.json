@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open in Keynote with the Format inspector visible. The Document inspector and slide-number command are not currently shown, so the requested playback settings cannot yet be checked.",
+ "Thought": "Open the Document inspector first so I can inspect the current checkbox states before changing them; then I can use the Slide menu command to show numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Document inspector settings, enable automatic playback, looping, and idle restart as needed, then show slide numbers on all slides and verify.",
+ "Comment": "Opening Document settings to inspect playback options."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Region cells B2:B6 are selected. The Table sidebar is open, and Footer row count is currently 0.",
+ "Thought": "Set the table to have one footer row, then use the Text formatting controls for the selected Region cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Choose a footer row count of 1. (2) Open the Text formatting pane. (3) Make the selected Region cells bold, 14 pt, and enable text wrapping; verify the result.",
+ "Comment": "Opening the footer row count menu."
+}

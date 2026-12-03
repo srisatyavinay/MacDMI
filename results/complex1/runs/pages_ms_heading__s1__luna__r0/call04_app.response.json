@@ -1,0 +1,14 @@
+{
+ "Observation": "The font picker is open and Futura is visible as menu item D; the selected text remains highlighted in the document.",
+ "Thought": "Select Futura from the font list, then inspect the formatting controls for the style and size settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to Medium Italic and 24 pt, then verify the formatting.",
+ "Comment": "Choosing Futura as the font family."
+}

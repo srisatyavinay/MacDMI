@@ -1,0 +1,10 @@
+{
+ "Observation": "The blue “Milestones” shape is selected on the slide. Its opacity is currently 100%.",
+ "Thought": "The shape settings and slide-number display can be changed in Keynote.",
+ "CurrentSubtask": "Set the selected shape’s opacity to 40%, rotation to 15°, and height to 250 pt. Show slide numbers on all slides.",
+ "Message": [
+  "The selected shape is the blue “Milestones” shape.",
+  "Use the shape formatting controls for opacity, rotation, and height, and the presentation settings for slide numbers."
+ ],
+ "Status": "ASSIGN"
+}

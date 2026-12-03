@@ -1,0 +1,10 @@
+{
+ "Observation": "The heading “Quarterly report” is selected. The Text sidebar shows Helvetica Neue, Regular, 11 pt. The document is currently displayed as a single page.",
+ "Thought": "The selected heading needs the requested font, weight, and size. Facing pages is a document-level setting, so it also needs to be enabled in the document settings.",
+ "CurrentSubtask": "Set the selected heading to Georgia Bold at 28 pt, and turn on facing pages for the document.",
+ "Message": [
+  "Use the font controls in the Text sidebar to set Georgia, Bold, and 28 pt for the selected heading.",
+  "Find the facing-pages option in the document settings and enable it."
+ ],
+ "Status": "ASSIGN"
+}

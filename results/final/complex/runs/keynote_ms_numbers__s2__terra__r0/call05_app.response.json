@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide number 1 is visible, and Loop slideshow is enabled. The shape remains selected.",
+ "Thought": "The opacity was set earlier; open the shape’s format inspector to verify its value.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected shape’s opacity, then finish.",
+ "Comment": "Slide numbering and looping are enabled; checking opacity."
+}

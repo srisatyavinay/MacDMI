@@ -1,0 +1,14 @@
+{
+ "Observation": "The Header Rows menu is open, with options 0 through 5. The table currently has 1 header row.",
+ "Thought": "Choose 2 to set the requested header row count, then adjust header columns and footer rows in the inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header columns to 2, then set footer rows to 1 and verify the table.",
+ "Comment": "Setting the table to 2 header rows."
+}

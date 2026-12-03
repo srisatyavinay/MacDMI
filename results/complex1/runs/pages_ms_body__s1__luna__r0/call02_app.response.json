@@ -1,0 +1,14 @@
+{
+ "Observation": "Two paragraphs (“Sales grew in every region this quarter.” and “Costs stayed flat.”) are selected. The Format sidebar shows Helvetica Neue, Regular, 11 pt, and Italic off.",
+ "Thought": "I’ll change the font family first, then set the typeface to Italic and size to 14 pt while preserving the paragraph selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman in the font family menu, then set Italic and 14 pt. Verify the applied formatting.",
+ "Comment": "Opening the font family picker."
+}

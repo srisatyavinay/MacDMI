@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show slide numbers on all slides, set the slideshow to loop, and make the selected shape 50% opaque.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the selected shape’s opacity to 50% using the editable percentage field, then verify the updated value before configuring presentation-wide settings. | Actions: set_edit_text(AC, {"text": "50%"}) -> ok | Comment: Changing selected shape opacity to 50%.
+Step 3: Thought: Opacity is confirmed. I’ll open the Document inspector to locate the presentation-wide slide-number setting, then configure slideshow looping through playback settings. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Confirmed 50% opacity; opening document settings for slide numbering.
+Step 4: Thought: Enable slideshow looping, then locate the control for showing slide numbers on all slides and verify both settings. | Actions: click_input(J, {"button": "left", "double": false}) -> ok | Comment: Enabling slideshow looping.
+Step 5: Thought: Looping is enabled. I’ll open the Slide menu to find the control for showing slide numbers across the presentation. | Actions: click_input(AP, {"button": "left", "double": false}) -> ok | Comment: Looping is enabled; locating the slide-number command.
+Step 6: Thought: Click the slide-number command to enable numbering throughout the presentation, then verify the result on screen. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Applying slide numbers across all slides.
+Step 7: Thought: All requested settings are applied and verified on screen. | Actions: (no action) | Comment: Enabled slide numbers, confirmed slideshow looping is on, and set the selected shape to 50% opacity.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

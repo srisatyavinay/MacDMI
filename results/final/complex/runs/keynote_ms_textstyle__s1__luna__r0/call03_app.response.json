@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected “Milestones” shape is visible. The Text controls are open; bold and italic are off, and font size is 22 pt.",
+ "Thought": "Apply bold and italic, set the text size to 40 pt, then use Arrange controls to change the shape width.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Commit the font size if needed, then open Arrange and set the selected shape width to 400 pt. Verify the result.",
+ "Comment": "Applying bold, italic, and 40 pt text formatting."
+}

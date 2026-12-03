@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape has reflection enabled and opacity set to 60%.",
+ "Thought": "Set the object’s angle using the Arrange angle field.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2081,\"entry_ref_id\":[5],\"text\":\"45\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the rotation angle.",
+ "Comment": "Setting the shape’s rotation to 45°."
+}

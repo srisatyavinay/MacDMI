@@ -1,0 +1,34 @@
+{
+ "Observation": "The selected Milestones shape is visibly translucent. Arrange shows height 120 pt and angle 0°, with proportions unconstrained.",
+ "Thought": "Set the height and angle, then open the Slide menu to enable slide numbers.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides and verify the settings.",
+ "Comment": "Setting the shape’s height and rotation and opening the Slide menu."
+}

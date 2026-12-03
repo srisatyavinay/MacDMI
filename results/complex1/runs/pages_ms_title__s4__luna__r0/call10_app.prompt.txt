@@ -1,0 +1,231 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Pages.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+- visit(Args: {"target_funcs": [...]}) — declarative access. ControlLabel must be "". target_funcs is a JSON array executed in order; each element is one of:
+    {"id": <number>}                                  click the functional control with that id in the navigation forest
+    {"id": <number>, "text": "<text>"}                for an Edit control: enter (overwrite) the text
+    {"id": <number>, "entry_ref_id": [<ref>, ...]}    for a control inside a shared subtree: the reference stub(s) to enter it, from the main tree inwards
+    {"shortcut_key": "<keys>"}                        e.g. "cmd+s"; use only when no control can do it
+  The executor navigates to each control from the current screen by itself (opening menus, inspector tabs, popovers), then clicks it or enters the text. Give only functional (leaf) controls; navigation (non-leaf) controls are ignored. Use visit for any control that appears in the navigation forest, whether or not it is on the screen now.
+- further_query(Args: {"ids": [<number>, ...]}) — return the full sub-structure below these forest nodes (for example all options of a popup); [-1] returns the whole forest.
+- select_lines(ControlLabel, Args: {"start": 1, "end": 2}): select lines (1-based, inclusive) of a text control on the current screen.
+- select_paragraphs(ControlLabel, Args: {"start": 1, "end": 1}): select non-empty paragraphs (1-based) of a text control.
+- select_controls(Args: {"labels": ["A", "B"]}): select one or several controls (e.g. objects on the canvas).
+- set_scrollbar_pos(ControlLabel, Args: {"vertical": 0..100, "horizontal": 0..100}): scroll the scroll area containing the control to a percentage.
+- get_texts(ControlLabel, Args: {}): read the full text of a control (active mode).
+- set_toggle_state(ControlLabel, Args: {"on": true}): set a checkbox / toggle to on or off.
+- set_texts(ControlLabel, Args: {"text": "..."}): set the value of a text control directly.
+- search_controls(Args: {"query": "..."}) — search the app's full navigation forest by meaning; the best-matching functional controls, with their ids and paths, are added to the retrieved controls shown from the next step on.
+
+## Navigation forest of Pages (retrieved)
+You do not see the whole navigation forest. Each step's prompt has a section "Controls retrieved from the navigation forest": the functional (leaf) controls of Pages that best match your sub-task, found by semantic search. Each is written as name(type)(desc:...)_id  path: Parent_id > ... > Parent_id; the path lists the navigation controls that lead to it (menus, inspector tabs, popovers). A control inside a shared subtree also shows [entry_ref_id: [...]]: pass it in its visit command. The list is ranked by similarity, not checked: read the names, descriptions and paths before choosing, and never visit a control only because it is first.
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- visit may not be combined with any other API in the same response (it may contain several commands and edit-text commands itself).
+- After a visit that changes what is on screen, observe the result in the next step before acting further.
+- Prefer visit over sequences of GUI clicks whenever the needed controls are in the navigation forest. If visit cannot do it, fall back to the GUI APIs.
+- The state and observation APIs act only on controls of the current screen, by their letter label; never pass forest ids to them.
+- If the control you need is not among the retrieved controls, call search_controls with the words Pages would use for it (menu, tab or button names, or what you see on screen), not the user's wording. To list every option under a navigation control from a path (for example all items of a popup), call further_query with that path node's id. A missing control does not mean the app cannot do it: search again or use the GUI APIs.
+- Build target_funcs from functional controls only: the executor walks the path itself, so never list navigation controls or shortcut keys to "walk the path". When the sub-task needs several functional controls, declare them all in one target_funcs array in execution order instead of one per turn; put a prerequisite first (e.g. [{"id": 280}, {"id": 300}] when 300 only becomes enabled after 280).
+- Toggles (checkboxes, checkmarked menu items, style buttons such as bold) flip their current state: check their state in the screenshot or control list first, and do not access one that is already as wanted; to turn several off, access each that is on.
+- A modal dialog or sheet blocks controls outside it: confirm or close it before accessing others.
+- The forest may be incomplete, and a newly opened window may show default values you cannot know: access the modelled controls first, then decide the next step from what you observe.
+- If several ways can do the task, choose the most reliable one.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+## Examples
+Example 1
+User request: Please send an email to jack@example.com to thank him for his contribution to the open-source project. My name is Zac.
+Sub-task: Compose an email to Jack (jack@example.com) in the mail app thanking him for his open-source contribution, signed Zac.
+Response: {"Observation": "The mail app's main window is open; no new-message window is open yet.", "Thought": "The visit interface is unavailable, so I use the GUI APIs. The New Message button is in the control list; I click it to open a new message.", "Actions": [{"Function": "click_input", "ControlLabel": "A", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Enter the recipient. (2) Enter the subject. (3) Enter the body. (4) Send only if asked.", "Comment": "Opening a new message window."}
+Tip: If visit is unavailable (no navigation forest is given), use only the GUI APIs; a control that is not on the screen must be navigated to first.
+
+Example 2
+User request: Draft an email to Amy to ask her how she feels about the new project.
+Sub-task: Draft an email to amy@example.com in the mail app asking how she feels about the new project.
+Response: {"Observation": "A new-message window is open with To, Subject and body fields.", "Thought": "visit is available and the three fields are functional (Edit) controls in the forest, so I fill all three in one visit call.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 33, \"text\": \"amy@example.com\"}, {\"id\": 34, \"text\": \"Your thoughts on the new project\"}, {\"id\": 36, \"text\": \"Dear Amy,\\n\\nHow do you feel about the new project? Let me know of any concerns.\\n\\nBest regards\"}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "All fields filled in one visit; the user did not ask to send, so I finish after checking the screen."}
+Tip: Whether an edit needs Return to take effect depends on the control; for fields the executor presses Return itself.
+
+Example 3
+User request: Send Tom a message with the text of framework.txt.
+Sub-task: Extract the full text of framework.txt.
+Response: {"Observation": "framework.txt is open in the text editor; its text area is in the control list.", "Thought": "get_texts reads the whole text of the text area, which completes this sub-task.", "Actions": [{"Function": "get_texts", "ControlLabel": "C", "Args": "{}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Reading the document text."}
+Tip: A document's main text area can be read with get_texts.
+
+Example 4
+User request: Search for the word 'UFO' in the document.
+Sub-task: Search for the word 'UFO' in the document in the text editor.
+Response: {"Observation": "The find bar is open and 'UFO' is already typed.", "Thought": "The functional control Find Next has id 66 in the navigation forest; I access it directly with visit.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 66}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Searching; I finish once the result is on screen."}
+
+Example 5
+User request: Remind me to get the party dinner (5 people) ready before 5 PM today, with steps and notes.
+Sub-task: Add the task 'Get party dinner (5 people) ready before 5 PM today' in the reminders app, then add steps and notes.
+Response: {"Observation": "The reminders app is open with a field for a new reminder at the bottom.", "Thought": "visit is unavailable, so I type the task into the new-reminder field and press return, in one action sequence.", "Actions": [{"Function": "set_edit_text", "ControlLabel": "S", "Args": "{\"text\": \"Get party dinner (5 people) ready before 5 PM today\"}"}, {"Function": "keyboard_input", "ControlLabel": "", "Args": "{\"keys\": \"return\"}"}], "Status": "CONTINUE", "Plan": "(1) Open the new reminder's details. (2) Add the steps one by one. (3) Add the note.", "Comment": "Creating the reminder; details follow."}
+Tip: Add each step one by one.
+
+Example 6
+User request: Scroll to the middle of the slide list.
+Sub-task: Scroll to the middle of the slide list.
+Response: {"Observation": "Several slides are listed; the control list has a scroll bar labelled AE.", "Thought": "set_scrollbar_pos on the scroll bar's control moves straight to 50%.", "Actions": [{"Function": "set_scrollbar_pos", "ControlLabel": "AE", "Args": "{\"vertical\": 50}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Scrolling to the middle."}
+
+Example 7
+User request: Give the first slide the title 'Project Update'.
+Sub-task: Type the title 'Project Update' on the first slide.
+Response: {"Observation": "The first slide is visible; its title placeholder is on the canvas but not in the control list.", "Thought": "The placeholder has no label, so I click it by coordinates, about (0.35, 0.4) of the window, to activate it.", "Actions": [{"Function": "click_on_coordinates", "ControlLabel": "", "Args": "{\"x\": 0.35, \"y\": 0.4, \"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Type 'Project Update' into the activated title.", "Comment": "Activating the title placeholder."}
+Tip: Use click_on_coordinates only for something visible that is not in the control list.
+
+Example 8
+User request: Select the two text boxes visible on the slide.
+Sub-task: Select the two text boxes visible on the slide.
+Response: {"Observation": "Both text boxes are in the control list, labelled A and C.", "Thought": "select_controls selects several controls at once, more reliably than shift-clicking.", "Actions": [{"Function": "select_controls", "ControlLabel": "", "Args": "{\"labels\": [\"A\", \"C\"]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Selecting both text boxes."}
+Tip: Prefer select_controls to shortcut keys for multiple selection when the controls are in the list.
+
+Example 9
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The target object is not selected; the light green control is not on screen.", "Thought": "The object is not in the navigation forest, so I select it with a GUI click first. visit may not be combined with GUI APIs in one response, so the color comes next turn.", "Actions": [{"Function": "click_input", "ControlLabel": "BF", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Check the object is selected. (2) visit the light green control.", "Comment": "Selecting the object."}
+Tip: Select with the GUI APIs first, then use visit in the next response.
+
+Example 10
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The previous click selected the object, as the screenshot shows. The light green control is not on screen but is in the navigation forest.", "Thought": "I access the control directly with visit; there is no need to output a series of navigation clicks.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 1000}]}"}], "Status": "CONTINUE", "Plan": "Check that the text is light green, then finish.", "Comment": "Applying the color."}
+Tip: If the sub-task can be done through visit, call it directly instead of a series of navigation clicks; ControlLabel is "".
+
+=== USER ===
+## User request
+Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the document.
+
+## Sub-task
+Set the selected heading to Georgia Bold at 28 pt, and turn on facing pages for the document.
+
+## Tips from the HostAgent
+Use the font controls in the Text sidebar to set Georgia, Bold, and 28 pt for the selected heading.
+Find the facing-pages option in the document settings and enable it.
+
+## Step history
+Step 2: Thought: Use the Text sidebar’s Georgia font-family and Bold typeface controls for the selected heading, then set the size and enable Facing Pages in Document settings. | Actions: visit(, {"target_funcs": [{"id": 169}, {"id": 342}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 169, "name": "Georgia", "pressed": ["Font family", "Georgia"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font family", "Georgia"], "ok": true, "seconds": 2.06}, {"index": 1, "kind": "control", "id": 342, "name": "Bold", "pressed": ["Font typeface", "Bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font typeface", "Bold"] | Comment: Applying Georgia and Bold to the selected heading.
+Step 3: Thought: Set the selected heading’s font size to 28 pt, then inspect the Document settings to enable Facing Pages. | Actions: set_edit_text(O, {"text": "28 pt"}) -> ok | Comment: Georgia Bold is applied; setting the heading size to 28 pt.
+Step 4: Thought: The heading formatting is complete. Enable Facing Pages through the modeled document setting, then inspect the resulting state before finishing. | Actions: visit(, {"target_funcs": [{"id": 793}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 793, \"name\": \"Facing Pages\", \"pressed\": [\"Document\"], \"fuzzy\": 0, \"retries\": 0, \ {"ok": false, "results": [{"index": 0, "kind": "control", "id": 793, "name": "Facing Pages", "pressed": ["Document"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Facing Pages"], "ok": false, "error": {"code": "NOT_ENABLED", "message": "'Facing Pages' is disabled (a precondition such as a selection may be missing) This control appears when text in the document body is selected.", " | Comment: Heading is Georgia Bold at 28 pt; enabling Facing Pages.
+Step 5: Thought: The setting may need the body text area to be active rather than only the heading selection. I’ll activate the visible heading text area, then retry the Facing Pages control. | Actions: click_input(A, {"button": "left", "double": false}) -> ok | Comment: Activating the heading’s document text area before retrying Facing Pages.
+Step 6: Thought: The previous attempt through the navigation forest found Facing Pages disabled. Now that the document text area has been activated, try the visible checkbox directly and verify whether it turns on. | Actions: click_input(AC, {"button": "left", "double": false}) -> ok | Comment: Trying the visible Facing Pages checkbox directly.
+Step 7: Thought: The setting may require an active selection in the document body. I’ll select a body paragraph, then check whether Facing Pages becomes available. | Actions: select_paragraphs(A, {"start": 2, "end": 2}) -> ok | Comment: Selecting body text to satisfy the Facing Pages setting’s selection requirement.
+Step 8: Thought: The previous attempt showed Facing Pages disabled while the heading was selected. A body paragraph is selected now, so I’ll try the visible checkbox again. | Actions: click_input(AC, {"button": "left", "double": false}) -> ok | Comment: Trying Facing Pages with body text selected.
+Step 9: Thought: The previous checkbox click did not enable Facing Pages. The text selection may be leaving the inspector controls unavailable, so I’ll click a blank area of the page to exit text selection and check the setting again. | Actions: click_on_coordinates(, {"x": 0.55, "y": 0.35, "button": "left", "double": false}) -> ok | Comment: Deselecting document text to make the document setting available.
+
+## Controls retrieved from the navigation forest
+Search "Set the selected heading to Georgia Bold at 28 pt, and turn on facing pages for the document.":
+- Georgia(MenuItem)_910  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Georgia(MenuItem)_169  path: Font family_82
+- Facing Pages(CheckBox)(desc:Select to create two-page spreads with options to set different margins, headers...)_793  path: Document_689
+- Arial Rounded MT Bold(MenuItem)_850  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Show ligatures(CheckBox)(desc:Select to turn certain letter combinations in the document (for example, “fi”) i...)_795  path: Document_689
+- bold(CheckBox)(desc:Make text bold.)_348  path: (top level)
+- Luminari(MenuItem)_958  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- PT Serif(MenuItem)_1019  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Bold(MenuItem)_1484  path: Format_1481 > Font_1482
+- Cancel(Button)_1074  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822
+- Bold(MenuItem)_342  path: Font typeface_331
+- Impact(MenuItem)_930  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- PT Sans(MenuItem)_1016  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Bold Italic(MenuItem)_343  path: Font typeface_331
+- Change Template…(Button)(desc:Choose which template to use for new documents.)_809  path: Pages_804 > Settings…_806
+- PT Serif Caption(MenuItem)_1020  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Condensed Bold(MenuItem)_344  path: Font typeface_331
+- PT Sans Narrow(MenuItem)_1018  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Snell Roundhand(MenuItem)_1039  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+- Calibri(MenuItem)_880  path: Pages_804 > Settings…_806 > Set font and size for new Basic documents_822 > [unnamed]_823
+
+## Control items on the current screen
+{label: "A", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "B", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "C", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "D", control_text: "", control_type: "TextArea", datavalue: "Quarterly report Sales grew in every region this quarter. Costs stayed flat. Nex"}
+{label: "E", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "F", control_text: "", control_type: "PopUpButton", datavalue: "17 words"}
+{label: "G", control_text: "Document", control_type: "RadioButton", datavalue: "on"}
+{label: "H", control_text: "Section", control_type: "RadioButton", datavalue: "off"}
+{label: "I", control_text: "Bookmarks", control_type: "RadioButton", datavalue: "off"}
+{label: "J", control_text: "Printer selection", control_type: "PopUpButton", datavalue: "Canon LBP2000"}
+{label: "K", control_text: "Paper selection", control_type: "PopUpButton", datavalue: "US Letter"}
+{label: "L", control_text: "Portrait selected", control_type: "Button"}
+{label: "M", control_text: "Landscape", control_type: "Button"}
+{label: "N", control_text: "Header", control_type: "CheckBox", datavalue: "on"}
+{label: "O", control_text: "Top", control_type: "TextField", datavalue: "1.27 cm"}
+{label: "P", control_text: "Top", control_type: "Incrementor", datavalue: "36.0"}
+{label: "Q", control_text: "Footer", control_type: "CheckBox", datavalue: "on"}
+{label: "R", control_text: "Bottom", control_type: "TextField", datavalue: "1.52 cm"}
+{label: "S", control_text: "Bottom", control_type: "Incrementor", datavalue: "43.20000076293945"}
+{label: "T", control_text: "Document Body", control_type: "CheckBox", datavalue: "on"}
+{label: "U", control_text: "Top", control_type: "TextField", datavalue: "2.54 cm"}
+{label: "V", control_text: "Top", control_type: "Incrementor", datavalue: "72.0"}
+{label: "W", control_text: "Bottom", control_type: "TextField", datavalue: "2.54 cm"}
+{label: "X", control_text: "Bottom", control_type: "Incrementor", datavalue: "72.0"}
+{label: "Y", control_text: "Left", control_type: "TextField", datavalue: "2.54 cm"}
+{label: "Z", control_text: "Left", control_type: "Incrementor", datavalue: "72.0"}
+{label: "AA", control_text: "Right", control_type: "TextField", datavalue: "2.54 cm"}
+{label: "AB", control_text: "Right", control_type: "Incrementor", datavalue: "72.0"}
+{label: "AC", control_text: "Facing Pages", control_type: "CheckBox", datavalue: "off"}
+{label: "AD", control_text: "Hyphenate document", control_type: "CheckBox", datavalue: "off"}
+{label: "AE", control_text: "Show ligatures", control_type: "CheckBox", datavalue: "on"}
+{label: "AF", control_text: "Mail Merge", control_type: "Button"}
+{label: "AG", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AH", control_text: "View", control_type: "MenuButton"}
+{label: "AI", control_text: "Add Page", control_type: "Button"}
+{label: "AJ", control_text: "Insert", control_type: "MenuButton"}
+{label: "AK", control_text: "Assistant", control_type: "Button"}
+{label: "AL", control_text: "Generate Image", control_type: "Button"}
+{label: "AM", control_text: "Super Resolution", control_type: "Button"}
+{label: "AN", control_text: "Content Hub", control_type: "Button"}
+{label: "AO", control_text: "Table", control_type: "Button"}
+{label: "AP", control_text: "Chart", control_type: "Button"}
+{label: "AQ", control_text: "Text", control_type: "Button"}
+{label: "AR", control_text: "Shape", control_type: "Button"}
+{label: "AS", control_text: "Media", control_type: "MenuButton"}
+{label: "AT", control_text: "Comment", control_type: "Button"}
+{label: "AU", control_text: "Zoom", control_type: "MenuButton"}
+{label: "AV", control_text: "Share", control_type: "Button"}
+{label: "AW", control_text: "Format", control_type: "RadioButton", datavalue: "off"}
+{label: "AX", control_text: "Document", control_type: "RadioButton", datavalue: "on"}
+{label: "AY", control_text: "Pages", control_type: "MenuBarItem"}
+{label: "AZ", control_text: "File", control_type: "MenuBarItem"}
+{label: "BA", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "BB", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "BC", control_text: "Format", control_type: "MenuBarItem"}
+{label: "BD", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "BE", control_text: "View", control_type: "MenuBarItem"}
+{label: "BF", control_text: "Window", control_type: "MenuBarItem"}
+{label: "BG", control_text: "Help", control_type: "MenuBarItem"}
+
+## Texts of data items (passive get_texts)
+[TextArea] Quarterly report ¶ Sales grew in every region this quarter. ¶ Costs stayed flat. ¶ Next steps are listed below.
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document sidebar is open. The selected Milestones shape is visibly rotated to 30° and shows a reflection; the prior step set its text size to 36 pt. “Automatically play upon open” is currently off.",
+ "Thought": "Enable automatic playback on open, then verify the checkbox is on before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Automatically play upon open is enabled, then finish.",
+ "Comment": "Turning on automatic playback when the presentation opens."
+}

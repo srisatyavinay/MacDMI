@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence has been enlarged, and the font family menu is open at Helvetica Neue.",
+ "Thought": "Use the menu's type-to-select behavior to find Baskerville.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"b\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Baskerville and SemiBold, then enable facing pages.",
+ "Comment": "Finding Baskerville in the font menu."
+}

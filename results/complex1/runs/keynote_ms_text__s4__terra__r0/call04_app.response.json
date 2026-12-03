@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected. Its text is 22 pt and bold is off; opacity was set in the previous step.",
+ "Thought": "Set the font size to 36 pt and turn on bold using the text inspector controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2116,\"text\":\"36\",\"entry_ref_id\":[4]},{\"id\":2118,\"entry_ref_id\":[4]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting and opacity.",
+ "Comment": "Applying 36 pt bold text."
+}

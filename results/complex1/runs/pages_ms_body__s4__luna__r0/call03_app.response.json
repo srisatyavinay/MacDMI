@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected paragraphs now show Times New Roman and Italic in the format sidebar, but the font size is still 11 pt.",
+ "Thought": "Set the visible font-size field to 14 pt and commit the value.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected paragraphs show 14 pt, then finish.",
+ "Comment": "Changing the selected paragraphs' font size to 14 pt."
+}

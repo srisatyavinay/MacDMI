@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected “Milestones” shape is rotated to 30° and visibly has a reflection. Its Text tab is open, and the font size is currently 22 pt. The Document tab is available in the sidebar.",
+ "Thought": "Set the selected shape’s text size to 36 pt, commit it, then open Document settings to locate the automatic-play option.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the font size and find the automatic-play-on-open setting in Document settings; enable it, then verify the setting.",
+ "Comment": "Applying 36 pt text and opening Document settings."
+}

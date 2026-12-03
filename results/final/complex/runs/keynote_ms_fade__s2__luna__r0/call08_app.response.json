@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape is shown in the Arrange inspector with height 250 pt and rotation 15°. The Style inspector is not open, so its opacity cannot yet be verified.",
+ "Thought": "Open Style and inspect the opacity value. Change it only if it is not already 40%.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Style inspector opacity and set it to 40% only if needed; leave height, rotation, and slide-number settings unchanged.",
+ "Comment": "Opening Style to verify the selected shape’s opacity."
+}

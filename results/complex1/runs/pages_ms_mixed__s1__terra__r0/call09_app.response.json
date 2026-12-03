@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence has been formatted, but Facing Pages remains off and the document settings are dimmed.",
+ "Thought": "The document may be in Screen View, which disables page-layout settings. Check the View menu for a page view option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Switch to page view if available, then enable Facing Pages.",
+ "Comment": "Checking why Facing Pages is unavailable."
+}

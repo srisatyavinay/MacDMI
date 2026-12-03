@@ -1,0 +1,19 @@
+{
+ "Observation": "The Units cells C2:C6 are selected. The Table inspector is open.",
+ "Thought": "Inspect the text-formatting state before changing toggles, and find the number data-format control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Cell Data Format Number\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set number format, bold, left alignment, and wrapping; verify the settings.",
+ "Comment": "Inspecting the selected cells’ formatting."
+}

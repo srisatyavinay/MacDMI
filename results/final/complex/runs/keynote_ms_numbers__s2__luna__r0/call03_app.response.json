@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is visibly at 50% opacity. The slide-wide number and slideshow loop settings remain to be applied.",
+ "Thought": "The opacity change is confirmed. Open the Slide menu to enable slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Show Slide Numbers on All Slides, then turn on Loop Slideshow in the Document settings and verify it.",
+ "Comment": "Opacity is set to 50%; moving on to slide numbering."
+}

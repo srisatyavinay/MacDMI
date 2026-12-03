@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu is open, and the three slideshow settings remain enabled in the Document inspector. The View menu has no slide-number option.",
+ "Thought": "I’ll inspect the Insert menu, where Keynote typically provides a slide-number field/command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find the slide-number command and enable it for all slides, then verify the result.",
+ "Comment": "Checking Insert for the slide-number option."
+}

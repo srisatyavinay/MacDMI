@@ -1,0 +1,14 @@
+{
+ "Observation": "B2:B6 remain selected. The last row is a footer; the font typeface is mixed, size is 10 pt, and wrapping is off.",
+ "Thought": "The bold checkbox shows on despite mixed typefaces, so explicitly select the Bold typeface for the whole range. Enable wrapping at the same time.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1573,\"entry_ref_id\":[7]},{\"id\":1685,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 14 pt and verify all five cells.",
+ "Comment": "Applying bold and text wrapping to the selected range."
+}

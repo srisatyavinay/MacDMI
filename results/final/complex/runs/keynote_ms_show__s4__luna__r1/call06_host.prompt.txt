@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the presentation to play automatically when it is opened, loop, and restart when idle, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I should inspect the presentation’s document settings to see which playback options are already enabled before changing any toggles. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Opening the Document inspector to inspect slideshow settings.
+Step 3: Thought: I should enable all three playback settings. I can use the currently labelled checkboxes, then access the command to show slide numbers on all slides. | Actions: click_input(I, {"button": "left", "double": false}) -> ok; click_input(J, {"button": "left", "double": false}) -> ok; click_input(K, {"button": "left", "double": false}) -> ok | Comment: Enabled automatic playback, looping, and restart after inactivity.
+Step 4: Thought: The playback options are already on, so I should leave them unchanged and use the all-slides slide number command. | Actions: visit(, {"target_funcs": [{"id": 563}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 563, "name": "Show Slide Numbers on All Slides", "pressed": ["Slide", "Show Slide Numbers on All Slides"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Slide", "Show Slide Numbers on All Slides"], "ok": true, "seconds": 2.12}], "dropped": [], "seconds": 2.12} | Comment: Applying slide numbers to all slides.
+Step 5: Thought: All requested playback settings are enabled, and the slide number is visibly present on the slide. The task is complete. | Actions: (no action) | Comment: Enabled automatic playback, looping, and idle restart, and applied slide numbers to all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

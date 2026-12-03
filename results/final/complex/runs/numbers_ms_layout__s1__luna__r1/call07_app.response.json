@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer-row count menu is open. The current value is 0, and menu item C is 2; the requested footer count is 1.",
+ "Thought": "Choose menu item B (1) to make the last row the single footer row, then verify the table and inspector reflect the change.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the footer-row count is 1 and the table shows the footer row, then finish.",
+ "Comment": "Selecting one footer row."
+}

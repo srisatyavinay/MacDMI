@@ -1,0 +1,14 @@
+{
+ "Observation": "The heading appears bold, but Facing Pages and the other page settings are disabled.",
+ "Thought": "The document may be in Screen View, which disables page layout settings. Check the View menu for an option to switch back to page view.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Switch to page view if available, then enable Facing Pages.",
+ "Comment": "Checking the document view mode."
+}

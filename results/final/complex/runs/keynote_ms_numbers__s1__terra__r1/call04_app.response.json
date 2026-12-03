@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is checked. The View menu has no slide-number command.",
+ "Thought": "The Slide menu may contain the slide-number setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbers on all slides, then verify.",
+ "Comment": "Looping is enabled; looking for slide-number settings."
+}

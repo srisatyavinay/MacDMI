@@ -1,0 +1,14 @@
+{
+ "Observation": "All 17 words are selected, and the font family menu is open around Baskerville.",
+ "Thought": "Avenir Next is alphabetically above the visible fonts, so scroll up in the menu.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\": 5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Avenir Next, set Medium and 13 pt, and verify the selected text.",
+ "Comment": "Locating Avenir Next in the font menu."
+}

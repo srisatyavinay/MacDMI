@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected shape is on the Arrange inspector. Its height is 120 pt and rotation is 0°; opacity was set to 40% in the previous step.",
+ "Thought": "Set the height and angle using their visible fields. Then open the Slide menu to enable slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Show Slide Numbers on All Slides in the Slide menu, then verify the shape dimensions and angle and the slide-number state.",
+ "Comment": "Setting the shape height and rotation, then opening the Slide menu."
+}

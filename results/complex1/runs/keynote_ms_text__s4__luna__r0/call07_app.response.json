@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected. Its text controls show 36 pt and bold on; opacity is not visible in the current Text sidebar.",
+ "Thought": "Preserve the confirmed text formatting and open Arrange to inspect the selected shape’s opacity.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the opacity value in Arrange. If it is not 70%, set it to 70%; then verify the value and finish.",
+ "Comment": "Opening Arrange to verify opacity without changing the text formatting."
+}

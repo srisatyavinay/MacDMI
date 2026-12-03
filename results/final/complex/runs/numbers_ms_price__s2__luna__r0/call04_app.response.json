@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected price cells are still selected, and the Cell sidebar’s Data Format menu is open with Currency visible.",
+ "Thought": "Apply Currency to the selected price range, then use the Text controls in the sidebar for bold, right alignment, and 14 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Currency is applied, then switch to Text controls and set bold, right alignment, and font size 14 pt.",
+ "Comment": "Applying Currency format to the selected prices."
+}

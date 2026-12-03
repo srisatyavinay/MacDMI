@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu remains open and is showing fonts from Euphemia UCAS through ITF Devanagari Marathi; Times New Roman is not yet visible. The selected paragraphs remain highlighted in the document.",
+ "Thought": "Continue scrolling the font list downward until Times New Roman appears, then select it before applying the style and size.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AE",
+   "Args": "{\"wheel_dist\":-12}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Find and choose Times New Roman. (2) Apply italic. (3) Set the size to 14 pt and verify the result.",
+ "Comment": "Scrolling farther down the font menu toward Times New Roman."
+}

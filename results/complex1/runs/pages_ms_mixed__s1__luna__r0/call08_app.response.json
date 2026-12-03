@@ -1,0 +1,14 @@
+{
+ "Observation": "Document settings are open. Facing Pages (AC) is visible and currently off; the selected sentence still appears highlighted.",
+ "Thought": "Turn on the visible Facing Pages option, then verify that it becomes enabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Facing Pages is on, then finish.",
+ "Comment": "Enabling Facing Pages."
+}

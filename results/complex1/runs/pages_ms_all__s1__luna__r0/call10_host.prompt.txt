@@ -1,0 +1,33 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change all the text to Avenir Next Medium at 13 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select all document text first, then change its font family, typeface, and size using the Format controls. | Actions: click_on_coordinates(, {"x": 0.15, "y": 0.16, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "cmd+a"}) -> ok | Comment: Selecting all text in the document.
+Step 3: Thought: I’ll change the selected text’s font family first, then set its typeface and size. | Actions: click_input(L, {"button": "left", "double": false}) -> ok | Comment: Opening the font family menu for the selected text.
+Step 4: Thought: Use the menu's type-to-select behavior to locate Avenir Next, then choose the Medium face and set the point size to 13. | Actions: type_text(, {"text": "Avenir Next"}) -> ok | Comment: Locating Avenir Next in the open font menu.
+Step 5: Thought: Select Avenir Next from the visible font list; then I can choose the Medium typeface and set the size to 13 pt. | Actions: click_input(AB, {"button": "left", "double": false}) -> ok | Comment: Selected Avenir Next as the font family.
+Step 6: Thought: Choose the Medium typeface from the font typeface menu, then set the selected text size to 13 pt. | Actions: click_input(N, {"button": "left", "double": false}) -> ok | Comment: Opening the typeface menu.
+Step 7: Thought: Select Medium, then set the selected text size to 13 pt using the size control. | Actions: click_input(E, {"button": "left", "double": false}) -> ok | Comment: Selecting the Medium typeface.
+Step 8: Thought: Set the selected text's font size to 13 pt, then verify the displayed value. | Actions: set_edit_text(O, {"text": "13 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying 13 pt to the selected text.
+Step 9: Thought: The requested font family, typeface, and size are visibly applied to the selected document text. | Actions: (no action) | Comment: Changed all document text to Avenir Next Medium at 13 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

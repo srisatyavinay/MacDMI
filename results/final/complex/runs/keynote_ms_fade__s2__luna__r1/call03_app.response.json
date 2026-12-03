@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected blue shape is in the Arrange inspector. Its height is 120 pt and its angle is 0°; the height and angle fields are visible.",
+ "Thought": "Set the requested height and rotation in the Arrange inspector, then use the Slide menu to enable slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Slide menu, enable Show Slide Numbers on All Slides, and verify the settings.",
+ "Comment": "Entering the selected shape’s height and rotation."
+}

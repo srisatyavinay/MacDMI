@@ -1,0 +1,14 @@
+{
+ "Observation": "The document contains four paragraphs of text. The Format sidebar shows Helvetica Neue, Regular, and 11 pt; no text is visibly selected yet.",
+ "Thought": "I’ll select all document text first, then apply the requested family, typeface, and size to that selection.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1204}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm all text is selected, then set font family to Avenir Next, typeface to Medium, and size to 13 pt.",
+ "Comment": "Selecting all text in the document."
+}

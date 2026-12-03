@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s text is visibly Bold Italic at 40 pt. Its shape is still 200 pt wide, so the width adjustment remains.",
+ "Thought": "Open the Arrange inspector for the selected shape, then set its width to 400 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape width to 400 pt and verify the result.",
+ "Comment": "Text formatting is applied; opening Arrange to resize the shape."
+}

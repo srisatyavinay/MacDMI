@@ -1,0 +1,19 @@
+{
+ "Observation": "All document text remains selected, and the font is Avenir Next Medium at 11 pt.",
+ "Thought": "Set the selected text's size to 13 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"13\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size and finish.",
+ "Comment": "Setting the selected text to 13 pt."
+}

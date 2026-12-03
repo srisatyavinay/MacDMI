@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open and currently shows fonts through Tahoma; Times New Roman is not visible yet.",
+ "Thought": "I’ll use the menu’s type-to-select behavior to locate Times New Roman, then apply italic and 14 pt.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Times New Roman\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman from the menu if it becomes highlighted or visible; then set italic and 14 pt, and verify the change.",
+ "Comment": "Searching the open font menu for Times New Roman."
+}

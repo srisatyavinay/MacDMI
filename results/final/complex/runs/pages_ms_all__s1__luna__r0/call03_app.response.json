@@ -1,0 +1,14 @@
+{
+ "Observation": "All text in the document body is selected. The font controls currently show Helvetica Neue, Regular, and 11 pt.",
+ "Thought": "With the document text selected, set the family to Avenir Next, then choose Medium and set the size to 13 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Avenir Next in the font family menu, select the Medium typeface, set the font size to 13 pt, and verify the changes.",
+ "Comment": "Opening the font family picker."
+}

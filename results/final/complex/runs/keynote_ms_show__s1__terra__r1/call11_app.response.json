@@ -1,0 +1,14 @@
+{
+ "Observation": "The only slide is selected, but its Slide Number checkbox remains off after editing the layout.",
+ "Thought": "The presentation-wide slide-number setting may be in the Document inspector and may need to be enabled first.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect document settings and enable slide numbers, then verify the slide.",
+ "Comment": "Checking presentation-wide numbering settings."
+}

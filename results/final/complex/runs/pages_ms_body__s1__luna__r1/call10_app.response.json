@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu remains open and currently shows entries through Tahoma and Tamil MN; Times New Roman is not visible yet. The highlighted selection appears to be Tahoma.",
+ "Thought": "The type-to-select attempt did not jump to Times New Roman. I’ll scroll farther down the menu to reach the Times entries.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AE",
+   "Args": "{\"wheel_dist\":-6}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman, then apply italic and 14 pt, and verify the selected paragraphs reflect the formatting.",
+ "Comment": "Continuing through the font list toward Times New Roman."
+}

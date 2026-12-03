@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected shape is “Milestones.” The Text inspector is open; its font size is 22 pt, and bold and italic are off.",
+ "Thought": "Apply bold and italic, then change the text size to 40 pt. After verifying those changes, I’ll use Arrange to set the shape width.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify bold, italic, and 40 pt; open Arrange and set the width to 400 pt.",
+ "Comment": "Applying bold, italic, and 40 pt to the selected shape’s text."
+}

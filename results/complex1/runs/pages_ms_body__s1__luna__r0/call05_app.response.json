@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family picker is open, and Times New Roman is visible as menu item AD. The two paragraphs remain selected.",
+ "Thought": "Choose Times New Roman, then set the style and size using the formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected paragraphs to Italic and 14 pt, then verify the change.",
+ "Comment": "Applying Times New Roman to the selected paragraphs."
+}

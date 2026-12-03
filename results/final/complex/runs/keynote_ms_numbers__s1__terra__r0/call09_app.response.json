@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is enabled, and the Milestones shape was set to 50% opacity. The slide-number checkbox remains off.",
+ "Thought": "The slide layout may need its slide-number placeholder enabled before the number can appear.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the layout’s slide-number setting, enable it, and verify the slide number appears.",
+ "Comment": "Opening the slide layout settings."
+}

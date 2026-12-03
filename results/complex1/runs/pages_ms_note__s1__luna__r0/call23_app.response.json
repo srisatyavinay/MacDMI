@@ -1,0 +1,14 @@
+{
+ "Observation": "The File menu is open. “Convert to Page Layout” is available, while Facing Pages remains greyed out in the Document inspector.",
+ "Thought": "This appears to be a word-processing document, which may be why Facing Pages is unavailable. Converting it to a page-layout document is the relevant document-level change to try; the menu indicates conversion rather than creating a new document.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the conversion result and verify whether Facing Pages is available; preserve the existing line formatting.",
+ "Comment": "Trying the document-type conversion to make Facing Pages available."
+}

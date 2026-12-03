@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected range is the five price cells D2:D6. The Cell inspector is open, and Data Format is currently Automatic.",
+ "Thought": "Apply Currency from the cell data-format menu first, then use the Text inspector for bold, right alignment, and 14 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Currency in the open format menu, then use the Text inspector to set bold, right alignment, and 14 pt; verify the result.",
+ "Comment": "Opening the data format menu for the selected price cells."
+}

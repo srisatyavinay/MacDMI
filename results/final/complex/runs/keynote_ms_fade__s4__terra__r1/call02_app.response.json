@@ -1,0 +1,24 @@
+{
+ "Observation": "The blue Milestones shape is selected, and its opacity is 100%.",
+ "Thought": "Set opacity in the visible field, then open Arrange for height and rotation.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set height and rotation, then show slide numbers on all slides.",
+ "Comment": "Setting opacity and opening Arrange."
+}

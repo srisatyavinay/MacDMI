@@ -1,0 +1,14 @@
+{
+ "Observation": "A presentation is open with the Format inspector visible; playback settings are not yet shown.",
+ "Thought": "Open the Document inspector to check the existing playback settings before changing any toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the requested playback settings and slide numbers, then verify.",
+ "Comment": "Opening document settings."
+}

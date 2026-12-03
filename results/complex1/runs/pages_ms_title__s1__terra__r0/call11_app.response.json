@@ -1,0 +1,14 @@
+{
+ "Observation": "Screen View is off, and the Facing Pages checkbox is now available and off.",
+ "Thought": "Enable Facing Pages in the document inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is enabled.",
+ "Comment": "Turning on facing pages."
+}

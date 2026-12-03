@@ -1,0 +1,14 @@
+{
+ "Observation": "The Numbers table is visible with one header row and one header column; the Table inspector is open.",
+ "Thought": "Set the header-column count to 2 using its popup, then select the header row and apply italic, 18 pt, and centered formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 header columns. Then select row 1 and format its text italic, 18 pt, and centered; verify the result.",
+ "Comment": "Opening the header-column count menu."
+}

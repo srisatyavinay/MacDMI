@@ -394,3 +394,18 @@ def test_numbers_ms_plan_and_tasks():
     tasks = {t["id"]: t for t in load_tasks()[1]}
     assert all(tasks[t]["tier"] == "multi-surface" and tasks[t]["extra"] and len(tasks[t]["check"]) >= 3 for t in MULTI_TASKS)
     assert holds("all_num_eq", "14.0, 14", 14) and not holds("all_num_eq", "14.0, 12.0", 14)
+
+
+def test_complex_and_main_s4_plans_skip_dropped_task():
+    from macdmi.eval.runner import COMPLEX_TASKS, SMALL_TASKS, plan_runs
+    from macdmi.eval.tasks import load_tasks
+    tasks = {t["id"]: t for t in load_tasks()[1]}
+    assert all(tasks[t]["tier"] == "multi-surface" and tasks[t]["extra"] for t in COMPLEX_TASKS) and len(COMPLEX_TASKS) == 18
+    assert len(plan_runs("complex", COMPLEX_TASKS)) == 18 * 4 * 3
+    assert len(plan_runs("final_complex", COMPLEX_TASKS)) == 18 * 16  # S1-S4, Terra x2 + Luna x2
+    from macdmi.eval.runner import SIMPLE_TASKS
+    assert len(SIMPLE_TASKS) == 12 and all(not tasks[t].get("extra") and not tasks[t].get("osworld") for t in SIMPLE_TASKS)
+    old = [t for t, x in tasks.items() if not x.get("extra") and not x.get("dropped")]
+    assert "numbers_freeze_ab" not in old and len(old) == 19
+    runs = plan_runs("main_s4", old)
+    assert len(runs) == 19 * 3 + len(SMALL_TASKS) - 1 and {r[1] for r in runs} == {"s4"}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected heading is Georgia Bold, but its size is still 11 pt.",
+ "Thought": "I’ll set the visible font-size field to 28 pt, then enable facing pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the size, then enable facing pages.",
+ "Comment": "Setting the heading size to 28 pt."
+}

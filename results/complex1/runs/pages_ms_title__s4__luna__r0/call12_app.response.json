@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. Facing Pages is off and visibly disabled; Document Body is on. The selected heading appears formatted, but the page-settings controls are currently grayed out.",
+ "Thought": "The prior direct click on Document Body did not change it. I’ll try the modeled Document Body checkbox control to determine whether it can be switched off, which may make Facing Pages available.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":772}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Observe whether Document Body changes and whether Facing Pages becomes available; if it does, enable Facing Pages and verify it is on.",
+ "Comment": "Trying the modeled Document Body control to unlock Facing Pages."
+}

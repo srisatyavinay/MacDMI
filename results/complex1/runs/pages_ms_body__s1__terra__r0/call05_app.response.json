@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open near the T fonts, but Times New Roman is not yet visible.",
+ "Thought": "Scroll down slightly to reach Times New Roman.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-6}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Navigating the font list."
+}

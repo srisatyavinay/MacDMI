@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from AppKit import NSRunningApplication
+from Foundation import NSDate, NSRunLoop
 from ApplicationServices import (
     AXIsProcessTrusted,
     AXUIElementCopyActionNames,
@@ -51,6 +52,14 @@ def _record(err: int, what: str, errors: dict | None) -> None:
     raise AXError(err, what)
 
 
+def running(bundle_id: str) -> list:
+    """Running instances of an app. NSRunningApplication's list is updated by run-loop notifications, and
+    this harness never runs the loop, so after many quit/relaunch cycles it went stale (a relaunched Pages
+    was reported as not running, 2026-12-03); pumping the loop briefly first refreshes it."""
+    NSRunLoop.currentRunLoop().runUntilDate_(NSDate.dateWithTimeIntervalSinceNow_(0.05))
+    return list(NSRunningApplication.runningApplicationsWithBundleIdentifier_(bundle_id))
+
+
 class Element:
     __slots__ = ("ref",)
 
@@ -59,7 +68,7 @@ class Element:
 
     @classmethod
     def application(cls, bundle_id: str) -> "Element":
-        apps = NSRunningApplication.runningApplicationsWithBundleIdentifier_(bundle_id)
+        apps = running(bundle_id)
         if len(apps) != 1:
             raise LookupError(f"expected 1 running instance of {bundle_id}, found {len(apps)}")
         return cls(AXUIElementCreateApplication(apps[0].processIdentifier()))

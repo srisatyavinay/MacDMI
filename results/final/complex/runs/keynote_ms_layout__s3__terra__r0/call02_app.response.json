@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and Reflection is off.",
+ "Thought": "Apply reflection, rotation, and text size to the selected shape. Then check the document playback setting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":28},{\"id\":2081,\"entry_ref_id\":[5],\"text\":\"30\"},{\"id\":2116,\"entry_ref_id\":[4],\"text\":\"36\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the shape formatting, then enable automatic playback on open.",
+ "Comment": "Applying the shape formatting."
+}

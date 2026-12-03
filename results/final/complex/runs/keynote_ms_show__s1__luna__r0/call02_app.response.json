@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open with the slide canvas and Format sidebar. The Document tab and Slide menu are available; the requested playback behavior is likely in document settings, while slide numbers are a slide-level setting.",
+ "Thought": "Open the Document inspector to locate presentation playback options. Then configure automatic playback, looping, and idle restart, and find the control for showing slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Document settings and set play automatically, loop, and restart when idle. Then show slide numbers on all slides and verify the settings.",
+ "Comment": "Opening document-level presentation settings."
+}

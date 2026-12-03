@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Convert the existing last row to one footer row first, then apply formatting to the five Region cells so the footer conversion cannot override it. | Actions: visit(, {"target_funcs": [{"id": 544}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 544, "name": "1", "pressed": ["Table", "Footer Rows", "1"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Table", "Footer Rows", "1"], "ok": true, "seconds": 2.96}], "dropped": [], "seconds": 2.96} | Comment: Setting the table to one footer row.
+Step 3: Thought: Inspect the selected cells’ text formatting before applying a consistent style. | Actions: click_input(AW, {"button": "left"}) -> ok | Comment: The existing last row is now a footer row.
+Step 4: Thought: The bold checkbox shows on despite mixed typefaces, so explicitly select the Bold typeface for the whole range. Enable wrapping at the same time. | Actions: visit(, {"target_funcs": [{"id": 1573, "entry_ref_id": [7]}, {"id": 1685, "entry_ref_id": [7]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1573, "name": "Bold", "pressed": ["Font typeface", "Bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font typeface", "Bold"], "ok": true, "seconds": 2.15}, {"index": 1, "kind": "control", "id": 1685, "name": "Wrap text in cell", "pressed": ["Wrap text in cell"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "W | Comment: Applying bold and text wrapping to the selected range.
+Step 5: Thought: Set the font size for the selected range to 14 pt. | Actions: set_edit_text(BD, {"text": "14"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Setting all five selected Region cells to 14 pt.
+Step 6: Thought: The requested formatting and footer conversion are complete. | Actions: (no action) | Comment: Formatted all five Region cells and converted the last row to a footer.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

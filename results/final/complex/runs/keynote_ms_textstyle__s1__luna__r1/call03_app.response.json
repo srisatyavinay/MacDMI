@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected Milestones shape is open in the Text formatting panel. Bold and italic are off, and the font size is 22 pt.",
+ "Thought": "Turn on bold and italic and set the font size to 40 pt. Then switch to Arrange to set the selected shape's width and verify the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the text formatting took effect, open Arrange, set the shape width to 400 pt, then verify the width.",
+ "Comment": "Applying bold, italic, and 40 pt text formatting."
+}

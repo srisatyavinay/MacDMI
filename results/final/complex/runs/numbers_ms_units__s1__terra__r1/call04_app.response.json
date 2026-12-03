@@ -1,0 +1,14 @@
+{
+ "Observation": "Units cells C2:C6 are selected, and the data format menu is open.",
+ "Thought": "Choose Number for the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text inspector and set bold, left alignment, and wrapping.",
+ "Comment": "Applying Number format."
+}

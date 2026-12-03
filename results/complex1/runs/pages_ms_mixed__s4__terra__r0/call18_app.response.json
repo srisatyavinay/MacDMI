@@ -1,0 +1,19 @@
+{
+ "Observation": "Facing Pages is enabled. The visibly formatted sentence is “Sales grew in every region this quarter.”",
+ "Thought": "Select the sentence’s paragraph to inspect its font settings without changing Facing Pages.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "D",
+   "Args": "{\"start\":2,\"end\":2}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AZ",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selected sentence’s font family, typeface, and size; correct any mismatch.",
+ "Comment": "Selecting the formatted sentence for verification."
+}

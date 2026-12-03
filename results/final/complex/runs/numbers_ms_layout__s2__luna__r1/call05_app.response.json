@@ -1,0 +1,14 @@
+{
+ "Observation": "The Header Columns popup is open. The option “2” is visible as control C.",
+ "Thought": "Choose 2 to set the table’s header columns. Then I’ll open Footer Rows and select 1.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Footer Rows count popup, choose 1, and verify the result.",
+ "Comment": "Setting the table to 2 header columns."
+}

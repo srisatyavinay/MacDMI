@@ -1,0 +1,14 @@
+{
+ "Observation": "The table is visible with its first row containing the headers Item, Region, Units, Price, and Margin. In the Table inspector, Header column count is currently 1.",
+ "Thought": "I can set the header-column count directly in the Header & Footer controls. I’ll change it to 2, then select only row 1 and format that row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 header columns. Then select row 1, set its text to italic and 18 pt, and center it; verify the changes.",
+ "Comment": "Opening the Header column count menu."
+}

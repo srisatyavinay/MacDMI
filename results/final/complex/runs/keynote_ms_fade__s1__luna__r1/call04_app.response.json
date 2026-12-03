@@ -1,0 +1,19 @@
+{
+ "Observation": "The Milestones shape is selected and the Arrange inspector is open. Its height is 120 pt and its angle is 0°; opacity was previously confirmed at 40%.",
+ "Thought": "Set the shape’s height and rotation using the labeled Arrange fields, then locate the presentation or slide control for showing slide numbers.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Verify the height and angle took effect. (2) Find and enable slide numbers on all slides. (3) Verify the setting and finish.",
+ "Comment": "Entering 250 pt for height and 15° for rotation."
+}

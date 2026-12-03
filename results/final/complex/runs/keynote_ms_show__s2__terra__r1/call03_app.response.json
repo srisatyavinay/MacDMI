@@ -1,0 +1,29 @@
+{
+ "Observation": "The Document inspector shows all three playback options off.",
+ "Thought": "Enable the three options, then use the Slide menu to show slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides and verify the settings.",
+ "Comment": "Enabling the playback options and opening the Slide menu."
+}

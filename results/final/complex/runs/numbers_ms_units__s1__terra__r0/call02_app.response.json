@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 are selected, excluding the Units header.",
+ "Thought": "Open the Cell inspector to set the number format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the number format, then apply bold, left alignment, and wrapping in the Text inspector.",
+ "Comment": "The correct five Units cells are selected."
+}

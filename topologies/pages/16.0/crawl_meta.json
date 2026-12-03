@@ -4926,22 +4926,22 @@
   ]
  },
  "metrics": {
-  "ung_nodes": 1723,
-  "ung_edges": 1820,
-  "merge_nodes": 25,
+  "ung_nodes": 1645,
+  "ung_edges": 1741,
+  "merge_nodes": 24,
   "back_edges_removed": 0,
-  "unreachable_dropped": 694,
-  "forest_nodes": 1831,
-  "clones": 127,
+  "unreachable_dropped": 771,
+  "forest_nodes": 1752,
+  "clones": 125,
   "shared_subtrees": 1,
   "ref_stubs": 7,
-  "core_nodes": 1528,
-  "core_tokens": 18715,
-  "full_tokens": 28682,
-  "tokens_per_control": 12.25,
+  "core_nodes": 1449,
+  "core_tokens": 17379,
+  "full_tokens": 27346,
+  "tokens_per_control": 11.99,
   "observed_controls": 2643,
   "blocked_controls": 227,
-  "coverage": 0.6519,
+  "coverage": 0.6224,
   "controls_with_ax_errors": 29,
   "candidates": 50,
   "unexplored_candidates": 0,
@@ -4950,5 +4950,5 @@
   "crawl_errors": 8,
   "failed_contexts": 0
  },
- "republished": "2026-12-01 04:09"
+ "republished": "2026-12-02 21:50"
 }

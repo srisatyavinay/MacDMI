@@ -1,0 +1,8 @@
+{
+ "Observation": "The Document inspector shows Automatically play upon open, Loop slideshow, and Restart show if idle all checked. Slide number 1 is visible at the bottom of the slide after applying Show Slide Numbers on All Slides.",
+ "Thought": "All requested playback options are enabled and the slide number is visibly present on the slide.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Enabled automatic playback, looping, and idle restart, and applied slide numbers to all slides."
+}

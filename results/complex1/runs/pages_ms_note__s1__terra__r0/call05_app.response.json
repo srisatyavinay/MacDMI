@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line is now Courier New, regular, 11 pt.",
+ "Thought": "Apply bold and set the font size while retaining the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify font formatting, then enable facing pages.",
+ "Comment": "Applying bold and 16 pt."
+}

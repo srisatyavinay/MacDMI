@@ -1,0 +1,19 @@
+{
+ "Observation": "The shape is rotated 15°. The document contains one slide, and the Document inspector is open.",
+ "Thought": "Slide-number visibility is usually in the slide Format inspector. Deselect the shape and open Format.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.65,\"y\":0.73,\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide number for the slide and verify the setting.",
+ "Comment": "Opening slide formatting options."
+}

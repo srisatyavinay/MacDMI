@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu remains open and is scrolled through the G–K fonts; Times New Roman is not visible yet.",
+ "Thought": "Continue down the font list to reach Times New Roman, then apply the font, italic style, and 14 pt size.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AE",
+   "Args": "{\"wheel_dist\":-14}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman when it appears, then set italic and 14 pt and verify the selected paragraphs reflect the formatting.",
+ "Comment": "Scrolling farther down the font list."
+}

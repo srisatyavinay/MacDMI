@@ -1,0 +1,19 @@
+{
+ "Observation": "The Milestones shape is selected and its Arrange panel is open. The width field currently shows 200 pt; the text appears italic, though it wraps within the narrow shape.",
+ "Thought": "Set the selected shape's width to 400 pt, then verify the updated width on screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the width is 400 pt and that the text formatting remains italic at 40 pt; finish if applied.",
+ "Comment": "Setting the selected shape's width to 400 pt."
+}

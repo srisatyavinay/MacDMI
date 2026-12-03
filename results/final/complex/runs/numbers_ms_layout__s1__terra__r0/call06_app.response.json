@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 now has 2 header columns and 2 header rows. The footer row count is 0, and the table has 6 rows.",
+ "Thought": "Set the footer row count to 1 so the existing last row becomes the footer.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BJ",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select 1 footer row and verify the table still has 6 rows.",
+ "Comment": "Opening the footer row count menu."
+}

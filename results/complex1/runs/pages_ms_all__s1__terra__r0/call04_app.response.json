@@ -1,0 +1,14 @@
+{
+ "Observation": "All four paragraphs are selected, and Avenir Next is visible in the font menu.",
+ "Thought": "Apply the requested font family to the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font style to Medium and size to 13 pt, then verify.",
+ "Comment": "Selecting Avenir Next."
+}

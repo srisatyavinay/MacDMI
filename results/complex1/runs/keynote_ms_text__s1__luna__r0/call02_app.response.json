@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected shape is the blue “Milestones” shape. The Style inspector shows opacity at 100%, and the Text tab is available.",
+ "Thought": "Set the selected shape’s opacity to 70%, then open the Text inspector to adjust its text formatting.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"70%\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text to bold and 36 pt, then verify the opacity and text formatting.",
+ "Comment": "Setting opacity to 70% and opening text formatting controls."
+}

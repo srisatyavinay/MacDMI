@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape visibly has a reflection beneath it. The Text inspector shows its font size as 22 pt, and the text formatting controls are open.",
+ "Thought": "Set the selected shape’s text size to 28 pt using the visible font-size field. Then I’ll enable slideshow looping and verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font-size change, then enable Loop slideshow and observe its state.",
+ "Comment": "Changing the selected shape’s text size to 28 pt."
+}

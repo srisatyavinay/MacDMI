@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape is visibly translucent, and Loop slideshow is off in Document settings.",
+ "Thought": "Enable looping, then open the Slide menu to show slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Show Slide Numbers on All Slides and verify the settings.",
+ "Comment": "Enabling slideshow looping and opening the Slide menu."
+}

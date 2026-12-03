@@ -1,0 +1,14 @@
+{
+ "Observation": "The Keynote menu is open, with Settings available. The slide’s Slide Number checkbox remains unchecked.",
+ "Thought": "Inspect Keynote settings for a presentation-wide slide-number option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect settings and enable slide numbers if available.",
+ "Comment": "Opening Keynote settings."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. Its current font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "Set the selected text's size and choose the requested font family.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Baskerville and SemiBold, then enable facing pages.",
+ "Comment": "Changing the selected sentence's font size and family."
+}

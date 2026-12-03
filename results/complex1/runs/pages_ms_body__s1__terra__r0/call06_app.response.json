@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open and Times New Roman is visible; two paragraphs remain selected.",
+ "Thought": "Select the requested font family.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font style to Italic and the size to 14 pt, then verify.",
+ "Comment": "Selecting Times New Roman."
+}

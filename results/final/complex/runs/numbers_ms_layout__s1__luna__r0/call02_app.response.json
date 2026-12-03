@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has 6 rows and currently shows 1 header row, 1 header column, and 0 footer rows. The Table format pane has controls for all three counts.",
+ "Thought": "I’ll set the header-row count to 2 first, then set header columns and footer rows, verifying each change.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 header rows, set 2 header columns, then set the footer row count to 1 and verify the result.",
+ "Comment": "Opening the header-row count menu."
+}

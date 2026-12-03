@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. Loop slideshow is visibly on, and the slide shows a number. The blue Milestones shape remains selected; its opacity field is not currently visible.",
+ "Thought": "I’ll switch to the Format inspector to verify the selected shape’s opacity. I’ll leave the already-enabled slideshow settings unchanged.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selected shape’s Style controls. If opacity is not 50%, set it to 50%, then verify the result.",
+ "Comment": "Opening Format controls to verify the selected shape’s opacity."
+}

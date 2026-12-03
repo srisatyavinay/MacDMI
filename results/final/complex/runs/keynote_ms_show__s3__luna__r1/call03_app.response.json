@@ -1,0 +1,14 @@
+{
+ "Observation": "The Keynote presentation is open with a slide object selected. The previous visit failed because the playback settings are in a shared Document inspector subtree and require an entry reference.",
+ "Thought": "Retry the three playback toggles using the Document inspector reference from the navigation forest. Then I’ll enable slide numbers through the Slide menu and verify the result.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1403,\"entry_ref_id\":[128]},{\"id\":1404,\"entry_ref_id\":[128]},{\"id\":1405,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides with the Slide menu, then verify the settings.",
+ "Comment": "Retrying the playback settings with the required shared-subtree reference."
+}

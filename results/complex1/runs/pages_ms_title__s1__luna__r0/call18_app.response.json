@@ -1,0 +1,24 @@
+{
+ "Observation": "The Format sidebar is open. The page shows “Quarterly report” in a bold serif style, but the sidebar currently reports Helvetica Neue, Regular, 11 pt for the insertion point in the body text. The Document settings are not currently visible.",
+ "Thought": "I’ll select the heading line itself before applying its requested font settings, rather than changing the body text.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.15,\"y\":0.14,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the heading is selected, set Georgia Bold at 28 pt, then revisit Document settings to check Facing Pages.",
+ "Comment": "Selecting the heading line for formatting."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The five Units cells C2:C6 are selected, excluding the header, and the data format menu is open.",
+ "Thought": "Choose Number for the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, left alignment, and text wrapping in the Text inspector.",
+ "Comment": "Applying Number format to the selected cells."
+}

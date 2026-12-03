@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has one footer row, and B2:B6 remains selected.",
+ "Thought": "Open the Text formatting pane to apply consistent formatting to the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, 14 pt, and text wrapping; verify the selected cells.",
+ "Comment": "The existing last row is now a footer."
+}

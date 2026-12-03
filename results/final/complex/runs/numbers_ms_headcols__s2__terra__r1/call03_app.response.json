@@ -1,0 +1,14 @@
+{
+ "Observation": "The header column count menu is open, with 1 currently selected. The header row is selected.",
+ "Thought": "Choose 2 header columns, then format the selected row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected header row to italic, 18 pt, and centered.",
+ "Comment": "Setting two header columns."
+}

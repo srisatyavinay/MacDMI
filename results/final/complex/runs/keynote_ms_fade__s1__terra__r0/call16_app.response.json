@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. The shape shows a 15° rotation; the slide number is not visible.",
+ "Thought": "The slide inspector contains the slide-number checkbox. I’ll return to it and inspect its current state.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide number if available, then verify the shape dimensions and opacity.",
+ "Comment": "Returning to slide formatting."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text appears bold and monospaced, and the Document sidebar shows Facing Pages off but disabled. Previous attempts to toggle it while text was selected did not work.",
+ "Thought": "The document layout option may be disabled while the text selection is active. I’ll clear the selection by clicking blank page space, then check whether Facing Pages becomes available.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.5,\"y\":0.35,\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages is enabled after clearing the text selection; if it is, turn it on and verify the result.",
+ "Comment": "Clearing the active text selection before retrying the document setting."
+}

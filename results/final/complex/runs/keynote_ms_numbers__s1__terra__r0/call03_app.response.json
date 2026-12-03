@@ -1,0 +1,19 @@
+{
+ "Observation": "The Milestones shape appears translucent, and Loop slideshow is currently off.",
+ "Thought": "Enable looping, then inspect the View menu for the slide-number setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers and verify the settings.",
+ "Comment": "Enabling slideshow looping and looking for slide-number options."
+}

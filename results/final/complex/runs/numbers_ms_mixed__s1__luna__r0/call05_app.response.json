@@ -1,0 +1,24 @@
+{
+ "Observation": "The Region cells in column B, rows 2–6, remain selected. In the Text panel, bold is on, the font size is 10 pt, and Wrap text in cell is off. The footer row was set in the earlier steps.",
+ "Thought": "Keep bold enabled, change the selected cells to 14 pt, and turn on wrapping. The earlier footer-row setting is already complete.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size and wrapping state on the selected Region cells, then finish.",
+ "Comment": "Setting the selected Region cells to 14 pt and enabling text wrapping."
+}

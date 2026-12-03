@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape is translucent and has a visible reflection. Its rotation is currently 0°.",
+ "Thought": "Set the angle to 45° in the Arrange inspector.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"45\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the rotation and opacity.",
+ "Comment": "Setting the shape’s rotation to 45°."
+}

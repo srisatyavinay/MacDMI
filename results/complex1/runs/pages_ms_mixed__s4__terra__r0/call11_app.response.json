@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence is formatted, but Facing Pages remains off and the document inspector controls appear disabled.",
+ "Thought": "The insertion point is still in the text. Exit text editing and check whether document settings become enabled.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages once the document controls are available.",
+ "Comment": "Exiting text editing."
+}

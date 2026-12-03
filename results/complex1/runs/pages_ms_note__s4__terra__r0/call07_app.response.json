@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is formatted, and the View menu shows Exit Screen View. Facing Pages is currently disabled in the Document inspector.",
+ "Thought": "Exit Screen View to enable the document’s page settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages and verify the result.",
+ "Comment": "Exiting Screen View."
+}

@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with one slide, and an object on the slide is selected.",
+ "Thought": "The requested playback and slide-number settings can be configured in Keynote’s presentation settings.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, restart when idle, and show slide numbers on all slides.",
+ "Message": [
+  "Use the presentation’s document settings for playback and slide-number options. Preserve the default idle duration unless a change is necessary."
+ ],
+ "Status": "ASSIGN"
+}

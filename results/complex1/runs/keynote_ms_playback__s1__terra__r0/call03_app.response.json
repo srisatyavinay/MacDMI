@@ -1,0 +1,24 @@
+{
+ "Observation": "The Document inspector shows all three requested slideshow settings turned off.",
+ "Thought": "Enable each checkbox; leave the idle interval at its existing default because no duration was specified.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that all three settings are enabled.",
+ "Comment": "Enabling automatic playback, looping, and idle restart."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The formatted line appears as Courier New Bold at 16 pt, but it is not highlighted; Facing Pages is off and currently appears disabled in the Document sidebar.",
+ "Thought": "The previous drag left a caret at the end rather than an active text selection. I’ll explicitly select the line from its end, then enable Facing Pages from the visible checkbox.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.34,\"y\":0.2,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the line is selected, then turn on Facing Pages and verify it is enabled.",
+ "Comment": "Selecting the formatted line so the document layout option becomes available."
+}

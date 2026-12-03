@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape has a reflection and its text is italic at 28 pt. Both slideshow options are currently off.",
+ "Thought": "Enable loop and idle restart, leaving the default idle time unchanged.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404,\"entry_ref_id\":[128]},{\"id\":1405,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify both slideshow options are enabled.",
+ "Comment": "Enabling looping and idle restart."
+}

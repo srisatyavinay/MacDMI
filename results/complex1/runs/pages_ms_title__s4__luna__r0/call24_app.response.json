@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document sidebar is open and Facing Pages is visibly checked. The heading appears selected on the page, but the current sidebar does not show its font settings, so Georgia Bold at 28 pt cannot be verified from this screen.",
+ "Thought": "Keep Facing Pages enabled and inspect the selected heading’s Text formatting in the Format sidebar before deciding whether any typography change is needed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AZ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Format sidebar’s font family, typeface, and size for the selected heading; apply any setting that is not Georgia Bold at 28 pt, then verify both typography and Facing Pages.",
+ "Comment": "Facing Pages remains checked; opening Format to verify the selected heading."
+}

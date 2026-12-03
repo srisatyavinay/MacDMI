@@ -1,0 +1,14 @@
+{
+ "Observation": "The typeface menu is open. Courier New is selected, and the Bold menu item is visible.",
+ "Thought": "Choose Bold for the selected line, then set its size and enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 16 pt, then open document settings and turn on facing pages; verify both changes.",
+ "Comment": "Selecting the Bold typeface."
+}

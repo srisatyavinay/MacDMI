@@ -1,0 +1,19 @@
+{
+ "Observation": "Automatic playback, looping, and restart after 15 minutes idle are enabled. The View menu is open; the presentation has one slide.",
+ "Thought": "Slide numbers are typically controlled in the slide format inspector. Select the slide and open Format.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.08,\"y\":0.2,\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide format inspector and enable slide numbers.",
+ "Comment": "Playback settings are enabled; selecting the slide to configure its number."
+}

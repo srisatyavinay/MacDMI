@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s text is bold italic at 40 pt. Its current width is 200 pt.",
+ "Thought": "Open Arrange to change the shape width.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the width to 400 pt and verify it.",
+ "Comment": "Text formatting is applied; opening size settings."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. The Slide Number checkbox in the slide inspector appears unchecked, and the View menu has no slide-number command.",
+ "Thought": "I’ll dismiss the menu and check whether the slide-number control can now be enabled after editing the layout.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the slide-number control and enable it if available.",
+ "Comment": "Checking the slide-number setting."
+}

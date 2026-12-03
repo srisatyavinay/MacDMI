@@ -1,0 +1,7 @@
+{
+ "Observation": "Keynote is open with a presentation and the shape formatting sidebar visible.",
+ "Thought": "The requested playback behaviors are presentation-level settings in Keynote.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop the slideshow, and restart the show when idle.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

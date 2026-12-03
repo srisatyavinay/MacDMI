@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line is now Courier New, Bold, and the bold control is on; the font size remains 11 pt. The Document tab is visible.",
+ "Thought": "I’ll set the selected line to 16 pt, then open Document settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"16 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Document settings and enable Facing Pages; verify that the setting is on.",
+ "Comment": "Setting the selected line to 16 pt and opening Document settings."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected text uses Futura with the Medium typeface at 11 pt; italic is off. The typeface and size controls are visible.",
+ "Thought": "Set the size to 24 pt, then choose the Futura Medium Italic typeface from the typeface picker and verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Medium Italic in the open typeface picker, then verify the selected typeface and 24 pt size.",
+ "Comment": "Setting the selected text size and opening the typeface options."
+}

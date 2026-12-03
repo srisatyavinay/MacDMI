@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, with opacity at 100%.",
+ "Thought": "Set the selected shape’s opacity, height, and rotation using the inspector controls, then enable slide numbers.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":34,\"text\":\"40%\"},{\"id\":2071,\"entry_ref_id\":[5],\"text\":\"250\"},{\"id\":2081,\"entry_ref_id\":[5],\"text\":\"15\"},{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape settings and slide numbers.",
+ "Comment": "Applying the requested shape settings and slide numbering."
+}

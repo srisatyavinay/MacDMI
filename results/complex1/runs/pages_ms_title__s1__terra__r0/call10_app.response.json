@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu shows that Screen View is active, and Facing Pages is disabled.",
+ "Thought": "Exit Screen View to enable page layout settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages, then verify the setting.",
+ "Comment": "Leaving Screen View."
+}

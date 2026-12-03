@@ -1,0 +1,14 @@
+{
+ "Observation": "The three slideshow settings are enabled. The Insert menu is not currently open, and no slide-number control is visible in the inspector.",
+ "Thought": "I’ll reopen Insert and inspect its available commands for the slide-number option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AO",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Locate the slide-number command. (2) Apply it to all slides and verify the result.",
+ "Comment": "Reopening Insert to find slide numbering."
+}

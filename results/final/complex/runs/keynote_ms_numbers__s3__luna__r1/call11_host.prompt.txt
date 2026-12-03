@@ -1,0 +1,33 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show slide numbers on all slides, set the slideshow to loop, and make the selected shape 50% opaque.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the selected shape’s opacity to 50% using the visible opacity field. I’ll then enable slide numbers and looping through Keynote’s functional controls. | Actions: set_texts(AC, {"text": "50%"}) -> ok | Comment: Setting the selected shape to 50% opacity.
+Step 3: Thought: The opacity change is visibly confirmed. I’ll enable slide numbers on all slides and turn on slideshow looping using their functional controls. | Actions: visit(, {"target_funcs": [{"id": 563}, {"id": 1404}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 563, \"name\": \"Show Slide Numbers on All Slides\", \"pressed\": [\"Slide\", \"Show Slide Nu {"ok": false, "results": [{"index": 0, "kind": "control", "id": 563, "name": "Show Slide Numbers on All Slides", "pressed": ["Slide", "Show Slide Numbers on All Slides"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Slide", "Show Slide Numbers on All Slides"], "ok": true, "seconds": 2.12}, {"index": 1, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": [], "fuzzy": 0, "retries | Comment: Setting slide numbers for all slides and enabling slideshow looping.
+Step 4: Thought: The previous visit successfully activated “Show Slide Numbers on All Slides,” but the loop control did not complete. I’ll retry the loop control by itself. | Actions: visit(, {"target_funcs": [{"id": 1404}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 1404, \"name\": \"Loop slideshow\", \"pressed\": [], \"fuzzy\": 0, \"retries\": 0, \"closed\" {"ok": false, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0, "ok": false, "error": {"code": "PARSE_ERROR", "message": "node 1404 is in a shared subtree; entry_ref_id is required"}, "seconds": 0.0}], "dropped": [], "seconds": 0.0} | Comment: Slide numbers and opacity are confirmed; retrying the slideshow loop setting.
+Step 5: Thought: The loop checkbox is inside a shared Document inspector subtree. I’ll enter it through the Document inspector reference and activate Loop slideshow. | Actions: visit(, {"target_funcs": [{"id": 1404, "entry_ref_id": [128]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": ["Document", "Loop slideshow"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Loop slideshow"], "ok": true, "seconds": 2.29}], "dropped": [], "seconds": 2.29} | Comment: Retrying the loop setting through the Document inspector.
+Step 6: Thought: All three requested settings are confirmed, so the task is complete. | Actions: (no action) | Comment: Slide numbers are shown, slideshow looping is enabled, and the selected shape is 50% opaque.
+Step 8: Thought: I’ll switch to the Format inspector to verify the selected shape’s opacity. I’ll leave the already-enabled slideshow settings unchanged. | Actions: click_input(AI, {"button": "left", "double": false}) -> ok | Comment: Opening Format controls to verify the selected shape’s opacity.
+Step 9: Thought: The visible opacity field is the control for the selected shape. I’ll set it to 50% and verify the result on the next screen, without changing slide numbers or looping. | Actions: set_texts(AD, {"text": "50%"}) -> ok | Comment: Setting the selected shape’s opacity to 50%.
+Step 10: Thought: The current screen confirms the selected shape is set to 50% opacity, so the requested verification is complete. | Actions: (no action) | Comment: Verified the selected shape’s opacity is 50%; left slide numbers and slideshow looping enabled.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is shown in Arrange with its angle currently 0°. Its reflection was enabled in an earlier step, and its text size was set to 36 pt in the prior step.",
+ "Thought": "Set the selected shape's angle to 30° using the angle field. Then inspect the result before enabling automatic play upon open.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Confirm the angle is 30°. (2) Enable Automatically play upon open if it is not already enabled. (3) Observe the setting and finish.",
+ "Comment": "Setting the Milestones shape rotation to 30°."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected “Milestones” shape now has reflection enabled.",
+ "Thought": "Find the shape rotation and font-size controls before making the remaining changes.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Arrange rotation angle object\"}"
+  },
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Text font size\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set rotation and font size, then enable automatic playback.",
+ "Comment": "Reflection is enabled."
+}

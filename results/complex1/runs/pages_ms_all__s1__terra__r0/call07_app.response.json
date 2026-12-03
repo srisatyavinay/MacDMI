@@ -1,0 +1,19 @@
+{
+ "Observation": "All four paragraphs remain selected. The font is Avenir Next Medium, currently 11 pt.",
+ "Thought": "Set the font size for the selected text to 13 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"13\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text is 13 pt, then finish.",
+ "Comment": "Applying 13 pt to all four paragraphs."
+}

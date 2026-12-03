@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and the Style inspector is open.",
+ "Thought": "Open the Text inspector to adjust its typography.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, italic, and 40 pt text; then set the width to 400 pt.",
+ "Comment": "Opening text formatting."
+}

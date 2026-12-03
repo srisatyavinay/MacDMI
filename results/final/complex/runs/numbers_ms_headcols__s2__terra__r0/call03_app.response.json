@@ -1,0 +1,14 @@
+{
+ "Observation": "The header-column menu is open, with 1 currently selected. The header row is selected.",
+ "Thought": "Choose 2 header columns before applying text formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Format the selected header row as italic, 18 pt, and centered.",
+ "Comment": "Setting the table to two header columns."
+}

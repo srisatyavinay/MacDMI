@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages document is open with its body text visible and the Format sidebar showing Baskerville, Regular, and 11 pt.",
+ "Thought": "Select all document text first, as requested, by focusing the body and using Select All.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font family to Avenir Next, choose Medium, and set the size to 13 pt; then verify the displayed settings.",
+ "Comment": "Selecting all text in the document."
+}

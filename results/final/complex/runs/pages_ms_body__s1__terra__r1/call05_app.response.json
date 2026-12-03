@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected paragraphs remain highlighted, and the font family is Times New Roman. The typeface is Regular at 11 pt.",
+ "Thought": "Apply italic and set the size using the inspector, preserving the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraphs are italic at 14 pt.",
+ "Comment": "Applying italic and 14 pt to the selection."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected; it is currently Helvetica Neue Regular, 11 pt.",
+ "Thought": "Apply the Baskerville font family to the existing selection first.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":130}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the typeface and size, then enable facing pages.",
+ "Comment": "Applying Baskerville to the selected sentence."
+}

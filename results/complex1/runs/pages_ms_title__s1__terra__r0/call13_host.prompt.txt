@@ -1,0 +1,36 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the document.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Choose the requested font family first. | Actions: click_input(L, {"button": "left"}) -> ok | Comment: Opening the font family menu.
+Step 3: Thought: Georgia is just above the visible portion of the font list, so scroll upward. | Actions: wheel_mouse_input(A, {"wheel_dist": 4}) -> ok | Comment: Locating Georgia in the font menu.
+Step 4: Thought: Select Georgia for the heading. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Selecting Georgia.
+Step 5: Thought: Apply bold and 28 pt to the selected heading, then open document settings. | Actions: click_input(Q, {"button": "left"}) -> ok; set_edit_text(O, {"text": "28"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BH, {"button": "left"}) -> ok | Comment: Applying bold and 28 pt, then opening document settings.
+Step 6: Thought: Turn on the Facing Pages option in the document inspector. | Actions: click_input(AC, {"button": "left"}) -> ok | Comment: Enabling facing pages.
+Step 7: Thought: Deselect the heading to see whether the document settings become available. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Checking whether deselecting the heading enables document settings.
+Step 8: Thought: Exit text editing to see whether document settings become available. | Actions: keyboard_input(, {"keys": "escape"}) -> ok | Comment: Checking document settings outside text editing.
+Step 9: Thought: The document may be in Screen View, which disables page layout settings. Check the View menu for an option to switch back to page view. | Actions: click_input(AH, {"button": "left"}) -> ok | Comment: Checking the document view mode.
+Step 10: Thought: Exit Screen View to enable page layout settings. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Leaving Screen View.
+Step 11: Thought: Enable Facing Pages in the document inspector. | Actions: click_input(AF, {"button": "left"}) -> ok | Comment: Turning on facing pages.
+Step 12: Thought: Both requested changes have been applied. | Actions: (no action) | Comment: Formatted the heading and enabled facing pages.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

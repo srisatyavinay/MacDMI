@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected Milestones shape is open in the Text formatting panel. Its font size is 22 pt and italic is off.",
+ "Thought": "Set the font size to 40 pt and turn on italic, then switch to Arrange to adjust the shape width.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Arrange controls, set the selected shape's width to 400 pt, and verify the result.",
+ "Comment": "Setting the text to 40 pt italic and opening Arrange controls."
+}

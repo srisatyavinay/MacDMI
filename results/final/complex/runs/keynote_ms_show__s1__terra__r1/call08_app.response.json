@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide-specific Slide Number checkbox remains off and appears disabled. Playback settings were enabled earlier.",
+ "Thought": "There may be a presentation-wide command for showing slide numbers in the View menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable the presentation-wide slide-number command, then verify.",
+ "Comment": "Looking for the all-slides numbering command."
+}

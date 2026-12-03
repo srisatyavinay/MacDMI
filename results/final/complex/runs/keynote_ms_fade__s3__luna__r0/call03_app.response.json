@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is at 40% opacity. The Arrange inspector and Slide menu controls are available in the navigation forest.",
+ "Thought": "Set the selected shape’s rotation and height through the Arrange inspector, then enable slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2081,\"text\":\"15°\"},{\"id\":2071,\"text\":\"250\"},{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the updated rotation, height, and slide-number setting on screen.",
+ "Comment": "Applying the requested shape dimensions and slide-number setting."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected blue Milestones shape shows its reflection beneath it. Its text is now italic at 28 pt. The Document inspector is available for slideshow playback settings.",
+ "Thought": "The shape formatting is visibly applied. Use the modeled slideshow options to enable looping and restart when idle.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404},{\"id\":1405}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Loop Slideshow and Restart show are enabled, then finish.",
+ "Comment": "Enabling slideshow looping and restart-on-idle."
+}

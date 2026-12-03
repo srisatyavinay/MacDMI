@@ -1,0 +1,14 @@
+{
+ "Observation": "A confirmation dialog says Screen View must be turned off to convert the document to Page Layout. Cancel and OK are available.",
+ "Thought": "Accept the prerequisite conversion so I can make Facing Pages available, then inspect the resulting document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the resulting document mode and enable Facing Pages if it becomes available.",
+ "Comment": "Confirming the required conversion to Page Layout."
+}

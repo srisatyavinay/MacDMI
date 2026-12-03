@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected, and the Format sidebar is currently on Style. The Text and Arrange tabs are visible.",
+ "Thought": "Open the Text tab to access text formatting controls for the selected shape.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text to bold and italic at 40 pt, then set its width to 400 pt in Arrange and verify the result.",
+ "Comment": "Opening text formatting for the selected Milestones shape."
+}

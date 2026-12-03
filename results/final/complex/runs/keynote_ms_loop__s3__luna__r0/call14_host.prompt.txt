@@ -1,0 +1,35 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Turn on reflection on the selected shape first. Then I can inspect the text formatting state before applying italic and 28 pt, and set the slideshow options. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Adding reflection to the selected shape.
+Step 3: Thought: Reflection is confirmed on. I’ll open the Text inspector to check italic and size before changing them, then enable the two slideshow options. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Reflection is on; opening Text formatting to inspect the current settings.
+Step 4: Thought: Set the selected shape’s text to italic and 28 pt through the functional Text inspector controls. I’ll inspect the slideshow options afterward before changing their toggle states. | Actions: visit(, {"target_funcs": [{"id": 2119}, {"id": 2116, "text": "28"}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 2119, \"name\": \"italic\", \"pressed\": [], \"fuzzy\": 0, \"retries\": 0, \"closed\": 0, \"o {"ok": false, "results": [{"index": 0, "kind": "control", "id": 2119, "name": "italic", "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0, "ok": false, "error": {"code": "PARSE_ERROR", "message": "node 2119 is in a shared subtree; entry_ref_id is required"}, "seconds": 0.0}], "dropped": [], "seconds": 0.0} | Comment: Applying italic and 28 pt to the selected shape’s text.
+Step 5: Thought: Use the Text inspector entry reference corresponding to the toolbar Text control, and apply italic plus 28 pt. Then inspect the Document inspector to set the slideshow options. | Actions: visit(, {"target_funcs": [{"id": 2119, "entry_ref_id": [4]}, {"id": 2116, "text": "28", "entry_ref_id": [4]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2119, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 1.53}, {"index": 1, "kind": "edit", "id": 2116, "name": "Font size", "pressed": ["Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 2.14}], "dro | Comment: Retrying italic and 28 pt through the correct Text inspector subtree reference.
+Step 6: Thought: Access the two slideshow checkboxes in the Document inspector via the toolbar Document subtree. These are toggles, and the task requires both enabled. | Actions: visit(, {"target_funcs": [{"id": 1404, "entry_ref_id": [128]}, {"id": 1405, "entry_ref_id": [128]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": ["Document", "Loop slideshow"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Loop slideshow"], "ok": true, "seconds": 2.34}, {"index": 1, "kind": "control", "id": 1405, "name": "Restart show if idle for", "pressed": ["Restart show if idle for"], "fuzzy": 0, "retries": 0, "close | Comment: Enabling slideshow looping and restart when idle.
+Step 7: Thought: All requested formatting and slideshow settings are applied and visible. | Actions: (no action) | Comment: Added the reflection, set the text to italic at 28 pt, and enabled slideshow looping and idle restart.
+Step 9: Thought: Open the Format inspector, then inspect the selected shape’s text controls before making any changes. Leave the slideshow toggles untouched. | Actions: click_input(AH, {"button": "left", "double": false}) -> ok | Comment: Opening Format inspector to verify the text formatting.
+Step 10: Thought: Both text settings already match the request, so I should not toggle or change anything. The reflection and slideshow settings are preserved. | Actions: (no action) | Comment: Verified the selected shape’s text is italic at 28 pt; left the reflection and enabled slideshow settings unchanged.
+Step 12: Thought: Open the Document inspector first, then inspect the two checkbox states and only enable any setting that is off. | Actions: click_input(BB, {"button": "left", "double": false}) -> ok | Comment: Opening the Document inspector to verify the slideshow settings.
+Step 13: Thought: Both requested settings are already enabled, so leave them unchanged and finish. | Actions: (no action) | Comment: Verified that Loop slideshow and Restart show if idle are enabled; made no changes.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape shows a reflection, and its text is italic at 28 pt.",
+ "Thought": "Open the Document inspector to check the slideshow settings before toggling them.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable looping and restart when idle if they are off, then verify.",
+ "Comment": "Shape formatting is complete; checking slideshow settings."
+}

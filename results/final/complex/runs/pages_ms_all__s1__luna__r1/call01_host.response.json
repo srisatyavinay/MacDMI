@@ -1,0 +1,10 @@
+{
+ "Observation": "A Pages document contains four lines of text. The Text inspector shows Baskerville, Regular, 11 pt.",
+ "Thought": "The request applies to all text, so the AppAgent should select the document’s text and apply the requested typeface, weight, and size.",
+ "CurrentSubtask": "Change all text in the Pages document to Avenir Next Medium at 13 pt.",
+ "Message": [
+  "Select all document text before changing the font settings.",
+  "Set the font family to Avenir Next, choose the Medium weight, and set the size to 13 pt."
+ ],
+ "Status": "ASSIGN"
+}

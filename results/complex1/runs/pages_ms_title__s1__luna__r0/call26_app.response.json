@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document sidebar is open. Facing Pages is unchecked and visibly disabled; page-size and margin controls are also greyed out. The insertion caret remains in the document body.",
+ "Thought": "The Document settings appear unavailable in the current editing state. I’ll inspect the Section tab for a relevant section-level setting that may explain or enable Facing Pages, without changing content or formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Section settings and, if appropriate, adjust a non-disruptive document or section setting to enable Facing Pages. Then verify that Facing Pages is checked; if enabling it requires a consequential conversion, report the limitation without making that conversion.",
+ "Comment": "Inspecting section settings to find why Facing Pages is disabled."
+}

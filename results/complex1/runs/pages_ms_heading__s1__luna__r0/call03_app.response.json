@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family picker is open and currently shows fonts around G–K; Futura is not visible.",
+ "Thought": "Use the open font menu's type-to-select behavior to jump to Futura, then inspect the resulting controls.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Futura\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select the Futura family, set its style to Medium Italic, set the size to 24 pt, and verify the displayed formatting.",
+ "Comment": "Jumping to Futura in the font picker."
+}

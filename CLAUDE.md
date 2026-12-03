@@ -8,9 +8,9 @@ MacDMI is a macOS port of DMI (Declarative Model Interface, EuroSys '26). An LLM
 
 **Current scope (user decision, 2026-11-30):**
 - **Apps:** Pages, Numbers and Keynote only (version 16.0; bundle IDs `com.apple.Pages`, `com.apple.Numbers`, `com.apple.Keynote`). No Microsoft apps.
-- **Evaluation:** a scaled-down version of the paper's §5 answering the proposal's RQ1–RQ3: 20 tasks (`tasks/iwork.yaml`: 12 hand-written plus 8 OSWorld-W instructions, word for word), three interfaces (S1 GUI-only, S2 GUI + forest, S3 GUI+DMI). Done on 2026-12-01: sweep `main1` (156 runs); results in `docs/RESULTS.md`.
+- **Evaluation:** a scaled-down version of the paper's §5 answering the proposal's RQ1–RQ3: 20 tasks (`tasks/iwork.yaml`: 12 hand-written plus 8 OSWorld-W instructions, word for word), three interfaces (S1 GUI-only, S2 GUI + forest, S3 GUI+DMI). Sweep `main1` (156 runs, 2026-12-01) is history. **Final round (2026-12-03):** 12 single-surface + 18 multi-surface tasks, S1–S4 (S4: retrieved forest slice), Terra ×2 and Luna ×2, prompt v2: sweeps `final/simple` (192 runs) and `final/complex` (288); results in `docs/RESULTS.md`.
 - **Models:** `openai/gpt-6.1-terra` (main, medium effort) and `openai/gpt-6-luna` (small), both through OpenRouter. Use the standard tier, pin the provider, and allow no fallbacks.
-- **Hard limits:** **$30** of API spend in total (OpenRouter key limit, plus the runner stops at $27), and **6 hours** of exclusive Mac time for crawls and runs. Never start a paid or long-running sweep without the user's go-ahead.
+- **Hard limits:** originally **$30** of API spend in total and **6 hours** of exclusive Mac time. On 2026-12-03 the user set the final round's ceiling at **$35 of new spend** from a key usage of $4.21 (`runner --max-key-usage 39.20`); the key's own credit limit was raised to $50, and the runner stops each sweep at $27. The final round used $14.12 of the $35. Never start a paid or long-running sweep without the user's go-ahead.
 
 ## Project log (mandatory)
 
@@ -52,7 +52,7 @@ PYTHONPATH=src .venv/bin/python -m macdmi.eval.failures main1             # RQ3:
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis main1             # all tables/figures -> results/report_main1/
 PYTHONPATH=src .venv/bin/python scripts/walkthrough.py smoke1             # every prompt, image, reply, action of a sweep -> results/smoke1/WALKTHROUGH.md
 PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis --crawl-only      # RQ1 crawl tables -> docs/results/crawl_summary.md
-PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis main1 --paper paper/generated   # paper figures, tables, number macros
+PYTHONPATH=src .venv/bin/python -m macdmi.eval.analysis final/complex --paper paper/generated --paper-tag Complex   # paper outputs (also final/simple ... --paper-tag Simple)
 cd paper && tectonic macdmi.tex                                          # project report PDF (acmart, IEEE refs)
 .venv/bin/python paper/poster/build_poster.py                            # 30x40 in poster from the course template -> paper/poster/macdmi_poster.pptx
 PYTHONPATH=src .venv/bin/python -m macdmi.server pages                    # MCP server (stdio)

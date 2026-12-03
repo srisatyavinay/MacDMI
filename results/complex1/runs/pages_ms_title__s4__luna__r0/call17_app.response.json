@@ -1,0 +1,14 @@
+{
+ "Observation": "The document is still in word-processing mode with Document Body on. Facing Pages is visibly off and disabled. The body text is active, with the insertion point at the end; the heading is not currently selected. The prior conversion prompt warned it would remove the document body, so I will not convert the document.",
+ "Thought": "First select the heading paragraph so I can apply its font settings in the Text sidebar. I’ll avoid the destructive document conversion; Facing Pages remains unavailable in this mode.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "D",
+   "Args": "{\"start\":1,\"end\":1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected heading to Georgia Bold at 28 pt using the Text sidebar, then check whether Facing Pages can be enabled without converting or removing document content.",
+ "Comment": "Selecting the heading paragraph before formatting."
+}

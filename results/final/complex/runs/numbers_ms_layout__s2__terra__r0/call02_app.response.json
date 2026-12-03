@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected with 1 header row, 1 header column, and no footer rows.",
+ "Thought": "Set the header row count first using the visible table inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header rows to 2, header columns to 2, and footer rows to 1; verify the existing last row remains in place.",
+ "Comment": "Opening the header row count menu."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape is visibly lighter, and its text controls show 22 pt with bold off.",
+ "Thought": "Set the selected shape’s text to 36 pt and turn on bold.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting and opacity.",
+ "Comment": "Applying 36 pt bold text."
+}

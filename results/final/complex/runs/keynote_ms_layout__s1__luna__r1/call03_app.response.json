@@ -1,0 +1,24 @@
+{
+ "Observation": "The Milestones shape is selected. Arrange is open, its angle is 0°, and a reflection is visibly present beneath the shape.",
+ "Thought": "Set the selected shape’s angle to 30°, then open Text to adjust its text size.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30°\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text size to 36 pt, then configure the presentation to play automatically when opened in Document settings and verify the setting.",
+ "Comment": "Set the rotation to 30° and opened the Text inspector."
+}

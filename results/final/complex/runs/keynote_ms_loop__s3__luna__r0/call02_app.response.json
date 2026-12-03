@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is “Milestones.” Its Reflection checkbox is visible and off; the Text inspector and slideshow settings are not currently shown.",
+ "Thought": "Turn on reflection on the selected shape first. Then I can inspect the text formatting state before applying italic and 28 pt, and set the slideshow options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Verify reflection is on. (2) Inspect and set the selected shape’s text to italic at 28 pt. (3) Turn on Loop slideshow and Restart show if idle.",
+ "Comment": "Adding reflection to the selected shape."
+}

@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected Milestones shape now has a visible reflection. Its text is 22 pt and italic is off.",
+ "Thought": "Set the selected shape’s text to 28 pt and italic, then open document settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slideshow looping and restart when idle, then verify.",
+ "Comment": "Formatting the shape text and opening document settings."
+}

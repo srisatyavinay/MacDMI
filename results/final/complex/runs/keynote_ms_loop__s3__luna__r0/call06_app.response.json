@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape shows a reflection beneath it, and its Text inspector shows Medium Italic at 28 pt with italic enabled. Slideshow loop and idle-restart settings remain to be set.",
+ "Thought": "Access the two slideshow checkboxes in the Document inspector via the toolbar Document subtree. These are toggles, and the task requires both enabled.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404,\"entry_ref_id\":[128]},{\"id\":1405,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Observe that Loop slideshow and Restart show if idle are enabled, then finish.",
+ "Comment": "Enabling slideshow looping and restart when idle."
+}

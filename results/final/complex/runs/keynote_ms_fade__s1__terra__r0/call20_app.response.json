@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu contains “Show Slide Numbers on All Slides.”",
+ "Thought": "This command directly enables slide numbers across the presentation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that slide numbers are enabled and the shape settings remain correct.",
+ "Comment": "Enabling slide numbers on all slides."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected range appears to be B2:B6. The Table format panel is open, and the table currently has zero footer rows.",
+ "Thought": "Apply bold, 14 pt, and cell text wrapping to the selected cells, then set the footer row count to one so the table’s last row becomes its footer.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1579,\"entry_ref_id\":[7]},{\"id\":1577,\"text\":\"14\",\"entry_ref_id\":[7]},{\"id\":1685,\"entry_ref_id\":[7]},{\"id\":68}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the screen to confirm the selected cells are bold at 14 pt with wrapping enabled and the table has one footer row.",
+ "Comment": "Applying the requested cell formatting and setting one footer row."
+}

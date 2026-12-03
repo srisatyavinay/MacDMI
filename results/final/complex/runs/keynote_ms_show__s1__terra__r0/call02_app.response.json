@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open with the Format inspector displayed.",
+ "Thought": "Presentation playback and slide-number settings are likely in the Document inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the requested settings in the Document inspector.",
+ "Comment": "Opening presentation settings."
+}

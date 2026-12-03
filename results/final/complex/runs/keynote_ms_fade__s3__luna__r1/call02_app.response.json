@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected blue “Milestones” shape is active. Its opacity field currently reads 100%, and the Arrange inspector tab is available.",
+ "Thought": "Set the opacity to 40% directly, then open Arrange to access the rotation and height controls while keeping the shape selected.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set rotation to 15° and height to 250 pt using Arrange controls, then show slide numbers on all slides and verify the result.",
+ "Comment": "Setting opacity to 40% and opening the Arrange inspector."
+}

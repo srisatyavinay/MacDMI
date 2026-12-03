@@ -1,0 +1,19 @@
+{
+ "Observation": "Loop slideshow is enabled, and the selected shape appears translucent. The presentation has one slide.",
+ "Thought": "The slide format inspector may contain a slide-number option. Select the slide and open Format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable the slide number option, then verify it.",
+ "Comment": "Opening slide formatting to find slide-number settings."
+}

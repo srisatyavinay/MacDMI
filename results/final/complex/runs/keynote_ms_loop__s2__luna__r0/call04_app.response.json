@@ -1,0 +1,19 @@
+{
+ "Observation": "The Document inspector is open. “Loop slideshow” and “Restart show if idle for” are both off; the selected shape remains visible on the slide.",
+ "Thought": "Enable both requested slideshow options. The restart interval can remain at its existing 15-minute setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that both slideshow checkboxes are on, then finish.",
+ "Comment": "Enabling slideshow looping and idle restart."
+}

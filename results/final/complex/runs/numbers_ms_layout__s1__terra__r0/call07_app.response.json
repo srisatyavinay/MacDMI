@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has two header columns and two header rows. The footer count menu is open with 0 selected.",
+ "Thought": "Select one footer row to convert the existing last row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the footer count and last row.",
+ "Comment": "Setting one footer row."
+}

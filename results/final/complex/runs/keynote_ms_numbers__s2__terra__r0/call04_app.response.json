@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is checked, and the Slide menu offers Show Slide Numbers on All Slides.",
+ "Thought": "Choose the menu command to enable slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers are shown, then finish.",
+ "Comment": "Enabling slide numbers on all slides."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape is open in the Arrange tab. The reflection is visible beneath it, and the angle field currently reads 0°.",
+ "Thought": "Set the rotation angle to 30°, commit it, then open Text to change the font size.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the Milestones shape text to 36 pt, then open Document settings and enable automatic play on open. Verify the settings before finishing.",
+ "Comment": "Setting the shape rotation and opening its text controls."
+}

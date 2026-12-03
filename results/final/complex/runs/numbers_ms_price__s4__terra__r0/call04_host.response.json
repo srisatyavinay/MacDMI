@@ -1,0 +1,7 @@
+{
+ "Observation": "The selected prices display as currency and are bold and right-aligned. The text inspector shows 14 pt.",
+ "Thought": "All requested formatting is visible on the selected prices.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

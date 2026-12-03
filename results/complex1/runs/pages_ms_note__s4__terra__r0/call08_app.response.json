@@ -1,0 +1,14 @@
+{
+ "Observation": "Screen View is off, the formatted line remains selected, and Facing Pages is off.",
+ "Thought": "The Facing Pages control is now enabled, so turn it on.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on.",
+ "Comment": "Enabling facing pages."
+}

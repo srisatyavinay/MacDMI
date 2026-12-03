@@ -1,0 +1,14 @@
+{
+ "Observation": "B2:B6 is selected, and the table has six rows with no footer row.",
+ "Thought": "Convert the existing last row to a footer first, then format the selected cells so the footer cell retains the formatting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":68}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the footer and selection, then set bold, 14 pt, and wrapping; verify B6.",
+ "Comment": "Converting the last row to a footer."
+}

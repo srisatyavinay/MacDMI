@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family picker is open and currently shows fonts from Gujarati through Kohinoor Bangla; Courier New is not visible.",
+ "Thought": "Use the menu’s type-to-select behavior to jump to Courier New. Then I can set the weight and size and turn on facing pages.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Courier New\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New, set Bold and 16 pt, then enable facing pages in document settings and verify the changes.",
+ "Comment": "Jumping to Courier New in the open font menu."
+}

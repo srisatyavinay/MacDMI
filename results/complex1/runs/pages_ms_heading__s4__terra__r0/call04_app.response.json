@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is Futura Medium Italic, currently 11 pt.",
+ "Thought": "The inspector's font size field is available in the navigation forest, so I will set it to 24 pt.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"24\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text is 24 pt.",
+ "Comment": "Setting the font size to 24 pt."
+}

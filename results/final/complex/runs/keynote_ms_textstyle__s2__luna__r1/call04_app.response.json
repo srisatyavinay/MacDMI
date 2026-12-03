@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected, and its text appears bold and italic. Arrange is open; the width field currently reads 200 pt.",
+ "Thought": "Set the selected shape's width to 400 pt, then verify the updated value and size on screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the width field and selected shape show 400 pt wide, then finish.",
+ "Comment": "Changing the Milestones shape width to 400 pt."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Screen View is off, and Facing Pages is available and currently off. The heading formatting was applied earlier.",
+ "Thought": "Enable Facing Pages now that page-view settings are available.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on.",
+ "Comment": "Enabling facing pages."
+}

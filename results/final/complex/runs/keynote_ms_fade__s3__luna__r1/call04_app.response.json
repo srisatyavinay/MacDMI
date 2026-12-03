@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected blue “Milestones” shape is shown at 250 pt tall and rotated 15°. The Arrange inspector is open. Slide numbers have not yet been enabled.",
+ "Thought": "The size and rotation changes are visible. Use the functional Slide menu command to show slide numbers on all slides, then verify the result.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that slide numbers are shown on all slides, then finish.",
+ "Comment": "Enabling slide numbers for all slides."
+}

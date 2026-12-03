@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected, and the Arrange inspector shows a height of 250 pt and a rotation of 15°. The remaining task is to show slide numbers on all slides.",
+ "Thought": "Open the Document inspector to look for the presentation-wide slide-number option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document controls and enable slide numbers for all slides.",
+ "Comment": "The shape dimensions and rotation are set; opening Document settings for slide numbers."
+}

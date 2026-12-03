@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected text is now Futura Medium at 11 pt; italic is off.",
+ "Thought": "Enable italic for the Medium face and set the size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text is Futura Medium Italic at 24 pt.",
+ "Comment": "Applying italic and 24 pt."
+}

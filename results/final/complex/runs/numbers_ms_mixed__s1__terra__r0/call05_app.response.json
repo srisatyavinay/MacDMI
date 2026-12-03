@@ -1,0 +1,34 @@
+{
+ "Observation": "B2:B6 remains selected, and row 6 is the footer. The font typeface is mixed; bold appears on because the footer cell is bold, while the other four cells are not. Wrap is off and size is 10 pt.",
+ "Thought": "Toggle bold off and back on to apply it uniformly, then set 14 pt and enable wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify formatting across the selected cells.",
+ "Comment": "Applying bold, 14 pt and wrapping to the selected range."
+}

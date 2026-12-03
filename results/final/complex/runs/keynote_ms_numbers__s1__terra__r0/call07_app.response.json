@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide-number checkbox remains off and appears disabled. The presentation contains one slide.",
+ "Thought": "The document inspector may have a presentation-wide slide-number setting that must be enabled first.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable the presentation-wide slide-number option, then verify it.",
+ "Comment": "Checking document-wide slide-number settings."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted. Baskerville has been applied; the inspector still shows Regular at 11 pt. Facing Pages is not yet enabled.",
+ "Thought": "I’ll enable Facing Pages through its document control. I’ll then set the size and investigate whether Baskerville offers a SemiBold typeface before finishing.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected sentence to 18 pt and determine/apply Baskerville SemiBold if available; verify Facing Pages is on.",
+ "Comment": "Turning on Facing Pages."
+}

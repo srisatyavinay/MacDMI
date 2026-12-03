@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape is shown as 400.0 points wide in its canvas control, while the Text tab is active. The Arrange tab is available for the requested confirmation.",
+ "Thought": "Open Arrange and inspect the width field there; the canvas already suggests it is 400 pt, so change it only if the Arrange value differs.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the width value in Arrange; if it is not 400 pt, set it to 400 pt, then confirm the displayed value.",
+ "Comment": "Opening Arrange to verify the selected shape’s width."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, and Avenir Next is visible in the font menu.",
+ "Thought": "Select the requested font family, then set its style and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font style to Medium and size to 13 pt, then verify.",
+ "Comment": "Choosing Avenir Next."
+}

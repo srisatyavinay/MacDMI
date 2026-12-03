@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu is open. The only slide’s Slide Number checkbox is off.",
+ "Thought": "The slide layout may need its slide-number placeholder enabled before the slide can show it. Open the layout editor to inspect it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the layout’s slide-number placeholder, then enable it on the slide and verify.",
+ "Comment": "Inspecting the slide layout’s numbering settings."
+}

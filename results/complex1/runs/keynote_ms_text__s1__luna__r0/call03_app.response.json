@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected shape contains the text “Milestones.” In the Text inspector, bold is off and the font size is 22 pt; the previous step entered 70% opacity.",
+ "Thought": "Set the font size to 36 pt and turn bold on, then check the updated screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify bold and 36 pt are applied to the selected shape’s text, and verify the opacity setting if visible.",
+ "Comment": "Applying 36 pt bold formatting to the selected shape’s text."
+}

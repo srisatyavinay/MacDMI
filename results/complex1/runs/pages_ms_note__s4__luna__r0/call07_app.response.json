@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is visibly selected. In the Document sidebar, Facing Pages is off and shown as a checkbox.",
+ "Thought": "The selected line is active now, so I’ll try enabling the visible Facing Pages checkbox and then verify its state.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages is on; if it is, finish.",
+ "Comment": "Enabling Facing Pages."
+}

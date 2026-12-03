@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document settings are open. The selected Milestones shape shows a 30° rotation, and the Automatically play upon open checkbox is currently off.",
+ "Thought": "Rotation, reflection, and text size were handled in prior steps. I’ll enable automatic playback on open and verify that it is on.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm Automatically play upon open is enabled, then finish.",
+ "Comment": "Enabling automatic playback on open."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Screen View is off, and Facing Pages is available and currently unchecked. The selected sentence was previously formatted as Baskerville SemiBold, 18 pt.",
+ "Thought": "Enable the now-available Facing Pages setting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on.",
+ "Comment": "Turning on facing pages."
+}

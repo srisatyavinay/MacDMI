@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change all the text to Avenir Next Medium at 13 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: To apply the change to all document text rather than just the current insertion point, select all text in the document first. Then I can set the family, typeface, and size in the sidebar. | Actions: click_input(D, {"button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "cmd+a"}) -> ok | Comment: Selecting all document text before changing its formatting.
+Step 3: Thought: Set the selected text's font family to Avenir Next through its functional control in the navigation forest. Then I can set the typeface and size after checking the updated screen. | Actions: visit(, {"target_funcs": [{"id": 114}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 114, "name": "Avenir Next", "pressed": ["Font family", "Avenir Next"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font family", "Avenir Next"], "ok": true, "seconds": 2.2}], "dropped": [], "seconds": 2.2} | Comment: Choosing Avenir Next for the selected document text.
+Step 4: Thought: Set the selected text's typeface to Medium, then change the visible font-size field to 13 pt. | Actions: visit(, {"target_funcs": [{"id": 340}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 340, "name": "Medium", "pressed": ["Font typeface", "Medium"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Font typeface", "Medium"], "ok": true, "seconds": 2.16}], "dropped": [], "seconds": 2.16} | Comment: Applying Avenir Next Medium to the selected text.
+Step 5: Thought: Set the font size field to 13 pt for the selected text, then verify the result on the next screen. | Actions: set_edit_text(P, {"text": "13 pt"}) -> ok | Comment: Changing the selected text size to 13 pt.
+Step 6: Thought: The font family, typeface, and size all match the request, and the selected text shows the change took effect. | Actions: (no action) | Comment: Changed the selected document text to Avenir Next Medium at 13 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

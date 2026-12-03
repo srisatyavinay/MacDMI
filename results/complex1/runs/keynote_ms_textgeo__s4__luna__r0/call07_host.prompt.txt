@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected shape's text italic at 40 pt, and make the shape 400 pt wide.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll locate the functional controls for text size and shape width, then apply italic formatting, set the size and width, and verify the result. | Actions: search_controls(, {"query": "font size for selected text"}) -> ok {"ok": true, "query": "font size for selected text", "hits": [2116, 2117, 2114, 2115, 578, 584, 2099, 583, 579, 581]} | Comment: Looking up the text-size control.
+Step 3: Thought: I’ll apply italic formatting and set the font size to 40 pt on the selected shape’s text, then handle its width in the Arrange inspector. | Actions: visit(, {"target_funcs": [{"id": 2119, "entry_ref_id": [4]}, {"id": 2116, "text": "40", "entry_ref_id": [4]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2119, "name": "italic", "pressed": ["Text", "italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 2.21}, {"index": 1, "kind": "edit", "id": 2116, "name": "Font size", "pressed": ["Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 1.86 | Comment: Applying italic and 40 pt text formatting to the selected shape.
+Step 4: Thought: I’ll find the Arrange inspector’s width control, then set it to 400 pt and verify the updated size. | Actions: search_controls(, {"query": "shape width size Arrange inspector"}) -> ok {"ok": true, "query": "shape width size Arrange inspector", "hits": [2070, 2072, 2069, 2105, 2104, 2096, 779, 2064, 2066, 2063]} | Comment: Italic and 40 pt text formatting are applied; locating the shape-width control.
+Step 5: Thought: The text-formatting changes are confirmed. I’ll set the selected shape’s width to 400 pt using its Arrange width field. | Actions: visit(, {"target_funcs": [{"id": 2072, "text": "400", "entry_ref_id": [5]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 2072, "name": "", "pressed": ["Arrange", ""], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Arrange", ""], "ok": true, "seconds": 2.66}], "dropped": [], "seconds": 2.66} | Comment: Setting the selected shape’s width to 400 pt.
+Step 6: Thought: The requested text formatting and shape width are both applied and confirmed. | Actions: (no action) | Comment: Set the “Milestones” text to italic at 40 pt and the shape width to 400 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

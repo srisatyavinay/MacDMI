@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape is rotated 30° and shows its reflection; the Text inspector previously showed 36 pt. In Document settings, “Automatically play upon open” is currently off.",
+ "Thought": "Enable automatic playback by turning on the visible checkbox. Then I’ll verify the setting changed before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that “Automatically play upon open” is on, then finish.",
+ "Comment": "Enabling automatic playback when the presentation is opened."
+}

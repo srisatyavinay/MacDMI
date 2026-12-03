@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the text in the selected shape bold and italic at 40 pt, and make the shape 400 pt wide.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Open the Text tab to access text formatting controls for the selected shape. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Opening text formatting for the selected Milestones shape.
+Step 3: Thought: Turn on bold and italic and set the font size to 40 pt. Then switch to Arrange to set the selected shape's width and verify the result. | Actions: click_input(Q, {"button": "left", "double": false}) -> ok; click_input(R, {"button": "left", "double": false}) -> ok; set_edit_text(O, {"text": "40 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying bold, italic, and 40 pt text formatting.
+Step 4: Thought: The text formatting is visibly applied. I’ll open Arrange to set the shape width to 400 pt. | Actions: click_input(H, {"button": "left", "double": false}) -> ok | Comment: Text formatting is applied; opening Arrange to resize the shape.
+Step 5: Thought: Set the selected shape’s width to 400 pt and commit the value, then verify the displayed width. | Actions: set_edit_text(R, {"text": "400 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Setting the Milestones shape width to 400 pt.
+Step 6: Thought: The width field now displays 400 pt, and the shape’s displayed width matches the updated value. Together with the previously observed bold, italic, 40 pt text formatting, the requested changes are complete. | Actions: (no action) | Comment: Formatted the Milestones text as bold and italic at 40 pt and set the shape width to 400 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected. Reflection is off and object opacity is 100%.",
+ "Thought": "Enable reflection and set the object's opacity using the Style controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":28},{\"id\":34,\"text\":\"60%\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the rotation to 45° in Arrange, then verify.",
+ "Comment": "Applying reflection and 60% opacity."
+}

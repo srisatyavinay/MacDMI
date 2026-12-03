@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open around the B–D fonts, and the document text remains selected. Avenir Next is earlier in the list.",
+ "Thought": "Scroll the font list upward toward Avenir Next, then select it and apply Medium and 13 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\":-8}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next, choose Medium, and set the font size to 13 pt; verify the applied formatting.",
+ "Comment": "Scrolling upward to the Avenir Next font."
+}

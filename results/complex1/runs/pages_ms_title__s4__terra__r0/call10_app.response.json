@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu shows that Screen View is active, which disables Facing Pages.",
+ "Thought": "Exit Screen View so the document's page-layout settings become available.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages and verify the setting.",
+ "Comment": "Switching from Screen View to page view."
+}

@@ -1,0 +1,8 @@
+{
+ "Observation": "The Document inspector shows “Loop slideshow” and “Restart show if idle for” both checked (on).",
+ "Thought": "Both requested slideshow settings are visibly enabled, so no changes are needed.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Verified that slideshow looping and restart when idle are both enabled."
+}

@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll enable reflection on the selected shape first, then inspect the result before handling text formatting and slideshow settings. | Actions: visit(, {"target_funcs": [{"id": 28}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 28, "name": "", "pressed": [""], "fuzzy": 0, "retries": 0, "closed": 0, "path": [""], "ok": true, "seconds": 1.42}], "dropped": [], "seconds": 1.42} | Comment: Enabling reflection on the selected shape.
+Step 3: Thought: Reflection is confirmed. I’ll apply italic to the selected shape’s text, then inspect the screen before setting its size and slideshow options. | Actions: visit(, {"target_funcs": [{"id": 2119}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 2119, \"name\": \"italic\", \"pressed\": [], \"fuzzy\": 0, \"retries\": 0, \"closed\": 0, \"o {"ok": false, "results": [{"index": 0, "kind": "control", "id": 2119, "name": "italic", "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0, "ok": false, "error": {"code": "PARSE_ERROR", "message": "node 2119 is in a shared subtree; entry_ref_id is required"}, "seconds": 0.0}], "dropped": [], "seconds": 0.0} | Comment: Reflection is enabled; applying italic to the shape’s text.
+Step 4: Thought: Apply italic through the required shared-subtree reference, then inspect the updated screen before setting the font size and slideshow options. | Actions: visit(, {"target_funcs": [{"id": 2119, "entry_ref_id": [4]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2119, "name": "italic", "pressed": ["Text", "italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 2.4}], "dropped": [], "seconds": 2.4} | Comment: Retrying italic with its required subtree reference.
+Step 5: Thought: Italic is confirmed on, so I’ll leave it unchanged and set the selected text’s font size to 28 pt. | Actions: set_edit_text(O, {"text": "28 pt"}) -> ok | Comment: Setting the selected shape’s text size to 28 pt.
+Step 6: Thought: The formatting requirements are visibly satisfied. I’ll open the Document inspector to check the current slideshow settings before changing them, since the loop and idle-restart controls are toggles. | Actions: click_input(BB, {"button": "left", "double": false}) -> ok | Comment: Reflection and text formatting are complete; opening Document settings.
+Step 7: Thought: Enable both requested slideshow options. The existing timeout can remain unchanged because no duration was specified. | Actions: set_toggle_state(J, {"on": true}) -> ok; set_toggle_state(K, {"on": true}) -> ok | Comment: Turning on looping and idle restart.
+Step 8: Thought: All requested changes have been applied and their effects are reflected in the current state. | Actions: (no action) | Comment: Added the reflection, formatted the text as italic at 28 pt, and enabled looping and idle restart.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

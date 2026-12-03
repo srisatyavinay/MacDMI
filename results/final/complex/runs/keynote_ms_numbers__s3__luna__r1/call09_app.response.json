@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected blue “Milestones” shape is shown in the Style inspector, and its opacity field currently reads 100%, not 50%.",
+ "Thought": "The visible opacity field is the control for the selected shape. I’ll set it to 50% and verify the result on the next screen, without changing slide numbers or looping.",
+ "Actions": [
+  {
+   "Function": "set_texts",
+   "ControlLabel": "AD",
+   "Args": "{\"text\":\"50%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the selected shape’s opacity displays 50%, then finish.",
+ "Comment": "Setting the selected shape’s opacity to 50%."
+}

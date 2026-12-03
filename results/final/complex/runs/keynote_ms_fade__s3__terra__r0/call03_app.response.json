@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s height is 250 pt and its rotation is 15°. A slide number is visible.",
+ "Thought": "The shape looks translucent, but I should verify the opacity value in the Style inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the opacity, then finish.",
+ "Comment": "Height, rotation, and slide numbering are visible."
+}

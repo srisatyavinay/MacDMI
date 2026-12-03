@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape “Milestones” is at 100% opacity. The slide is selected, and the Format inspector is open.",
+ "Thought": "Set the selected shape’s opacity to 50% in the visible field. Then use the navigation forest to enable slide numbers on all slides and slideshow looping.",
+ "Actions": [
+  {
+   "Function": "set_texts",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"50%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the opacity change. Then show slide numbers on all slides and enable looping in the Document settings.",
+ "Comment": "Setting the selected shape opacity to 50%."
+}

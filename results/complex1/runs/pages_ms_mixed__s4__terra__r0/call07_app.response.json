@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is Baskerville SemiBold at 18 pt. The Document inspector is not open, so the Facing Pages state is not yet visible.",
+ "Thought": "Open the Document inspector to check the checkbox before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check Facing Pages and turn it on if needed.",
+ "Comment": "The sentence formatting is complete."
+}

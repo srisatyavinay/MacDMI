@@ -1,0 +1,14 @@
+{
+ "Observation": "The Footer Rows menu is open with options 0 through 5; option 1 is visible. The Region cells remain selected.",
+ "Thought": "Choose one footer row, then inspect the updated sidebar and selected-cell formatting controls before applying bold, 14 pt, and wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the footer row is set to 1. Open the Text formatting controls and apply bold, 14 pt, and text wrapping to the selected Region cells.",
+ "Comment": "Setting the footer row count to one."
+}

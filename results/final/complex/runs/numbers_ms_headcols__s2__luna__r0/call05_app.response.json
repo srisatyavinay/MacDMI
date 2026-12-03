@@ -1,0 +1,24 @@
+{
+ "Observation": "Row 1 is selected, and the Text inspector is open. Its current formatting is bold, 10 pt, not italic, and not centered, so the header-only selection is ready to format.",
+ "Thought": "Set the selected header row’s font size to 18 pt, enable italic, and center its text. Leave the existing bold setting unchanged.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"18 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BG",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the header row is italic, 18 pt, and centered, and that the table still has 2 header columns.",
+ "Comment": "Applying italic, 18 pt, and centered formatting to the selected header row."
+}

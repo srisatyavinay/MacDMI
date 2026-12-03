@@ -2,29 +2,35 @@
 (the same Data and definitions as analysis.py). The LaTeX paper only \\input{}s these files, so no result
 in it is typed by hand.
 
-    python -m macdmi.eval.analysis main1 --paper paper/generated
+    python -m macdmi.eval.analysis final/complex --paper paper/generated --paper-tag Complex
+    python -m macdmi.eval.analysis final/simple --paper paper/generated --paper-tag Simple
+
+A tag suffixes the run-dependent files (tab_main_complex.tex, ...) and prefixes their macros (\\ComplexSRTerraGui);
+the topology and stability outputs (tab_build, tab_stability, numbers_build) do not depend on the runs.
 """
 from __future__ import annotations
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
+from types import SimpleNamespace
 from pathlib import Path
 
-from .analysis import (APPS, COLORS, GRID, INK, INK2, MODEL_NAMES, ROOT_DIR, SETTING_NAMES, Data, GUI_FUNCS,
+from .analysis import (APPS, COLORS, GRID, INK, INK2, MODEL_NAMES, RETRIEVED, ROOT_DIR, Data, GUI_FUNCS,
                        failure_rows, mean, normalized_core_steps, summary)
 from .tasks import load_tasks
 
-SHORT = {"s1": "GUI-only", "s2": "GUI-only + forest", "s3": "GUI+DMI"}
-MAC = {"s1": "Gui", "s2": "Forest", "s3": "Dmi"}
-TIER = {"single-step": "single", "deep-navigation": "deep", "stateful": "stateful", "multi-step": "multi"}
+SHORT = {"s1": "GUI-only", "s2": "GUI-only + forest", "s3": "GUI+DMI", "s4": "GUI+DMI (retrieved)"}
+MAC = {"s1": "Gui", "s2": "Forest", "s3": "Dmi", "s4": "Ret"}  # setting names in macros (no digits in TeX names)
+TIER = {"single-step": "single", "deep-navigation": "deep", "stateful": "stateful", "multi-step": "multi",
+        "multi-surface": "multi-surface"}
 # OSWorld-W task labels used in docs/TASKS_OSWORLD_W.md, keyed by the task id prefix
 OSWORLD_LABEL = {"0e763496": "W3", "ecc2413d": "W9", "4188d3a4": "E2", "51b11269": "E3", "abed40dc": "E9",
-                 "ecb0df7a": "E11", "9ec204e4": "P5", "ce88f674": "P7"}  # setting names in macros (no digits in TeX names)
+                 "ecb0df7a": "E11", "9ec204e4": "P5", "ce88f674": "P7"}
 APP_NAME = {"pages": "Pages", "numbers": "Numbers", "keynote": "Keynote", "calculator": "Calculator"}
 CONDS = ("relaunch", "resize", "language")
 COND_COLORS = dict(zip(CONDS, (COLORS["s1"], COLORS["s2"], COLORS["s3"])))
 SECTIONS = [("Instructions", lambda c: c["sections"].get("system", 0)),
-            ("Navigation forest", lambda c: c["sections"].get("topology", 0)),
+            ("Navigation forest", lambda c: c["sections"].get("topology", 0) + c["sections"].get(RETRIEVED, 0)),
             ("Control list", lambda c: c["sections"].get("user:Control items on the current screen", 0)),
             ("Screenshots (est.)", lambda c: c.get("image_tokens_est") or 0)]
 SECTION_COLORS = ["#8a8a8a", COLORS["s3"], COLORS["s1"], COLORS["s2"]]
@@ -68,8 +74,22 @@ def _app_calls(d: Data) -> dict:
     return by
 
 
+def settings(d: Data) -> list[str]:
+    return [s for s in SHORT if any(k[1] == s for k in d.groups)]
+
+
+def app_core(d: Data) -> dict:
+    """(model, app) -> normalized core steps over the app's tasks that every setting of the model solved."""
+    out = {}
+    for app in APPS:
+        g = {k: [r for r in v if r["app"] == app] for k, v in d.groups.items()}
+        for mk, x in normalized_core_steps(SimpleNamespace(groups={k: v for k, v in g.items() if v})).items():
+            out[(mk, app)] = x
+    return out
+
+
 # ---- figures ---------------------------------------------------------------------------------------
-def fig_steps_cost(d: Data, out: Path) -> None:
+def fig_steps_cost(d: Data, out: Path, sfx: str = "") -> None:
     """(a) normalized core steps and (b) mean cost per successful run, per model and interface."""
     plt = _plt()
     ncs = normalized_core_steps(d)
@@ -79,32 +99,34 @@ def fig_steps_cost(d: Data, out: Path) -> None:
                lambda m, s: ncs[m].get(s), "{:.2f}"),
               ("(b) Cost per successful run", "US$", lambda m, s: summary(d.groups[(m, s)])["cost"]
                if d.groups.get((m, s)) else None, "{:.3f}")]
+    sets = settings(d)
     for ax, (title, ylabel, val, f) in zip(axes, panels):
-        width = 0.26
-        for i, s in enumerate(("s1", "s2", "s3")):
+        width = 0.8 / len(sets)
+        for i, s in enumerate(sets):
             for j, m in enumerate(models):
                 v = val(m, s)
                 if v is None:
                     continue
-                x = j + (i - 1) * width
+                x = j + (i - (len(sets) - 1) / 2) * width
                 ax.bar(x, v, width * 0.9, color=COLORS[s], label=SHORT[s] if j == 0 else None)
-                ax.text(x, v, f.format(v), ha="center", va="bottom", fontsize=6.5, color=INK)
+                ax.text(x, v, f.format(v), ha="center", va="bottom", fontsize=5.5, color=INK)
         ax.set_xticks(range(len(models)), [MODEL_NAMES[m] for m in models])
         _style(ax, ylabel)
         ax.set_title(title, loc="left", color=INK)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.04))
+    fig.legend(h, l, frameon=False, ncol=len(sets), loc="lower center", bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(out / "fig_steps_cost.pdf", bbox_inches="tight")
+    fig.savefig(out / f"fig_steps_cost{sfx}.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
-def fig_tokens(d: Data, out: Path) -> None:
+def fig_tokens(d: Data, out: Path, sfx: str = "") -> None:
     """Mean prompt tokens per AppAgent call, stacked by section, with the cache-hit share annotated."""
     plt = _plt()
     by = _app_calls(d)
     keys = [k for k in d.configs() if by.get(k)]
-    fig, ax = plt.subplots(figsize=(6.8, 2.2))
+    fig, ax = plt.subplots(figsize=(6.8, 0.8 + 0.22 * len(keys)))
+    right = 0
     for i, k in enumerate(keys):
         left = 0
         for (name, f), col in zip(SECTIONS, SECTION_COLORS):
@@ -117,39 +139,42 @@ def fig_tokens(d: Data, out: Path) -> None:
             left += rest
         hit = mean([(c.get("cached_tokens") or 0) / c["prompt_tokens"] for c in by[k] if c.get("prompt_tokens")])
         ax.text(left + 300, i, f"{left / 1000:.1f}K tokens, {100 * hit:.0f}% cached", va="center", fontsize=6.5, color=INK)
+        right = max(right, left)
     ax.set_yticks(range(len(keys)), [f"{MODEL_NAMES[m].split(' (')[0]}, {SHORT[s]}" for m, s in keys])
     ax.invert_yaxis()
-    ax.set_xlim(0, 45000)
+    ax.set_xlim(0, right * 1.4)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v / 1000:.0f}K"))
     _style(ax, grid_axis="x")
     ax.set_xlabel("Prompt tokens per AppAgent call (mean)", color=INK)
-    ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.45, -0.28), fontsize=6.5)
+    ax.legend(frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.45, -0.9 / (0.8 + 0.22 * len(keys))), fontsize=6.5)
     fig.tight_layout()
-    fig.savefig(out / "fig_tokens.pdf", bbox_inches="tight")
+    fig.savefig(out / f"fig_tokens{sfx}.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
-def fig_per_task(d: Data, out: Path) -> None:
-    """Terra: mean core steps per task (successful runs) in GUI-only vs GUI+DMI, sorted by the difference."""
+def fig_per_task(d: Data, out: Path, sfx: str = "", model: str = "terra") -> None:
+    """One model: mean core steps per task (successful runs) for GUI-only and the DMI settings, sorted by
+    the GUI+DMI minus GUI-only difference (DMI better at the bottom)."""
     plt = _plt()
+    sets = [s for s in ("s1", "s3", "s4") if d.groups.get((model, s))]
+    marks = {"s1": "o", "s3": "D", "s4": "s"}
     rows = []
     for t in sorted({r["task"] for r in d.runs}):
-        v = {s: mean([r["core_steps"] for r in d.groups[("terra", s)] if r["task"] == t and r.get("success")])
-             for s in ("s1", "s3")}
+        v = {s: mean([r["core_steps"] for r in d.groups[(model, s)] if r["task"] == t and r.get("success")]) for s in sets}
         if None not in v.values():
-            rows.append((v["s3"] - v["s1"], t, v["s1"], v["s3"]))
-    rows.sort()
-    fig, ax = plt.subplots(figsize=(3.3, 3.9))
-    for i, (_, t, a, b) in enumerate(rows):
-        ax.plot([a, b], [i, i], color=GRID, linewidth=1.6, zorder=1)
-        ax.scatter(a, i, color=COLORS["s1"], s=14, zorder=2, label=SHORT["s1"] if i == 0 else None)
-        ax.scatter(b, i, color=COLORS["s3"], s=14, zorder=2, marker="D", label=SHORT["s3"] if i == 0 else None)
-    ax.set_yticks(range(len(rows)), [t.replace("_", " ") for _, t, _, _ in rows], fontsize=6.3)
+            rows.append((v[sets[1]] - v["s1"], t, v))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    fig, ax = plt.subplots(figsize=(3.3, 0.9 + 0.17 * len(rows)))
+    for i, (_, t, v) in enumerate(rows):
+        ax.plot([min(v.values()), max(v.values())], [i, i], color=GRID, linewidth=1.6, zorder=1)
+        for s in sets:
+            ax.scatter(v[s], i, color=COLORS[s], s=13, zorder=2, marker=marks[s], label=SHORT[s] if i == 0 else None)
+    ax.set_yticks(range(len(rows)), [t.replace("_", " ") for _, t, _ in rows], fontsize=6.3)
     _style(ax, grid_axis="x")
-    ax.set_xlabel("Core steps (mean of successful Terra runs)", color=INK)
-    ax.legend(frameon=False, fontsize=6.5, ncol=2, loc="lower center", bbox_to_anchor=(0.4, 1.0))
+    ax.set_xlabel(f"Core steps (mean of successful {MODEL_NAMES[model].split(' (')[0]} runs)", color=INK)
+    ax.legend(frameon=False, fontsize=6.3, ncol=len(sets), loc="lower center", bbox_to_anchor=(0.4, 1.0))
     fig.tight_layout()
-    fig.savefig(out / "fig_per_task.pdf", bbox_inches="tight")
+    fig.savefig(out / f"fig_per_task{sfx}.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -188,8 +213,8 @@ def fig_stability(out: Path) -> None:
 
 
 # ---- tables ----------------------------------------------------------------------------------------
-def _tabular(cols: str, header: list[str], rows: list[list], groups: dict | None = None) -> str:
-    lines = [f"\\begin{{tabular}}{{{cols}}}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
+def _tabular(cols: str, header: list[str], rows: list[list], groups: dict | None = None, top: str = "") -> str:
+    lines = [f"\\begin{{tabular}}{{{cols}}}", r"\toprule", *([top] if top else []), " & ".join(header) + r" \\", r"\midrule"]
     for i, r in enumerate(rows):
         if groups and i in groups:
             lines.append(groups[i])
@@ -201,8 +226,8 @@ def tab_main(d: Data) -> str:
     rows = []
     for mk, s in d.configs():
         x = summary(d.groups[(mk, s)])
-        rows.append([MODEL_NAMES[mk].split(" (")[0], "GUI+DMI" if s == "s3" else "GUI-only",
-                     "Nav.\\ forest" if s != "s1" else "--", f"{100 * x['sr']:.1f} ({x['succ']}/{x['n']})",
+        rows.append([MODEL_NAMES[mk].split(" (")[0], "GUI+DMI" if s in ("s3", "s4") else "GUI-only",
+                     {"s1": "--", "s4": "Retrieved slice"}.get(s, "Nav.\\ forest"), f"{100 * x['sr']:.1f} ({x['succ']}/{x['n']})",
                      f"{x['steps']:.2f}", f"{x['time']:.1f}", f"{x['tokens'] / 1000:.1f}K", f"{x['cost']:.4f}"])
     return _tabular("llllrrrr", ["Model", "Interface", "Knowledge", "SR \\% (succ./runs)", "Steps", "Time (s)",
                                  "Tokens", "Cost (\\$)"], rows)
@@ -234,20 +259,37 @@ def tab_stability() -> str:
 
 
 def tab_tasks(d: Data) -> str:
+    """Per task: successes/runs (mean core steps of successful runs) per model and setting."""
     _, tasks = load_tasks()
+    ids = {r["task"] for r in d.runs}
+    tasks = sorted([t for t in tasks if t["id"] in ids], key=lambda t: (APPS.index(t["app"]), t["id"]))
+    models = [m for m in ("terra", "luna") if any(k[0] == m for k in d.groups)]
+    sets, tiers = settings(d), len({t["tier"] for t in tasks}) > 1
     rows, groups = [], {}
-    for t in sorted([t for t in tasks if not t.get("extra")], key=lambda t: (APPS.index(t["app"]), bool(t.get("osworld")))):
+    for t in tasks:
         res = []
-        for s in ("s1", "s2", "s3"):
-            rs = [r for r in d.groups[("terra", s)] if r["task"] == t["id"]]
-            ok = [r for r in rs if r.get("success")]
-            res.append(f"{len(ok)}/{len(rs)}" + (f" ({mean([r['core_steps'] for r in ok]):.1f})" if ok else ""))
-        src = OSWORLD_LABEL.get(t["osworld"][:8], t["osworld"][:8]) if t.get("osworld") else "--"
-        if not rows or rows[-1][0] != APP_NAME[t["app"]]:
-            groups[len(rows)] = f"\\multicolumn{{6}}{{l}}{{\\emph{{{APP_NAME[t['app']]}}}}} \\\\"
-        rows.append([APP_NAME[t["app"]], f"\\texttt{{{tex(t['id'].split('_', 1)[1])}}}", TIER[t["tier"]], src, *res])
-    rows = [r[1:] for r in rows]
-    return _tabular("lllrrr", ["Task", "Tier", "OSW", "GUI-only", "+forest", "GUI+DMI"], rows, groups)
+        for mk in models:
+            for s in sets:
+                rs = [r for r in d.groups.get((mk, s), []) if r["task"] == t["id"]]
+                ok = [r for r in rs if r.get("success")]
+                res.append(f"{len(ok)}/{len(rs)}" + (f" ({mean([r['core_steps'] for r in ok]):.1f})" if ok else ""))
+        if not groups or rows[-1][0] != t["app"]:
+            groups[len(rows)] = f"\\multicolumn{{{1 + tiers + len(res)}}}{{l}}{{\\emph{{{APP_NAME[t['app']]}}}}} \\\\"
+        rows.append([t["app"], f"\\texttt{{{tex(t['id'].split('_', 1)[1])}}}", *([TIER[t["tier"]]] if tiers else []), *res])
+    head = ["Task", *(["Tier"] if tiers else []), *[s.upper() for _ in models for s in sets]]
+    lead = 1 + tiers
+    top = " & ".join([""] * lead + [f"\\multicolumn{{{len(sets)}}}{{c}}{{{MODEL_NAMES[m].split(' (')[0]}}}" for m in models]) + r" \\ " \
+        + " ".join(f"\\cmidrule(lr){{{lead + 1 + i * len(sets)}-{lead + (i + 1) * len(sets)}}}" for i in range(len(models)))
+    return _tabular("l" * lead + "r" * (len(head) - lead), head, [r[1:] for r in rows], groups, top)
+
+
+def tab_apps(d: Data) -> str:
+    """Normalized core steps per app and model, over the app's tasks every setting solved."""
+    ac, sets = app_core(d), settings(d)
+    rows = [[MODEL_NAMES[mk].split(" (")[0], APP_NAME[app], len(x["tasks"]),
+             *[f"{x[s]:.2f}" if x.get(s) is not None else "--" for s in sets]]
+            for mk in ("terra", "luna") for app in APPS if (x := ac.get((mk, app)))]
+    return _tabular("llr" + "r" * len(sets), ["Model", "App", "Tasks", *[s.upper() for s in sets]], rows)
 
 
 def tab_overhead(d: Data) -> str:
@@ -267,53 +309,85 @@ def tab_overhead(d: Data) -> str:
 
 
 # ---- numbers ----------------------------------------------------------------------------------------
-def numbers(d: Data) -> str:
+def numbers(d: Data, P: str = "") -> str:
+    """Run-dependent macros, each prefixed with the batch tag P."""
     m = []
+    sets = settings(d)
     for mk, s in d.configs():
         x = summary(d.groups[(mk, s)])
         key = f"{mk.title()}{MAC[s]}"
-        m += [macro(f"SR{key}", f"{100 * x['sr']:.1f}\\%"), macro(f"Succ{key}", f"{x['succ']}/{x['n']}"),
-              macro(f"Steps{key}", f"{x['steps']:.2f}"), macro(f"Time{key}", f"{x['time']:.1f}"),
-              macro(f"Cost{key}", f"{x['cost']:.3f}"),
-              macro(f"Sd{key}", f"{x['steps_sd']:.2f}" if x["steps_sd"] is not None else "--")]
+        m += [macro(f"{P}SR{key}", f"{100 * x['sr']:.1f}\\%"), macro(f"{P}Succ{key}", f"{x['succ']}/{x['n']}"),
+              macro(f"{P}Steps{key}", f"{x['steps']:.2f}"), macro(f"{P}Time{key}", f"{x['time']:.1f}"),
+              macro(f"{P}Cost{key}", f"{x['cost']:.3f}"),
+              macro(f"{P}Sd{key}", f"{x['steps_sd']:.2f}" if x["steps_sd"] is not None else "--")]
     for mk in ("terra", "luna"):
-        if d.groups.get((mk, "s1")) and d.groups.get((mk, "s3")):
-            c1, c3 = summary(d.groups[(mk, "s1")])["cost"], summary(d.groups[(mk, "s3")])["cost"]
-            m.append(macro(f"CostPremium{mk.title()}", f"{100 * (c3 / c1 - 1):.0f}\\%"))
+        for s in ("s2", "s3", "s4"):
+            if d.groups.get((mk, "s1")) and d.groups.get((mk, s)):
+                c1, c = summary(d.groups[(mk, "s1")])["cost"], summary(d.groups[(mk, s)])["cost"]
+                t1, t = summary(d.groups[(mk, "s1")])["time"], summary(d.groups[(mk, s)])["time"]
+                n1, n = summary(d.groups[(mk, "s1")])["steps"], summary(d.groups[(mk, s)])["steps"]
+                m += [macro(f"{P}CostChange{mk.title()}{MAC[s]}", f"{100 * (c / c1 - 1):+.0f}\\%"),
+                      macro(f"{P}StepsCut{mk.title()}{MAC[s]}", f"{100 * (1 - n / n1):.1f}\\%"),
+                      macro(f"{P}TimeChange{mk.title()}{MAC[s]}", f"{100 * (t / t1 - 1):+.0f}\\%")]
     for mk, x in normalized_core_steps(d).items():
-        for s in ("s1", "s2", "s3"):
+        for s in sets:
             if x.get(s) is not None:
-                m.append(macro(f"Core{mk.title()}{MAC[s]}", f"{x[s]:.2f}"))
-        m.append(macro(f"CommonTasks{mk.title()}", len(x["tasks"])))
+                m.append(macro(f"{P}Core{mk.title()}{MAC[s]}", f"{x[s]:.2f}"))
+                if s != "s1" and x.get("s1"):
+                    m.append(macro(f"{P}CoreCut{mk.title()}{MAC[s]}", f"{100 * (1 - x[s] / x['s1']):.0f}\\%"))
+        m.append(macro(f"{P}CommonTasks{mk.title()}", len(x["tasks"])))
+    for (mk, app), x in app_core(d).items():
+        for s in sets:
+            if x.get(s) is not None:
+                m.append(macro(f"{P}Core{mk.title()}{app.title()}{MAC[s]}", f"{x[s]:.2f}"))
     by = _app_calls(d)
     for k, cs in by.items():
         key = f"{k[0].title()}{MAC[k[1]]}"
-        m += [macro(f"Prompt{key}", f"{mean([c['prompt_tokens'] for c in cs]) / 1000:.1f}K"),
-              macro(f"Cache{key}", f"{100 * mean([(c.get('cached_tokens') or 0) / c['prompt_tokens'] for c in cs if c.get('prompt_tokens')]):.0f}\\%"),
-              macro(f"Latency{key}", f"{mean([c.get('latency_s') for c in cs]):.1f}")]
-    if ("terra", "s1") in by and ("terra", "s3") in by:
-        extra = mean([c["prompt_tokens"] for c in by[("terra", "s3")]]) - mean([c["prompt_tokens"] for c in by[("terra", "s1")]])
-        topo = mean([c["sections"].get("topology", 0) for c in by[("terra", "s3")]])
-        m += [macro("ExtraTokensTerra", f"{extra / 1000:.1f}K"), macro("TopoShareTerra", f"{100 * topo / extra:.0f}\\%")]
+        m += [macro(f"{P}Prompt{key}", f"{mean([c['prompt_tokens'] for c in cs]) / 1000:.1f}K"),
+              macro(f"{P}Cache{key}", f"{100 * mean([(c.get('cached_tokens') or 0) / c['prompt_tokens'] for c in cs if c.get('prompt_tokens')]):.0f}\\%"),
+              macro(f"{P}Latency{key}", f"{mean([c.get('latency_s') for c in cs]):.1f}")]
+    for mk in ("terra", "luna"):
+        for s in ("s2", "s3", "s4"):
+            if (mk, "s1") in by and (mk, s) in by:
+                extra = mean([c["prompt_tokens"] for c in by[(mk, s)]]) - mean([c["prompt_tokens"] for c in by[(mk, "s1")]])
+                topo = mean([c["sections"].get("topology", 0) + c["sections"].get(RETRIEVED, 0) for c in by[(mk, s)]])
+                m += [macro(f"{P}ExtraTokens{mk.title()}{MAC[s]}", f"{extra / 1000:.1f}K"),
+                      macro(f"{P}TopoTokens{mk.title()}{MAC[s]}", f"{topo / 1000:.1f}K")]
     run_cfg = {r["run_id"]: (r["model_key"], r["setting"]) for r in d.runs}
     visits = [a for a in d.actions if a.get("function") == "visit" and a["run_id"] in run_cfg]
-    s3acts = [a for a in d.actions if run_cfg.get(a["run_id"], ("", ""))[1] == "s3" and a.get("function")]
     cmds = [c for a in visits for c in (a.get("result") or {}).get("results", [])]
-    m += [macro("VisitCalls", len(visits)), macro("VisitCmds", len(cmds)), macro("VisitCmdsOk", sum(bool(c.get("ok")) for c in cmds)),
-          macro("GuiShareDmi", f"{100 * sum(a['function'] in GUI_FUNCS for a in s3acts) / len(s3acts):.0f}\\%")]
-    for mk in ("terra", "luna"):
-        rs = [r for r, (m_, s) in run_cfg.items() if m_ == mk and s == "s3"]
-        used = {a["run_id"] for a in visits}
-        if rs:
-            m.append(macro(f"VisitRuns{mk.title()}", f"{sum(r in used for r in rs)}/{len(rs)}"))
-        ok = [r for r in d.groups.get((mk, "s3"), []) if r.get("success")]
-        if ok:
-            one = sum(r.get("steps") == 4 for r in ok)
-            m += [macro(f"OneShot{mk.title()}", f"{one}/{len(ok)}"), macro(f"OneShotPct{mk.title()}", f"{100 * one / len(ok):.0f}\\%")]
-    m += [macro("Runs", len(d.runs)), macro("Failures", len(failure_rows(d))),
-          macro("Excluded", len(failure_rows(d, harness=True))),
-          macro("SweepCost", f"{sum(r.get('cost') or 0 for r in d.runs):.2f}"),
-          macro("SweepCalls", sum(r.get("llm_calls") or 0 for r in d.runs))]
+    m += [macro(f"{P}VisitCalls", len(visits)), macro(f"{P}VisitCmds", len(cmds)),
+          macro(f"{P}VisitCmdsOk", sum(bool(c.get("ok")) for c in cmds))]
+    for code, n in Counter((c.get("error") or {}).get("code") for c in cmds if not c.get("ok")).items():
+        m.append(macro(f"{P}VisitFail{str(code).title().replace('_', '')}", n))
+    used = {a["run_id"] for a in visits}
+    searched = {a["run_id"] for a in d.actions if a.get("function") == "search_controls"}
+    for s in ("s3", "s4"):
+        acts = [a for a in d.actions if run_cfg.get(a["run_id"], ("", ""))[1] == s and a.get("function")]
+        if acts:
+            m.append(macro(f"{P}GuiShare{MAC[s]}", f"{100 * sum(a['function'] in GUI_FUNCS for a in acts) / len(acts):.0f}\\%"))
+        for mk in ("terra", "luna"):
+            key = f"{mk.title()}{MAC[s]}"
+            rs = [r for r, ms in run_cfg.items() if ms == (mk, s)]
+            if rs:
+                m.append(macro(f"{P}VisitRuns{key}", f"{sum(r in used for r in rs)}/{len(rs)}"))
+                if s == "s4":
+                    m.append(macro(f"{P}SearchRuns{key}", f"{sum(r in searched for r in rs)}/{len(rs)}"))
+            ok = [r for r in d.groups.get((mk, s), []) if r.get("success")]
+            if ok:
+                one = sum(r.get("steps") == 4 for r in ok)
+                m += [macro(f"{P}OneShot{key}", f"{one}/{len(ok)}"), macro(f"{P}OneShotPct{key}", f"{100 * one / len(ok):.0f}\\%")]
+    m += [macro(f"{P}Runs", len(d.runs)), macro(f"{P}Tasks", len({r['task'] for r in d.runs})),
+          macro(f"{P}Failures", len(failure_rows(d))), macro(f"{P}Excluded", len(d.set_aside)),
+          macro(f"{P}SweepCost", f"{sum(r.get('cost') or 0 for r in d.runs):.2f}"),
+          macro(f"{P}SweepCalls", sum(r.get("llm_calls") or 0 for r in d.runs)),
+          macro(f"{P}RunHours", f"{sum(r['ended'] - r['started'] for r in d.runs if r.get('started') and r.get('ended')) / 3600:.1f}")]
+    return "% generated by macdmi.eval.paper_outputs; do not edit\n" + "\n".join(m) + "\n"
+
+
+def build_numbers(d: Data) -> str:
+    """Topology and stability macros (independent of the runs)."""
+    m = []
     from ..model.build import load_config
     for app in ("pages", "numbers", "keynote"):
         v = load_config(app)["version"]
@@ -327,9 +401,6 @@ def numbers(d: Data) -> str:
                 if not tag:
                     m += [macro(f"CrawlMin{key}", f"{meta['crawl_seconds'] / 60:.0f}"), macro(f"Probes{key}", sum(c.get("probes", 0) for c in meta["contexts"])),
                           macro(f"Relaunch{key}", sum(c.get("restore_reset", 0) for c in meta["contexts"]))]
-    starts, ends = [r["started"] for r in d.runs if r.get("started")], [r["ended"] for r in d.runs if r.get("ended")]
-    if starts and ends:
-        m.append(macro("SweepMinutes", f"{(max(ends) - min(starts)) / 60:.0f}"))
     rng = lambda xs, f="{:.0f}": f"{f.format(min(xs))}--{f.format(max(xs))}"
     metas = [json.loads((d.topo_root / a / load_config(a)["version"] / "crawl_meta.json").read_text())
              for a in ("pages", "numbers", "keynote")]
@@ -350,12 +421,14 @@ def numbers(d: Data) -> str:
     return "% generated by macdmi.eval.paper_outputs; do not edit\n" + "\n".join(m) + "\n"
 
 
-def write(d: Data, out: Path) -> Path:
+def write(d: Data, out: Path, tag: str = "") -> Path:
+    sfx = f"_{tag.lower()}" if tag else ""
     (out / "figures").mkdir(parents=True, exist_ok=True)
     for f in (fig_steps_cost, fig_tokens, fig_per_task):
-        f(d, out / "figures")
+        f(d, out / "figures", sfx)
     fig_stability(out / "figures")
-    for name, text in (("tab_main", tab_main(d)), ("tab_build", tab_build(d)), ("tab_stability", tab_stability()),
-                       ("tab_tasks", tab_tasks(d)), ("tab_overhead", tab_overhead(d)), ("numbers", numbers(d))):
+    for name, text in ((f"tab_main{sfx}", tab_main(d)), ("tab_build", tab_build(d)), ("tab_stability", tab_stability()),
+                       (f"tab_tasks{sfx}", tab_tasks(d)), (f"tab_overhead{sfx}", tab_overhead(d)),
+                       (f"tab_apps{sfx}", tab_apps(d)), (f"numbers{sfx}", numbers(d, tag)), ("numbers_build", build_numbers(d))):
         (out / f"{name}.tex").write_text(text)
     return out

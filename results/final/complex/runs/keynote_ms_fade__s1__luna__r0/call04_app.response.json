@@ -1,0 +1,19 @@
+{
+ "Observation": "The Arrange inspector is open for the selected shape. Its height is 120 pt and its angle is 0°; the controls for height and angle are visible.",
+ "Thought": "Set the height to 250 pt and the angle to 15°, then open the Document inspector to find the slide-number setting.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape dimensions and angle, then open Document settings and enable slide numbers on all slides.",
+ "Comment": "Setting the selected shape's height and rotation."
+}

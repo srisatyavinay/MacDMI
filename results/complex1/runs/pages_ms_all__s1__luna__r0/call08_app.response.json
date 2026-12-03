@@ -1,0 +1,19 @@
+{
+ "Observation": "The document text remains selected. The Format sidebar shows Avenir Next and Medium already applied; the font size is still 11 pt.",
+ "Thought": "Set the selected text's font size to 13 pt, then verify the displayed value.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"13 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the font size now displays 13 pt and the font family and typeface remain Avenir Next Medium; then finish.",
+ "Comment": "Applying 13 pt to the selected text."
+}

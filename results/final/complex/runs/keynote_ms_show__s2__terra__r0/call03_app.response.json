@@ -1,0 +1,29 @@
+{
+ "Observation": "The Document inspector shows all three slideshow options switched off; the idle interval is 15 minutes.",
+ "Thought": "Enable the requested playback settings, then use the Slide menu for slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides and verify the settings.",
+ "Comment": "Enabling automatic playback, looping, and idle restart."
+}

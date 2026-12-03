@@ -1,0 +1,10 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation. The Format inspector is showing on the right; the presentation-wide playback settings are not currently visible.",
+ "Thought": "The requested options are presentation-level slideshow settings. Assign the AppAgent to open the document settings and configure automatic playback on opening, looping, and restarting after idle.",
+ "CurrentSubtask": "Set the presentation to play automatically when it is opened, loop the slideshow, and restart the show when it is idle.",
+ "Message": [
+  "Use the document-level presentation or slideshow settings in the right inspector rather than slide formatting controls.",
+  "Enable the automatic-play-on-opening, loop, and restart-when-idle options; check the configured idle interval if one is required."
+ ],
+ "Status": "ASSIGN"
+}

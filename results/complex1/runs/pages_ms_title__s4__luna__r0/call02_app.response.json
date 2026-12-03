@@ -1,0 +1,14 @@
+{
+ "Observation": "The heading “Quarterly report” is selected. The Text sidebar shows Helvetica Neue, Regular, and 11 pt; Facing Pages is not enabled yet.",
+ "Thought": "Use the Text sidebar’s Georgia font-family and Bold typeface controls for the selected heading, then set the size and enable Facing Pages in Document settings.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":169},{\"id\":342}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font family and typeface, set the size to 28 pt, then enable Facing Pages in Document settings and verify it is on.",
+ "Comment": "Applying Georgia and Bold to the selected heading."
+}

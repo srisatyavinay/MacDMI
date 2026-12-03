@@ -1,0 +1,14 @@
+{
+ "Observation": "Arrange is open for the selected Milestones shape. Its angle is currently 0°, and the prior screen showed Reflection enabled and opacity set to 60%.",
+ "Thought": "Enter 45° in the angle field, then verify the updated angle on the next screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"45°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected shape's angle is 45°; then finish.",
+ "Comment": "Setting the shape rotation to 45°."
+}

@@ -3923,8 +3923,7 @@
    "subrole": "",
    "identifier": "_NS:19",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:47)|Button|Formatter/[Unnamed]/(_NS:131)": {
@@ -3946,8 +3945,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:38)|PopUpButton|Text formatter/Formatter/[Unnamed]": {
@@ -3958,8 +3956,7 @@
    "subrole": "",
    "identifier": "_NS:38",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:234)|PopUpButton|Text formatter/Formatter/[Unnamed]": {
@@ -3970,8 +3967,7 @@
    "subrole": "",
    "identifier": "_NS:234",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:205)|TextField|Text formatter/Formatter/[Unnamed]": {
@@ -3982,8 +3978,7 @@
    "subrole": "",
    "identifier": "_NS:205",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:196)|Incrementor|Text formatter/Formatter/[Unnamed]": {
@@ -3994,8 +3989,7 @@
    "subrole": "",
    "identifier": "_NS:196",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "bold|CheckBox|(_NS:61)/Text formatter/Formatter": {
@@ -4006,8 +4000,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "italic|CheckBox|(_NS:61)/Text formatter/Formatter": {
@@ -4018,8 +4011,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "underline|CheckBox|(_NS:61)/Text formatter/Formatter": {
@@ -4030,8 +4022,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "strikethrough|CheckBox|(_NS:61)/Text formatter/Formatter": {
@@ -4042,8 +4033,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:8)|Button|Text formatter/Formatter/[Unnamed]": {
@@ -4054,8 +4044,7 @@
    "subrole": "",
    "identifier": "_NS:8",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:221)|PopUpButton|Text formatter/Formatter/[Unnamed]": {
@@ -4066,8 +4055,7 @@
    "subrole": "",
    "identifier": "_NS:221",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:18)|PopUpButton|Text formatter/Formatter/[Unnamed]": {
@@ -4078,8 +4066,7 @@
    "subrole": "",
    "identifier": "_NS:18",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Colors window|Button|Text formatter/Formatter/[Unnamed]": {
@@ -4090,8 +4077,7 @@
    "subrole": "",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Fill preset picker|Button|Text formatter/Formatter/[Unnamed]": {
@@ -4102,8 +4088,7 @@
    "subrole": "",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "left|CheckBox|(_NS:76)/Text formatter/Formatter": {
@@ -4114,8 +4099,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "centered|CheckBox|(_NS:76)/Text formatter/Formatter": {
@@ -4126,8 +4110,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "right|CheckBox|(_NS:76)/Text formatter/Formatter": {
@@ -4138,8 +4121,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "justified|CheckBox|(_NS:76)/Text formatter/Formatter": {
@@ -4150,8 +4132,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "top|CheckBox|(_NS:9)/Text formatter/Formatter": {
@@ -4162,8 +4143,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "middle|CheckBox|(_NS:9)/Text formatter/Formatter": {
@@ -4174,8 +4154,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "bottom|CheckBox|(_NS:9)/Text formatter/Formatter": {
@@ -4186,8 +4165,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Decrease Indent|CheckBox|(_NS:35)/Text formatter/Formatter": {
@@ -4198,8 +4176,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Increase Indent|CheckBox|(_NS:35)/Text formatter/Formatter": {
@@ -4210,8 +4187,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:79)|DisclosureTriangle|Text formatter/Formatter/[Unnamed]": {
@@ -4222,8 +4198,7 @@
    "subrole": "",
    "identifier": "_NS:79",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:26)|PopUpButton|Text formatter/Formatter/[Unnamed]": {
@@ -4234,8 +4209,7 @@
    "subrole": "",
    "identifier": "_NS:26",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:51)|DisclosureTriangle|Text formatter/Formatter/[Unnamed]": {
@@ -4246,8 +4220,7 @@
    "subrole": "",
    "identifier": "_NS:51",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:8)|PopUpButton|Text formatter/Formatter/[Unnamed]": {
@@ -4258,8 +4231,7 @@
    "subrole": "",
    "identifier": "_NS:8",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:27)|Button|[Unnamed]/(_NS:19)/Formatter": {
@@ -4270,8 +4242,7 @@
    "subrole": "",
    "identifier": "_NS:27",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:101)|DisclosureTriangle|[Unnamed]/Formatter/[Unnamed]": {
@@ -4282,8 +4253,7 @@
    "subrole": "",
    "identifier": "_NS:101",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:17)|TextField|[Unnamed]/Formatter/[Unnamed]": {
@@ -4294,8 +4264,7 @@
    "subrole": "",
    "identifier": "_NS:17",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:8)|Incrementor|[Unnamed]/Formatter/[Unnamed]": {
@@ -4306,8 +4275,7 @@
    "subrole": "",
    "identifier": "_NS:8",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "#|Button|(_NS:12)/(_NS:8)/(_NS:89)": {
@@ -4318,8 +4286,7 @@
    "subrole": "AXSortButton",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Column|Button|(_NS:12)/(_NS:8)/(_NS:89)": {
@@ -4330,8 +4297,7 @@
    "subrole": "AXSortButton",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Gutter|Button|(_NS:12)/(_NS:8)/(_NS:89)": {
@@ -4342,8 +4308,7 @@
    "subrole": "AXSortButton",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:73)|CheckBox|[Unnamed]/Formatter/[Unnamed]": {
@@ -4354,8 +4319,7 @@
    "subrole": "",
    "identifier": "_NS:73",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:91)|Incrementor|[Unnamed]/Formatter/[Unnamed]": {
@@ -4366,8 +4330,7 @@
    "subrole": "",
    "identifier": "_NS:91",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:8)|TextField|[Unnamed]/Formatter/[Unnamed]": {
@@ -4378,8 +4341,7 @@
    "subrole": "",
    "identifier": "_NS:8",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:8)|CheckBox|[Unnamed]/Formatter/[Unnamed]": {
@@ -4390,8 +4352,7 @@
    "subrole": "",
    "identifier": "_NS:8",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:27)|DisclosureTriangle|[Unnamed]/Formatter/[Unnamed]": {
@@ -4402,8 +4363,7 @@
    "subrole": "",
    "identifier": "_NS:27",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:220)|PopUpButton|[Unnamed]/Formatter/[Unnamed]": {
@@ -4414,8 +4374,7 @@
    "subrole": "",
    "identifier": "_NS:220",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Colors window|Button|[Unnamed]/Formatter/[Unnamed]": {
@@ -4426,8 +4385,7 @@
    "subrole": "",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Fill preset picker|Button|[Unnamed]/Formatter/[Unnamed]": {
@@ -4438,8 +4396,7 @@
    "subrole": "",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:229)|TextField|[Unnamed]/Formatter/[Unnamed]": {
@@ -4450,8 +4407,7 @@
    "subrole": "",
    "identifier": "_NS:229",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:224)|Incrementor|[Unnamed]/Formatter/[Unnamed]": {
@@ -4462,8 +4418,7 @@
    "subrole": "",
    "identifier": "_NS:224",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:192)|Button|[Unnamed]/Formatter/[Unnamed]": {
@@ -4474,8 +4429,7 @@
    "subrole": "",
    "identifier": "_NS:192",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:129)|TextField|[Unnamed]/Formatter/[Unnamed]": {
@@ -4486,8 +4440,7 @@
    "subrole": "",
    "identifier": "_NS:129",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:120)|Incrementor|[Unnamed]/Formatter/[Unnamed]": {
@@ -4498,8 +4451,7 @@
    "subrole": "",
    "identifier": "_NS:120",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "(_NS:206)|CheckBox|[Unnamed]/Formatter/[Unnamed]": {
@@ -4510,8 +4462,7 @@
    "subrole": "",
    "identifier": "_NS:206",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Line above text|CheckBox|(_NS:149)/[Unnamed]/Formatter": {
@@ -4522,8 +4473,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Line below text|CheckBox|(_NS:149)/[Unnamed]/Formatter": {
@@ -4534,8 +4484,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Line to the left of text|CheckBox|(_NS:149)/[Unnamed]/Formatter": {
@@ -4546,8 +4495,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Line to the right of text|CheckBox|(_NS:149)/[Unnamed]/Formatter": {
@@ -4558,8 +4506,7 @@
    "subrole": "AXSegment",
    "identifier": "",
    "contexts": [
-    "shape",
-    "slide"
+    "shape"
    ]
   },
   "Three layered squares in perspective with the bottom layer filled|Button|(_NS:60)/Arrange formatter/Formatter": {

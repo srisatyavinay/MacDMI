@@ -1,0 +1,29 @@
+{
+ "Observation": "The entire first row is selected, and the Text inspector is open. The header-column count is visibly 2. Font size is 10 pt, italic is off, and centered alignment is off.",
+ "Thought": "Apply 18 pt and enable italic and centered alignment while the full header row is selected, so the formatting affects every header cell.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"18 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BG",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the header row shows 18 pt, italic, and centered formatting, then finish.",
+ "Comment": "Applying the requested header-row formatting."
+}

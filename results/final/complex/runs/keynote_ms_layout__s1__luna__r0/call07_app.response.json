@@ -1,0 +1,14 @@
+{
+ "Observation": "Document settings are open, and “Automatically play upon open” is currently off. The Milestones shape remains selected and shows a 30° rotation.",
+ "Thought": "Enable the automatic-play setting. Rotation and 36 pt text were already set in earlier steps, and reflection was enabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that “Automatically play upon open” is on, then finish.",
+ "Comment": "Enabling automatic playback when the presentation is opened."
+}

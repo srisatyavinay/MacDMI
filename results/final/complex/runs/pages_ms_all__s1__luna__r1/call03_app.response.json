@@ -1,0 +1,14 @@
+{
+ "Observation": "All document body text is selected. The Format sidebar shows Baskerville, Regular, and 11 pt.",
+ "Thought": "Set the selected text's font family first, then choose its Medium typeface and set the size to 13 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Avenir Next as the font family, select Medium, set the font size to 13 pt, and verify the displayed settings.",
+ "Comment": "Opening the font family selector."
+}

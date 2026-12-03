@@ -1,0 +1,14 @@
+{
+ "Observation": "A confirmation dialog says Screen View must be turned off to convert the document to Page Layout. The dialog offers Cancel and OK.",
+ "Thought": "This conversion is the document-level change identified as potentially enabling Facing Pages. Confirm it, then verify the document and preserve or restore the selected line’s formatting if needed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the conversion result. If it completes, verify Facing Pages becomes available and enable it; confirm the selected line remains Courier New Bold at 16 pt.",
+ "Comment": "Confirming the required Screen View change for Page Layout conversion."
+}

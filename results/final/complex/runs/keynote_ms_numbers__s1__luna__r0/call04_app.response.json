@@ -1,0 +1,19 @@
+{
+ "Observation": "The View menu is open. Loop slideshow is visibly enabled in Document settings, and the Milestones shape remains selected. The View menu does not show a slide-number command.",
+ "Thought": "I’ll inspect the Slide menu, where slide-number display options are typically found, and enable the setting for all slides if available.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and enable the slide-number option for all slides, then verify the setting.",
+ "Comment": "Opening the Slide menu to find slide-number controls."
+}

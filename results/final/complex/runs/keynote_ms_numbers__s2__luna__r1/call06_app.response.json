@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. “Loop slideshow” is currently off; slide number 1 is visible on the slide, and the selected shape’s opacity was previously confirmed at 50%.",
+ "Thought": "Enable Loop slideshow, then verify it is on before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Loop slideshow is on, then finish.",
+ "Comment": "Turning on slideshow looping."
+}

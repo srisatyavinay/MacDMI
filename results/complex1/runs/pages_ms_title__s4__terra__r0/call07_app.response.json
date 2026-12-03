@@ -1,0 +1,14 @@
+{
+ "Observation": "The heading is formatted, but Facing Pages remains off and the document inspector controls appear disabled while text editing is active.",
+ "Thought": "I’ll exit text editing and check whether the document controls become available.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages if the document controls become available.",
+ "Comment": "Exiting text editing to access document settings."
+}

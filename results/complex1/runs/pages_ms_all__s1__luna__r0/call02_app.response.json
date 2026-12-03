@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages document contains four visible paragraphs, and the Format sidebar shows Helvetica Neue, Regular, 11 pt. The text is not visibly selected.",
+ "Thought": "Select all document text first, then change its font family, typeface, and size using the Format controls.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.15,\"y\":0.16,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to Avenir Next Medium at 13 pt, then verify the formatting.",
+ "Comment": "Selecting all text in the document."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence has been formatted, but Facing Pages and the other page settings are disabled.",
+ "Thought": "The document may be in Screen View, which disables page settings. I’ll look for the page view control.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"View Screen View Page View\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Switch to page view if available, then enable Facing Pages.",
+ "Comment": "Checking why page settings are unavailable."
+}

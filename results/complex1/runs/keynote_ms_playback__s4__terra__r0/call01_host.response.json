@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation and the object formatting sidebar visible.",
+ "Thought": "The requested playback options are presentation-level settings in Keynote.",
+ "CurrentSubtask": "Set the presentation to automatically play when opened, loop the slideshow, and restart the show when idle.",
+ "Message": [
+  "Look in the presentation’s document or slideshow settings for the three playback options. Leave the idle duration at its existing default unless required."
+ ],
+ "Status": "ASSIGN"
+}

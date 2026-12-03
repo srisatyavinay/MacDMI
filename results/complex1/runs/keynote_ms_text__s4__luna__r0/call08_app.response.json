@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape remains selected and the Arrange inspector is open, but the visible portion ends at Group/Ungroup; the opacity control is not currently visible. The prior history reports the opacity field was set to 70%, but I need to inspect the current value to verify it.",
+ "Thought": "Scroll the Arrange inspector to reveal the opacity control without altering the text formatting.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AG",
+   "Args": "{\"wheel_dist\":-6}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the opacity value after scrolling; set it to 70% only if it is not already 70%, then finish.",
+ "Comment": "Looking farther down the Arrange inspector for the opacity value."
+}

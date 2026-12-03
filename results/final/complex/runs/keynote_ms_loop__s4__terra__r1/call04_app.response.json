@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape has a reflection. Its text is 22 pt and italic is off.",
+ "Thought": "Set the font size and italic formatting, then inspect slideshow settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "R",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify text formatting, then enable looping and restart when idle.",
+ "Comment": "Applying 28 pt italic to the shape text."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The three slideshow settings are visibly enabled. The Slide menu contains the command “Show Slide Numbers on All Slides.”",
+ "Thought": "The playback options are already on, so I should leave them unchanged and use the all-slides slide number command.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Observe the result to confirm slide numbers were applied to all slides.",
+ "Comment": "Applying slide numbers to all slides."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "All four paragraphs remain selected and the font family is Avenir Next. The typeface is Regular and the size is 11 pt.",
+ "Thought": "Set the size for the selection, then choose the Medium typeface.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"13\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Medium and verify the selected text formatting.",
+ "Comment": "Setting 13 pt and opening the typeface menu."
+}

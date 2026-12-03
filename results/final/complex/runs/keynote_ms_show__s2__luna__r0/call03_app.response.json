@@ -1,0 +1,29 @@
+{
+ "Observation": "Document settings are open. Automatically play upon open, Loop slideshow, and Restart show if idle for are all off; the Slide menu is available in the menu bar.",
+ "Thought": "Enable all three document playback settings, then open the Slide menu to find the command for showing slide numbers on every slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Slide menu and choose the command to show slide numbers on all slides; verify the playback settings and slide-number effect.",
+ "Comment": "Enabled automatic play, looping, and idle restart; opening the Slide menu next."
+}

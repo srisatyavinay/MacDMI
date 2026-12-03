@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading is visibly set to Georgia, Bold, 28 pt. The Document settings tab is available, and Facing Pages is a document checkbox in the navigation forest.",
+ "Thought": "The heading formatting is complete. Enable Facing Pages through the modeled document setting, then inspect the resulting state before finishing.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is enabled in Document settings, then finish.",
+ "Comment": "Heading is Georgia Bold at 28 pt; enabling Facing Pages."
+}

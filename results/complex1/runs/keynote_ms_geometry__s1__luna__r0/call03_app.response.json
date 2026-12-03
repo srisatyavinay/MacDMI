@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape is open in the Arrange tab. Its width is 200 pt, height is 120 pt, and rotation is 0°.",
+ "Thought": "Set the width, height, and angle directly in the Arrange fields, then verify the updated values on the next screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"300 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"200 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected shape shows 300 pt width, 200 pt height, and 30° rotation.",
+ "Comment": "Entered the requested size and rotation values."
+}

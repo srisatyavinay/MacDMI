@@ -1,0 +1,14 @@
+{
+ "Observation": "The Table inspector shows 2 header columns already set, 1 header row, and 0 footer rows.",
+ "Thought": "The header-column setting is correct. I’ll open the header-row count menu and choose 2.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 header rows, then set the footer-row count to 1 and verify the settings.",
+ "Comment": "Opening the header-row count menu."
+}

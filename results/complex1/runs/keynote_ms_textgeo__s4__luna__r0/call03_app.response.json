@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected on the slide. Its current width is 200 pt, and the Text inspector is available through the navigation forest for italic and font-size controls.",
+ "Thought": "I’ll apply italic formatting and set the font size to 40 pt on the selected shape’s text, then handle its width in the Arrange inspector.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2119,\"entry_ref_id\":[4]},{\"id\":2116,\"text\":\"40\",\"entry_ref_id\":[4]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting, then set the selected shape’s width to 400 pt in the Arrange inspector and verify the resulting width.",
+ "Comment": "Applying italic and 40 pt text formatting to the selected shape."
+}

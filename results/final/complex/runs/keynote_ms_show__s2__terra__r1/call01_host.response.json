@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with a presentation containing one visible slide. The format inspector is currently showing settings for a selected object.",
+ "Thought": "The request can be completed in Keynote using presentation-level playback and slide-number settings.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, restart when idle, and show slide numbers on all slides.",
+ "Message": [
+  "Use the presentation or document settings and verify that all four requested options are enabled."
+ ],
+ "Status": "ASSIGN"
+}

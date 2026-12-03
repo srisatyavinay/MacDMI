@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 30°, has a visible reflection, and its text size is 36 pt.",
+ "Thought": "The automatic playback checkbox is in Document settings, but its current state must be checked before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check and enable automatic playback upon opening if needed.",
+ "Comment": "Opening presentation settings."
+}

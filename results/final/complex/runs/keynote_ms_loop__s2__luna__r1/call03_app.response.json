@@ -1,0 +1,29 @@
+{
+ "Observation": "The Milestones shape remains selected, and its Text inspector is open. The text is currently 22 pt and not italic. The reflection is visibly present beneath the blue shape.",
+ "Thought": "Set the selected shape's text to 28 pt and italic using the visible controls. Then open Document settings to enable slideshow looping and restart-on-idle.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting and use Document settings to enable Loop slideshow and Restart show if idle.",
+ "Comment": "Formatting Milestones text and opening presentation settings."
+}

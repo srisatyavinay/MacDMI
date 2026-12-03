@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and Avenir Next is visible as control AB; all document text remains selected.",
+ "Thought": "Choose Avenir Next as the family, then inspect the typeface controls before selecting Medium.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select the Medium typeface for Avenir Next, set the selected text to 13 pt, and verify the resulting formatting.",
+ "Comment": "Selecting Avenir Next for all selected text."
+}

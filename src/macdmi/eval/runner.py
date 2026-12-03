@@ -43,6 +43,7 @@ MODELS = {
 # Standard-tier OpenAI prices on OpenRouter, $ per 1M tokens (input, cached input, output), 2026-11-30.
 PRICES = {"openai/gpt-6.1-terra": (1.0, 0.05, 5.0), "openai/gpt-6-luna": (0.10, 0.01, 0.50)}
 BUDGET_STOP = 27.0
+KEY_RESERVE = 0.5  # stop before a run when the key's own credit limit has less than this left
 SMALL_TASKS = ["pages_bold_title", "pages_size_24", "pages_font_times", "numbers_currency", "numbers_freeze_ab",
                "numbers_sort_amount", "keynote_dissolve", "keynote_duplicate_last2"]  # Luna comparison (8 of 20)
 # S4 smoke batch (2026-12-02): Terra on 8 tasks (3 per app minus one; incl. the retrieval stress cases numbers_popup and
@@ -54,6 +55,14 @@ S4_LUNA = ["pages_bold_title", "numbers_currency", "numbers_freeze_ab", "keynote
 # popups and menus, so GUI-only needs several navigate-observe rounds where DMI can declare all targets at once.
 MULTI_TASKS = ["numbers_ms_price", "numbers_ms_header", "numbers_ms_layout", "numbers_ms_percent", "numbers_ms_units",
                "numbers_ms_mixed"]
+# Final-round simple batch (user decision 2026-12-03): the 12 hand-written tasks, 4 per app, one per tier
+SIMPLE_TASKS = ["pages_bold_title", "pages_font_courier", "pages_size_24", "pages_title_style", "numbers_bold_cell",
+                "numbers_currency", "numbers_sort", "numbers_total", "keynote_new_slide", "keynote_dissolve",
+                "keynote_widescreen", "keynote_title_style"]
+# Second round (2026-12-02): the same design for Pages and Keynote; all 18 run in S1-S4 (plan `complex`)
+COMPLEX_TASKS = [f"numbers_ms_{x}" for x in ("price", "headcols", "layout", "percent", "units", "mixed")] + [
+    f"pages_ms_{x}" for x in ("title", "body", "note", "all", "heading", "mixed")] + [
+    f"keynote_ms_{x}" for x in ("numbers", "layout", "textstyle", "show", "fade", "loop")]
 
 
 def plan_runs(plan: str, task_ids: list[str], chosen: list[str] | None = None) -> list[tuple[str, str, str, int]]:
@@ -75,6 +84,17 @@ def plan_runs(plan: str, task_ids: list[str], chosen: list[str] | None = None) -
     if plan == "s4smoke":
         return ([(t, s, "terra", 0) for t in S4_TASKS for s in ("s1", "s3", "s4")]
                 + [(t, s, "luna", 0) for t in S4_LUNA for s in ("s1", "s3", "s4")])
+    if plan in ("final_simple", "final_complex"):  # final round (2026-12-03): one design for both batches,
+        # prompt v2, S1-S4 each with Terra x2 and Luna x2; blocks Terra r0, Luna r0, Terra r1, Luna r1, every
+        # setting interleaved per task
+        return [(t, s, m, r) for m, r in (("terra", 0), ("luna", 0), ("terra", 1), ("luna", 1)) for t in task_ids
+                for s in ("s1", "s2", "s3", "s4")]
+    if plan == "complex":  # blocks: Terra rep 0, Luna rep 0, Terra rep 1; every setting interleaved per task
+        return [(t, s, m, r) for m, r in (("terra", 0), ("luna", 0), ("terra", 1)) for t in task_ids
+                for s in ("s1", "s2", "s3", "s4")]
+    if plan == "main_s4":  # S4 on the main1 tasks with main1's design (Terra x3, Luna on SMALL_TASKS)
+        return ([(t, "s4", "terra", r) for r in range(3) for t in task_ids]
+                + [(t, "s4", "luna", 0) for t in task_ids if t in SMALL_TASKS])
     if plan == "numbers_ms":
         return [(t, s, m, 0) for m in ("terra", "luna") for t in MULTI_TASKS for s in ("s1", "s3", "s4")]
     if plan == "terra_none":
@@ -112,7 +132,7 @@ def write_env(out: Path, plan: str, topo_root: Path, dry: bool, prompt_version: 
         "prompts_v2_sha": hashlib.sha256((prompts.APP_EXAMPLES + prompts.VISIT_RULES_UPSTREAM).encode()).hexdigest()[:16],
         "prompts_s4_sha": hashlib.sha256((prompts.SEARCH_API + prompts.RETRIEVED_KNOWLEDGE + prompts.S4_RULES)
                                          .encode()).hexdigest()[:16],
-        "retrieval": {"embed_model": "hash" if dry else EMBED_MODEL, "provider": "openai", "mode": "hybrid (dense + BM25, RRF)",
+        "retrieval": {"embed_model": "hash" if dry else EMBED_MODEL, "provider": "openai", "mode": "hybrid (dense + BM25, RRF), per clause, round-robin merge",
                       "top_k": agents.TOP_K, "search_k": SEARCH_K},
         "task_file_sha": _sha(ROOT_DIR / "tasks" / "iwork.yaml"),
     }
@@ -209,28 +229,51 @@ def set_aside(out: Path, rid: str, label: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--plan", required=True, choices=["smoke", "pilot", "main", "terra_none", "s4smoke", "numbers_ms"])
+    ap.add_argument("--plan", required=True, choices=["smoke", "pilot", "main", "terra_none", "s4smoke", "numbers_ms",
+                                                         "complex", "main_s4", "final_simple", "final_complex"])
     ap.add_argument("--sweep", required=True, help="results/<sweep>/")
     ap.add_argument("--tasks", nargs="*", help="restrict to these task ids")
     ap.add_argument("--settings", nargs="*", choices=["s1", "s2", "s3", "s4"], help="restrict to these settings")
+    ap.add_argument("--models", nargs="*", choices=list(MODELS), help="restrict to these models")
+    ap.add_argument("--reps", nargs="*", type=int, help="restrict to these repeats")
+    ap.add_argument("--reuse", nargs="*", default=[], help="sweeps whose finished runs (same prompts) count as done")
     ap.add_argument("--dry-run", action="store_true", help="scripted LLM: no API calls, no cost")
+    ap.add_argument("--max-key-usage", type=float, help="stop before a run once the key's total usage would pass this ($)")
+    ap.add_argument("--retry-harness", action="store_true", help="set HARNESS_ERROR runs aside and re-run them once")
     ap.add_argument("--prompts", choices=["v1", "v2"], default="v1", help="v2: upstream examples + visit rules")
     ap.add_argument("--topologies", default=str(ROOT_DIR / "topologies"))
     a = ap.parse_args()
     load_dotenv(ROOT_DIR / ".env")
     apps, tasks = load_tasks()
     by_id = {t["id"]: t for t in tasks}
-    ids = a.tasks or (MULTI_TASKS if a.plan == "numbers_ms" else [t["id"] for t in tasks if not t.get("extra")])  # extra: not in main
+    default = {"numbers_ms": MULTI_TASKS, "complex": COMPLEX_TASKS, "final_complex": COMPLEX_TASKS, "final_simple": SIMPLE_TASKS}.get(a.plan)
+    ids = [t for t in (a.tasks or default or [t["id"] for t in tasks if not t.get("extra")])  # extra: not in main
+           if not by_id[t].get("dropped")]
     out = ROOT_DIR / "results" / a.sweep
     out.mkdir(parents=True, exist_ok=True)
     if not (out / "env.json").exists():
         write_env(out, a.plan, Path(a.topologies), a.dry_run, a.prompts)
     if json.loads((out / "env.json").read_text()).get("prompt_version", "v1") != a.prompts:
         raise SystemExit(f"sweep {a.sweep} was started with other prompts than --prompts {a.prompts}; use a new sweep")
+    if a.retry_harness and (out / "runs.jsonl").exists():  # attempts kept as <rid>__harness1, excluded from results
+        recs = [json.loads(l) for l in (out / "runs.jsonl").read_text().splitlines()]
+        for r in recs:
+            if r.get("end_status") == "HARNESS_ERROR" and not r.get("excluded"):
+                r.update(run_id=set_aside(out, r["run_id"], "harness1"), excluded=True)
+        (out / "runs.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, default=str) + "\n" for r in recs))
     runs_log = JsonlLog(out / "runs.jsonl")
     done = {json.loads(l)["run_id"] for l in (out / "runs.jsonl").read_text().splitlines()} if (out / "runs.jsonl").exists() else set()
+    for other in a.reuse:  # finished, non-excluded runs of an earlier sweep with the same prompts
+        o = ROOT_DIR / "results" / other
+        if json.loads((o / "env.json").read_text()).get("prompt_version", "v1") != a.prompts:
+            raise SystemExit(f"--reuse {other}: other prompts than --prompts {a.prompts}")
+        done |= {r["run_id"] for r in map(json.loads, (o / "runs.jsonl").read_text().splitlines()) if not r.get("excluded")}
+    if a.reuse:  # recorded so the analysis can be pointed at both sweeps
+        env_ = json.loads((out / "env.json").read_text())
+        (out / "env.json").write_text(json.dumps({**env_, "reused_sweeps": sorted(set(env_.get("reused_sweeps", [])) | set(a.reuse))}, indent=1))
     budget = Budget(out / "budget.json", BUDGET_STOP)
-    plan = [r for r in plan_runs(a.plan, ids, a.tasks) if r[0] in ids and (not a.settings or r[1] in a.settings)]
+    plan = [r for r in plan_runs(a.plan, ids, a.tasks) if r[0] in ids and (not a.settings or r[1] in a.settings)
+            and (not a.models or r[2] in a.models) and (a.reps is None or r[3] in a.reps)]
     missing = sorted({by_id[t]["app"] for t, s, _, _ in plan if s != "s1"
                       and not (Path(a.topologies) / by_id[t]["app"] / "16.0" / "forest.json").exists()})
     if missing:
@@ -247,6 +290,12 @@ def main():
         if rid in done:
             continue
         task = by_id[task_id]
+        if not a.dry_run and (k := key_status()).get("limit_remaining") is not None and k["limit_remaining"] < KEY_RESERVE:
+            print(f"STOP: the OpenRouter key has ${k['limit_remaining']:.2f} left (< ${KEY_RESERVE}); raise its limit, then re-run")
+            break
+        if not a.dry_run and a.max_key_usage is not None and k.get("usage", 0) > a.max_key_usage - KEY_RESERVE:
+            print(f"STOP: key usage ${k['usage']:.2f} is within ${KEY_RESERVE} of --max-key-usage ${a.max_key_usage:.2f}")
+            break
         try:
             try:
                 rec = one_run(task, apps[task["app"]], setting, model_key, rep, out, Path(a.topologies), budget, a.dry_run,

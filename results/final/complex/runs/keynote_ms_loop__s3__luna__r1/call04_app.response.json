@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape’s text controls are open. Italic is off and the font size is 22 pt; reflection is already enabled from the previous step.",
+ "Thought": "Set the selected shape’s text to 28 pt and turn italic on, then inspect the result before configuring slideshow playback.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "R",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting, then enable Loop slideshow and Restart show if idle in Document playback settings.",
+ "Comment": "Applying italic and 28 pt to the selected shape’s text."
+}

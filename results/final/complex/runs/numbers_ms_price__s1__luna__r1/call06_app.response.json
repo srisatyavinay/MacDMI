@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected Price cells remain highlighted. The Text pane is open; font size is 10 pt, bold is off, and right alignment is available.",
+ "Thought": "Set the font size to 14 pt, then enable bold and right alignment for the selected cells.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BQ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected Price cells show 14 pt, bold, and right aligned; then finish.",
+ "Comment": "Applying 14 pt, bold, and right alignment to the selected Price cells."
+}

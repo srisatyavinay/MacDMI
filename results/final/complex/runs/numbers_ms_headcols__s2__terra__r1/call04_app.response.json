@@ -1,0 +1,14 @@
+{
+ "Observation": "The table now has two header columns, and the header row is selected.",
+ "Thought": "Open the Text inspector to format the selected row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set italic, 18 pt, and centered; verify the result.",
+ "Comment": "Two header columns are set."
+}

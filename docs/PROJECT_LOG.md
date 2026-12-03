@@ -815,6 +815,298 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - Needs a new Mac allowance; option B also needs the OpenRouter key limit raised ($8.4 left on the current key).
   - Open questions: the repeat count; the prompt and forest version for S4 on the old tasks; reusing `numbers_ms2`; new limits.
 
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · Second round, preparation: drop, `main1` forests kept, Pages/Keynote republish, 12 new tasks, plans (Claude Code)
+- **Why:** the user approved the second-round plan ("Go ahead with the plan … do not ask me any questions. Take choices on your own"). More OpenRouter credit was added.
+- **Choices taken by Claude Code** (all in the Decisions list):
+  - Complex tasks with option B: Terra ×2 and Luna ×1.
+  - S4 on the old tasks with prompt v1 and `main1`'s forests.
+  - Reuse `numbers_ms2`.
+  - The smoke test (Pages and Keynote complex tasks, S1 and S4, rep 0, both models) runs as the first block of the final sweep `complex1`.
+- **Drop `numbers_freeze_ab`:**
+  - The task has a `dropped:` reason in `tasks/iwork.yaml`.
+  - The runner skips dropped tasks. `analysis.Data` filters their runs, calls, actions and labels and names them at the top of the report.
+  - The raw `results/main1` files are unchanged.
+- **`main1` forests kept:** `results/topologies_main1/`.
+  - Pages and Keynote are the stored `16.0` copies. Numbers comes from commit `efd502a`.
+  - All nine sha256 prefixes (forest, core, id_map × 3 apps) match `results/main1/env.json`.
+  - `HEAD` (390eb26, the user's commit) already holds the republished Numbers forest, so the old one had to come from `efd502a`.
+- **Pages and Keynote republished** with the inserter rule ($0, no app):
+  - Pages: UNG nodes 1723 → 1645, edges 1820 → 1741, forest 1831 → 1752, core 1528 → 1449 nodes and 18,715 → 17,379 tokens, coverage 65.2% → 62.2%. The text-box Arrange controls and the comment UI were only reachable through Text/Comment.
+  - Keynote: edges 1703 → 1675, merge nodes 205 → 177, forest 2192 → 2138, clones 1392 → 1289, shared subtrees 11 → 10, core 1566 → 1512 nodes and 24,843 → 24,102 tokens.
+- **12 new multi-surface tasks** (`extra`), designed against the stored forests (no recrawl) and the AppleScript dictionaries. Notes:
+  - The installed apps are "Pages/Keynote Creator Studio" 16.0; `sdef` needs that app path.
+  - Pages exposes only font, size and colour for text, plus `facing pages`. Keynote exposes shape opacity, rotation, reflection, size and object text, slide flags, transitions, and the document's auto play/loop/restart.
+  - **Pages** (fixture: the shared four-paragraph report; target pre-selected with `select_paragraphs` or cmd+A). Font family, typeface and size in the Format > Style tab, plus Document > Facing Pages:
+    - `title`: paragraph 1, Georgia Bold 28 pt, facing pages.
+    - `body`: paragraphs 2–3, Times New Roman Italic 14 pt.
+    - `note`: paragraph 4, Courier New Bold 16 pt, facing pages.
+    - `all`: all text, Avenir Next Medium 13 pt.
+    - `heading`: paragraph 1, Futura Medium Italic 24 pt.
+    - `mixed`: paragraph 2, Baskerville SemiBold 18 pt, facing pages.
+  - **Keynote** (fixture: title "Roadmap" plus one rectangle with the text "Milestones", selected by `select: Milestones`; its AX description is "Milestones, Rectangle", so `select: Rectangle` failed):
+    - `geometry`: 300 × 200 pt, 30°.
+    - `style`: reflection, 60% opacity, 45°.
+    - `text`: bold 36 pt text, 70% opacity.
+    - `playback`: auto play, loop and restart when idle.
+    - `textgeo`: italic 40 pt text, 400 pt wide.
+    - `mixed`: reflection, 28 pt text, loop.
+  - Probe: typing 30° in Keynote's Arrange angle field reads back as AppleScript `rotation` 30, so the rotation checks match the UI.
+  - `verify_checkers.py`: OK for all 12, and every sub-check fails on the fixture on its own (about 4 min of Mac time).
+- **Runner:**
+  - New plans: `complex` (`COMPLEX_TASKS` = the 18 tasks × S1–S4, in blocks: Terra r0, Luna r0, Terra r1; 216 runs) and `main_s4` (S4 on the 19 old tasks: Terra ×3 plus Luna on the 7 remaining `SMALL_TASKS`; 64 runs).
+  - New filters `--models` and `--reps`.
+  - `--reuse SWEEP` counts another sweep's finished, non-excluded runs as done (same prompt version required), recorded as `reused_sweeps` in `env.json`.
+  - The `env.json` retrieval mode now says "per clause, round-robin merge".
+- **Verified:**
+  - `pytest` 50 passed (new: plan sizes, dropped task skipped).
+  - Dry runs, $0, folders removed: `complex` (2 tasks × 4 settings) and `main_s4` with `--topologies results/topologies_main1 --prompts v1`. Its `env.json` topology and prompt shas equal `main1`'s.
+- **Files:** `tasks/iwork.yaml`, `scripts/verify_checkers.py`, `src/macdmi/eval/{runner,analysis}.py`, `tests/test_runtime.py`, `topologies/{pages,keynote}/16.0/*`, `results/topologies_main1/`.
+
+### 2026-12-02 · uncommitted (`feature/macdmi-full`) · Smoke test of the Pages and Keynote complex tasks (first block of `complex1`) (Claude Code)
+- **Run:** `runner --plan complex --sweep complex1 --prompts v2 --reuse numbers_ms2 --tasks <12 Pages/Keynote ids> --settings s1 s4 --reps 0`.
+  - 48 runs, 21:54–22:39 (44 min of Mac time, about 55 s per run including reset and check), $1.79, no harness errors.
+  - Report: `results/report_complex1_smoke/report.md` (`analysis complex1 --out …`).
+  - The user then asked to stop after the smoke test: no other sweep was started.
+- **Results by model** (successful runs; calls = LLM calls including the 3-call overhead):
+
+  | Model | Setting | SR | Calls | Time (s) | Tokens/task | $/task | Normalized core steps |
+  |---|---|---|---|---|---|---|---|
+  | Terra | S1 | 12/12 | 8.17 | 34.0 | 60,866 | 0.059 | 5.17 (12 tasks) |
+  | Terra | S4 | 12/12 | 7.92 | 36.9 | 72,266 | 0.067 | 4.92 |
+  | Luna | S1 | 11/12 | 10.09 | 42.9 | 80,137 | 0.008 | 4.00 (9 tasks) |
+  | Luna | S4 | 10/12 | 8.90 | 43.2 | 83,136 | 0.008 | 3.67 |
+
+- **Results by app** (successful runs; S1 → S4):
+  - Pages, Terra: calls 10.7 → 10.0, 44 → 46 s, 84K → 98K tokens.
+  - Pages, Luna: SR 5/6 → 4/6, calls 14.8 → 11.8.
+  - Keynote, Terra: calls 5.7 → 5.8, 24 → 28 s, 37K → 47K tokens.
+  - Keynote, Luna: calls 6.2 → 7.0, 23 → 31 s.
+- **Per task, Terra calls (S1 → S4):**
+  - Pages: body 9 → 5, all 9 → 6, note 13 → 10, heading 7 → 6, title 13 → 13, mixed 13 → 20.
+  - Keynote: 5–6 vs 5–7 on every task.
+  - One-shot (4 calls): Terra S4 0/12, Luna S4 1/10.
+  - Per AppAgent call: S4 adds about 2.3–2.5K prompt tokens, a third of it the retrieved controls. Latency per call: Terra 3.3 → 3.6 s, Luna 3.7 → 5.3 s.
+- **Findings:**
+  1. **S4 helps where the targets hide behind pop-ups** (Pages font family and typeface lists: body, all, heading, note), as on the Numbers tasks.
+  2. **Keynote's tasks are too shallow for DMI to help.** With the shape selected, the Style and Arrange tabs are already on screen. S1 fills size and angle fields in one action sequence (2–3 core steps), so S4 only adds context tokens and latency.
+  3. **Hidden precondition: Pages opens the fixture in Screen View, where Document > Facing Pages is disabled.** Agents must use View > Exit Screen View first. Terra S1 found this by trial; S4 got `NOT_ENABLED` from `visit` (10 of the 13 failed S4 visits: 9 Facing Pages, 1 Document Body). The forest has no record of the precondition, so DMI cannot declare it. This caused all three agent failures: Luna S1 `title`, Luna S4 `note` and `mixed`. In each, the fonts were right and Facing Pages (plus size in `mixed`) was not, at the 30-call cap. It also caused Terra S4 `mixed`'s 20 calls.
+  4. The other S4 visit failures: `Select All` disabled (Luna, `all`), `Georgia` and `Opacity` not reachable from the current screen (Luna). `search_controls` was used 18 times in 24 S4 runs.
+- **Guard added:** the runner checks the key's `limit_remaining` (OpenRouter `/key`, free) before every paid run and stops when less than $0.50 is left. The key still has its $10 limit with about $6.6 left, while the rest of the plan needs about $10.5.
+- **Proposed next (not started; the user asked to wait):**
+  - Add a setup step "View > Exit Screen View" to the three facing-pages tasks (as W9 does for page view), set aside their 12 smoke runs, and re-run them.
+  - Then the rest of `complex1` (144 runs: S2/S3 at rep 0, all of Terra rep 1; about 2.2 h and $8) and `main_s4` (64 runs; about 0.7 h and $2.4).
+
+### 2026-12-03 · uncommitted (`feature/macdmi-full`) · Final round: uniform design, Screen View off, task replacements, `results/final/` (Claude Code)
+- **Why:** the user's decisions of 2026-12-02/03 (Decisions list).
+  - Rerun both batches with one design: prompt v2, the fixed forests, S1–S4, Terra ×2 and Luna ×2.
+  - Nothing reused from earlier sweeps.
+  - Complex tasks must cross surfaces.
+  - Pages Screen View off (Option B).
+  - Results in a new folder.
+- **Batches:**
+  - **Simple tasks:** the 19 remaining `main1` tasks (`numbers_freeze_ab` dropped).
+  - **Complex tasks:** 18 multi-surface tasks, `runner.COMPLEX_TASKS`.
+  - Results go to `results/final/simple/` and `results/final/complex/`. `main1`, `numbers_ms1/2` and `complex1` stay as history.
+- **Update (same day, user decisions):** the design is now uniform: S1–S4 each with Terra ×2 and Luna ×2, so 16 runs per task. The simple batch is the 12 hand-written tasks (`runner.SIMPLE_TASKS`): simple 192 runs and complex 288, 480 in total; projected total project spend about $27.5. The design bullets below are the superseded first version.
+- **Design** (plans `final_simple` and `final_complex`; superseded, see the update above):
+  - S1, S3 and S4: Terra ×2 and Luna ×2. S2: Terra ×1 and Luna ×2, Claude Code's choice to stay under the $30 limit.
+  - Both models at medium reasoning effort, like the paper's GPT-5 and GPT-5-mini main settings.
+  - Blocks: Terra r0, Luna r0, Terra r1, Luna r1.
+  - Size: 15 runs per task, so simple 285 and complex 270 runs (555 in total), estimated at about $17 and 7.5–8 h of Mac time.
+- **Pages Screen View switched off:**
+  - `TPOpenNewBasicDocumentsInScreenView` in `~/Library/Containers/com.apple.Pages/Data/Library/Preferences/com.apple.Pages` changed from 1 to 0, with Pages quit.
+  - To restore: `defaults write <that path> TPOpenNewBasicDocumentsInScreenView -bool true`.
+  - Confirmed three ways: the setting reads back 0; a harness-opened fixture has 1 page (Screen View reports 0); the View menu offers "Enter Screen View".
+  - **Guard:** `env.require_page_view()` runs on every Pages reset. With 0 pages the reset raises instead of running (no fallback).
+  - `pages_blank_page`'s setup step (View > Exit Screen View) was removed.
+- **Harness fix (`ax/element.running`):** checking the 12 Pages checkers twice failed with "com.apple.Pages is not running" after a relaunch.
+  - Cause: `NSRunningApplication`'s list is refreshed by run-loop notifications, which this process never runs, so after many quit/relaunch cycles the list was stale. The same family as the stale `frontmostApplication` in OS_DIFFERENCES §3.
+  - Fix: the lookup now pumps the run loop for 50 ms first. `App._running` and `Element.application` share it.
+  - Afterwards all checker runs passed.
+- **Task replacements** (old entries keep `replaced_by:` for the earlier sweeps):
+  - `numbers_ms_header`, with all four targets on the Text tab, becomes `numbers_ms_headcols`: header row italic, 18 pt, centred, plus 2 header columns (Table tab).
+  - The six Keynote tasks, whose targets were visible once the shape was selected, become `keynote_ms_{numbers, layout, textstyle, show, fade, loop}`. Each spans 3–4 surfaces: Slide menu (Show Slide Numbers on All Slides), Style (opacity, reflection), Text (size, bold/italic), Arrange (angle, size) and Document (play automatically, loop, restart).
+  - Keynote's forest has the font family and typeface pop-ups without their lists and no slide-transition list, so font and transition tasks were not used.
+  - Probe: pressing Slide > Show Slide Numbers on All Slides through AX turns AppleScript `slide numbers showing` from false to true.
+- **Verified:**
+  - `verify_checkers.py` OK for all 37 tasks of both batches: the 12 Pages tasks in page view, plus the Numbers and Keynote simple and complex tasks.
+  - `pytest` 50 passed.
+  - Dry runs of `final_complex` (S1–S4) and `final_simple` (Terra r1: S1, S3, S4 only) OK; folders removed.
+- **Smoke test started 01:48:** `--plan final_complex --sweep final/complex --prompts v2 --settings s1 s4 --reps 0`, 72 runs that are part of the final results. The key now has a $30 limit ($26.58 left).
+- **Files:** `src/macdmi/{env.py,ax/element.py,ax/app.py}`, `src/macdmi/eval/runner.py`, `tasks/iwork.yaml`, `scripts/verify_checkers.py`, `tests/test_runtime.py`.
+
+### 2026-12-03 · uncommitted (`feature/macdmi-full`) · Final round launched unattended: $35 ceiling, harness-error reruns, chain script (Claude Code)
+- **Why:** at 01:59 the user approved all ten proposed operating defaults (listed below) and set a new hard limit: **$35 of new API spend from that moment**. The user won't come back during the round, and the project log is "the single most important instruction".
+- **Operating defaults (approved):**
+  1. Complex batch first, then simple, each in blocks Terra r0, Luna r0, Terra r1, Luna r1.
+  2. Harness errors are set aside and re-run once at the end; agent failures are data and are never re-run.
+  3. A harness bug is fixed and only the affected runs are re-run; prompts and tasks don't change mid-sweep.
+  4. Stop at the budget ceiling; no limit gets raised by Claude Code.
+  5. `caffeinate` (the user also keeps the Mac awake with an extension).
+  6. Analysis reports for `final/simple` and `final/complex`, plus the failure judge (labels stay pending human confirmation).
+  7. Regenerate the paper figures and macros, and update `docs/RESULTS.md` and the paper text. Don't touch the poster; list its changed numbers. `main1` stays as history.
+  8. Turn Pages Screen View back on at the end.
+  9. No commits or pushes.
+  10. Full log and a final summary.
+- **Budget baseline:** the OpenRouter key's total usage was **$4.2066 at 01:59 EST**, so the ceiling is a key usage of **$39.20**. The key's own credit limit is still $30, so the runner's `KEY_RESERVE` guard stops at a usage of $29.50 first (≈ $25.3 new). The projected need is ≈ $15, so this shouldn't bind.
+- **Runner additions** (`eval/runner.py`):
+  - `--max-key-usage X`: before each run, stop if the key's total usage is within `KEY_RESERVE` ($0.50) of X.
+  - `--retry-harness`: at start, every `HARNESS_ERROR` record that isn't excluded becomes `<run_id>__harness1` with `excluded: true` (calls, actions and run folder relabelled by `set_aside`), so the run is redone once. `AppQuit` keeps its existing in-place retry (`__interrupted1`).
+- **Chain script** (scratchpad `final_chain.sh`, started 02:0x under `caffeinate -dims`):
+  1. Wait for the smoke process to exit.
+  2. `runner --prompts v2 --max-key-usage 39.20 --plan final_complex --sweep final/complex` (the remaining 216 runs).
+  3. The same for `--plan final_simple --sweep final/simple` (192 runs).
+  4. `--retry-harness` on both sweeps.
+  - Console output goes to `results/final/{complex,simple}/console.log`, with `=== chain …` timestamps.
+- **Verified:** `pytest` 50 passed; `runner --help` shows both options.
+- **Files:** `src/macdmi/eval/runner.py`, `CLAUDE.md` (hard-limit line).
+- **Update 02:20:** the user wants to review the smoke results before anything else starts, so the chain was **stopped** (TaskStop; the smoke process kept running). After the user's review, the same chain runs unattended to the end.
+
+### 2026-12-03 · uncommitted (`feature/macdmi-full`) · Smoke test of the final round done: S1 vs S4 on the 18 complex tasks, rep 0 (Claude Code)
+- **What:** `final/complex` with `--settings s1 s4 --reps 0`: 72 runs (18 tasks × S1/S4 × Terra/Luna). They count as repeat 0 of those cells in the final results.
+- **Time:** 01:48:05 to 02:47:12, i.e. 59.1 min of Mac time, 49 s per run.
+- **Cost:** $2.5785 in total (`budget.json`; Terra $2.3413, Luna $0.2367).
+  - Key usage after the smoke was $5.99, so $1.79 of the $35 has been used.
+  - The key's credit limit has been raised (now $44.01 left), so the $39.20 ceiling (`--max-key-usage`) is the binding one.
+- **Tokens:**
+  - Terra: 305 LLM calls; 2,435,422 prompt, 36,176 completion and 5,378 reasoning tokens.
+  - Luna: 283 calls; 2,260,636 prompt, 62,600 completion and 25,935 reasoning tokens.
+  - The prompt cache hit 32–35% of prompt tokens (T4).
+- **Results** (`results/report_final_complex_smoke/report.md`, from `macdmi.eval.analysis`):
+  - **Success:**
+    - Terra: S1 18/18, S4 18/18.
+    - Luna: S1 17/18, S4 18/18.
+    - The one failure is `numbers_ms_mixed` S1 with Luna: bold landed on only 1 of 5 cells. Size, wrap and footer were correct.
+  - **Normalized core steps (F2):**
+    - Terra: 7.39 → **3.56** (−52%), over 18 tasks.
+    - Luna: 5.59 → **4.24** (−24%), over 17 tasks.
+  - **Total steps and time per successful task (T3):**
+    - Terra: 10.39 → 6.56 calls, 56.7 → 40.9 s, $0.0767 → $0.0533.
+    - Luna: 8.59 → 7.22 calls, 33.5 → 37.2 s, $0.0067 → $0.0065.
+  - **One-shot (S1 table):** S4 Terra 2/18, Luna 1/18.
+  - **Overhead (T4):** S4 adds about 2.25k prompt tokens per AppAgent call, 32% of which is the retrieved topology. Latency per call: Terra 4.4 → 4.6 s, Luna 2.7 → 3.5 s.
+  - **Executor (T6):** 56 `visit` calls, 104 commands, 103 OK (1 `PARSE_ERROR`), no fuzzy rescues, 1 surface closed. Half of the S4 actions were GUI actions (81 of 162). `search_controls` was used in 7 Terra and 6 Luna runs.
+- **Per app** (core steps over tasks both settings solved, from `runs.jsonl` for this status note; the final tables will come from the analysis):
+
+  | Model | App | S1 core | S4 core | S1 time | S4 time |
+  |---|---|---|---|---|---|
+  | Terra | Pages | 6.17 | 3.67 | 48 s | 39 s |
+  | Terra | Numbers | 4.83 | 3.00 | 35 s | 40 s |
+  | Terra | Keynote | 11.17 | 4.00 | 87 s | 44 s |
+  | Luna | Pages | 5.67 | 4.17 | 33 s | 36 s |
+  | Luna | Numbers (5 tasks) | 5.40 | 2.80 | 31 s | 33 s |
+  | Luna | Keynote | 5.67 | 5.50 | 35 s | 40 s |
+
+- **Findings:**
+  - Every Pages run succeeded, so the Screen View fix holds (Facing Pages tasks included).
+  - Terra's S1 has long Keynote outliers: `keynote_ms_fade` 27 calls, `keynote_ms_numbers` 22, `keynote_ms_show` 16. S4 took 5–7 calls on these.
+  - With Luna, S4 brings no step gain on Keynote. Luna's S1 is already short there, and on `keynote_ms_fade` S4 took 13 calls.
+  - With Luna, S4 is a little slower per task (3.5 vs 2.7 s per call), so it saves steps but not wall time.
+  - No harness errors; nothing set aside.
+- **Next:** the user reviews this. The rest of the round starts only after the user's go-ahead (see the 02:20 update above).
+- **Go-ahead (02:57):** after reviewing the smoke results, the user approved the full run with everything, without further involvement. The chain (`final_chain.sh`, `caffeinate -dims`) restarted at 02:57:34: 288 runs planned in `final/complex`, 72 already done; key usage $6.00 (limit now $50). Expected: complex done about 06:00, simple about 08:15, harness reruns, then analysis, paper and docs; everything finished about 09:30.
+- **Milestone 06:08:31:** `final/complex` done: 288 runs, 282 successes, 287 FINISH and 1 STEP_CAP, no harness errors. The sweep's `budget.json` total is $9.9965 (the smoke included; 2,406 LLM calls). The simple sweep started right after; its first runs take about 33 s each, so it should finish around 08:00.
+
+### 2026-12-03 · uncommitted (`feature/macdmi-full`) · Final round complete: both batches, analysis, paper, docs, Screen View restored (Claude Code)
+- **What:** the unattended chain ran to the end (02:57:34 → 08:08:57, exit 0), then the post-run steps the user approved (defaults 6–10).
+- **Runs:**
+
+  | Sweep | Runs | Successes | Wall clock | Run time (sum) | Cost | Agent LLM calls |
+  |---|---|---|---|---|---|---|
+  | `final/complex` | 288 | 282 (287 FINISH, 1 STEP_CAP) | 01:48–06:08 (incl. the smoke and a 10-min gate) | 4.2 h | $10.00 | 2,297 |
+  | `final/simple` | 192 | 191 (192 FINISH) | 06:08–08:07 | 2.0 h | $4.90 | 1,205 |
+
+- **Tokens, per sweep and model** (sums over `runs.jsonl`):
+
+  | Sweep | Model | Runs | LLM calls | Prompt tok | Cached | Completion | Reasoning | Cost | Mean agent s/run |
+  |---|---|---|---|---|---|---|---|---|---|
+  | complex | Terra | 144 | 1,102 | 15,874,577 | 9,662,199 | 128,277 | 17,721 | $8.89 | 51.0 |
+  | complex | Luna | 144 | 1,195 | 18,878,376 | 12,059,578 | 267,730 | 112,223 | $1.11 | 38.8 |
+  | simple | Terra | 96 | 566 | 7,707,261 | 4,645,937 | 56,222 | 6,935 | $4.34 | 33.9 |
+  | simple | Luna | 96 | 639 | 9,345,925 | 5,864,870 | 132,559 | 58,598 | $0.56 | 29.6 |
+
+  - Retrieval embeddings for all S4 runs cost under $0.0001.
+- **Budget:**
+  - Key usage went from $4.2066 (01:59, the baseline of the user's $35) to $18.33 after the failure judge, so **$14.12 of the $35 was used**.
+  - The whole final round, including the smoke's $0.79 before 01:59, cost ≈ $14.9.
+  - Neither the $39.20 ceiling nor the $27 per-sweep stop was reached.
+- **Incidents:**
+  - 2 simple attempts hit `HARNESS_ERROR` before any LLM call: `numbers_total__s1__terra__r0` and `numbers_sort__s1__terra__r1`, both `LookupError: expected 1 running instance of com.apple.Numbers, found 0` right after the reset.
+  - `--retry-harness` set them aside as `__harness1` (excluded) and re-ran each once; both re-runs succeeded.
+  - The complex batch had no harness errors. No agent failure was re-run.
+  - Open: why Numbers was not found running after a reset twice in 480 runs. Likely the same stale-list family as the `running()` fix, or a launch that had not registered yet.
+- **Results** (`docs/results/final_{complex,simple}/report.md`; summary in `docs/RESULTS.md`):
+  - **Success:**
+    - Terra: 100% in every setting of both suites.
+    - Luna, complex: 34/36 in S1–S3 and 36/36 in S4.
+    - Luna, simple: 24/24 except S3 at 23/24.
+  - **Normalized core steps, complex (S1 / S2 / S3 / S4):** Terra 7.19 / 4.89 / 2.94 / 3.58; Luna 6.38 / 6.19 / 4.38 / 3.97.
+  - **Normalized core steps, simple:** Terra 3.17 / 2.50 / 2.88 / 3.04; Luna 4.08 / 3.79 / 3.71 / 3.04.
+  - **Total steps, complex Terra:** S1 → S3 −41.7% (the paper: −43.5%), S1 → S4 −35.4%.
+  - **Per app, complex Terra (S1 → S3):** Keynote 10.58 → 3.25, Numbers 4.83 → 2.08, Pages 6.17 → 3.50. Luna's Keynote barely changes (7.00 → 6.20; S4 5.40).
+  - **S2 (forest as knowledge):** Terra −32% in core steps (complex), Luna −3%.
+  - **S4 vs S3:** Terra −50% vs −59% in core steps; Luna −38% vs −31%. Prompt per AppAgent call: 10.9K tokens in S4 vs 31.2K in S3.
+  - **Time per successful complex Terra run:** 61.5 s (S1), 47.2 s (S3), 43.1 s (S4).
+  - **Cost per successful complex Terra run:** $0.075, $0.054, $0.052.
+  - **One-shot, complex:** S3 17% (Terra) / 15% (Luna); S4 8% / 6%.
+- **Failures (RQ3):** `failures.py` was run on both sweeps; labels are judge proposals, human confirmation pending.
+  - Complex, 6 failures, all Luna:
+    - `numbers_ms_mixed` S1 ×2 and S2 ×1: policy. Bold was never applied ("bold already enabled").
+    - `pages_ms_body` S2: mechanism/navigation, step cap in the font list.
+    - `keynote_ms_numbers` S3 ×2: mechanism. `set_texts` wrote 50% to the Opacity field and read it back, but the shape stayed at 100%.
+  - Simple, 1 failure: `keynote_title_style` S3 Luna, mechanism. `select_lines` selected nothing.
+  - The failures under DMI are in our state declarations (they verify the control, not the document). Recorded in OS_DIFFERENCES §4 as open.
+- **Code:**
+  - `eval/paper_outputs.py`:
+    - S4 support; per-batch outputs through a tag (`--paper-tag Complex|Simple`: file suffix and macro prefix).
+    - Topology and stability macros moved to `numbers_build.tex`.
+    - New per-app table `tab_apps_*` (normalized core steps per app).
+    - Per-task table: S1–S4 × model, with a two-row header.
+    - New macros: `StepsCut*`, `CostChange*`, `TimeChange*`, `CoreCut*`, `TopoTokens*` (S4 counts the retrieved section), `SearchRuns*`, `VisitFail*`, `RunHours`, `Tasks`.
+    - `Excluded` now counts set-aside attempts.
+  - `eval/analysis.py`: `--paper-tag`, and `Data.set_aside` for excluded attempts.
+  - The old `main1` paper outputs (`numbers.tex`, `tab_main.tex`, `tab_tasks.tex`, `tab_overhead.tex` and three figures) were replaced; they remain in git history.
+- **Paper (`paper/macdmi.tex`):**
+  - Rewritten for the final round: new subtitle and abstract; RQ2 adds the S4 question.
+  - Contributions: retrieval variant and two suites.
+  - Design: an S4 paragraph, the inserter rule, prompt v2, Screen View and the run-loop notes.
+  - New "Task suites" section; methodology covers S4, the 2+2 protocol, run hours and cost.
+  - Results: two-part main table, a per-app table, the complex per-task table, steps and cost figures for both suites, the per-task figure with S3/S4.
+  - RQ3 failures; the Discussion on navigation depth, model strength, retrieval and commit-verified declarations.
+  - Every number is a generated macro.
+  - The token figure and the simple per-task table were cut to fit 8 pages; their numbers are in the text, Table 3 and the reports.
+  - `tectonic` builds it: **8 pages including references**, no undefined references.
+  - Three qualitative claims I had drafted were checked against the data and corrected before the build: S3 is slower than S1 on 2 Keynote tasks; "recovered from every failed command" was removed; "observed before typing" was removed.
+- **Docs:**
+  - `docs/RESULTS.md`: rewritten for the final round.
+  - `docs/results/final_{complex,simple}/`: reports, figures and `failure_labels.csv`, copied for git.
+  - `docs/results/crawl_summary.md`: regenerated for the republished topologies.
+  - `docs/OS_DIFFERENCES.md`: Keynote `set_texts` commit gap; Screen View restored.
+- **Pages Screen View restored (08:10):** Pages quit; `TPOpenNewBasicDocumentsInScreenView` read 0, written true, read back 1.
+- **Poster (not touched, as agreed):** `paper/poster/build_poster.py` reads `generated/numbers.tex` and the `main1` macro names, so it can't rebuild until it is ported to `numbers_{build,complex,simple}.tex`. The existing `macdmi_poster.pptx` and `.pdf` are unchanged. Numbers to update (`main1` → final; complex suite / simple suite):
+  - `Runs`: 156 → 288 + 192 = 480.
+  - `SRTerraGui`: 100% → 100% / 100%. `SRTerraDmi`: 98.3% → 100% / 100%.
+  - `CoreTerraGui`: 2.95 → 7.19 / 3.17. `CoreTerraDmi`: 2.73 → 2.94 / 2.88. `CoreLunaGui`: 3.86 → 6.38 / 4.08. `CoreLunaDmi`: 3.00 → 4.38 / 3.71.
+  - S4, new: Terra 3.58 / 3.04; Luna 3.97 / 3.04.
+  - `CostPremiumTerra`: +18% → `CostChangeTerraDmi` −28% / +28%.
+  - `CacheTerraDmi`: 81% → 75% / 75%. `GuiShareDmi`: 71% → 37% / 71%.
+  - `VisitRunsTerra`: 46/60 → 36/36 / 19/24. `OneShotPctTerra`: 12% → 17% / 12%.
+  - `VisitCmds`/`VisitCmdsOk`: 61/60 → 466/444 / 85/79.
+  - `CoreTokPages`: 18.7K → 17.4K. `CoreTokNumbers`: 26.6K → 20.6K. `SharedRules`: 31 → 34.
+  - `RangeCrawlMin`, `RangeConfig` and `RangeReplayRelaunch` are unchanged.
+  - The poster's "iWork-20" wording no longer matches the final suites.
+- **Verified:**
+  - `pytest` 50 passed.
+  - Both analysis reports and the paper outputs regenerate from the logs.
+  - The paper builds.
+  - `results/final/*/runs.jsonl`: 480 kept runs plus 2 excluded.
+- **Not done (by agreement):** no commits or pushes; the poster is not rebuilt; failure labels are not human-confirmed.
+- **Files:**
+  - `src/macdmi/eval/{paper_outputs.py,analysis.py}`
+  - `paper/macdmi.tex`, `paper/macdmi.pdf`, `paper/generated/*`
+  - `docs/RESULTS.md`, `docs/results/{final_complex,final_simple,crawl_summary.md}`, `docs/OS_DIFFERENCES.md`
+  - `CLAUDE.md`
+
 ---
 
 ## Decisions
@@ -857,6 +1149,16 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-02 | After `numbers_ms1`: treat toolbar insert buttons as leaves and republish (Numbers), retrieve per clause, reword the footer tasks, then rerun `numbers_ms` (S1 vs S4, `numbers_ms2`) | Sri Satya Vinay Venneti |
 | 2026-12-02 | **Drop `numbers_freeze_ab`** from the evaluation (its two S3 failures came from `visit` blindly toggling a checkmarked menu item); no executor fix | Sri Satya Vinay Venneti |
 | 2026-12-02 | Second round (later): no recrawl; the old tasks keep their `main1` S1–S3 results and only get S4; new complex tasks for Pages and Keynote like the Numbers ones; complex tasks run in S1, S2, S3 and S4 | Sri Satya Vinay Venneti |
+| 2026-12-02 | Go ahead with the second-round plan; smoke-test Pages and Keynote (S1 and S4) first, then everything; no more questions: Claude Code takes the choices and logs time, tokens, cost, speed and steps. OpenRouter credit added | Sri Satya Vinay Venneti |
+| 2026-12-02 | (Claude Code, under the above) Complex tasks: option B (Terra ×2, Luna ×1); S4 on the old tasks with prompt v1 and the `main1` forests; reuse `numbers_ms2` as repeat 0 of the Numbers S1/S4 cells; the smoke test is the first block of `complex1`; Pages tasks limited to text font/typeface/size plus facing pages (what the forest and AppleScript cover) | Claude Code |
+| 2026-12-03 | No disclosure needed for replacing tasks: the project targets tasks spread across tabs/menus/pop-ups, so complex tasks must cross surfaces (single-screen tasks are out of scope) | Sri Satya Vinay Venneti |
+| 2026-12-03 | Rerun **both** batches (simple, complex) with one design: prompt v2, fixed forests, S1–S4, **Terra ×2 and Luna ×2**, medium reasoning; **reuse nothing** from earlier sweeps; results in a new folder | Sri Satya Vinay Venneti |
+| 2026-12-03 | Pages: switch Screen View off (Option B) and rerun the Pages tasks; replace `numbers_ms_header` and the six Keynote complex tasks; OpenRouter key limit raised (now $30); "Start with the plan" | Sri Satya Vinay Venneti |
+| 2026-12-03 | (Claude Code) S2 runs Terra ×1 (Luna ×2) to stay under the $30 limit; results in `results/final/{simple,complex}`; the smoke test is S1+S4 rep 0 of all 18 complex tasks (part of the final results) | Claude Code |
+| 2026-12-03 | **Uniform design**: S1–S4 each Terra ×2 and Luna ×2 in both batches (overrides Claude Code's S2 Terra ×1 choice, which the user had not asked for). The smoke runs count as repeat 0 of their cells (no re-running). **Simple batch reduced to the 12 hand-written tasks** (4 per app, one per tier); the 7 OSWorld-W tasks are not rerun (their `main1` results remain as history) | Sri Satya Vinay Venneti |
+| 2026-12-03 | **Budget: $35 of new API spend from 01:59 EST** (key usage then $4.2066, so the ceiling is $39.20; replaces the $30 total). All ten proposed operating defaults approved; run everything to the end unattended. Keeping `PROJECT_LOG.md` complete is the single most important instruction | Sri Satya Vinay Venneti |
+| 2026-12-03 | Don't auto-start the rest after the smoke test: the user reviews the smoke results first, then everything runs to the end without the user | Sri Satya Vinay Venneti |
+| 2026-12-03 | After reviewing the smoke results: **go ahead with the full run and everything after it** (analysis, paper, docs, Screen View restore), with no further involvement | Sri Satya Vinay Venneti |
 
 ---
 

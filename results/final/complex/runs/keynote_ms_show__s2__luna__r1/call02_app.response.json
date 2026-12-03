@@ -1,0 +1,14 @@
+{
+ "Observation": "A slide is selected and the Format inspector is open. The Document tab is available, where playback behavior settings are located.",
+ "Thought": "Open the Document inspector first so I can enable autoplay, looping, and idle restart using the presentation-level controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Automatically play upon open, Loop slideshow, and Restart show if idle; then use the Slide menu to show slide numbers on all slides and verify the settings.",
+ "Comment": "Opening the presentation-level playback settings."
+}

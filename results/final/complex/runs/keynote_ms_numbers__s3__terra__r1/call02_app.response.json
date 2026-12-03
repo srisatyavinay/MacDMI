@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected and its opacity is 100%. The Slide menu offers Show Slide Numbers on All Slides.",
+ "Thought": "Set the selected shape’s opacity and enable slide numbers, then inspect the slideshow loop setting before changing it.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":34,\"text\":\"50%\"},{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the document settings and enable looping if needed.",
+ "Comment": "Setting opacity to 50% and showing slide numbers."
+}

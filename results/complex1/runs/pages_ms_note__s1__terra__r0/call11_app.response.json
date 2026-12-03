@@ -1,0 +1,14 @@
+{
+ "Observation": "Screen View is off, and the Facing Pages checkbox is now available and unchecked. The selected line was previously formatted.",
+ "Thought": "Enable Facing Pages now that page layout settings are available.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is enabled.",
+ "Comment": "Turning on Facing Pages."
+}

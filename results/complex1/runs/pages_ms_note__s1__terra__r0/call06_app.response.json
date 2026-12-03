@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is now Courier New Bold, 16 pt.",
+ "Thought": "Open the Document settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable facing pages in the document settings, then verify.",
+ "Comment": "Opening document settings."
+}

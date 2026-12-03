@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has one header row with five column headings, and the Table inspector shows one header column. The header cells A1–E1 are visible.",
+ "Thought": "Select the full header row first so the text formatting applies only to its headings. Then set italic, 18 pt, centered alignment, and two header columns.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"A\",\"B\",\"C\",\"D\",\"E\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply italic, 18 pt, and centered alignment to the selected header cells; set the table’s header column count to 2; verify the result.",
+ "Comment": "Selecting the five header cells before formatting."
+}

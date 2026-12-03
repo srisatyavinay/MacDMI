@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s opacity is now visibly set to 40%. The Format inspector is on Style; rotation and height need to be set in Arrange. Slide Numbers on All Slides is available in the navigation forest.",
+ "Thought": "Enable slide numbers for all slides through its functional menu item, then inspect the resulting screen before setting the selected shape’s rotation and height.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Observe the slide-number result, then open Arrange and set the selected shape’s rotation to 15° and height to 250 pt.",
+ "Comment": "Opacity is confirmed at 40%; enabling slide numbers for all slides."
+}

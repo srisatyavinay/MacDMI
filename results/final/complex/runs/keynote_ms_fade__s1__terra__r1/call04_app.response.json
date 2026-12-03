@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 15° and appears taller. Document settings do not show a slide-number option.",
+ "Thought": "The View menu may contain the presentation-wide slide-number command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbers on all slides, then verify.",
+ "Comment": "Looking for the slide-number setting."
+}

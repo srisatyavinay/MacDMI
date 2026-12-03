@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open, and “Show Slide Numbers on All Slides” is available. The selected shape’s Arrange inspector shows height 250 pt and rotation 15° from the previous steps.",
+ "Thought": "Click the all-slides slide-number command to enable slide numbers throughout the presentation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the menu or slide to verify slide numbers were applied, then finish.",
+ "Comment": "Applying slide numbers to all slides."
+}

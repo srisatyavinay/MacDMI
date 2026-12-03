@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence is visibly formatted in bold serif type, and the Document inspector shows Facing Pages off but dimmed. The insertion caret remains at the end of the document text.",
+ "Thought": "The previous blank-page clicks only moved the insertion point; they did not leave text editing. I’ll try Escape to exit text editing, then check whether Facing Pages becomes available.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages is enabled after exiting text editing; if it is, turn it on and verify the result.",
+ "Comment": "Trying to exit text editing so the document setting can be changed."
+}

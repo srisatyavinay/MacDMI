@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open, with “Show Slide Numbers on All Slides” available. The automatic-play, loop, and idle-restart settings are visibly enabled in the Document inspector.",
+ "Thought": "Click the all-slides numbering command, then verify its effect on the slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that slide numbers are displayed, then finish.",
+ "Comment": "Applying slide numbers to all slides."
+}

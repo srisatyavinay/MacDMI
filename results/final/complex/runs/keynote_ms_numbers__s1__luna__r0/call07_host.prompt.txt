@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show slide numbers on all slides, set the slideshow to loop, and make the selected shape 50% opaque.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the selected shape’s opacity to 50%, then open Document settings to configure slide numbers and looping. | Actions: set_edit_text(AC, {"text": "50%"}) -> ok; click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Setting Milestones opacity and opening Document settings.
+Step 3: Thought: Enable looping, then inspect Keynote’s View menu for the slide-number option. The opacity change was already applied in the previous step. | Actions: click_input(J, {"button": "left", "double": false}) -> ok; click_input(AS, {"button": "left", "double": false}) -> ok | Comment: Enabled slideshow looping and opened View to locate slide-number settings.
+Step 4: Thought: I’ll inspect the Slide menu, where slide-number display options are typically found, and enable the setting for all slides if available. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; click_input(AI, {"button": "left", "double": false}) -> ok | Comment: Opening the Slide menu to find slide-number controls.
+Step 5: Thought: Click the slide-number command to enable numbers across the presentation. The opacity and looping settings were already applied in earlier steps. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Enabling slide numbers on all slides.
+Step 6: Thought: The slide number is now visible, looping is enabled, and the prior opacity setting was applied while Milestones was selected. The requested settings are complete. | Actions: (no action) | Comment: Enabled slide numbers and slideshow looping; set Milestones to 50% opacity.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

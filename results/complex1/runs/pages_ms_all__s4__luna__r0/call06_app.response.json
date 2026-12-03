@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected. The sidebar shows Avenir Next with Medium, but the font size is still 11 pt.",
+ "Thought": "The requested family and typeface are applied. I’ll change the visible font size field to 13 pt, then verify it on screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"13 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size shows 13 pt and the selection has the requested formatting, then finish.",
+ "Comment": "Setting the selected text to 13 pt."
+}

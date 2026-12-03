@@ -19,6 +19,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ..model.build import load_config
+from .tasks import load_tasks
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 SETTING_NAMES = {"s1": "GUI-only", "s2": "GUI-only + Nav.forest", "s3": "GUI+DMI", "s4": "GUI+DMI (retrieved)"}
@@ -65,14 +66,18 @@ def table(headers: list[str], rows: list[list]) -> str:
 
 class Data:
     def __init__(self, sweeps: list[str], topo_root: Path):
-        self.runs, self.calls, self.actions, self.labels = [], [], [], []
+        self.runs, self.calls, self.actions, self.labels, self.set_aside = [], [], [], [], []
+        self.dropped = {t["id"]: t["dropped"] for t in load_tasks()[1] if t.get("dropped")}  # tasks taken out
         for s in sweeps:
             d = ROOT_DIR / "results" / s
-            self.runs += [r for r in jsonl(d / "runs.jsonl") if not r.get("excluded")]  # interrupted attempts
-            self.calls += jsonl(d / "calls.jsonl")
-            self.actions += jsonl(d / "actions.jsonl")
+            runs = [r for r in jsonl(d / "runs.jsonl") if not r.get("excluded")]
+            self.set_aside += [r for r in jsonl(d / "runs.jsonl") if r.get("excluded")]  # interrupted attempts, re-run
+            keep = {r["run_id"] for r in runs if r["task"] not in self.dropped}
+            self.runs += [r for r in runs if r["run_id"] in keep]
+            self.calls += [c for c in jsonl(d / "calls.jsonl") if c["run_id"] in keep]
+            self.actions += [a for a in jsonl(d / "actions.jsonl") if a["run_id"] in keep]
             if (d / "failure_labels.csv").exists():
-                self.labels += list(csv.DictReader((d / "failure_labels.csv").open()))
+                self.labels += [x for x in csv.DictReader((d / "failure_labels.csv").open()) if x["run_id"] in keep]
         self.topo_root = topo_root
         self.groups = defaultdict(list)  # (model_key, setting) -> runs
         for r in self.runs:
@@ -466,7 +471,9 @@ def report(sweeps: list[str], out: Path, topo_root: Path) -> Path:
     ncs = normalized_core_steps(d)
     shown = ["s1", "s2", "s3"] + (["s4"] if any("s4" in x for x in ncs.values()) else [])
     ncs_rows = [[MODEL_NAMES.get(m, m), len(x["tasks"]), *[fmt(x.get(s)) for s in shown]] for m, x in ncs.items()]
+    dropped = "".join(f"\n- Task `{t}` dropped from the analysis: {why}" for t, why in d.dropped.items())
     md = f"""# MacDMI results (sweeps: {', '.join(sweeps)}; {len(d.runs)} runs)
+{dropped}
 
 ## RQ1 · T1 Build cost and size
 {t1_build(d)}
@@ -535,6 +542,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--topologies", default=str(ROOT_DIR / "topologies"))
     ap.add_argument("--paper", default=None, help="also write paper figures, LaTeX tables and number macros here")
+    ap.add_argument("--paper-tag", default="", help="batch tag for the paper outputs (file suffix, macro prefix)")
     a = ap.parse_args()
     if a.crawl_only:
         text = crawl_report(Path(a.topologies))
@@ -545,7 +553,7 @@ def main():
     print(report(a.sweeps, out, Path(a.topologies)))
     if a.paper:
         from .paper_outputs import write
-        print(write(Data(a.sweeps, Path(a.topologies)), Path(a.paper)))
+        print(write(Data(a.sweeps, Path(a.topologies)), Path(a.paper), a.paper_tag))
 
 
 if __name__ == "__main__":

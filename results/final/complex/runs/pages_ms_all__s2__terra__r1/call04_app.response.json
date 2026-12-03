@@ -1,0 +1,14 @@
+{
+ "Observation": "All four paragraphs remain selected, and the font menu is open near Ayuthaya.",
+ "Thought": "Avenir Next is just above Ayuthaya in the alphabetical menu, so I will scroll upward slightly.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "H",
+   "Args": "{\"wheel_dist\": 5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next, then Medium and 13 pt; verify the selection.",
+ "Comment": "Navigating to Avenir Next."
+}

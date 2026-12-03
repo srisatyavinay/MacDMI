@@ -1,0 +1,14 @@
+{
+ "Observation": "The Header Columns menu is open. The current selection is 1, and the option 2 is visible as control C.",
+ "Thought": "Choose 2 header columns. After confirming that change, I’ll open the footer-row count menu and set it to 1.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Open the Footer Rows count menu in the Table inspector. (2) Set the count to 1, then verify the table has two header rows, two header columns, and one footer row.",
+ "Comment": "Setting the table to two header columns."
+}

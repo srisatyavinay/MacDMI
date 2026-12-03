@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is at 50% opacity, and a slide number is visible.",
+ "Thought": "I need to inspect the slideshow loop setting before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check and enable Loop slideshow if needed.",
+ "Comment": "Opacity and slide numbers are set; opening document settings."
+}

@@ -1,0 +1,34 @@
+{
+ "Observation": "The selected shape is visibly translucent. Arrange shows a height of 120 pt and rotation of 0°; constrain proportions is off.",
+ "Thought": "Set the height and angle using the Arrange fields, then open the Slide menu for slide numbering.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides and verify the changes.",
+ "Comment": "Setting the shape’s height and rotation, then opening the Slide menu."
+}

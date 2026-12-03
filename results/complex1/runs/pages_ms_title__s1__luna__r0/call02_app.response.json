@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Quarterly report” heading is selected, and the Format sidebar is open on Text > Style. The font is Helvetica Neue Regular at 11 pt; the Document tab is available for page settings.",
+ "Thought": "I’ll change the selected heading’s font family first, then set its typeface and size. After that I’ll open Document settings and enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Georgia in the font-family menu; set Bold and 28 pt; open Document settings and turn on facing pages; verify the setting.",
+ "Comment": "Opening the font-family picker for the selected heading."
+}

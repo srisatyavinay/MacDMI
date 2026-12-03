@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. Its Slide Number checkbox is off and appears disabled; the shape is rotated 15°.",
+ "Thought": "The disabled slide-level option may depend on a presentation-wide setting. I will inspect the Slide menu for a numbering command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AM",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbering, then verify the shape settings.",
+ "Comment": "Checking slide numbering commands."
+}

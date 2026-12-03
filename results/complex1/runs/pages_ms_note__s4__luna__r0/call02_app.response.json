@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is active in the Text sidebar. Its current font is Helvetica Neue, typeface Regular, size 11 pt, and bold is off. The Document tab is available for the facing-pages setting.",
+ "Thought": "Use the sidebar’s font-family and typeface menu items to apply Courier New and Bold, then check the result before setting the size and facing pages.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151},{\"id\":342}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font and typeface; set the selected text to 16 pt, then open Document layout settings and enable Facing Pages.",
+ "Comment": "Applying Courier New and Bold to the selected text."
+}

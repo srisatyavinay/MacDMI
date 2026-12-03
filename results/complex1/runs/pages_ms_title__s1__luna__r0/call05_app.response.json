@@ -1,0 +1,14 @@
+{
+ "Observation": "The Georgia typeface menu is open, with Regular selected and Bold available.",
+ "Thought": "Select Bold from the open typeface menu, then set the heading size and enable facing pages in Document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected heading to 28 pt, then open Document settings and turn on facing pages.",
+ "Comment": "Selecting Georgia Bold."
+}

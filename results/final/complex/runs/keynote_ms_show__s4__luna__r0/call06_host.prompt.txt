@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the presentation to play automatically when it is opened, loop, and restart when idle, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I need to inspect the playback settings before changing their toggles, so I’ll expand their shared settings subtree first. Then I can enable only settings that are currently off and apply slide numbers to all slides. | Actions: further_query(, {"ids": [128]}) -> ok {"ok": true, "structure": "Document(RadioButton)(desc:Show or hide document and audi...)_128", "truncated": false} | Comment: Checking playback-setting controls and current state before toggling.
+Step 3: Thought: I’ll open the Document inspector to inspect the playback settings before changing any toggles. Then I can enable only those that are off and use the slide menu command to show numbers on all slides. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Opening the Document inspector to check the current playback settings.
+Step 4: Thought: Enable the three currently-off playback options and invoke the all-slides slide-number command. | Actions: visit(, {"target_funcs": [{"id": 1403, "entry_ref_id": [128]}, {"id": 1404, "entry_ref_id": [128]}, {"id": 1405, "entry_ref_id": [128]}, {"id": 563}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1403, "name": "Automatically play upon open", "pressed": ["Automatically play upon open"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Automatically play upon open"], "ok": true, "seconds": 1.53}, {"index": 1, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": ["Loop slideshow"], "fuzzy": 0, "retries": | Comment: Turning on automatic play, looping, and idle restart, and enabling slide numbers for all slides.
+Step 5: Thought: All requested playback settings are enabled, and the slide number is visible on the presentation slide. | Actions: (no action) | Comment: Enabled automatic playback, looping, and idle restart; applied slide numbers to all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

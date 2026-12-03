@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has 2 header columns, and the entire first row is selected.",
+ "Thought": "Open the Text inspector to format the selected header row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set italics, 18 pt, and center alignment, then verify.",
+ "Comment": "Two header columns are set."
+}

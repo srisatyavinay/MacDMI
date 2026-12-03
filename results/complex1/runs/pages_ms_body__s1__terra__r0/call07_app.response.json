@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected paragraphs are now in Times New Roman, Regular, 11 pt.",
+ "Thought": "Apply italic and change the font size to 14 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraphs show Times New Roman Italic at 14 pt.",
+ "Comment": "Applying italic and 14 pt to the selection."
+}

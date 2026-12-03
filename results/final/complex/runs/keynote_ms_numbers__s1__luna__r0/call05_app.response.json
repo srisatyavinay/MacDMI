@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open. “Show Slide Numbers on All Slides” is available, and the Document inspector shows “Loop slideshow” checked. The Milestones shape remains selected.",
+ "Thought": "Click the slide-number command to enable numbers across the presentation. The opacity and looping settings were already applied in earlier steps.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers are enabled and the requested settings are in place.",
+ "Comment": "Enabling slide numbers on all slides."
+}

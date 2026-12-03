@@ -1,0 +1,14 @@
+{
+ "Observation": "The Table inspector shows 2 header columns and 2 header rows. Footer row count is still 0.",
+ "Thought": "Set the footer row count to 1 using the Headers & Footer pop-up control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BJ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 1 in the footer-row menu, then verify the footer-row count is 1.",
+ "Comment": "Opening the footer-row count menu."
+}

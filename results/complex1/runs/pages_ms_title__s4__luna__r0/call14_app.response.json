@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows Facing Pages off and disabled while Document Body is on. The search found a Convert to Page Layout command, which may make Facing Pages available.",
+ "Thought": "The user asked to enable Facing Pages, and the setting is unavailable in the current document mode. Try the modeled conversion command, then inspect what happens before proceeding.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1166}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the result of the conversion command; if it completes or requests confirmation, handle that and then enable Facing Pages.",
+ "Comment": "Attempting the Page Layout conversion to unlock Facing Pages."
+}

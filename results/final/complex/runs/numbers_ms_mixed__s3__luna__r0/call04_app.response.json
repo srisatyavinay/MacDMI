@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected cells are bold at 14 pt and text wrapping is on. The table has six rows, with row 6 as the last row; it is not yet a footer row.",
+ "Thought": "The formatting changes are visibly applied. I’ll set the table footer-row count to 1, which makes its last row a footer.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the table now has one footer row, then finish.",
+ "Comment": "Setting the footer-row count to one."
+}

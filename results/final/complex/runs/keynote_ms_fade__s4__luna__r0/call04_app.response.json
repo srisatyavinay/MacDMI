@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s opacity is confirmed at 40%, and slide number 1 is visible on the slide after enabling numbers for all slides. The shape is still selected; its Arrange controls are not open.",
+ "Thought": "Open the Arrange inspector to set the selected shape’s rotation and height, then verify the values.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Arrange controls; set rotation to 15° and height to 250 pt; verify both changes.",
+ "Comment": "Opacity and slide numbers are done; opening Arrange for the remaining shape adjustments."
+}

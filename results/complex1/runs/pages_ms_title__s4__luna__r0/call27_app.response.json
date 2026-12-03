@@ -1,0 +1,14 @@
+{
+ "Observation": "The Format sidebar is open and shows the selected heading as Georgia, Bold, 28 pt. The Document sidebar is not currently visible, so Facing Pages cannot yet be verified.",
+ "Thought": "Open the Document sidebar without changing the document or its formatting, then inspect the Facing Pages checkbox state.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document sidebar and report whether Facing Pages is visibly checked; if it is off, turn it on without converting the document.",
+ "Comment": "Opening the Document sidebar to verify Facing Pages."
+}

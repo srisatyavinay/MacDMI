@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape has reflection enabled. Its text is 22 pt and italic is off.",
+ "Thought": "Set the shape text to 28 pt and enable italic using the text inspector controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2116,\"text\":\"28\",\"entry_ref_id\":[4]},{\"id\":2119,\"entry_ref_id\":[4]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify text formatting, then enable slideshow loop and idle restart.",
+ "Comment": "Formatting the selected shape’s text."
+}

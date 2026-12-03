@@ -1,0 +1,14 @@
+{
+ "Observation": "Document settings are open. Facing Pages is visible and currently off; the selected “Quarterly report” heading appears bold on the page.",
+ "Thought": "Enable Facing Pages by clicking its checkbox, then verify that it is on.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is on in Document settings, then finish.",
+ "Comment": "Enabling Facing Pages."
+}

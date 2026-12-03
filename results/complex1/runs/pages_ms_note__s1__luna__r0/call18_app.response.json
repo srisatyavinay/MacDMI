@@ -1,0 +1,19 @@
+{
+ "Observation": "The Document inspector is open. Facing Pages is still off, and previous clicks on its checkbox have not changed it.",
+ "Thought": "I’ll try giving the checkbox keyboard focus and toggling it with Space, since repeated pointer clicks have had no effect.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"space\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages changed to on; if it remains off, investigate another available route to the setting.",
+ "Comment": "Trying the keyboard toggle for Facing Pages."
+}

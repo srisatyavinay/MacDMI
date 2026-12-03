@@ -1,0 +1,14 @@
+{
+ "Observation": "Document settings are open. The “Facing Pages” checkbox is off and appears dimmed; the heading is visible, and the insertion caret is no longer shown after Escape.",
+ "Thought": "Try the labeled Facing Pages checkbox now that text editing has been exited, then check whether it becomes enabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages is on; if it remains off, investigate how to make the setting available.",
+ "Comment": "Retrying the Facing Pages setting after exiting text editing."
+}

@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the table to have 2 header rows and 2 header columns, and turn its last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the header row count to 2, header column count to 2, and footer row count to 1. The footer count of 1 makes the table's last row a footer row. | Actions: click_input(BI, {"button": "left", "double": false}) -> ok | Comment: Opening the header-row count menu.
+Step 3: Thought: Choose 2 header rows, then I’ll set the header-column and footer counts. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Set header rows to 2.
+Step 4: Thought: Set the header column count to 2 next, then set the footer row count to 1. | Actions: click_input(BH, {"button": "left", "double": false}) -> ok | Comment: Opening the header-column count menu.
+Step 5: Thought: Choose 2 header columns. After confirming that change, I’ll open the footer-row count menu and set it to 1. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Setting the table to two header columns.
+Step 6: Thought: The header settings are confirmed. I’ll open the footer-row count menu and choose 1 so the last row becomes a footer row. | Actions: click_input(BJ, {"button": "left", "double": false}) -> ok | Comment: Opening the footer-row count menu.
+Step 7: Thought: Select 1 footer row to make the table’s last row a footer, then verify the updated table and footer count. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Setting the footer-row count to 1.
+Step 8: Thought: All requested table settings are reflected in the controls, and the table is visible with the last row designated as the footer. | Actions: (no action) | Comment: Set Table 1 to 2 header rows, 2 header columns, and 1 footer row.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "Screen View is now off, and the Document sidebar is open. Facing Pages is still unchecked (AF).",
+ "Thought": "With Screen View turned off, try enabling the Facing Pages checkbox again.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on; if it remains unchecked, inspect whether the setting is disabled or available elsewhere.",
+ "Comment": "Retrying Facing Pages with Screen View off."
+}

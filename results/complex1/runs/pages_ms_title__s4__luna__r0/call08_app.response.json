@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document sidebar is open, Facing Pages is off, and the body paragraph “Sales grew in every region this quarter.” is selected.",
+ "Thought": "The previous attempt showed Facing Pages disabled while the heading was selected. A body paragraph is selected now, so I’ll try the visible checkbox again.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether Facing Pages is enabled; if it is on, finish.",
+ "Comment": "Trying Facing Pages with body text selected."
+}

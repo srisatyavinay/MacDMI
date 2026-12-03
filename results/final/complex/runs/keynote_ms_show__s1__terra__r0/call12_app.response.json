@@ -1,0 +1,14 @@
+{
+ "Observation": "Automatic play, looping, and idle restart are enabled. The slide number is not visible on the only slide.",
+ "Thought": "I’ll use Keynote Help to locate the presentation-wide slide-number command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbers, then verify.",
+ "Comment": "Playback settings are enabled; locating slide numbering."
+}

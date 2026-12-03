@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages application menu is open over the document. The Document inspector still shows Facing Pages greyed out and unchecked; the document body remains visible with the formatted line.",
+ "Thought": "The application menu does not expose the document-type conversion option. I’ll inspect the File menu for a document-level conversion command that could make Facing Pages available while preserving the document content.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the File menu for a document-type conversion option. If one exists, use an appropriate conversion that preserves content and formatting, then enable Facing Pages and verify the selected line remains Courier New Bold, 16 pt.",
+ "Comment": "Closing the Pages menu and checking File for a document conversion option."
+}

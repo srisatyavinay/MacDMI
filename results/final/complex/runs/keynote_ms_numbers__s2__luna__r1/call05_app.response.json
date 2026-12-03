@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide number 1 is now visible at the bottom of the slide, and the selected shape’s opacity field shows 50%. The Document inspector is not open yet.",
+ "Thought": "The slide-number change is visibly applied. Open the Document inspector to find the slideshow looping setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Loop Slideshow in the Document inspector, then verify it is on.",
+ "Comment": "Slide numbers and 50% opacity are confirmed; opening slideshow settings."
+}

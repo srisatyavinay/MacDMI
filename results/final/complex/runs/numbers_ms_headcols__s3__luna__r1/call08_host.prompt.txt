@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the header row italic at 18 pt and centered, and give the table 2 header columns.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the table to two header columns using the functional menu item in the navigation forest. Then select the entire header row and apply italic, 18 pt, and centered alignment. | Actions: visit(, {"target_funcs": [{"id": 536}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 536, "name": "2", "pressed": ["Table", "Header Columns", "2"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Table", "Header Columns", "2"], "ok": true, "seconds": 2.96}], "dropped": [], "seconds": 2.96} | Comment: Setting the table to 2 header columns.
+Step 3: Thought: Select the five header cells together, then apply italic, 18 pt, and centered alignment through the Text inspector controls. | Actions: select_controls(, {}) -> ERROR {"code": "AX_ERROR", "message": "AX error -25200 on settable AXSelected"} | Comment: Selecting all five header cells for formatting.
+Step 4: Thought: Select the entire header row using its row reference tab, then format the selected row via the Text inspector. | Actions: click_input(AJ, {"button": "left", "double": false}) -> ok | Comment: Selecting the first table row via its row reference tab.
+Step 5: Thought: Apply 18 pt, italic, and centered alignment to the selected header row using the Text inspector controls. | Actions: visit(, {"target_funcs": [{"id": 1577, "text": "18", "entry_ref_id": [770]}, {"id": 1581, "entry_ref_id": [770]}, {"id": 1676, "entry_ref_id": [770]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 1577, "name": "Font size", "pressed": ["Text", "Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Format", "Conditional Highlighting…", "Done", "Text", "Font size"], "ok": true, "seconds": 3.04}, {"index": 1, "kind": "control", "id": 1581, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path":  | Comment: Applying the requested header-row text formatting.
+Step 6: Thought: The request specifies italic, not bold italic, so turn Bold off while preserving italic, size, alignment, and the two header columns. | Actions: set_toggle_state(BG, {"on": false}) -> ok | Comment: Removing bold from the formatted header row.
+Step 7: Thought: The requested formatting and two-header-column setting are complete and visible or confirmed in the current state. | Actions: (no action) | Comment: Formatted the header row as italic, 18 pt, and centered, and set the table to two header columns.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

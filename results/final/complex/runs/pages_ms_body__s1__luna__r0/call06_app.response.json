@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected paragraphs remain highlighted. The font family is now Times New Roman; the typeface is Regular and the size is 11 pt. The italic checkbox and font-size field are visible.",
+ "Thought": "I’ll enable italic and change the size to 14 pt, then verify both settings on the screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraphs show italic enabled and 14 pt, then finish.",
+ "Comment": "Applying italic and 14 pt to the selected paragraphs."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is on, and the Milestones shape was previously verified at 50% opacity. The slide number is not visible on the only slide.",
+ "Thought": "The Slide menu may contain a presentation-wide command for slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Slide menu for a slide-number command.",
+ "Comment": "Checking slide numbering options."
+}

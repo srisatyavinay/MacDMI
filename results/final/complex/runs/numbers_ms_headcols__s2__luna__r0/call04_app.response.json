@@ -1,0 +1,19 @@
+{
+ "Observation": "The table has 2 header columns and 1 header row. The header row is visible, and the Table inspector is open.",
+ "Thought": "The header-column count is already set to 2. I’ll select row 1 via its row reference tab, then open the Text inspector so the formatting applies only to that row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AJ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected header row to italic, 18 pt, and centered; verify the formatting before finishing.",
+ "Comment": "Selecting only the header row and opening text formatting."
+}

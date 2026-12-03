@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is “Milestones.” In the Text inspector, bold and italic are both off and the font size is 22 pt. The shape is currently 200 pt wide.",
+ "Thought": "Set bold and italic on, enter 40 pt for the font size, and set the object width to 400 pt using the corresponding functional controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2118,\"entry_ref_id\":[4]},{\"id\":2119,\"entry_ref_id\":[4]},{\"id\":2116,\"text\":\"40 pt\",\"entry_ref_id\":[4]},{\"id\":2072,\"text\":\"400\",\"entry_ref_id\":[5]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected shape’s text is bold and italic at 40 pt and that its width is 400 pt.",
+ "Comment": "Applying the requested text formatting and width."
+}

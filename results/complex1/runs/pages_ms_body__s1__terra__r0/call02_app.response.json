@@ -1,0 +1,14 @@
+{
+ "Observation": "Two paragraphs are selected; their current font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "Change the selected text's font family first.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman, then apply italic and 14 pt.",
+ "Comment": "Opening the font family menu."
+}

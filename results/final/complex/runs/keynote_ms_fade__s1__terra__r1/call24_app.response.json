@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide numbering is enabled, and slide 1 now shows its number. The Milestones shape is rotated 15°.",
+ "Thought": "I will inspect the shape’s actual height and opacity to verify the earlier changes.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape’s height and opacity, then finish.",
+ "Comment": "Slide numbers are shown on all slides."
+}

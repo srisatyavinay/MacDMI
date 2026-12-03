@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected blue “Milestones” shape has a reflection, and its Text formatting panel is open. Italic is off and the font size is 22 pt.",
+ "Thought": "I’ll enable italic and set the selected shape’s text to 28 pt, then configure the slideshow’s loop and idle-restart options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the italic and 28 pt changes. Then enable Loop slideshow and Restart show if idle, and verify those options.",
+ "Comment": "Applying italic and 28 pt to the selected shape’s text."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu is open, and the Document inspector behind it shows Facing Pages disabled. The menu includes Exit Screen View.",
+ "Thought": "The document appears to be in Screen View, which may be restricting document settings. I’ll exit that view and then check whether Facing Pages becomes available.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Document settings for an enabled Facing Pages control and turn it on if available; verify the font formatting if the controls allow.",
+ "Comment": "Exiting Screen View to see whether document settings become available."
+}

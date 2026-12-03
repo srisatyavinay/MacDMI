@@ -1,0 +1,24 @@
+{
+ "Observation": "The Document inspector is open. Automatically play upon open, Loop slideshow, and Restart show if idle for are all off; slide numbers have not yet been enabled.",
+ "Thought": "Turn on the three requested playback options using their current checkbox labels, then enable slide numbers on all slides through the Slide menu control.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "I",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "J",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "K",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the three playback options are on, then use the Slide menu command Show Slide Numbers on All Slides.",
+ "Comment": "Enabling automatic playback, looping, and idle restart."
+}

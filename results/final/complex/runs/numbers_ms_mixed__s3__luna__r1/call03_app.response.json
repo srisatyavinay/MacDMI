@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected cells are visibly bold at 14 pt, and “Wrap text in cell” is checked. The table still shows 0 footer rows, so the last row has not yet been made a footer.",
+ "Thought": "The previous multi-control visit applied the text formatting, but failed before completing the footer-row setting. I’ll set the footer count to one using the table’s Footer Rows menu item.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":68}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the table now has one footer row, then finish.",
+ "Comment": "Setting the table’s footer row count to one."
+}

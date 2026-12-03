@@ -1,0 +1,14 @@
+{
+ "Observation": "The table is selected, and the Table inspector shows Header column count 1, Header row count 1, and Footer row count 0.",
+ "Thought": "Use the Headers & Footer pop-up controls to set each requested count. I’ll open the header-column count first and choose 2.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header columns to 2, header rows to 2, and footer rows to 1; verify the displayed counts.",
+ "Comment": "Opening the header-column count menu."
+}

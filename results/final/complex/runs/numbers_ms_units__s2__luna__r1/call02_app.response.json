@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units values in C2:C6 are selected. The Format sidebar is showing Table options, with the Cell tab available.",
+ "Thought": "The selected range is already correct. I’ll switch to Cell formatting, then set the number format, bold, left alignment, and wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Use the Cell sidebar controls to set Number format, bold, left alignment, and text wrapping; verify the applied formatting.",
+ "Comment": "Opening Cell formatting for the selected Units cells."
+}

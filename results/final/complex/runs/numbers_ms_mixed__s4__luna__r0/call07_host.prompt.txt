@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll apply bold and text wrapping to the selected cells, then set the table to one footer row. I still need to set the selected cells’ font size to 14 pt through the Cell formatting controls. | Actions: visit(, {"target_funcs": [{"id": 1579, "entry_ref_id": [7]}, {"id": 1685, "entry_ref_id": [7]}, {"id": 544}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1579, "name": "bold", "pressed": ["Text", "bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "bold"], "ok": true, "seconds": 2.44}, {"index": 1, "kind": "control", "id": 1685, "name": "Wrap text in cell", "pressed": ["Wrap text in cell"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Wrap text in cell"], "ok":  | Comment: Applying bold and wrapping to the selected Region cells and setting one footer row.
+Step 3: Thought: Set the selected cells’ font size to 14 pt first; then I’ll set the table to one footer row and verify the result. | Actions: set_edit_text(BD, {"text": "14"}) -> ok | Comment: Changing the selected Region cells to 14 pt.
+Step 4: Thought: The one-footer-row option is available in the navigation forest. I’ll set it and then verify the table’s footer row. | Actions: visit(, {"target_funcs": [{"id": 544}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 544, "name": "1", "pressed": ["Table", "Footer Rows", "1"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Table", "Footer Rows", "1"], "ok": true, "seconds": 2.89}], "dropped": [], "seconds": 2.89} | Comment: Applying one footer row to the table.
+Step 5: Thought: Formatting is visibly confirmed. The Table inspector can confirm that the footer row setting took effect. | Actions: click_input(AU, {"button": "left", "double": false}) -> ok | Comment: Opening the Table inspector to verify the footer row.
+Step 6: Thought: All requested formatting is visibly confirmed, including the single footer row. | Actions: (no action) | Comment: Formatted the selected Region cells in bold at 14 pt with text wrapping on, and set the table to one footer row.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

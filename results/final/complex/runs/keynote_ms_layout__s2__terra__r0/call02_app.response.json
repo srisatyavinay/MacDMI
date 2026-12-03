@@ -1,0 +1,19 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and Reflection is off.",
+ "Thought": "Enable reflection, then open Arrange to set the rotation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set rotation to 30°, text size to 36 pt, and automatic playback on open.",
+ "Comment": "Enabling the shape’s reflection."
+}

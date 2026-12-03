@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open with the Format inspector displayed. The Document inspector tab is visible and is the likely place for presentation playback settings.",
+ "Thought": "Open the Document inspector to locate autoplay, looping, idle restart, and slide-number options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect Document settings, configure playback behavior, then enable slide numbers and verify the changes.",
+ "Comment": "Opening presentation document settings."
+}

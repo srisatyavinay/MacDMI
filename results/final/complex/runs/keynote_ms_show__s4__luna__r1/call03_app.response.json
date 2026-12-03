@@ -1,0 +1,24 @@
+{
+ "Observation": "The Document inspector is open. Automatically play upon open, Loop slideshow, and Restart show if idle for are all off; the idle interval is 15 minutes.",
+ "Thought": "I should enable all three playback settings. I can use the currently labelled checkboxes, then access the command to show slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the playback toggles, then show slide numbers on all slides using the Slide menu command.",
+ "Comment": "Enabled automatic playback, looping, and restart after inactivity."
+}

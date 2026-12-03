@@ -1,0 +1,14 @@
+{
+ "Observation": "Courier New is selected for the highlighted line. The typeface is Regular, size is 11 pt, and bold is off. The Document tab is visible for the facing-pages setting.",
+ "Thought": "I’ll open the typeface picker and select the Bold style, then set the font size and enable bold if needed. After that I’ll open Document settings to turn on facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select the Bold typeface. Set the size to 16 pt and confirm bold is on. Open Document settings, enable facing pages, and verify the setting.",
+ "Comment": "Opening the typeface picker."
+}

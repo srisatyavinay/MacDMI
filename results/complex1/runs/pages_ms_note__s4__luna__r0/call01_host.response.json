@@ -1,0 +1,9 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. The Text sidebar shows Helvetica Neue, Regular, and 11 pt. The document is currently in single-page view.",
+ "Thought": "The selected line needs Courier New, bold, and 16 pt. Facing pages is a separate document layout setting, so both the text formatting and document setting must be changed.",
+ "CurrentSubtask": "Format the selected line as Courier New Bold, 16 pt, and turn on facing pages.",
+ "Message": [
+  "Use the Text sidebar to change the selected line’s font, style, and size; then locate the document layout settings and enable facing pages."
+ ],
+ "Status": "ASSIGN"
+}

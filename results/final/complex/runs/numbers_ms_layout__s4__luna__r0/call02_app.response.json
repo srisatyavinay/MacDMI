@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected table has 1 header row, 1 header column, and 0 footer rows; it has 6 total rows.",
+ "Thought": "Set the header row and header column counts to 2, and set the footer row count to 1 so the table's last row becomes a footer.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":528},{\"id\":536},{\"id\":544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the table now has 2 header rows, 2 header columns, and 1 footer row.",
+ "Comment": "Updating the table header and footer counts."
+}

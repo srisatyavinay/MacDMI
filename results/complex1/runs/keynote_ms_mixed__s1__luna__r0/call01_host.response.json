@@ -1,0 +1,11 @@
+{
+ "Observation": "Keynote is open with a single slide. A blue “Milestones” shape is selected. In the Style inspector, Reflection is currently unchecked.",
+ "Thought": "All requested changes can be made in Keynote. The selected shape is the target; its reflection and text size can be adjusted, and the slideshow playback settings can be set to loop.",
+ "CurrentSubtask": "Add a reflection to the selected shape, set its text to 28 pt, and set the slideshow to loop.",
+ "Message": [
+  "Use the selected blue “Milestones” shape as the target.",
+  "Set the shape’s text size to 28 pt and enable Reflection in the Style inspector.",
+  "Find the slideshow playback settings and enable looping."
+ ],
+ "Status": "ASSIGN"
+}

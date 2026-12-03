@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected. The Format sidebar shows Helvetica Neue, Regular, and 11 pt.",
+ "Thought": "I’ll change the selected text’s font family first, then set its typeface and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "L",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Avenir Next, set the typeface to Medium, and set font size to 13 pt; verify the resulting formatting.",
+ "Comment": "Opening the font family menu for the selected text."
+}

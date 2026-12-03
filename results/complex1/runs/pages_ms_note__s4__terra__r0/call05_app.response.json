@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is Courier New Bold, 16 pt. Facing Pages is off and disabled in the Document inspector.",
+ "Thought": "The current screen view may be preventing changes to page settings. Find the page view control.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"View Screen View Page View\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Switch to page view, then enable Facing Pages.",
+ "Comment": "Checking the view settings."
+}

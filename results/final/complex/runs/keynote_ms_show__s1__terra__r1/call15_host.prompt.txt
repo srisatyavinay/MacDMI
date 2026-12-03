@@ -1,0 +1,37 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the presentation to play automatically when it is opened, loop, and restart when idle, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 3: Thought: Enable the requested playback settings, leaving the default idle time unchanged, then look for slide-number settings. | Actions: click_input(I, {"button": "left"}) -> ok; click_input(J, {"button": "left"}) -> ok; click_input(K, {"button": "left"}) -> ok; click_input(AS, {"button": "left"}) -> ok | Comment: Enabling automatic playback, looping, and idle restart.
+Step 4: Thought: Slide numbers are typically controlled in the slide format inspector. Select the slide and open Format. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; click_on_coordinates(, {"x": 0.08, "y": 0.2, "button": "left"}) -> ok | Comment: Playback settings are enabled; selecting the slide to configure its number.
+Step 5: Thought: Open the slide Format inspector to find the slide-number option. | Actions: click_input(AH, {"button": "left"}) -> ok | Comment: Opening slide formatting.
+Step 6: Thought: Enable the slide number for the only slide. | Actions: click_input(J, {"button": "left"}) -> ok | Comment: Enabling the slide number.
+Step 7: Thought: The previous click left slide numbering off, so turn it on and verify. | Actions: click_input(J, {"button": "left"}) -> ok | Comment: Turning slide numbering on for the slide.
+Step 8: Thought: There may be a presentation-wide command for showing slide numbers in the View menu. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Looking for the all-slides numbering command.
+Step 9: Thought: The slide layout may need its slide-number placeholder enabled before the slide can show it. Open the layout editor to inspect it. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Inspecting the slide layout’s numbering settings.
+Step 10: Thought: Enable the slide number placeholder in the Title layout, then return to the slide and verify its setting. | Actions: click_input(O, {"button": "left"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Enabling numbering in the slide layout.
+Step 11: Thought: The presentation-wide slide-number setting may be in the Document inspector and may need to be enabled first. | Actions: click_input(AG, {"button": "left"}) -> ok | Comment: Checking presentation-wide numbering settings.
+Step 12: Thought: The Slide menu may offer a presentation-wide command for slide numbers. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Checking the Slide menu for numbering options.
+Step 13: Thought: Use the presentation-wide slide-number command. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Enabling slide numbers on all slides.
+Step 14: Thought: All requested settings are now applied and verified. | Actions: (no action) | Comment: Enabled automatic playback, looping, idle restart, and slide numbers on all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected. The Table inspector shows 1 header row, 1 header column, and 0 footer rows; the table has six rows, with the last row currently containing Tablet / North / 25 / 1575 / 0.5.",
+ "Thought": "Set the header row count to 2, header column count to 2, and footer row count to 1. The footer count of 1 makes the table's last row a footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 header rows, then set 2 header columns and 1 footer row. Verify the resulting counts and footer row appearance.",
+ "Comment": "Opening the header-row count menu."
+}

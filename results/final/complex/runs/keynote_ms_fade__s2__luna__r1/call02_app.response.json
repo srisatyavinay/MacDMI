@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape is “Milestones.” Its Style inspector shows opacity at 100%, and the Arrange inspector tab is visible.",
+ "Thought": "Set the opacity field to 40% first, then use Arrange for the requested rotation and height. Slide numbers can be enabled from the Slide menu.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s rotation to 15° and height to 250 pt in Arrange, then enable slide numbers on all slides and verify the settings.",
+ "Comment": "Changing the selected shape’s opacity and opening Arrange."
+}

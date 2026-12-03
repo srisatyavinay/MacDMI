@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote’s General settings are open and contain no slide-number option. The prior slide inspector showed the Slide Number checkbox off.",
+ "Thought": "Return to the presentation and inspect the layout placeholder state more closely.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+w\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect and enable the slide number on the layout and slide, then verify.",
+ "Comment": "Returning to the presentation."
+}

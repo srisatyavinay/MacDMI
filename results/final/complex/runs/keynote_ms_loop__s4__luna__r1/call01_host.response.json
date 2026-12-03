@@ -1,0 +1,7 @@
+{
+ "Observation": "The blue “Milestones” shape is selected on the slide, and the Style inspector is open with its Reflection checkbox visible.",
+ "Thought": "The selected shape is the target for the reflection and text formatting. The slideshow playback settings also need to be changed in Keynote.",
+ "CurrentSubtask": "Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open around the P–T fonts, with Tahoma at the bottom; Times New Roman is farther down the list.",
+ "Thought": "Scroll the open font list downward to reveal Times New Roman, then select it before adjusting italic and size.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman; set italic and 14 pt; verify the selected paragraphs reflect the requested formatting.",
+ "Comment": "Scrolling the font menu toward Times New Roman."
+}

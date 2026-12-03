@@ -1,0 +1,14 @@
+{
+ "Observation": "The two middle paragraphs are selected. Their current font is Helvetica Neue Regular, 11 pt, with italic off.",
+ "Thought": "I will preserve the selection and locate the document font-size control before applying the requested formatting.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size text field set size selected text\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Times New Roman, italic, and 14 pt; verify the selection.",
+ "Comment": "Locating the font-size control."
+}

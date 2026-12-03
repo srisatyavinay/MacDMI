@@ -1,0 +1,14 @@
+{
+ "Observation": "Document settings are open. The “Loop slideshow” checkbox is visible and currently off; the selected Milestones shape remains on the slide.",
+ "Thought": "Enable looping by clicking its checkbox. Reflection and the 28 pt text size were handled in prior steps; after this click I will verify the checkbox state.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Loop slideshow is on, then finish.",
+ "Comment": "Enabling slideshow looping."
+}

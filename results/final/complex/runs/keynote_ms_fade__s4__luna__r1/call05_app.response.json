@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is shown as 250 pt tall and rotated 15°. Opacity was set to 40% in the prior step. Slide numbers still need to be enabled on all slides.",
+ "Thought": "The presentation-wide “Show Slide Numbers on All Slides” command is available in the navigation forest. I’ll invoke it, then verify the result on the screen.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the screen to confirm slide numbers were enabled on all slides, then finish.",
+ "Comment": "Applying the slide-number setting presentation-wide."
+}

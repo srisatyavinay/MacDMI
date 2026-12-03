@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows Automatically play upon open, Loop slideshow, and Restart show if idle all enabled. Slide numbers have not yet been enabled on all slides.",
+ "Thought": "The playback settings are confirmed on. I’ll open the Slide menu and choose its presentation-wide slide-number command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Show Slide Numbers on All Slides from the Slide menu, then verify the result.",
+ "Comment": "Playback options are on; opening Slide menu for slide numbers."
+}

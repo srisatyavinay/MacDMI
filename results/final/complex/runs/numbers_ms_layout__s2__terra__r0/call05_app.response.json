@@ -1,0 +1,14 @@
+{
+ "Observation": "The header column count menu is open, with 1 selected. The table already has 2 header rows.",
+ "Thought": "Select 2 header columns, then set the footer count.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set 1 footer row and verify the counts and existing last row.",
+ "Comment": "Setting two header columns."
+}

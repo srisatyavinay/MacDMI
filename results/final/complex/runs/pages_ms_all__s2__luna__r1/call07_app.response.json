@@ -1,0 +1,39 @@
+{
+ "Observation": "The font family menu is open and currently shows entries from Baloo through Damascus; Avenir Next is farther down the list.",
+ "Thought": "Typing the font family name while the menu is open should jump directly to the matching Avenir Next entry, avoiding more uncertain scrolling.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"a\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"v\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"e\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"n\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"i\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"r\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next, set its typeface to Medium and font size to 13 pt, then verify the document formatting.",
+ "Comment": "Using menu type-ahead to locate Avenir Next."
+}

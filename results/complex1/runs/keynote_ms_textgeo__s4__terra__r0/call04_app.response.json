@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape has 22 pt text, italic is off, and its width is 200 pt.",
+ "Thought": "The requested font, italic, and width controls are available in the navigation forest, so apply them together.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2119,\"entry_ref_id\":[4]},{\"id\":2116,\"text\":\"40\",\"entry_ref_id\":[4]},{\"id\":2072,\"text\":\"400\",\"entry_ref_id\":[5]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape’s width and text formatting.",
+ "Comment": "Applying italic, 40 pt text, and a 400 pt width."
+}
