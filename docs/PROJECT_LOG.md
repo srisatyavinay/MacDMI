@@ -1117,6 +1117,28 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 - Verified: `poster_figures.py` printouts match `docs/results/final_{complex,simple}/report.md`; the pptx passes `validate.py` (against the draft); rendered with Quick Look and inspected (no overflow or overlap).
 - Follow-up (user request): the stability bullet now also explains the French bars ("In French, IDs mostly survive (70–87%) but name-matched paths drop to 15–30%"); the stats row moved down 0.3 in; PDF re-exported.
 - Follow-up 2 (user request, after the replay result proved hard to explain): plain-language wording. Stability chart (b) is now "Routes that work from a fresh start" (no "core"); the bullet reads "Right control, wrong route" and gives the cause (the crawler credits a click with anything that appears after it, including side effects of edits and of earlier clicks; `crawl.py` diffs before/after snapshots and `restore` checks only the visible controls). Also: "mostly policy" for the non-DMI failures (the `pages_ms_body` S2 failure was labelled mechanism), the abstract's second gap, the first Next-steps item and the key takeaway use "routes". Re-exported the PDF and checked the render.
+- Follow-up 3: stat labels corrected. "444/466" now reads "visit targets reached (multi-surface DMI runs)" (it counts commands inside `visit` calls of the 144 multi-surface S3/S4 runs, not runs). "44%" now reads "of S3/S4 actions still GUI clicks or typing": the earlier "typing values" was wrong, since 169 of the 255 GUI actions are clicks (55 `set_edit_text`, 30 `keyboard_input`, 1 coordinate click).
+- Follow-up 4 (user request): a **Reflection** section (9, navy box, carries the key takeaway) and the iWork-mini framing.
+  - Reflection, checked against the web on 2026-12-03:
+    - OpenClaw is a self-hosted agent whose abilities come from `SKILL.md` skills, with a computer-use tool on macOS. That supports "a DMI skill (map + visit) would let them declare instead of click". Whether OpenClaw can load MacDMI's MCP server directly was not confirmed; its documented `openclaw mcp serve` is a server for channels, not a client.
+    - OpenAI Dots (launched 2026-09-29: each Dot has its own cloud computer), Meta Muse (2026-09-08: runs on "Muse Secure VM") and Claude Duet (research preview 2026-10-21: works on its own virtual machine) all run on a dedicated machine. The question "should an agent's OS still be a GUI?" is tied to our own data: 44% of S3/S4 actions were still GUI.
+  - Setup is now "Setup: iWork-mini", with a "Why our own" bullet. The user's draft said existing benchmarks have "a few less than 10" iWork tasks; that holds only per app in macOSWorld (5/9/5, 19 in total). MacAgentBench has 80 iWork tasks (20 task kinds × 4 variants). Both are mostly one change per task (task kinds as classified in the 2026-12-01 entry). The poster says: "macOSWorld has 19 iWork tasks and MacAgentBench 20 iWork task kinds, mostly one change each; ours need 3–4 changes across at least 2 surfaces." The paper does not use the name "iWork-mini".
+  - "Fix what we found" was removed from the poster (user decision). Its three items stay open here:
+    1. Test every stored route from a fresh start when the map is built; keep only routes that reproduce (fixes the 25–40% replay misses).
+    2. Declarations that verify their effect on the document: `set_texts` commits the edit and checks the document property (e.g. shape opacity); `select_lines` returns an error on an empty selection (fixes all 3 DMI-setting failures).
+    3. Toggle-aware `visit`: declare the wanted state ("ensure Bold is on"), read from `AXMenuItemMarkChar` or the toggle's value (fixes the `numbers_freeze_ab` failure of `main1`; the task was dropped for this reason).
+  - Next steps (section 8) now lists only the future directions.
+- Follow-up 5 (user feedback):
+  - Reflection is a plain white section like the others (the navy box looked bad).
+  - Next steps:
+    - "Value-carrying declarations" was replaced. `visit` already carries values for text fields (`{"id", "text"}`, committed with Return in `executor._enter_text`), and agents used it on 103 of 477 multi-surface targets. The new bullet is "Declare states, not clicks ("Bold on", "opacity 50%"), set and checked in one call, so more runs finish in one step (now 17%)".
+    - "External suites" became "Run existing agents on macOSWorld and MacAgentBench with and without DMI", which no longer repeats Setup's point that those suites lack multi-surface tasks.
+  - Left column re-flowed so Setup has 1.2 in more height (Abstract, Problem and Motivation boxes trimmed to their text).
+- Follow-up 6 (user request):
+  - Title is now "MacDMI: Declarative Model Interfaces for LLM Agents on macOS" (62 pt, so it clears the logo).
+  - The course footer line was removed, and the freed 1.2 in went to the bottom row. Body text there went up from 21.5–22 pt to 23–24 pt.
+  - The last Next-steps bullet merges the external suites into one item: "Extend to the other Apple apps in macOSWorld and MacAgentBench, and run existing agents on them with and without DMI".
+  - Print review (30×40 in) given to the user: about 800 words in text boxes, 55% of them at 21.5–24 pt. A redesign to about 500 words with body text ≥26 pt was proposed and is awaiting the user's go-ahead.
 - PDF: `paper/poster/macdmi_poster_final.pdf`, exported by Microsoft PowerPoint (AppleScript `save as PDF`); one 30×40 in page, Gill Sans embedded; the render was inspected.
 - Open: the poster text itself is typed (from the printed numbers), not generated; `build_poster.py`/`macdmi_poster.pptx` are still the old `main1` generator and output.
 
@@ -1172,6 +1194,7 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-03 | **Budget: $35 of new API spend from 01:59 EST** (key usage then $4.2066, so the ceiling is $39.20; replaces the $30 total). All ten proposed operating defaults approved; run everything to the end unattended. Keeping `PROJECT_LOG.md` complete is the single most important instruction | Sri Satya Vinay Venneti |
 | 2026-12-03 | Don't auto-start the rest after the smoke test: the user reviews the smoke results first, then everything runs to the end without the user | Sri Satya Vinay Venneti |
 | 2026-12-03 | After reviewing the smoke results: **go ahead with the full run and everything after it** (analysis, paper, docs, Screen View restore), with no further involvement | Sri Satya Vinay Venneti |
+| 2026-12-03 | Poster: the "Fix what we found" items stay in the project log, not on the poster; an emphasized Reflection section (agent harnesses/skills, agents with their own computers) replaces them; the task suites are called "iWork-mini" on the poster | Sri Satya Vinay Venneti |
 
 ---
 
