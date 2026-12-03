@@ -1139,6 +1139,30 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - The course footer line was removed, and the freed 1.2 in went to the bottom row. Body text there went up from 21.5–22 pt to 23–24 pt.
   - The last Next-steps bullet merges the external suites into one item: "Extend to the other Apple apps in macOSWorld and MacAgentBench, and run existing agents on them with and without DMI".
   - Print review (30×40 in) given to the user: about 800 words in text boxes, 55% of them at 21.5–24 pt. A redesign to about 500 words with body text ≥26 pt was proposed and is awaiting the user's go-ahead.
+- Follow-up 7 (user go-ahead; the professor requires at least Abstract, Problem, Motivation, Solution, Evaluation and Next steps): print redesign.
+  - **Structure:** the six required sections stay separate (Problem and Motivation are not merged); Setup (iWork-mini), Stability and failures, and Reflection stay as additions.
+  - **Text:**
+    - 507 words (was about 800).
+    - Abstract and Problem at 32 pt; RQs and Setup at 30 pt; other body text at 28 pt; stat labels at 24 pt (the smallest text).
+    - The Evaluation subtitle and the stat labels were shortened. Each takeaway is now one claim:
+      - −59% core steps across surfaces vs −9% on one surface (Terra);
+      - the map alone gives Terra −32% and Luna −3%;
+      - retrieval gives Terra −50% vs −59% and beats the full map for Luna;
+      - on Keynote, one task fell from 27 calls to 5.
+    - Section 7 keeps two stats: 444/466 and "17% Terra S3 runs done in one step". The 44% GUI share appears only in Reflection.
+    - Solution bullets: crawl time, config items, the MCP server and the S4 slice.
+  - **Layout:**
+    - The Solution box was trimmed to its content. Evaluation moved up 1.2 in, and the bottom row gained that height.
+    - Abstract and Problem were sized to their text.
+    - The "Pages - Numbers - Keynote" flow box now reads "Pages, Numbers, Keynote".
+  - **Charts** (`poster_figures.py`):
+    - Base font 23 pt; printed chart text is about 20 pt.
+    - On the stability chart, equal adjacent bars share one label (no more "100100"), and the chart is taller.
+    - The S2 legend reads "GUI + map", to match the poster text.
+  - Verified:
+    - `validate.py --original` passes.
+    - The PowerPoint PDF render was inspected: no overflow, Gill Sans is embedded, one 2160×2880 pt page.
+    - Every quoted number was checked against the `poster_figures.py` printout.
 - PDF: `paper/poster/macdmi_poster_final.pdf`, exported by Microsoft PowerPoint (AppleScript `save as PDF`); one 30×40 in page, Gill Sans embedded; the render was inspected.
 - Open: the poster text itself is typed (from the printed numbers), not generated; `build_poster.py`/`macdmi_poster.pptx` are still the old `main1` generator and output.
 
@@ -1195,6 +1219,7 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-03 | Don't auto-start the rest after the smoke test: the user reviews the smoke results first, then everything runs to the end without the user | Sri Satya Vinay Venneti |
 | 2026-12-03 | After reviewing the smoke results: **go ahead with the full run and everything after it** (analysis, paper, docs, Screen View restore), with no further involvement | Sri Satya Vinay Venneti |
 | 2026-12-03 | Poster: the "Fix what we found" items stay in the project log, not on the poster; an emphasized Reflection section (agent harnesses/skills, agents with their own computers) replaces them; the task suites are called "iWork-mini" on the poster | Sri Satya Vinay Venneti |
+| 2026-12-03 | Poster redesigned for 30×40 in print: about 500 words, body text at least 28 pt. Following the professor's guideline it keeps separate Abstract, Problem, Motivation, Solution, Evaluation and Next steps sections, plus Setup, Stability and Reflection; title "MacDMI: Declarative Model Interfaces for LLM Agents on macOS"; no course footer | Sri Satya Vinay Venneti |
 
 ---
 

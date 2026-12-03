@@ -17,14 +17,14 @@ from macdmi.eval.paper_outputs import APP_NAME, APPS, CONDS, _app_calls, app_cor
 
 OUT = Path(__file__).resolve().parent / "figures"
 TOPO = Path(__file__).resolve().parents[2] / "topologies"
-LABEL = {"s1": "S1 GUI-only", "s2": "S2 GUI + forest", "s3": "S3 GUI+DMI", "s4": "S4 GUI+DMI (retrieved)"}
+LABEL = {"s1": "S1 GUI-only", "s2": "S2 GUI + map", "s3": "S3 GUI+DMI", "s4": "S4 GUI+DMI, retrieved"}
 MODEL = {"terra": "Terra", "luna": "Luna"}
 MARK = {"terra": "o", "luna": "s"}
 POINT_LABEL = {("terra", "s1"): (0.9, 0.35), ("luna", "s1"): (0.9, -0.4), ("terra", "s2"): (-1.0, 0),
                ("luna", "s2"): (0.9, 0.35), ("terra", "s3"): (0.9, -0.4), ("luna", "s3"): (0.9, 0),
                ("terra", "s4"): (0.9, -0.4), ("luna", "s4"): (0.9, 0.35)}
 COND_COLORS = {"relaunch": "#00274c", "resize": "#8fa3bf", "language": "#d1495b"}
-plt.rcParams.update({"font.family": "Gill Sans", "font.size": 20, "axes.titlesize": 21, "axes.labelsize": 20})
+plt.rcParams.update({"font.family": "Gill Sans", "font.size": 23, "axes.titlesize": 24, "axes.labelsize": 23})
 
 
 def _style(ax, grid="y"):
@@ -47,16 +47,16 @@ def fig_depth(ncs: dict, path: Path):
             v = ncs[suite][m][s]
             x = j + (i - 1.5) * width
             ax.bar(x, v, width * 0.9, color=COLORS[s], label=LABEL[s] if j == 0 else None)
-            ax.text(x, v + 0.08, f"{v:.1f}", ha="center", va="bottom", fontsize=16, color=INK)
+            ax.text(x, v + 0.08, f"{v:.1f}", ha="center", va="bottom", fontsize=18, color=INK)
     ax.set_xticks(range(len(groups)), [f"{MODEL[m]}\n({len(ncs[suite][m]['tasks'])} tasks)" for suite, m in groups])
     for x, text in ((0.5, "Multi-surface tasks"), (2.5, "Single-surface tasks")):
-        ax.text(x, 8.3, text, ha="center", fontsize=20, color=INK, weight="bold")
+        ax.text(x, 8.75, text, ha="center", fontsize=23, color=INK, weight="bold")
     ax.axvline(1.5, color=INK2, linewidth=1, linestyle=(0, (4, 4)))
-    ax.set_ylim(0, 8.9)
-    ax.set_ylabel("Core LLM calls per task", color=INK)
+    ax.set_ylim(0, 9.4)
+    ax.set_ylabel("Core calls per task", color=INK)
     ax.set_title("(a) DMI's gain follows navigation depth", loc="left", weight="bold", pad=14)
     _style(ax)
-    ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=18)
+    ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=22)
     fig.tight_layout()
     fig.savefig(path, facecolor="white", bbox_inches="tight", pad_inches=0.1)
     plt.close(fig)
@@ -73,20 +73,20 @@ def fig_prompt_vs_steps(d: Data, ncs: dict, path: Path):
         for s, (x, y) in pts.items():
             ax.scatter(x, y, s=260, marker=MARK[m], color=COLORS[s], edgecolor="white", linewidth=1.5, zorder=3)
             dx, dy = POINT_LABEL[(m, s)]
-            ax.text(x + dx, y + dy, f"{s.upper()} {MODEL[m]}", fontsize=18, color=INK, va="center",
+            ax.text(x + dx, y + dy, f"{s.upper()} {MODEL[m]}", fontsize=21, color=INK, va="center",
                     ha="right" if dx < 0 else "left")
     ax.annotate("", xy=(4.5, 2.4), xytext=(4.5, 7.6), arrowprops=dict(arrowstyle="-|>", color=INK2, lw=1.5))
-    ax.text(5.1, 2.6, "better", rotation=90, fontsize=17, color=INK2, va="bottom")
+    ax.text(5.1, 2.6, "better", rotation=90, fontsize=21, color=INK2, va="bottom")
     ax.set_xlim(3, 38)
     ax.set_ylim(0, 8.2)
-    ax.text(6.5, 0.35, "Multi-surface tasks", ha="left", fontsize=18, color=INK2)
+    ax.text(6.5, 0.35, "Multi-surface tasks", ha="left", fontsize=21, color=INK2)
     ax.set_xlabel("Prompt tokens per AppAgent call (K)", color=INK)
     ax.set_ylabel("Core LLM calls per task", color=INK)
-    ax.set_title("(b) Retrieval: most of the gain, a third of the prompt", loc="left", weight="bold", pad=14)
+    ax.set_title("(b) Retrieval: most of the gain, 1/3 of the prompt", loc="left", weight="bold", pad=14)
     _style(ax, grid="both")
     for m in ("terra", "luna"):
         ax.scatter([], [], s=200, marker=MARK[m], color=INK2, label=MODEL_NAMES[m].split(" (")[0])
-    ax.legend(frameon=False, loc="lower right", fontsize=18)
+    ax.legend(frameon=False, loc="lower right", fontsize=21)
     fig.tight_layout()
     fig.savefig(path, facecolor="white", bbox_inches="tight", pad_inches=0.1)
     plt.close(fig)
@@ -94,25 +94,29 @@ def fig_prompt_vs_steps(d: Data, ncs: dict, path: Path):
 
 def fig_stability(path: Path):
     res = {(r["app"], r["condition"]): r for r in stability_results()}
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), dpi=200, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5.4), dpi=200, sharey=True)
     panels = [("(a) Control IDs unchanged", lambda r: r["ids_unchanged"]),
               ("(b) Routes that work from a fresh start", lambda r: r["replay_ok"] / r["replay_n"])]
     for ax, (title, f) in zip(axes, panels):
-        for i, c in enumerate(CONDS):
-            for j, a in enumerate(APPS):
-                v = 100 * f(res[(a, c)])
-                x = j + (i - 1) * 0.27
+        for j, a in enumerate(APPS):
+            bars = [(j + (i - 1) * 0.27, round(100 * f(res[(a, c)]))) for i, c in enumerate(CONDS)]
+            for (x, v), c in zip(bars, CONDS):
                 ax.bar(x, v, 0.25, color=COND_COLORS[c], label=c if j == 0 else None)
-                ax.text(x, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=13, color=INK)
+            labels = [[bars[0]]]  # adjacent equal values share one centred label
+            for b in bars[1:]:
+                (labels[-1].append(b) if b[1] == labels[-1][-1][1] else labels.append([b]))
+            for grp in labels:
+                ax.text(mean([x for x, _ in grp]), grp[0][1] + 1.5, f"{grp[0][1]}", ha="center", va="bottom",
+                        fontsize=22, color=INK)
         ax.set_xticks(range(len(APPS)), [APP_NAME[a] for a in APPS])
-        ax.set_ylim(0, 115)
+        ax.set_ylim(0, 118)
         ax.set_yticks([0, 50, 100])
         _style(ax)
-        ax.set_title(title, loc="left", color=INK, fontsize=20)
+        ax.set_title(title, loc="left", color=INK, fontsize=23)
     axes[0].set_ylabel("Percent", color=INK)
     h, _ = axes[0].get_legend_handles_labels()
-    fig.legend(h, ["relaunch", "window resize", "French UI"], frameon=False, ncol=3, loc="lower center", fontsize=18)
-    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.legend(h, ["relaunch", "window resize", "French UI"], frameon=False, ncol=3, loc="lower center", fontsize=22)
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(path, facecolor="white", bbox_inches="tight", pad_inches=0.1)
     plt.close(fig)
 
