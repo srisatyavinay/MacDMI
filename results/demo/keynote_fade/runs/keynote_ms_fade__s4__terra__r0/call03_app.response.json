@@ -1,0 +1,29 @@
+{
+ "Observation": "The Milestones shape remains selected and appears translucent. Arrange shows height 120 pt and angle 0°.",
+ "Thought": "Set the height and angle in the visible fields, then enable slide numbers presentation-wide.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides, then verify the shape settings.",
+ "Comment": "Setting the selected shape’s height and rotation."
+}

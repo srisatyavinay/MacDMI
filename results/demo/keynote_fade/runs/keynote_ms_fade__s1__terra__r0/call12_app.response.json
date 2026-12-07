@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation contains one slide. The Slide Number checkbox remains off after editing the layout.",
+ "Thought": "I’ll check the Slide menu for a presentation-wide numbering command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AM",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable the slide-number command, then verify it.",
+ "Comment": "Looking for a presentation-wide slide numbering option."
+}

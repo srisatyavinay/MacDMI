@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape shows a height of 250 pt and rotation of 15°. Slide number 1 is visible after enabling numbers on all slides.",
+ "Thought": "Verify the opacity setting in the Style inspector before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify opacity is 40%, then finish.",
+ "Comment": "Height, rotation, and slide numbering are confirmed."
+}

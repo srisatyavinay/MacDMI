@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide, and its Slide Number checkbox is off.",
+ "Thought": "Enabling the checkbox will show the number on the only slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slide number is enabled.",
+ "Comment": "Enabling the slide number."
+}

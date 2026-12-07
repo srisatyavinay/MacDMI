@@ -1,0 +1,19 @@
+{
+ "Observation": "The View menu has no slide-number command. The shape remains selected and the Document inspector is open.",
+ "Thought": "Slide-number settings may be in the slide Format inspector. Dismiss the menu and select the slide background.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.29,\"y\":0.41,\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the slide Format inspector and enable slide numbers on all slides.",
+ "Comment": "Looking for slide-number settings in the slide inspector."
+}

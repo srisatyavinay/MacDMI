@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide Number checkbox is off after the last action, and the presentation has one slide. The shape is rotated 15°.",
+ "Thought": "The slide-level checkbox did not enable numbering, possibly because the presentation-wide option is off. Check the View menu for that setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable presentation-wide slide numbers, then verify the shape dimensions and opacity.",
+ "Comment": "Checking the presentation-wide slide-number setting."
+}

@@ -68,9 +68,10 @@ def close_all(bundle: str) -> None:
 
 def clear_recent_fonts(bundle: str) -> None:
     """Delete the app's recent-fonts list (in its sandbox container; needs Full Disk Access). A missing
-    key is fine; any other failure is raised, since a stale list would hand later runs their target font."""
+    key or preferences domain is fine (there is no list); any other failure is raised, since a stale list would
+    hand later runs their target font."""
     r = subprocess.run(["defaults", "delete", bundle, RECENT_FONTS_KEY], capture_output=True, text=True)
-    if r.returncode and "does not exist" not in r.stderr and "Could not find" not in r.stderr:
+    if r.returncode and not any(s in r.stderr for s in ("does not exist", "Could not find", "not found")):
         raise RuntimeError(f"clearing {bundle} recent fonts failed: {r.stderr.strip()}")
 
 

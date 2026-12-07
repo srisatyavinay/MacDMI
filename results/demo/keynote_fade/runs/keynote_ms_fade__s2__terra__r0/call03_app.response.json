@@ -1,0 +1,24 @@
+{
+ "Observation": "The shape is selected and appears translucent. Arrange shows a height of 120 pt and an angle of 0°.",
+ "Thought": "Set the requested height and rotation, then open the Slide menu for slide numbering.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides and verify the settings.",
+ "Comment": "Setting the shape’s height and rotation."
+}

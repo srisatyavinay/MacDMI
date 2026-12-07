@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set opacity in the visible field, then open Arrange to set height and rotation. | Actions: set_edit_text(AC, {"text": "40%"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(H, {"button": "left"}) -> ok | Comment: Setting opacity and opening the Arrange inspector.
+Step 3: Thought: Set the height and angle in the visible fields, then enable slide numbers presentation-wide. | Actions: set_edit_text(Q, {"text": "250"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; set_edit_text(AA, {"text": "15"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Setting the selected shape’s height and rotation.
+Step 4: Thought: The Slide menu has a presentation-wide command to show slide numbers. | Actions: visit(, {"target_funcs": [{"id": 563}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 563, "name": "Show Slide Numbers on All Slides", "pressed": ["Slide", "Show Slide Numbers on All Slides"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Slide", "Show Slide Numbers on All Slides"], "ok": true, "seconds": 2.14}], "dropped": [], "seconds": 2.14} | Comment: Enabling slide numbers on all slides.
+Step 5: Thought: Verify the opacity in the Style inspector without changing the selection. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Height, rotation, and slide-number display are confirmed.
+Step 6: Thought: All requested settings have been applied and verified. | Actions: (no action) | Comment: Set the shape to 40% opacity, 15° rotation, and 250 pt height, and enabled slide numbers on all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide background is selected and the Document inspector is open. The shape visibly remains rotated.",
+ "Thought": "Open the Format inspector for the selected slide to find its slide-number option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers and verify the setting.",
+ "Comment": "Opening slide formatting options."
+}

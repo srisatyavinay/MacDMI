@@ -1,0 +1,19 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and its opacity is 100%.",
+ "Thought": "Set the opacity, then open Arrange for the size and rotation controls.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set height and rotation, then enable slide numbers.",
+ "Comment": "Setting the selected shape’s opacity to 40%."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The Milestones shape remains selected, with opacity at 100%. The prior visit failed before applying changes.",
+ "Thought": "Use the visible opacity field directly, then open Arrange for the remaining shape properties.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set height and rotation, then show slide numbers on all slides.",
+ "Comment": "Setting opacity and opening Arrange."
+}

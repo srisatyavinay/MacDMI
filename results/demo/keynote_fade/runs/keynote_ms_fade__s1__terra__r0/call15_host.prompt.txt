@@ -1,0 +1,37 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 3: Thought: Set the height and rotation using the visible Arrange fields, then configure slide numbers. | Actions: set_edit_text(Q, {"text": "250 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; set_edit_text(AA, {"text": "15"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Setting the shape’s height and rotation.
+Step 4: Thought: Slide numbering is typically a document-wide setting, so open the Document inspector. | Actions: click_input(AV, {"button": "left"}) -> ok | Comment: Opening document settings.
+Step 5: Thought: Check the View menu for a presentation-wide slide-number command. | Actions: click_input(AS, {"button": "left"}) -> ok | Comment: Looking for the slide-number setting.
+Step 6: Thought: Slide-number settings may be in the slide Format inspector. Dismiss the menu and select the slide background. | Actions: keyboard_input(, {"keys": "escape"}) -> ok; click_on_coordinates(, {"x": 0.29, "y": 0.41, "button": "left"}) -> ok | Comment: Looking for slide-number settings in the slide inspector.
+Step 7: Thought: Open the Format inspector for the selected slide to find its slide-number option. | Actions: click_input(AH, {"button": "left"}) -> ok | Comment: Opening slide formatting options.
+Step 8: Thought: Enabling the checkbox will show the number on the only slide. | Actions: click_input(J, {"button": "left"}) -> ok | Comment: Enabling the slide number.
+Step 9: Thought: The slide-level checkbox did not enable numbering, possibly because the presentation-wide option is off. Check the View menu for that setting. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Checking the presentation-wide slide-number setting.
+Step 10: Thought: The slide layout may need a slide-number placeholder enabled before it can be shown on the slide. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Opening the slide layouts to enable numbering.
+Step 11: Thought: Enable the slide-number placeholder for the layout used by the presentation's only slide, then return to the slide. | Actions: click_input(O, {"button": "left"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Enabling the slide-number placeholder in the Title layout.
+Step 12: Thought: I’ll check the Slide menu for a presentation-wide numbering command. | Actions: click_input(AM, {"button": "left"}) -> ok | Comment: Looking for a presentation-wide slide numbering option.
+Step 13: Thought: Use the presentation-wide command to enable slide numbers. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Enabling slide numbers on all slides.
+Step 14: Thought: The presentation-wide slide-number command took effect, completing the requested changes. | Actions: (no action) | Comment: Set the shape’s opacity, height, and rotation, and enabled slide numbers on all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

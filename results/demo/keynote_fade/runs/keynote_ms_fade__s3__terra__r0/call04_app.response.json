@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected Milestones shape is visibly translucent; Arrange shows height 120 pt and rotation 0°. Constrain proportions is off.",
+ "Thought": "Set the visible height and rotation fields directly, then enable slide numbering.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape settings and show slide numbers on all slides.",
+ "Comment": "Setting height and rotation."
+}

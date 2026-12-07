@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape’s Arrange inspector previously showed a height of 250 pt and rotation of 15°. The Document inspector has no visible slide-number setting.",
+ "Thought": "Check the View menu for a presentation-wide slide-number command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers for all slides and verify.",
+ "Comment": "Looking for the slide-number setting."
+}

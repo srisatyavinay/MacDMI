@@ -1170,6 +1170,52 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 - PDF: `paper/poster/macdmi_poster_final.pdf`, exported by Microsoft PowerPoint (AppleScript `save as PDF`); one 30×40 in page, Gill Sans embedded; the render was inspected.
 - Open: the poster text itself is typed (from the printed numbers), not generated; `build_poster.py`/`macdmi_poster.pptx` are still the old `main1` generator and output.
 
+### 2026-12-07 · uncommitted · Demo video: plan proposed, nothing run (Claude Code for Sri Satya Vinay Venneti)
+- What: proposed a plan for a demo video of one Keynote multi-surface task run live with Terra in S1, S2, S3 and S4, with a config slide before each setting, per-run results, then the final-round results.
+- Proposed task: `keynote_ms_fade` ("Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides."). In `final/complex` (Terra, r0/r1) it has the biggest spread of the Keynote tasks: S1 27/27 calls, 180/194 s, $0.216/$0.217; S2 7/7, 47/47 s, $0.054; S3 5/6, 44/40 s, $0.037/$0.047; S4 6/6, 37/40 s, $0.044/$0.041. All 8 runs succeeded.
+- Proposed run: a new sweep `demo/keynote_fade`: `runner --plan final_complex --prompts v2 --tasks keynote_ms_fade --models terra --reps 0 --max-key-usage <cap>` (4 runs, about $0.35 expected), recorded with a screen recorder, then `scripts/walkthrough.py demo/keynote_fade`.
+- Gap found: `scripts/walkthrough.py` does not read `retrievals.jsonl`, so S4's retrieval step (the forest slice and its cost) is not shown yet.
+- Files: `docs/PROJECT_LOG.md` only.
+- Verified: numbers above read from `results/final/complex/runs.jsonl`.
+- Open:
+  - [x] User go-ahead for the paid demo sweep (about $0.35) and the recording setup. Answered 2026-12-07: go ahead; record on the main Mac screen.
+  - [x] User to confirm the task choice and the video structure. Answered 2026-12-07: `keynote_ms_fade`; on-screen text (no voice-over) with the poster's plots.
+
+### 2026-12-07 · uncommitted · Poster talk script for sections 4–9 (Claude Code for Sri Satya Vinay Venneti)
+- What: explained the poster's section 6–7 numbers to the user, then wrote a 4-minute spoken script for sections 4–9 of `macdmi_poster_final.pdf` (the PDF, not the PPTX, per the user), with a short "If asked" list.
+- Clarifications recorded:
+  - −42% is total LLM calls per successful multi-surface Terra run (10.19 → 5.94, S1 → S3); −59% is core steps (calls − 3; 7.19 → 2.94).
+  - 480 = 30 tasks (12 single-surface + 18 multi-surface, 10 per app) × 4 interfaces × 2 models × 2 reps. 466 is the number of targets inside `visit` commands of the 144 multi-surface S3/S4 runs, unrelated to 480.
+  - 17% vs the paper's >61% one-step: `visit` carries values only for text fields (103 of 477 targets), so toggles and pop-ups still need GUI actions afterwards; our tasks need 3–4 changes each; S4 spends a step on `search_controls`.
+- Poster wording noted, not changed: "7 failures… With DMI, Keynote ignored a typed value" covers 2 of the 3 DMI failures; "declared targets reached" does not say it counts `visit` targets in the 144 multi-surface DMI runs.
+- Files: `paper/poster/talk_script.md` (new), `docs/PROJECT_LOG.md`.
+- Verified: task and run counts read from `results/final/{simple,complex}/runs.jsonl` (192 + 288 runs; 4/4/4 and 6/6/6 tasks per app); other numbers from `docs/RESULTS.md`.
+
+### 2026-12-07 · uncommitted · Demo video recorded and built: keynote_ms_fade in S1–S4 with Terra (Claude Code for Sri Satya Vinay Venneti)
+- What:
+  - Recorded four live runs (sweep `demo/keynote_fade`, `--plan final_complex --prompts v2 --tasks keynote_ms_fade --models terra --reps 0`), one screen recording of the main display per setting. All four succeeded (4/4 checks each), $0.3627 in total, on a new OpenRouter key (limit $3, `--max-key-usage 2.5`).
+
+    | Setting | LLM calls | Agent s | Prompt tokens | Cost |
+    |---|---|---|---|---|
+    | S1 | 15 | 97.0 | 118,904 | $0.1174 |
+    | S2 | 7 | 49.6 | 171,655 | $0.0887 |
+    | S3 | 8 | 53.9 | 212,679 | $0.1014 |
+    | S4 | 7 | 42.3 | 58,581 | $0.0551 |
+
+  - Finding: in S3 the first `visit` (#34 opacity = 40%, #2071, #2081, #563) failed at #34 with `AX error -25202 on AXIdentifier` (invalid element). The executor returned the structured error; the agent then used GUI actions and a second `visit` (#563, Show Slide Numbers on All Slides). This cost S3 extra calls (8 vs 5–6 in the final round). S1 needed 15 calls here vs 27 in both final-round runs. The video shows both, labelled as this run vs the final-round mean.
+  - `scripts/walkthrough.py` now shows S4's retrieval (each query, clauses, k, embedding cost, and every hit as the exact line it gets in the prompt). `results/demo/keynote_fade/WALKTHROUGH.md` has every prompt, screenshot, reply and action of the four runs.
+  - Video: `results/demo/keynote_fade/video/macdmi_demo.mp4` (6:38, 1920×1080, 30 fps, no audio). Order: title, task, configuration (model, effort, provider, agent, cap, OS and app versions), then per setting a config slide, the captioned clip (setup at 6×, S1 at 4×, S2–S4 at 2×; side panel shows each call's thought, actions and running calls/tokens/cost; header shows model and versions) and a result slide; a 4-way comparison (this run vs final-round mean); then 8 slides of overall results with the poster's text and figures; end slide.
+  - Fixed `env.clear_recent_fonts`: a missing preferences domain (Keynote's container had no prefs file) now counts as "no list", like a missing key. Before, it raised and the reset failed.
+- Why: user request for a demo video (2026-12-07).
+- Files: `paper/video/record_demo.sh` (new), `paper/video/make_video.py` (new), `scripts/walkthrough.py`, `src/macdmi/env.py`, `docs/PROJECT_LOG.md`.
+- How to run: `set -a; source .env; set +a; paper/video/record_demo.sh demo/keynote_fade keynote_ms_fade 2.5` (sandbox off, hands off the Mac), then `PYTHONPATH=src .venv/bin/python scripts/walkthrough.py demo/keynote_fade` and `PYTHONPATH=src .venv/bin/python paper/video/make_video.py demo/keynote_fade`.
+- Verified: dry run (`--dry-run`) while recording; frames of every clip and slide inspected; `screencapture -v` was dropped because it left no file when stopped early (ffmpeg avfoundation, screen 0, used instead).
+- Open:
+  - [ ] Per-run numbers are computed from the logs; the overall-results slides quote the poster text (itself checked against `poster_figures.py`), not `macdmi.eval.analysis`.
+  - [ ] Caption timing uses the prompt/response file times, so captions can be off by up to about 1 s.
+  - [ ] No audio track; add music or voice-over in an editor if wanted.
+- Committed (user request): `*.mp4` tracked with Git LFS (`.gitattributes`); the final video and the four raw recordings (about 430 MB) are LFS objects. `results/*/*/video/build/parts/` (intermediate clips, regenerated by `make_video.py`) is gitignored. `docs/reference/DMI/` (upstream code dump) was left out.
+
 ---
 
 ## Decisions
@@ -1224,6 +1270,7 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-03 | After reviewing the smoke results: **go ahead with the full run and everything after it** (analysis, paper, docs, Screen View restore), with no further involvement | Sri Satya Vinay Venneti |
 | 2026-12-03 | Poster: the "Fix what we found" items stay in the project log, not on the poster; an emphasized Reflection section (agent harnesses/skills, agents with their own computers) replaces them; the task suites are called "iWork-mini" on the poster | Sri Satya Vinay Venneti |
 | 2026-12-03 | Poster redesigned for 30×40 in print: about 500 words, body text at least 28 pt. Following the professor's guideline it keeps separate Abstract, Problem, Motivation, Solution, Evaluation and Next steps sections, plus Setup, Stability and Reflection; title "MacDMI: Declarative Model Interfaces for LLM Agents on macOS"; no course footer | Sri Satya Vinay Venneti |
+| 2026-12-07 | Demo video: `keynote_ms_fade` in S1–S4 with Terra, one live run each (paid, about $0.36), recorded on the main Mac screen; on-screen text, no voice-over; poster plots for the overall results | Sri Satya Vinay Venneti |
 
 ---
 

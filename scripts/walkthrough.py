@@ -17,6 +17,8 @@ from macdmi.agent import prompts
 from macdmi.agent.agents import CURRENT, PREVIOUS
 from macdmi.model.build import load_config
 from macdmi.model.prune import core_topology
+from macdmi.runtime.executor import Topology
+from macdmi.runtime.retrieve import Retriever
 from macdmi.eval.tasks import ROOT_DIR, fixture_of, load_tasks
 
 FENCE = "~~~~"
@@ -67,6 +69,13 @@ def readable_forest(app_key: str) -> str:
     return "\n".join(lines)
 
 
+def renderer(app_key: str) -> Retriever:
+    """A Retriever without an index, only for `render` (the exact line an S4 hit gets in the prompt)."""
+    r = Retriever.__new__(Retriever)
+    r.topo = Topology.load(ROOT_DIR / "topologies" / app_key / load_config(app_key)["version"])
+    return r
+
+
 def split_prompt(path: Path) -> tuple[str, str]:
     text = path.read_text()
     system, user = text.split("\n\n=== USER ===\n", 1)
@@ -76,6 +85,7 @@ def split_prompt(path: Path) -> tuple[str, str]:
 def main(sweep: str) -> Path:
     out = ROOT_DIR / "results" / sweep
     runs, calls, actions = jsonl(out / "runs.jsonl"), jsonl(out / "calls.jsonl"), jsonl(out / "actions.jsonl")
+    retrievals = jsonl(out / "retrievals.jsonl")
     env_info = json.loads((out / "env.json").read_text())
     apps, tasks = load_tasks()
     by_id = {t["id"]: t for t in tasks}
@@ -122,6 +132,18 @@ def main(sweep: str) -> Path:
                    "in `visit`; `<leaf>` marks functional controls. In S2 the forest is reference knowledge only (no "
                    "`visit`); in S3 the model can name any of these ids in `visit`.\n",
                    block(readable_forest(task["app"]))]
+        if r["setting"] == "s4":
+            md += [f"### {n + 1}.1b Retrieved forest slice (S4; `retrievals.jsonl`)\n",
+                   "In S4 the AppAgent prompt carries no full forest. Each query is ranked against every functional "
+                   "control of the full forest (hybrid: embedding cosine fused with BM25; a multi-clause query is also "
+                   "ranked per clause), and the top-k hits are added to every later AppAgent prompt under their "
+                   "navigation paths, so the model can `visit` them. Below, each query with the exact line each hit "
+                   "gets in the prompt.\n"]
+            rnd = renderer(task["app"])
+            for q in (q for q in retrievals if q["run_id"] == rid):
+                md += [f"**Call {q['step']}, query** \"{q['query']}\" (k = {q['k']}; clauses: {q.get('clauses')}; "
+                       f"embedding {q.get('tokens')} tokens, ${q.get('cost', 0):.7f}, {q.get('latency_s')} s):\n",
+                       block("\n".join(f"{score:.4f}  {rnd.render(i)}" for i, score in q["hits"]))]
         rcalls = [c for c in calls if c["run_id"] == rid]
         for c in rcalls:
             stem = out / "runs" / rid / f"call{c['step']:02d}_{c['agent']}"
