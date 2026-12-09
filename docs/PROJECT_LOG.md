@@ -1226,6 +1226,120 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - [ ] The videos are not in any repo; share `macdmi_demo.mp4` some other way (course upload, Drive) if needed.
   - [ ] The local LFS store (`.git/lfs/objects`, about 430 MB) still holds copies; `git lfs prune` can free it once the old commit leaves the reflog.
 
+### 2026-12-09 · uncommitted · Final research paper: intake and configuration (Claude Code for Sri Satya Vinay Venneti, academic-pipeline skill)
+- What: started a fresh research paper on the final round, using the ARS `academic-pipeline` (full pipeline: quick research → write → integrity → review → revise → re-review → final integrity → finalize).
+  - Sources read: this log, `docs/RESULTS.md`, `docs/results/final_{complex,simple}/report.md`, `docs/results/crawl_summary.md`, both `failure_labels.csv`, the final poster (`paper/poster/macdmi_poster_final.pdf`) and its figures, the proposal, `docs/OS_DIFFERENCES.md`, and `docs/Windows_DMI.pdf` (§1, §5).
+  - **Not used (user instruction):** the old report in git history (`paper/macdmi.tex`, `paper/generated/`) and every sweep other than `results/final/` (`main1`, `numbers_ms*`, `complex1`, smokes are history). RQ1 crawl and stability data (`topologies/`, `stability/`) are used, as on the poster.
+  - Template: the official ICML 2026 style (`icml2026.zip` from `media.icml.cc/Conferences/ICML2026/Styles/`): `icml2026.sty`, `icml2026.bst`, `fancyhdr.sty`, `algorithm*.sty`. ICML limit: 8 pages of main text; references and appendix do not count.
+- Decisions: see the Decisions list (2026-12-09).
+- Open:
+  - [x] Stage 1 (quick): verify every citation. Done: 20 entries in `paper/report/refs.bib`, each checked against its publisher, arXiv or project page (see the next entry).
+  - [x] New paper-output generator for the final round. Done: `src/macdmi/eval/report.py` (next entry).
+
+
+### 2026-12-09 · uncommitted · Final research paper: generator, figures and first full draft (Claude Code for Sri Satya Vinay Venneti, academic-pipeline Stages 1–2)
+- What:
+  - **Stage 1 (quick research):** built `paper/report/refs.bib` (20 entries: DMI, UFO2, SWE-agent, OSWorld, macOSWorld, MacArena, MacAgentBench, GUIrilla, AutoDroid, AppAgent, AXIS, Gorilla, RRF, BM25, GUI ripping, Set-of-Mark, RAG, MCP spec, mcp-server-macos-use, Apple AXUIElement docs); every entry was checked against its publisher, arXiv or project page (authors, venue, pages, DOI).
+  - **New generator** `src/macdmi/eval/report.py` (replaces nothing; the old `paper_outputs.py` outputs are not used). It reads only `results/final/{complex,simple}` (through `analysis.Data`), `topologies/*/16.0{,_unfiltered}/` and `stability/`, and writes `paper/report/generated/`:
+    - `numbers.tex`: 414 `\newcommand` macros. Every number in the paper text is one of them (pattern `{Ms|Ss}{Terra|Luna}{SR|Steps|Core|Time|Cost|Tok|Prompt|Topo|Cache|Lat}{SI..SIV}`, plus `CoreCut`/`CoreChg` with bootstrap CIs, `Better`, `OneShot`, executor counts, crawl and stability values).
+    - Tables `tab_main`, `tab_build`, `tab_pertask`, `tab_tasks` and the trajectory `traj_fade.tex` (keynote_ms_fade, Terra rep 0, S1 vs S3).
+    - Figures `fig_steps.pdf` (core steps by suite with 95% CIs, and per app), `fig_tokens.pdf` (prompt tokens vs core steps), `fig_stability.pdf` (IDs unchanged, routes replayed). Palette: the poster's S1–S4 colours; new stability colours (relaunch `#6a4ce2`, resize `#ee7fac`, French `#008a17`) passed the dataviz CVD validator (the poster's set did not).
+    - Statistics: normalized core steps over the tasks every interface solved (per model and suite); Δ = 1 − Σc_s/Σc_S1 with a paired percentile bootstrap over tasks (10,000 resamples, seed 585).
+  - **Draft** `paper/report/macdmi.tex` (ICML 2026 `[preprint]` style, `icml2026.bst`): 8 sections + Impact Statement + Author Contributions; appendix A tasks, B per-task results, C example trajectory. Main text ends on page 8 (12 pages total, about 7,400 words incl. references and appendix).
+  - **Build fixes:** tectonic (XeTeX) ignores `icml2026.sty`'s `times` under its default TU encoding and falls back to Latin Modern; `\usepackage[T1]{fontenc}` restores Nimbus Roman (Times), the font of the official example PDF, and with it the running head (the template's height check otherwise prints "Title Suppressed Due to Excessive Size", even for the official example under tectonic). The template files are unchanged.
+- Findings (new numbers, all from the generator):
+  - Multi-surface core steps, signed change vs S1 (95% CI): Terra S2 −32% (−53% to −1%), S3 −59% (−72% to −38%, fewer on 16/18 tasks), S4 −50% (−66% to −25%); Luna S2 −3% (−19% to +14%), S3 −31% (−50% to −10%), S4 −38% (−51% to −25%). Single-surface: every interval includes zero (e.g. Terra S3 −9%, −33% to +15%).
+  - Executor (multi-surface S3+S4): 232 `visit` calls, 466 targets, 444 reached (95.3%); 13 parse errors (mostly a missing `entry_ref_id`), 8 NOT_FOUND, 1 TIMEOUT. Only 103 of 477 declared targets carried text.
+  - Topology hashes on disk match `results/final/complex/env.json`.
+  - **Correction:** `docs/RESULTS.md` says prompt v2 has "8" upstream in-context examples; `APP_EXAMPLES` has **10** (as this log said on 2026-12-02). The paper says ten.
+- Run: `PYTHONPATH=src .venv/bin/python -m macdmi.eval.report` (writes `paper/report/generated/`), then `cd paper/report && tectonic macdmi.tex`.
+- Verified: every generated value cross-checked against `docs/results/final_*/report.md` and the poster; all pages rendered and inspected (no overfull boxes; figures and tables inside their columns).
+- Open:
+  - [x] Stage 2 checkpoint with the user, then Stage 2.5 integrity check (references, claims, numbers), Stage 3 review. Stage 2 accepted by the user ("go ahead with the integrity check"); Stage 2.5 done (next entry); Stage 3 waits for the user.
+  - [ ] Layout polish at Stage 5 (stretched list on page 4).
+
+
+### 2026-12-09 · uncommitted · Final research paper: Stage 2.5 integrity check and corrections (Claude Code for Sri Satya Vinay Venneti, academic-pipeline)
+- What: full pre-review integrity check of `paper/report/macdmi.tex`; report in `paper/report/pipeline/integrity_stage2_5.md`.
+  - All 20 references re-verified (publisher, proceedings BibTeX, arXiv, DMI PDF); 100% of citation contexts and hand-typed numbers checked against the DMI paper, `results/final/*` logs, code and this log; originality check against the old report (0.4% 8-gram overlap: independent).
+- Verdict: **FAIL before corrections** (2 serious, 14 medium, 5 minor), **PASS after round-1 corrections**, re-verified in the recompiled PDF (main text still ends on page 8).
+  - Serious: MacArena cited as ICML proceedings (it is the AIWILD workshop @ ICML 2026; first name Viktor); the false statement "Luna is the only configuration that solved all 36 multi-surface runs" (Terra did in every interface).
+  - Medium:
+    - Provenance and accuracy:
+      - Stability was measured on the 2026-12-01 crawls before the 2026-12-02 inserter-rule republish; now disclosed.
+      - "Uncapped crawls": Pages was a 25-min capped run plus a resume.
+      - "About fifteen" calls was really 17 (calls 4–20 of keynote_ms_fade S1 Terra).
+      - "Every structured error recovered": now states that 2 of 15 such runs failed for another reason.
+      - Restore-step claim replaced by the relaunch share (7/7/16%).
+    - Hand-typed numbers replaced by macros.
+    - The Δ definition was a reduction but reported as signed; now ratio − 1.
+    - Wording:
+      - Two citation overstatements: DMI's failure share, SWE-agent.
+      - "Follows macOSWorld" became "like".
+      - An unsupported Luna-Keynote causal explanation, replaced by a factual statement.
+      - An RQ3 bullet mislabelled "policy".
+      - "Halving the premium" was wrong.
+    - Missing bibliography fields: AXIS and Gorilla pages and DOIs; OSWorld page range (unconfirmable) replaced by its DOI.
+- Implementation: `src/macdmi/eval/report.py` gained the macros `MsSearches`, `MsSearchFontSize`, `VisitParseEntryRef`, `VisitErrRuns`, `VisitErrRunsFailed`, `RelaunchPct*`, `CrawlMax`, `TokPerControlRange`, `CoreTokRange`, `*NoGainSIII`, `TrajSearchCalls/First/Last` (trajectory macros now go to `numbers.tex`, because the main text uses them before the appendix); `refs.bib` and `macdmi.tex` corrected.
+- Findings worth keeping:
+  - Of the 31 multi-surface `search_controls` calls in S4, 20 looked for the font-size control: instructions give a size only as a value ("at 28 pt"), so per-clause retrieval misses it.
+  - S1/S2 runs never attempted a DMI function, so the S2 result is not a harness leak.
+- Failure-mode checklist: Modes 1, 2, 3, 5, 6, 7 CLEAR (2, 3 and 6 after correction); Mode 4 (shortcut reliance: the multi-surface suite was designed to need deep navigation) is flagged for reviewers, not blocking at 2.5.
+- Open:
+  - [x] MANDATORY checkpoint: user decision to proceed to Stage 3 (5-reviewer review). Answer: user approved ("yes, go ahead with the review", 2026-12-09).
+
+### 2026-12-09 · uncommitted · Final research paper: Stage 3 review, Phase 0 (reviewer configuration) (Claude Code for Sri Satya Vinay Venneti, academic-pipeline)
+- What: field analysis and four reviewer configuration cards for the 5-seat review of `paper/report/macdmi.tex`; written to `paper/report/pipeline/review_stage3_phase0.md`.
+  - Every manuscript part was read: source, generated tables, and rendered PDF pages 4-7 for the figures.
+- Configuration:
+  - Field: ML systems / computer-use agents; quantitative, experimental.
+  - Venue: none confirmed (`criteria_binding_unavailable`): ICML is the required template, not a submission target.
+  - Panel:
+    - Journal-Fit: an agents/ML-systems PC chair.
+    - R1: agent-benchmark statistics.
+    - R2: UIA/OSWorld GUI-agent researcher.
+    - R3: model-based GUI testing plus macOS accessibility, which also holds the stakeholder check.
+    - Plus the fixed Devil's Advocate, which is to probe Mode 4.
+- Open:
+  - [x] User confirms the reviewer cards (skill Iron Rule: Phase 1 waits for this). Answer: accepted as written ("yes, accept the cards and go ahead", 2026-12-09).
+
+### 2026-12-09 · uncommitted · Final research paper: Stage 3 review, panel and decision (Claude Code for Sri Satya Vinay Venneti, academic-pipeline)
+- What: full 5-seat sprint-contract review of `paper/report/macdmi.tex`. All files are in `paper/report/pipeline/stage3/`:
+  - `contract.json`, `metadata.json`;
+  - per seat (eic, methodology, domain, perspective, da): `*.phase1.md` and `*.phase2.md`;
+  - `provenance.json`, `synthesis.md` (the Editorial Decision Package with its attachments), `author_letter.md`.
+- Verification:
+  - Contract valid (`check_sprint_contract`).
+  - All five Phase 1 and Phase 2 cards PASS `check_phase_conformance`; every quoted anchor occurs verbatim in the manuscript.
+  - Provenance PASS (replay-validated). All axes are false except role separation: the seats ran inline, in one session, sequentially, on one model family. Disclosed in the package.
+  - `check_panel_synthesis` PASS; `check_author_letter` PASS.
+- Decision: **Major Revision**, mechanical under the contract.
+  - Every dimension scored warn: D1–D6, with two seats on D3. No block, and no DA CRITICAL.
+  - F3 fired (two or more mandatory dimensions at warn); F5 also fired.
+  - Required:
+    - R1: scope "DMI carries over" to efficiency and build.
+    - R2: report the sensitivity of Δ to 3 Keynote tasks. From Table 5, Terra's S3 change is −59% → about −41% without them, and S2's −32% → about +1%.
+    - R3: "the gain follows navigation depth" is untested (depth is confounded with the number of changes).
+    - R4: DMI's −43.5% comparison is not like-for-like.
+  - 17 suggested changes (S1–S17). They include the DA's point that S3 vs S2 (Terra −40%, Luna −29%, robust to the outlier tasks) should be quantified and lead the declarative claim. Also figure labels, page-4 layout, stability intervals, a two-level bootstrap, run order, related work (Agent S, OS-Copilot, Windows Agent Arena, Crawljax, DroidBot; all found in an index) and stakeholders.
+- Advisory: suggested references all found; the reviewer claim check did not run (no subagent dispatched); the acronym check ran on the PDF text.
+- Mode 4 (shortcut reliance): the DA filed it as MAJOR M1, not CRITICAL. The suite design is disclosed, but the headline does not carry its scope.
+- Open:
+  - [x] MANDATORY review-decision checkpoint: user decides whether to proceed to Stage 4 (revision), and how to triage the 21 items. Answer (2026-12-09): pause the pipeline here ("This is just a course project. It is fine."). No revision is applied; the paper stays as compiled after Stage 2.5.
+- Next steps (if the pipeline resumes): Stage 4 revise → Stage 3' re-review → Stage 4.5 final integrity check → Stage 5 finalize (includes the page-4 list fix) → optional Stage 6 process summary. Without resuming, the current PDF (`paper/report/macdmi.pdf`, passed Stage 2.5) is the submittable version.
+
+
+### 2026-12-09 · feature/macdmi-full · Final research paper: layout fixes, final PDF, commit (Claude Code for Sri Satya Vinay Venneti)
+- What: the two cosmetic fixes from the Stage 3 review (S2, S3), then the final PDF; the pipeline otherwise stays paused (no review changes applied).
+  - Page 4: the S1–S4 list was stretched because `icml2026.sty` sets `\flushbottom`. `macdmi.tex` now sets `\raggedbottom` after the package loads, which also covers the appendix, so the separate appendix `\raggedbottom` was removed.
+  - Figure 3: `_bars` in `src/macdmi/eval/report.py` takes `labels=False`. Panel (a) (with CIs) has no value labels, since Table 2 gives the values. Panel (b) has vertical 5.5 pt labels, so neighbours no longer run together.
+- How to run: `PYTHONPATH=src .venv/bin/python -m macdmi.eval.report`, then `cd paper/report && tectonic macdmi.tex`.
+- Verified:
+  - Rendered pages 4, 6 and 8 checked.
+  - The main text still ends on page 8 (12 pages in total).
+  - No overfull boxes; only the template's pre-existing warnings and two underfull lines.
+- Committed on `feature/macdmi-full` at the user's request.
+
 ---
 
 ## Decisions
@@ -1282,6 +1396,11 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-03 | Poster redesigned for 30×40 in print: about 500 words, body text at least 28 pt. Following the professor's guideline it keeps separate Abstract, Problem, Motivation, Solution, Evaluation and Next steps sections, plus Setup, Stability and Reflection; title "MacDMI: Declarative Model Interfaces for LLM Agents on macOS"; no course footer | Sri Satya Vinay Venneti |
 | 2026-12-07 | Demo video: `keynote_ms_fade` in S1–S4 with Terra, one live run each (paid, about $0.36), recorded on the main Mac screen; on-screen text, no voice-over; poster plots for the overall results | Sri Satya Vinay Venneti |
 | 2026-12-08 | Demo videos are not kept in the repo: removed from Git LFS and gitignored (`*.mp4`); the unpushed commit that added them was amended | Sri Satya Vinay Venneti |
+| 2026-12-09 | Final paper: written fresh with the ARS full pipeline; **ICML 2026 template (strict)**, `[preprint]` mode with names shown; at most 8 pages of main text (references and appendix excluded, appendix not assumed to be read); sources are the project log, `results/final/` and the poster; **the old report in git history must not be used** | Sri Satya Vinay Venneti |
+| 2026-12-09 | Author line: Sri Satya Vinay Venneti, Aiden Dsouza, Samir Khanna, Arshdeep Singh Bhatia (name as on the poster) | Sri Satya Vinay Venneti |
+| 2026-12-09 | Paper configuration and outline approved (Intro, Background, MacDMI design, Setup, Results RQ1–RQ3, Discussion, Related work, Conclusion; appendix with per-task table, tasks, trajectory, prompts), with paired per-task bootstrap 95% CIs for the core-step reductions; author contributions stated as equal | Sri Satya Vinay Venneti |
+| 2026-12-09 | Paper numbers come from a **new generator module** (not the old `paper_outputs.py`); RQ3 failure labels are reported as unconfirmed judge proposals; Stage 1 research in quick mode (citation verification plus a few close works) | Sri Satya Vinay Venneti |
+| 2026-12-09 | Stage 3 review (Major Revision, 4 required + 17 suggested changes) accepted as information only; the paper pipeline is paused before Stage 4, and the post-Stage-2.5 PDF stands ("This is just a course project. It is fine.") | Sri Satya Vinay Venneti |
 
 ---
 

@@ -33,3 +33,7 @@ results/*/*/video/build/parts/
 
 # Demo videos (too large for git; rebuilt by paper/video/make_video.py)
 *.mp4
+
+# LaTeX build logs of the research paper (rebuilt by tectonic)
+paper/report/*.log
+paper/report/*.blg

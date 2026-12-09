@@ -21,7 +21,7 @@ Raw logs are in `results/final/{complex,simple}/` (gitignored). The earlier swee
   - **S4:** S3 with a retrieved forest slice in place of the core topology, plus `search_controls` (our extension).
     - Retrieval is hybrid: `text-embedding-3-small` embeddings and BM25, fused with reciprocal rank fusion.
     - The query is the sub-task split into clauses; the top 20 hits go into the prompt.
-- **Prompts:** v2, which adds upstream's 8 AppAgent in-context examples (all settings) and the longer `visit` rules (S3/S4).
+- **Prompts:** v2, which adds upstream's 10 AppAgent in-context examples (all settings) and the longer `visit` rules (S3/S4).
 - **Models:** `openai/gpt-6.1-terra` and `openai/gpt-6-luna` at medium reasoning effort, through OpenRouter with the provider pinned. The cap is 30 LLM calls per run.
 - **Runs:** every task in every setting, ×2 with Terra and ×2 with Luna.
 

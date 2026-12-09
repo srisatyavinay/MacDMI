@@ -1,0 +1,27 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Interface & Solved & Steps & Core & $\Delta$Core & Time (s) & Tokens (K) & m\$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Multi-surface tasks (18 tasks, 288 runs)}} \\
+Terra & S1 GUI-only & 36/36 & 10.19 & 7.19 &  & 61.5 & 79 & 75.1 \\
+ & S2 GUI + forest & 36/36 & 7.89 & 4.89 & $-$32\% & 52.0 & 179 & 65.6 \\
+ & S3 GUI+DMI & 36/36 & 5.94 & 2.94 & $-$59\% & 47.2 & 130 & 53.8 \\
+ & S4 GUI+DMI, retrieved & 36/36 & 6.58 & 3.58 & $-$50\% & 43.1 & 57 & 52.4 \\
+\addlinespace[2pt]
+Luna & S1 GUI-only & 34/36 & 9.26 & 6.38 &  & 38.6 & 71 & 7.2 \\
+ & S2 GUI + forest & 34/36 & 9.15 & 6.19 & $-$3\% & 38.7 & 213 & 8.9 \\
+ & S3 GUI+DMI & 34/36 & 7.38 & 4.38 & $-$31\% & 39.1 & 171 & 7.8 \\
+ & S4 GUI+DMI, retrieved & 36/36 & 6.94 & 3.97 & $-$38\% & 36.7 & 62 & 6.1 \\
+\midrule
+\multicolumn{9}{l}{\textit{Single-surface tasks (12 tasks, 192 runs)}} \\
+Terra & S1 GUI-only & 24/24 & 6.17 & 3.17 &  & 35.4 & 41 & 40.5 \\
+ & S2 GUI + forest & 24/24 & 5.50 & 2.50 & $-$21\% & 32.6 & 110 & 44.2 \\
+ & S3 GUI+DMI & 24/24 & 5.88 & 2.88 & $-$9\% & 34.8 & 124 & 51.7 \\
+ & S4 GUI+DMI, retrieved & 24/24 & 6.04 & 3.04 & $-$4\% & 32.7 & 49 & 44.4 \\
+\addlinespace[2pt]
+Luna & S1 GUI-only & 24/24 & 7.08 & 4.08 &  & 31.1 & 51 & 5.3 \\
+ & S2 GUI + forest & 24/24 & 6.79 & 3.79 & $-$7\% & 29.6 & 146 & 6.5 \\
+ & S3 GUI+DMI & 23/24 & 6.74 & 3.71 & $-$9\% & 29.3 & 150 & 6.9 \\
+ & S4 GUI+DMI, retrieved & 24/24 & 6.04 & 3.04 & $-$26\% & 28.4 & 49 & 4.7 \\
+\bottomrule
+\end{tabular}
