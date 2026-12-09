@@ -19,6 +19,7 @@ Both models solve almost every task (Terra 240 of 240), so the question is effic
 On multi-surface tasks, DMI cuts Terra's LLM calls by **42%**. The original paper reports 43.5% on Windows Office, so **the idea ports**. If you count only the navigation steps, it's 7.2 down to 2.9, a 59% cut. Cost per solved task drops 28%.
 
 Two findings matter most:
+
 - **Depth decides.** On single-surface tasks the gain nearly disappears: only 9%. DMI pays off when there are menus and dialogs to get through.
 - **Retrieval suffices.** The full map makes every prompt about 31K tokens. Our retrieved slice brings that down to 11K and keeps most of the gain: 50% against 59%. For the smaller model it works better than the full map.
 
