@@ -1340,6 +1340,13 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - No overfull boxes; only the template's pre-existing warnings and two underfull lines.
 - Committed on `feature/macdmi-full` at the user's request.
 
+
+### 2026-12-10 · feature/macdmi-full · Final research paper: Related Work moved after the Introduction (Claude Code for Sri Satya Vinay Venneti)
+- What: `paper/report/macdmi.tex` now orders sections Introduction → Related work → Background: DMI → MacDMI → … → Conclusion, as ICML papers usually do. Before, it followed DMI's systems-paper order, with related work just before the conclusion. The text is unchanged, and no `\cref` pointed at the section.
+- Verified:
+  - Rebuilt with tectonic: no undefined references and no overfull boxes.
+  - 12 pages; the main text still ends on page 8; Figure 1 stays on page 2, the same page as its first reference.
+
 ---
 
 ## Decisions
@@ -1401,6 +1408,7 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-09 | Paper configuration and outline approved (Intro, Background, MacDMI design, Setup, Results RQ1–RQ3, Discussion, Related work, Conclusion; appendix with per-task table, tasks, trajectory, prompts), with paired per-task bootstrap 95% CIs for the core-step reductions; author contributions stated as equal | Sri Satya Vinay Venneti |
 | 2026-12-09 | Paper numbers come from a **new generator module** (not the old `paper_outputs.py`); RQ3 failure labels are reported as unconfirmed judge proposals; Stage 1 research in quick mode (citation verification plus a few close works) | Sri Satya Vinay Venneti |
 | 2026-12-09 | Stage 3 review (Major Revision, 4 required + 17 suggested changes) accepted as information only; the paper pipeline is paused before Stage 4, and the post-Stage-2.5 PDF stands ("This is just a course project. It is fine.") | Sri Satya Vinay Venneti |
+| 2026-12-10 | Related Work goes right after the Introduction, as in ICML papers, not before the Conclusion as in DMI | Sri Satya Vinay Venneti |
 
 ---
 

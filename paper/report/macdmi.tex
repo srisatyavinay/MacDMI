@@ -75,6 +75,17 @@ Our contributions are:
 \item \textbf{A controlled evaluation} of \Runs{} runs over four interfaces and two models, with paired bootstrap intervals (\cref{sec:results}). The gain from DMI follows navigation depth; the forest alone helps only the stronger model; retrieval keeps most of the gain at a third of the prompt; and the forest's identifiers are stable while a quarter to two-fifths of its routes are not.
 \end{enumerate}
 
+\section{Related work}
+\label{sec:related}
+
+\textbf{Interfaces for agents.} SWE-agent showed that the design of the agent-computer interface substantially changes how well a model performs software-engineering tasks \cite{yang2024sweagent}. AXIS prefers application APIs over UI actions and can derive new APIs by exploration \cite{lu2025axis}; DMI instead works on unmodified GUIs through accessibility \cite{wang2026dmi}. UFO2 combines accessibility-based control detection with multi-action turns on Windows \cite{zhang2025ufo2} and is the baseline of DMI and of this work. Set-of-Mark prompting introduced labelled screenshots for grounding \cite{yang2023som}.
+
+\textbf{Exploring GUIs.} GUI ripping reverse-engineers an application's windows and widgets into a GUI forest for testing \cite{memon2003ripping}. On Android, AppAgent builds a reference document by exploration \cite{zhang2023appagent} and AutoDroid builds UI transition graphs that guide an LLM \cite{wen2024autodroid}. GUIrilla crawls macOS apps through accessibility to produce training data and task sets \cite{garkot2025guirilla}; our crawler differs in building path-unambiguous navigation structures for run-time execution.
+
+\textbf{macOS benchmarks.} macOSWorld \cite{yang2025macosworld}, MacArena \cite{muryn2026macarena} and MacAgentBench \cite{fu2026macagentbench} evaluate computer-use agents on macOS with script-based, deterministic checks, as our suites do; most of their iWork tasks ask for one change. OSWorld \cite{xie2024osworld} provides the Office tasks DMI used.
+
+\textbf{Retrieval for tool use.} Retrieval-augmented generation \cite{lewis2020rag} and API retrieval for tool calling \cite{patil2024gorilla} keep large knowledge bases out of the prompt; \Sfour{} applies this to a navigation forest, fusing dense and lexical rankings \cite{cormack2009rrf, robertson2009bm25} because control names are short.
+
 \section{Background: DMI}
 \label{sec:background}
 
@@ -265,17 +276,6 @@ DMI found 81\% of its residual failures to be policy-level. Our few DMI failures
 \textbf{What we would fix next.} (i) Validate every stored route by replaying it from a fresh start at build time and keep only routes that reproduce, which addresses the 25--40\% replay misses. (ii) Make declarations verify their effect on the document, not on the control. (iii) Let \code{visit} declare a toggle's target state (``Bold on''), so checkmarked menu items and toggles are set rather than flipped; an earlier task was dropped from our suites because \code{visit} turned off an option that was on by default.
 
 \textbf{Limitations.} Success is at the ceiling, so we cannot measure DMI's effect on success, which was its largest effect on Office. Each configuration ran twice; the bootstrap treats tasks as the unit and does not model run-to-run variance within a task. The tasks are ours, on small synthetic documents, and the multi-surface suite was designed to need deep navigation, so it measures the regime where DMI should help rather than its frequency in real use. One Mac, one app version, English (except the stability test) and two models from one vendor limit generality. Coverage gaps in Keynote's forest push some steps back to the GUI. The failure labels are judge proposals checked by the authors, not independently confirmed. Crawls ran on the evaluation machine with a blocklist instead of an isolated environment.
-
-\section{Related work}
-\label{sec:related}
-
-\textbf{Interfaces for agents.} SWE-agent showed that the design of the agent-computer interface substantially changes how well a model performs software-engineering tasks \cite{yang2024sweagent}. AXIS prefers application APIs over UI actions and can derive new APIs by exploration \cite{lu2025axis}; DMI instead works on unmodified GUIs through accessibility \cite{wang2026dmi}. UFO2 combines accessibility-based control detection with multi-action turns on Windows \cite{zhang2025ufo2} and is the baseline of DMI and of this work. Set-of-Mark prompting introduced labelled screenshots for grounding \cite{yang2023som}.
-
-\textbf{Exploring GUIs.} GUI ripping reverse-engineers an application's windows and widgets into a GUI forest for testing \cite{memon2003ripping}. On Android, AppAgent builds a reference document by exploration \cite{zhang2023appagent} and AutoDroid builds UI transition graphs that guide an LLM \cite{wen2024autodroid}. GUIrilla crawls macOS apps through accessibility to produce training data and task sets \cite{garkot2025guirilla}; our crawler differs in building path-unambiguous navigation structures for run-time execution.
-
-\textbf{macOS benchmarks.} macOSWorld \cite{yang2025macosworld}, MacArena \cite{muryn2026macarena} and MacAgentBench \cite{fu2026macagentbench} evaluate computer-use agents on macOS with script-based, deterministic checks, as our suites do; most of their iWork tasks ask for one change. OSWorld \cite{xie2024osworld} provides the Office tasks DMI used.
-
-\textbf{Retrieval for tool use.} Retrieval-augmented generation \cite{lewis2020rag} and API retrieval for tool calling \cite{patil2024gorilla} keep large knowledge bases out of the prompt; \Sfour{} applies this to a navigation forest, fusing dense and lexical rankings \cite{cormack2009rrf, robertson2009bm25} because control names are short.
 
 \section{Conclusion}
 
