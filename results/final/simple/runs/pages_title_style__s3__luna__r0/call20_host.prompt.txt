@@ -1,0 +1,37 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 7: Thought: The prior preset-color visit was dropped. I’ll open the Colors window to choose red directly, then verify the applied color. | Actions: click_input(Y, {"button": "left", "double": false}) -> ok | Comment: Opening the color chooser for the selected line.
+Step 8: Thought: The direct visit to the red preset was dropped, so I’ll open the visible fill preset picker and choose a red preset from its displayed options. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Opening the preset picker to apply red.
+Step 9: Thought: Choose the standard red preset for the selected first line, then verify the result on the next screen. | Actions: click_input(K, {"button": "left", "double": false}) -> ok | Comment: Applying the red preset to the selected first line.
+Step 10: Thought: The requested formatting is applied to the selected first line only; the screenshot confirms the size, weight, and red text color. | Actions: (no action) | Comment: Formatted “Quarterly report” as 20 pt, bold, and red.
+Step 12: Thought: Choose a saturated red point near the top of the visible color spectrum, then check the selected line and formatting on the resulting screen. | Actions: click_on_coordinates(, {"x": 0.02, "y": 0.56, "button": "left", "double": false}) -> ok | Comment: Choosing a vivid red from the open color spectrum.
+Step 13: Thought: Open the visible text-color preset picker and inspect the available choices before selecting a more saturated red. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Opening the text-color preset picker to choose a stronger red.
+Step 14: Thought: Choose the visibly stronger red 67 preset for the selected line, then verify the text and formatting on the next screen. | Actions: click_input(E, {"button": "left", "double": false}) -> ok | Comment: Applying the stronger red preset to the selected first line.
+Step 15: Thought: I’ll reopen the visible preset picker and inspect the red choices before applying a saturated red. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Reopening the text-color preset picker.
+Step 16: Thought: Choose the labeled standard red 51 swatch, rather than the lighter coral-looking red 67. The line selection and formatting are already in place. | Actions: click_input(AB, {"button": "left", "double": false}) -> ok | Comment: Applying the stronger standard red swatch to the selected line.
+Step 17: Thought: I’ll reopen the text-color preset picker and inspect the current options so I can select a visibly saturated red. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Reopening the text-color preset picker to correct the color.
+Step 18: Thought: The currently selected red 51 still appears coral/salmon on the text. I’ll choose the visibly deeper dark red 30 swatch, then verify the line and its formatting. | Actions: click_input(O, {"button": "left", "double": false}) -> ok | Comment: Applying the darker red swatch to the selected first line.
+Step 19: Thought: The latest color change is visible on the selected title, and its size and bold formatting remain as requested. | Actions: (no action) | Comment: Confirmed the first line is selected and remains 20 pt, bold, and clearly red.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

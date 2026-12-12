@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is visible and its rotation is 30°. The Document inspector shows “Automatically play upon open” is on. The shape is not currently selected, so its Text inspector controls are unavailable.",
+ "Thought": "Select the Milestones shape first, then set its font size through the Text inspector and verify the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text inspector for the selected shape, set its font size to 36 pt, and observe the result. Rotation and reflection are already set; automatic playback is enabled.",
+ "Comment": "Reselecting Milestones so its text formatting controls are available."
+}

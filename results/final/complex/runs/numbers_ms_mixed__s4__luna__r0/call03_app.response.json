@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells are bold and text wrapping is on. The Font Size field shows 10 pt, and the table currently has no footer rows.",
+ "Thought": "Set the selected cells’ font size to 14 pt first; then I’ll set the table to one footer row and verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Verify the font size changed to 14 pt. (2) Set the table to one footer row.",
+ "Comment": "Changing the selected Region cells to 14 pt."
+}

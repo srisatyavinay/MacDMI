@@ -1,0 +1,19 @@
+{
+ "Observation": "The “Milestones” shape is selected. Its opacity field currently reads 100%, and the Document settings tab is available.",
+ "Thought": "Set the selected shape’s opacity to 50%, then open Document settings to configure slide numbers and looping.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"50%\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Document settings, enable slide numbers on all slides and slideshow looping, and verify those settings.",
+ "Comment": "Setting Milestones opacity and opening Document settings."
+}

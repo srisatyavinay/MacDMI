@@ -1,0 +1,19 @@
+{
+ "Observation": "The Document inspector is open. “Loop slideshow” and “Restart show if idle for” are both unchecked; the idle restart interval is set to 15 minutes. The selected Milestones shape still visibly has italic text at 28 pt and a reflection beneath it.",
+ "Thought": "Enable the two requested slideshow settings, leaving the existing 15-minute idle interval unchanged.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify both slideshow checkboxes are enabled, then finish.",
+ "Comment": "Turning on loop and restart-on-idle."
+}

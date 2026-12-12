@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected, and bold is off.",
+ "Thought": "Turn on bold for the selected text.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":348}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that bold is on.",
+ "Comment": "Applying bold to the selection."
+}

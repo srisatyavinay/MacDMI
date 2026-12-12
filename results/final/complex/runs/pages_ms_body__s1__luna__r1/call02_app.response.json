@@ -1,0 +1,14 @@
+{
+ "Observation": "Two body paragraphs are selected in the document. The formatting panel currently shows Baskerville, Regular, and 11 pt.",
+ "Thought": "I’ll change the font family first, then set italic and 14 pt while keeping the paragraph selection intact.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman from the font family menu, then apply italic and set the size to 14 pt. Verify the resulting settings.",
+ "Comment": "Opening the font family selector."
+}

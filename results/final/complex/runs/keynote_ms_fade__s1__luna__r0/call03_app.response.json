@@ -1,0 +1,14 @@
+{
+ "Observation": "Opacity is visibly set to 40% for the selected blue shape. The Arrange inspector tab is available; slide numbers are not yet enabled.",
+ "Thought": "Open Arrange to access rotation and height controls, then set those values. Afterward use the document or slide controls to enable slide numbers.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape's rotation to 15° and height to 250 pt in Arrange, then enable slide numbers on all slides and verify.",
+ "Comment": "Opacity is set to 40%; opening Arrange for shape dimensions and rotation."
+}

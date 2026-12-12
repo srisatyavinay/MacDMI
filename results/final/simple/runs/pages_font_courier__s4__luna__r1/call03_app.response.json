@@ -1,0 +1,14 @@
+{
+ "Observation": "All 17 words in the document body are selected. The Font family control currently shows Baskerville, and Courier New is available in the navigation forest.",
+ "Thought": "The text selection is active, so I’ll apply Courier New through the document’s Font family menu item rather than changing the default font for new documents.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text now uses Courier New, then finish.",
+ "Comment": "Applying Courier New to the selected document text."
+}

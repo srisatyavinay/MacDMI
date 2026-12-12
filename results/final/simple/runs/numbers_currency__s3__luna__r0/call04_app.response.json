@@ -1,0 +1,14 @@
+{
+ "Observation": "Only B3 is currently selected; B2 and B3 are visible in column B.",
+ "Thought": "The previous drag selected only B3, so I’ll drag vertically through the centers of B2 and B3 to select both cells together.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.177,\"start_y\":0.219,\"end_x\":0.177,\"end_y\":0.251}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that both B2 and B3 are selected, then apply the Currency format.",
+ "Comment": "Selecting the B2:B3 range."
+}

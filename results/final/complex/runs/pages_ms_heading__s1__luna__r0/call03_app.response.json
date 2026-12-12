@@ -1,0 +1,19 @@
+{
+ "Observation": "The font family menu is open and currently scrolled to the G–K fonts; Futura is not visible.",
+ "Thought": "Use the menu’s type-to-select behavior to jump to Futura, then confirm the family selection.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Futura\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Medium Italic font style and set the selected text to 24 pt; verify the formatting on screen.",
+ "Comment": "Selecting the Futura font family."
+}

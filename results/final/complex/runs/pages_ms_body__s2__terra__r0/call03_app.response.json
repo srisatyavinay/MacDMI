@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected paragraphs remain highlighted and the font family menu is open.",
+ "Thought": "Jump to Times New Roman in the open menu without disturbing the selection.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Navigating to the requested font."
+}

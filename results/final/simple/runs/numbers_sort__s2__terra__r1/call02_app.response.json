@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has Price in column B, with Pen at 2.5 above Book at 12.",
+ "Thought": "The Price column’s reference menu should offer a descending sort for the table.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the descending sort option, then verify the row order.",
+ "Comment": "Opening the Price column menu."
+}

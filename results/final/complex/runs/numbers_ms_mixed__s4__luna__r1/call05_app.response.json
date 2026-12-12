@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells are visibly bold at 14 pt, and Wrap text in cell is checked. The Table inspector is not open yet, so I cannot verify the footer-row setting.",
+ "Thought": "Cell formatting appears applied. I need to open the Table inspector and set the footer row count to one if it is not already set.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Table settings and ensure the table has one footer row, then verify the result.",
+ "Comment": "Formatting is applied; opening table settings to configure the last row as a footer."
+}

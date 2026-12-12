@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is in Baskerville, and the typeface menu is open with SemiBold available.",
+ "Thought": "Apply SemiBold without changing the text selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 18 pt, then enable facing pages.",
+ "Comment": "Applying Baskerville SemiBold."
+}

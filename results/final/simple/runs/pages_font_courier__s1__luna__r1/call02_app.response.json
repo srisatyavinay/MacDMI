@@ -1,0 +1,14 @@
+{
+ "Observation": "The Pages document is open with the body text active and the Text sidebar showing Baskerville as the font. The body contains the document’s visible text.",
+ "Thought": "Select all text in the active document body first, then change the selected text’s font using the Font family control.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that all document text is selected, then choose Courier New in the Font family control and verify the resulting font.",
+ "Comment": "Selecting all document text."
+}

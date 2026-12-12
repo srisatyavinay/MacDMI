@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open with the Format inspector visible.",
+ "Thought": "The Document inspector contains the playback settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the three playback settings, then enable slide numbers on all slides and verify.",
+ "Comment": "Opening document settings."
+}

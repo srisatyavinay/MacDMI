@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open, but it does not show a slide-number option. The Milestones shape’s visible info confirms its rotation is 15 degrees; earlier actions set its opacity to 40% and height to 250 pt.",
+ "Thought": "Slide numbering is likely available from the Slide menu, so I’ll inspect that menu for a show-slide-numbers command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Slide menu for a slide-number option, enable it for all slides, and verify the setting.",
+ "Comment": "Looking for the slide-number control in the Slide menu."
+}

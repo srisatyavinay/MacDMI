@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line is Courier New Bold at 11 pt.",
+ "Thought": "Set the selected text to 16 pt, then inspect the document settings for facing pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the facing-pages setting and enable it if necessary.",
+ "Comment": "Setting the font size and opening document settings."
+}

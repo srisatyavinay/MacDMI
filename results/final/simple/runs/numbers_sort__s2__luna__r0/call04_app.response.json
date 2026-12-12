@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort tab is open for the entire table. The sort rule list is empty, and “Add a Column…” is available.",
+ "Thought": "Add Price as the sort column, then set the order to highest to lowest and run the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price from the column menu, select descending order, and click Sort Now. Verify that Book (12) appears before Pen (2.5).",
+ "Comment": "Opening the column selector to add Price as the sort key."
+}

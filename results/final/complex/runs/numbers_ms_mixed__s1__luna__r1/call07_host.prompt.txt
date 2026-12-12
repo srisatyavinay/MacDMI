@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the table to have one footer row, then use the Text formatting controls for the selected Region cells. | Actions: click_input(BK, {"button": "left", "double": false}) -> ok | Comment: Opening the footer row count menu.
+Step 3: Thought: Choose one footer row, then inspect the updated sidebar and selected-cell formatting controls before applying bold, 14 pt, and wrapping. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Setting the footer row count to one.
+Step 4: Thought: The footer-row change is confirmed. I’ll switch to Text formatting to apply bold, 14 pt, and wrapping to the selected Region cells. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Opening Text formatting for the selected cells.
+Step 5: Thought: Keep bold enabled, set the selected cells to 14 pt, and turn wrapping on. | Actions: set_edit_text(BD, {"text": "14 pt"}) -> ok; click_input(BY, {"button": "left", "double": false}) -> ok | Comment: Setting the selected cells to 14 pt and enabling text wrapping; bold and the footer row are already set.
+Step 6: Thought: The current screen confirms the formatting, and the footer-row change was already confirmed. The request is complete. | Actions: (no action) | Comment: Selected Region cells are bold at 14 pt with wrapping enabled; the last row is set as the table’s footer row.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

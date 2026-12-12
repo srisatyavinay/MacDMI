@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll open the Text formatting tab to inspect the selected cells’ text settings before changing bold, size, and wrapping. Then I’ll set the footer row count to 1. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Opening text formatting for the selected cells.
+Step 3: Thought: I’ll set the selected cells to bold and 14 pt, and enable wrapping. Then I’ll use the table footer-row control to make the last row a footer. | Actions: set_toggle_state(BF, {"on": true}) -> ok; set_edit_text(BD, {"text": "14 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; set_toggle_state(BY, {"on": true}) -> ok | Comment: Applying bold, 14 pt, and text wrapping to the selected cells.
+Step 4: Thought: The formatting changes are visibly applied. I’ll set the table footer-row count to 1, which makes its last row a footer. | Actions: visit(, {"target_funcs": [{"id": 544}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 544, "name": "1", "pressed": ["Table", "Footer Rows", "1"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Table", "Footer Rows", "1"], "ok": true, "seconds": 2.94}], "dropped": [], "seconds": 2.94} | Comment: Setting the footer-row count to one.
+Step 5: Thought: I should inspect the table’s footer-row count before finishing, since the last action’s effect should be observed on screen. | Actions: visit(, {"target_funcs": [{"id": 768}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 768, "name": "Table", "pressed": ["Table"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Format", "Conditional Highlighting…", "Done", "Table"], "ok": true, "seconds": 1.54}], "dropped": [], "seconds": 1.54} | Comment: Opening the Table inspector to verify the footer row.
+Step 6: Thought: The formatting is visibly applied, and the footer row count is verified as 1, making the table’s last row the footer. | Actions: (no action) | Comment: Formatted the selected cells and set the table’s last row as its footer.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

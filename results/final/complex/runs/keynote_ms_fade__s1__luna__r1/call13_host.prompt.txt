@@ -1,0 +1,35 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set opacity to 40% in the labeled opacity field, then use Arrange for the shape’s rotation and height. | Actions: set_edit_text(AC, {"text": "40%"}) -> ok | Comment: Entering 40% opacity for the selected shape.
+Step 3: Thought: Opacity is confirmed at 40%. Open Arrange to access the shape's rotation and height fields. | Actions: click_input(H, {"button": "left", "double": false}) -> ok | Comment: Opacity is set; opening Arrange for rotation and height.
+Step 4: Thought: Set the shape’s height and rotation using the labeled Arrange fields, then locate the presentation or slide control for showing slide numbers. | Actions: set_edit_text(Q, {"text": "250 pt"}) -> ok; set_edit_text(AA, {"text": "15°"}) -> ok | Comment: Entering 250 pt for height and 15° for rotation.
+Step 5: Thought: Open the Document inspector to look for the presentation-wide slide-number option. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: The shape dimensions and rotation are set; opening Document settings for slide numbers.
+Step 6: Thought: Slide numbering is likely available from the Slide menu, so I’ll inspect that menu for a show-slide-numbers command. | Actions: click_input(AP, {"button": "left", "double": false}) -> ok | Comment: Looking for the slide-number control in the Slide menu.
+Step 7: Thought: Enable slide numbers using the visible Slide menu command; then check the resulting screen state before finishing. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Enabling slide numbers on all slides.
+Step 8: Thought: The shape’s height needs correction. I’ll reopen the Format inspector and then use Arrange to set the height to 250 pt, checking the resulting value afterward. | Actions: click_input(AI, {"button": "left", "double": false}) -> ok | Comment: Slide numbers are enabled; checking and correcting the shape height.
+Step 9: Thought: The requested shape settings and slide-number display are complete and confirmed by the step history and current screen. | Actions: (no action) | Comment: Set the Milestones shape to 40% opacity, 15° rotation, and 250 pt height; enabled slide numbers on all slides.
+Step 11: Thought: Open Style to inspect the selected shape’s opacity. If it is not 40%, correct it there; leave the shape selected and report the displayed value. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Opening Style to verify the selected shape’s opacity.
+Step 12: Thought: The displayed value confirms the selected shape’s opacity is already 40%, so no correction is needed. | Actions: (no action) | Comment: Verified the selected shape’s opacity is 40%; left it selected.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

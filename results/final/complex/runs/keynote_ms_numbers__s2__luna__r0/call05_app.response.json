@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 1 now visibly shows the number “1” at the bottom, and the selected shape’s opacity is 50%. The Format sidebar is open; the Document tab is available.",
+ "Thought": "Slide numbering and opacity are confirmed. Open Document settings to enable looping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Loop slideshow in Document settings, then verify that it is on.",
+ "Comment": "Opening slideshow document settings."
+}

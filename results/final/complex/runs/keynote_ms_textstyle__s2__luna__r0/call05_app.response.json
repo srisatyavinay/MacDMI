@@ -1,0 +1,19 @@
+{
+ "Observation": "The Arrange inspector is open for the selected “Milestones” shape. Its width is currently 200 pt; the text formatting shown in the previous screenshot is already Bold Italic at 40 pt.",
+ "Thought": "Set the selected shape’s width to 400 pt using the width text field, then verify the result on the next screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the width field shows 400 pt and finish.",
+ "Comment": "Setting the selected shape width to 400 pt."
+}

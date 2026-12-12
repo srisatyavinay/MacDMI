@@ -1,0 +1,24 @@
+{
+ "Observation": "The Milestones shape is selected, its reflection is visible, and its angle is 0°.",
+ "Thought": "Set the angle to 30° and open the text formatting controls.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the text size to 36 pt, then enable automatic playback in Document settings.",
+ "Comment": "Reflection is enabled; setting rotation and opening text formatting."
+}

@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with a presentation containing one visible slide. An object is selected and the Format sidebar is displayed.",
+ "Thought": "The requested settings are presentation-wide and can be configured in Keynote.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, and restart when idle, and show slide numbers on all slides.",
+ "Message": [
+  "Use the presentation-wide settings; leave the idle restart interval at its default unless necessary."
+ ],
+ "Status": "ASSIGN"
+}

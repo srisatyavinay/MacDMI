@@ -1,0 +1,9 @@
+{
+ "Observation": "The table has columns Item, Price, and Qty. Pen has a price of 2.5 and Book has a price of 12; Pen currently appears first.",
+ "Thought": "Sort the entire table by Price in descending order while keeping each row’s values together.",
+ "CurrentSubtask": "Sort the table rows by Price from highest to lowest.",
+ "Message": [
+  "Keep the header row in place and preserve the association between each item, its price, and its quantity."
+ ],
+ "Status": "ASSIGN"
+}

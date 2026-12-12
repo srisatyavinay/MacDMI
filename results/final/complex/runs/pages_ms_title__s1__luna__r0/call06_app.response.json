@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document layout controls are open. Facing Pages is currently off, while the heading remains visibly selected and formatted Georgia, Bold, 28 pt.",
+ "Thought": "Turn on the Facing Pages checkbox, then verify its state on the updated screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Facing Pages is on, then finish.",
+ "Comment": "Enabling Facing Pages in the document settings."
+}

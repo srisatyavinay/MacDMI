@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enable the selected shape’s reflection first, then inspect its text formatting. | Actions: visit(, {"target_funcs": [{"id": 28}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 28, "name": "", "pressed": [""], "fuzzy": 0, "retries": 0, "closed": 0, "path": [""], "ok": true, "seconds": 1.44}], "dropped": [], "seconds": 1.44} | Comment: Adding the reflection.
+Step 3: Thought: Open the Text inspector to check the current formatting before changing it. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Reflection is enabled.
+Step 4: Thought: Find the font size control in the navigation forest so both text changes can be applied reliably. | Actions: search_controls(, {"query": "Font size text"}) -> ok {"ok": true, "query": "Font size text", "hits": [2116, 2117, 2114, 2115, 583, 578, 584, 579, 580, 588]} | Comment: Checking text formatting controls.
+Step 5: Thought: Set the selected shape's font size and enable italic using the inspector controls. | Actions: visit(, {"target_funcs": [{"id": 2116, "entry_ref_id": [4], "text": "28"}, {"id": 2119, "entry_ref_id": [4]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 2116, "name": "Font size", "pressed": ["Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 2.15}, {"index": 1, "kind": "control", "id": 2119, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 1.53}], "dro | Comment: Formatting the shape text.
+Step 6: Thought: Open the document settings to inspect the slideshow toggle states before changing them. | Actions: click_input(BB, {"button": "left"}) -> ok | Comment: Shape formatting is complete; opening document settings.
+Step 7: Thought: Enable both slideshow settings; retain the existing idle interval. | Actions: visit(, {"target_funcs": [{"id": 1404, "entry_ref_id": [128]}, {"id": 1405, "entry_ref_id": [128]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": ["Loop slideshow"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Loop slideshow"], "ok": true, "seconds": 1.53}, {"index": 1, "kind": "control", "id": 1405, "name": "Restart show if idle for", "pressed": ["Restart show if idle for"], "fuzzy": 0, "retries": 0, "closed": 0, "path | Comment: Enabling slideshow looping and restart when idle.
+Step 8: Thought: The requested shape formatting and slideshow settings have been applied. | Actions: (no action) | Comment: Added the reflection, set the text to italic at 28 pt, and enabled looping and idle restart.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

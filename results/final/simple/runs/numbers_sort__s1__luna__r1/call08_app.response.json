@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-order menu is open. Price is selected as the sort column, and the table is set to sort the entire table. The Descending option is visible.",
+ "Thought": "Choose Descending for the Price sort, then verify the result and apply it if needed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Descending is selected, then click Sort Now and verify the table rows are ordered by Price from highest to lowest.",
+ "Comment": "Selecting descending order for Price."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected, currently Baskerville Regular at 11 pt.",
+ "Thought": "Choose Georgia for the selected heading first.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Georgia, set bold and 28 pt, then enable facing pages.",
+ "Comment": "Opening the font family menu."
+}

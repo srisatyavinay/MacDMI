@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is visible, and Document settings show both Loop slideshow and Restart show if idle enabled. The Text inspector is not currently open.",
+ "Thought": "To verify the requested text properties without disturbing the checked slideshow settings or visible reflection, I’ll open the selected shape’s Format inspector and inspect its text controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text inspector’s font size and italic state; correct either property if necessary, then verify the result.",
+ "Comment": "Opening Format to check the selected shape’s text formatting."
+}

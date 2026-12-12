@@ -1,0 +1,39 @@
+{
+ "Observation": "The added fourth row is visible. A4 and B4 are empty; the prices above are in B2 and B3.",
+ "Thought": "Enter “Total” in A4 and a SUM formula covering B2:B3 in B4.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Total\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"=SUM(B2:B3)\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify A4 contains Total and B4 displays the sum; then finish.",
+ "Comment": "Entering the label and sum formula in the new bottom row."
+}

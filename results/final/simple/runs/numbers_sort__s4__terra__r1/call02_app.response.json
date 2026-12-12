@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has a Price column, with Pen at 2.5 and Book at 12.",
+ "Thought": "A column-specific descending sort should keep each row together. I will look for that command.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Sort Descending column\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Price and sort descending, then verify the rows.",
+ "Comment": "Looking for the descending sort command."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is the blue “Milestones” object. Its opacity is 100%, and the Format inspector is currently on Style.",
+ "Thought": "Set opacity using the visible percentage field, then inspect the updated screen before setting the shape’s rotation and height. Slide numbers will be enabled separately for all slides.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify opacity, set rotation to 15° and height to 250 pt in Arrange, then show slide numbers on all slides.",
+ "Comment": "Entering 40% opacity for the selected shape."
+}

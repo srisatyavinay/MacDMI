@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s opacity is visibly set to 50%. Slide numbers are not visibly shown, and the slideshow loop setting is not currently visible.",
+ "Thought": "The opacity change has taken effect. I’ll use the Slide menu’s “Show Slide Numbers on All Slides” command, then inspect the loop setting before changing it so I don’t toggle it off if it is already enabled.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers were applied, then inspect the slideshow loop setting and enable it if needed.",
+ "Comment": "Set the selected shape to 50% opacity and applying slide numbers to all slides."
+}

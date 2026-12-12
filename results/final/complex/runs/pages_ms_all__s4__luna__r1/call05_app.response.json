@@ -1,0 +1,14 @@
+{
+ "Observation": "The document text remains selected. The sidebar shows Avenir Next and Medium, while the font size is still 11 pt.",
+ "Thought": "Set the font size field to 13 pt for the selected text, then verify the result on the next screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"13 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the selected document text is now 13 pt, then finish.",
+ "Comment": "Changing the selected text size to 13 pt."
+}

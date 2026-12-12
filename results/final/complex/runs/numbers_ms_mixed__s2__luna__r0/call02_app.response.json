@@ -1,0 +1,14 @@
+{
+ "Observation": "The Region cells B2:B6 are selected. The Table pane is open, and Footer row count is currently 0.",
+ "Thought": "I’ll set the footer-row count to 1, then format the selected Region cells using the Text controls without changing other cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose footer-row count 1. Then open the Text pane, apply bold and 14 pt to the selected Region cells, and enable text wrapping. Verify the formatting and footer row.",
+ "Comment": "Opening the footer-row count menu."
+}

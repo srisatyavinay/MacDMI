@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 now has 2 header columns, 1 header row, and no footer rows. All six rows of data remain present.",
+ "Thought": "Open the header row count menu to set it to 2.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header rows to 2, then set footer rows to 1 and verify the contents.",
+ "Comment": "Opening the header row count menu."
+}

@@ -1,0 +1,37 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Show slide numbers on all slides, set the slideshow to loop, and make the selected shape 50% opaque.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 10: Thought: Inspect the layout's slide-number placeholder so numbering can be enabled. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: Opening the slide layout editor.
+Step 11: Thought: Enable the slide-number placeholder in this layout, then return to the slide to verify the number is shown. | Actions: click_input(O, {"button": "left"}) -> ok; click_input(K, {"button": "left"}) -> ok | Comment: Enabling the slide-number placeholder in the Title layout.
+Step 12: Thought: Enable the number on the slide now that its layout supports it. | Actions: click_input(J, {"button": "left"}) -> ok | Comment: Enabling the slide number on the presentation’s only slide.
+Step 13: Thought: A presentation-wide command may be needed to enable slide numbers. I’ll inspect the View menu. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Looking for the slide-number command.
+Step 14: Thought: The prior attempt appears to have toggled the setting off. Close the menu and enable it for the only slide. | Actions: keyboard_input(, {"keys": "escape"}) -> ok | Comment: Returning to the slide settings.
+Step 15: Thought: First set the requested shape opacity, then resolve slide numbering. | Actions: click_input(E, {"button": "left"}) -> ok | Comment: Selecting the Milestones shape.
+Step 16: Thought: The shape is already at the requested opacity. Select the only slide and enable its slide number. | Actions: click_input(A, {"button": "left"}) -> ok | Comment: The Milestones shape is 50% opaque; returning to slide settings.
+Step 17: Thought: Enable the slide number on the only slide and verify the result. | Actions: click_input(J, {"button": "left"}) -> ok | Comment: Enabling the slide number.
+Step 18: Thought: The slide-number control appears disabled. I’ll check the document settings for a presentation-wide option. | Actions: click_input(AG, {"button": "left"}) -> ok | Comment: Checking presentation-wide settings.
+Step 19: Thought: The Slide menu may contain a presentation-wide command for slide numbers. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Checking slide numbering options.
+Step 20: Thought: Use the presentation-wide slide-number command. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Enabling slide numbers on all slides.
+Step 21: Thought: All requested settings are in place. | Actions: (no action) | Comment: Enabled slide numbers on all slides and slideshow looping, and set the Milestones shape to 50% opacity.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

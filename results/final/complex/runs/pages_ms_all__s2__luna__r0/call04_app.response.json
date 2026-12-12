@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and scrolled around G–K; Avenir Next is not currently visible. The selected document text remains highlighted.",
+ "Thought": "I need to navigate the open font menu to Avenir Next. Typing its name should jump to the matching family.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Avenir Next\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next from the menu, set the typeface to Medium and the size to 13 pt, then verify the formatting on screen.",
+ "Comment": "Jumping to the Avenir Next font family in the open menu."
+}

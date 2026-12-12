@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence remains selected and is now 18 pt, but its font family still shows Helvetica Neue. The previous visit selected Baskerville in the Pages default-document settings, not for the selected sentence. Facing Pages is still off/not yet checked.",
+ "Thought": "Use the Text sidebar’s font-family control for the selection. Its font family menu is an expandable navigation node, so inspect its options before choosing Baskerville. Then set the typeface and enable Facing Pages in document settings.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Baskerville from the selected-text font-family menu, set SemiBold, then enable Facing Pages and verify the result.",
+ "Comment": "Investigating the correct font control in the Text sidebar."
+}

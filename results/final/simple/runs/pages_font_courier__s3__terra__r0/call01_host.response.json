@@ -1,0 +1,7 @@
+{
+ "Observation": "The document contains four lines of text, and the font sidebar currently shows Baskerville.",
+ "Thought": "All document text needs to be selected and changed to Courier New.",
+ "CurrentSubtask": "Change the font of all text in the document to Courier New.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

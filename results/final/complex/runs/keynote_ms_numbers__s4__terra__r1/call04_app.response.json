@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape shows 50% opacity, and slide number 1 is visible after applying the all-slides command.",
+ "Thought": "I need to check the current loop setting before changing it. The Document inspector contains the slideshow settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check and enable Loop slideshow if needed, then verify.",
+ "Comment": "Opening the document settings."
+}

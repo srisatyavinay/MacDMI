@@ -1,0 +1,21 @@
+[
+ {
+  "name": "cell",
+  "description": "a table cell is selected",
+  "steps": [
+   {
+    "applescript": "tell application \"Numbers\" to tell table 1 of sheet 1 of front document to set selection range to range \"B2\""
+   }
+  ]
+ },
+ {
+  "name": "shape",
+  "description": "a shape is selected",
+  "steps": [
+   {
+    "select": "Rectangle",
+    "wait": 1.5
+   }
+  ]
+ }
+]

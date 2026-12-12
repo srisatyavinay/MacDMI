@@ -1,0 +1,14 @@
+{
+ "Observation": "Loop slideshow is checked, and the Slide menu offers “Show Slide Numbers on All Slides.” The selected shape’s opacity was set to 50% in an earlier step.",
+ "Thought": "Choose the slide-number command, then verify its effect.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that slide numbers are shown.",
+ "Comment": "Enabling slide numbers on all slides."
+}

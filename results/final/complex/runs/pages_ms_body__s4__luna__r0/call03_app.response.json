@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected paragraphs show Times New Roman in the Font family control. The typeface is Regular, the size is 11 pt, and Italic is off.",
+ "Thought": "The font family is already set. I will enable Italic and change the font size to 14 pt using the visible formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"14 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected paragraphs are italic and set to 14 pt, then finish.",
+ "Comment": "Applying italic and 14 pt to the selected paragraphs."
+}

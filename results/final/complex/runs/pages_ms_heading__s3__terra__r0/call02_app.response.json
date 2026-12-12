@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected, currently in Helvetica Neue Regular, 11 pt.",
+ "Thought": "I’ll look up Futura in the font-family controls before applying the requested formatting.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Futura, Medium Italic, and 24 pt; verify the result.",
+ "Comment": "Checking the available font-family controls."
+}

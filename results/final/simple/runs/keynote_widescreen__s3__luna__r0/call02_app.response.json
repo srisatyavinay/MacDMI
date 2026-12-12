@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open with the Document inspector tab available; its current settings are not shown.",
+ "Thought": "I’ll open the Document inspector and then choose the Wide (16:9) slide size from its slide-size control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document settings, change the slide size to Wide (16:9), and verify the result.",
+ "Comment": "Opening the Document inspector to access slide size."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is “Quarterly report” (2 words). The Format sidebar shows Baskerville, Regular, and 11 pt.",
+ "Thought": "Change the font family first, then select the requested typeface and size, verifying each result from the screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Futura as the font family, set the typeface to Medium Italic, and set the size to 24 pt; verify the selected text formatting.",
+ "Comment": "Opening the font family menu."
+}

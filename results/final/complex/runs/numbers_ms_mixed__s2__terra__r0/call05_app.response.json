@@ -1,0 +1,24 @@
+{
+ "Observation": "B2:B6 remains selected, and row 6 is a footer. The selection has mixed typefaces, 10 pt text, and wrapping is off.",
+ "Thought": "Set the font size and wrapping for the entire selection, then explicitly choose Bold to resolve the mixed typeface.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BC",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Bold and verify the entire selection, including B6.",
+ "Comment": "Applying 14 pt and wrapping; opening the typeface menu."
+}

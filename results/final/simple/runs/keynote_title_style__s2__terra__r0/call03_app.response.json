@@ -1,0 +1,24 @@
+{
+ "Observation": "The entire title “Timeline” is selected on slide 2. Its font size is 80 pt and italic is off.",
+ "Thought": "Apply italic and change the selected text to 60 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"60\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected title is italic and 60 pt.",
+ "Comment": "Applying italic and 60 pt to the full title."
+}

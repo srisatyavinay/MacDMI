@@ -1,0 +1,24 @@
+{
+ "Observation": "The first line, “Quarterly report,” is selected; the sidebar shows 11 pt and bold off for that selection.",
+ "Thought": "Set the selected text to 20 pt and turn on bold, then choose red from the text color control.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the selected text’s color control, choose red, then verify the first line’s formatting.",
+ "Comment": "Applied 20 pt and bold to the selected first line."
+}

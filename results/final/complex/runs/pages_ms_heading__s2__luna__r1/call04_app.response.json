@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family chooser remains open and is scrolled through the D–E fonts; Futura is farther down the list.",
+ "Thought": "Continue scrolling down through the font family list until Futura is visible, then select it.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-9}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, choose Medium Italic, and set the size to 24 pt; verify the resulting formatting.",
+ "Comment": "Scrolling farther down the font list toward Futura."
+}

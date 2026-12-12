@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected paragraphs to Times New Roman Italic at 14 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Change the font family using the sidebar while preserving the selection. | Actions: click_input(M, {"button": "left"}) -> ok | Comment: Opening the font family menu.
+Step 3: Thought: Jump to Times New Roman in the open font menu. | Actions: keyboard_input(, {"keys": "t"}) -> ok | Comment: Navigating the font list.
+Step 4: Thought: Times New Roman is farther down the alphabetical list, so scroll the menu. | Actions: wheel_mouse_input(AF, {"wheel_dist": -4}) -> ok | Comment: Locating Times New Roman in the font menu.
+Step 5: Thought: Times New Roman is just below the visible entries, so scroll farther down the menu. | Actions: wheel_mouse_input(AF, {"wheel_dist": -5}) -> ok | Comment: Locating Times New Roman.
+Step 6: Thought: Select the requested font family, then adjust the style and size. | Actions: click_input(AC, {"button": "left"}) -> ok | Comment: Applying Times New Roman to the selection.
+Step 7: Thought: Apply italic and set the size to 14 pt using the sidebar controls without changing the selection. | Actions: click_input(S, {"button": "left"}) -> ok; set_edit_text(P, {"text": "14"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying italic and 14 pt to the selection.
+Step 8: Thought: The requested formatting is applied to the selection; the other paragraphs appear unchanged. | Actions: (no action) | Comment: Formatted the selected paragraphs as Times New Roman Italic at 14 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

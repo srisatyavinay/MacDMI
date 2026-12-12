@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open with Sort Entire Table selected and no sort column configured.",
+ "Thought": "Add Price as the sort column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Price, set descending order, and verify the rows.",
+ "Comment": "Choosing the sort column."
+}

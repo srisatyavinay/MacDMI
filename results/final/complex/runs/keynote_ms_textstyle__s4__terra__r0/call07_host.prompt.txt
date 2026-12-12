@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the text in the selected shape bold and italic at 40 pt, and make the shape 400 pt wide.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I need to inspect the current text formatting before changing the bold and italic toggles. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Opening the shape’s text inspector.
+Step 3: Thought: The font-size control needs to be located in the navigation forest so all requested settings can be applied reliably. | Actions: search_controls(, {"query": "Font size text field"}) -> ok {"ok": true, "query": "Font size text field", "hits": [2116, 2117, 2115, 2114, 404, 326, 2104, 1485, 578, 583]} | Comment: Checking the available font-size control.
+Step 4: Thought: The requested font and width controls are available in the navigation forest, so I can apply all four settings in one visit. | Actions: visit(, {"target_funcs": [{"id": 2118, "entry_ref_id": [4]}, {"id": 2119, "entry_ref_id": [4]}, {"id": 2116, "text": "40", "entry_ref_id": [4]}, {"id": 2072, ) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2118, "name": "bold", "pressed": ["bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "bold"], "ok": true, "seconds": 1.53}, {"index": 1, "kind": "control", "id": 2119, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 1.53}, {"index": 2, "kin | Comment: Applying bold, italic, 40 pt text and a 400 pt shape width.
+Step 5: Thought: I’ll check the text inspector to verify the font size and formatting. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: The shape width is confirmed at 400 pt.
+Step 6: Thought: All requested settings are verified. | Actions: (no action) | Comment: Formatted the selected shape’s text and set its width to 400 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "The slideshow settings are visibly enabled: automatically play upon open, loop slideshow, and restart if idle. The slide-number option is not visible in the Document inspector.",
+ "Thought": "I’ll inspect the View menu for a slide-number display command before changing slide-level settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the View menu for slide-number controls. If absent, open the slide-format controls and apply slide numbers to all slides; verify the result.",
+ "Comment": "The three playback settings are on; locating the slide-number setting."
+}

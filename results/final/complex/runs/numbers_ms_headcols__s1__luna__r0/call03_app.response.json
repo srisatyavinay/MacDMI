@@ -1,0 +1,14 @@
+{
+ "Observation": "The Header Columns menu is open. The option “2” is visible as control C; the current selection is 1.",
+ "Thought": "I’ll choose 2 header columns, then select the header row and apply its text formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select the table header row, then set italic, 18 pt, and centered alignment; verify the result.",
+ "Comment": "Setting the table to 2 header columns."
+}

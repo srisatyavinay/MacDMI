@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected document text is set to Avenir Next, Medium, and the font size field currently shows 11 pt.",
+ "Thought": "The family and weight are correct; enter 13 pt in the font size field to complete the requested formatting.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"13 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size field shows 13 pt while the document text remains selected, then finish.",
+ "Comment": "Setting the selected text to 13 pt."
+}

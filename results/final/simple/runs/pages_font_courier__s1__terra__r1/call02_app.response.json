@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four lines of body text, with the insertion point in the body. The font family is Baskerville.",
+ "Thought": "Select all body text and open the font family menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the selection.",
+ "Comment": "Selecting the document text and opening the font menu."
+}

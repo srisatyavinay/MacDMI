@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected and currently has 1 header row, 1 header column, and no footer rows. It has 6 rows.",
+ "Thought": "The table menu provides the requested counts. Applying them should convert the existing rows and columns without adding data rows.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":528},{\"id\":536},{\"id\":544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the counts and that the existing last row became the footer.",
+ "Comment": "Setting the header and footer counts."
+}

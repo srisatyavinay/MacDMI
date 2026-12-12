@@ -1,0 +1,8 @@
+{
+ "Observation": "The selected sentence remains highlighted and was shown with Baskerville, SemiBold, and 18 pt. In the Document inspector, Facing Pages is checked.",
+ "Thought": "Both requested formatting changes and the Facing Pages setting are in effect.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Set the selected sentence to Baskerville SemiBold at 18 pt and turned on Facing Pages."
+}

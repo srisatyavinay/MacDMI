@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 30° with a visible reflection, and the previous inspector showed 36 pt. Automatically play upon open is off.",
+ "Thought": "Enable automatic playback in the Document inspector.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1403,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify automatic playback is enabled.",
+ "Comment": "Enabling playback upon opening."
+}

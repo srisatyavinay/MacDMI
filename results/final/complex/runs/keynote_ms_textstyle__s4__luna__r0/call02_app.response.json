@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected on the slide. The Format inspector is on Style; the Text and Arrange tabs are available. The retrieved bold and italic controls are not visibly exposed, so their current states and the font-size control need checking.",
+ "Thought": "First open the Text tab to inspect the text formatting controls and determine whether bold or italic are already enabled before changing them.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text tab, set bold and italic as needed and font size to 40 pt; then set the shape width to 400 pt in Arrange and verify the result.",
+ "Comment": "Opening text formatting controls for the selected shape."
+}

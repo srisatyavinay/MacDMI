@@ -1,0 +1,21 @@
+{
+ "app": "pages",
+ "condition": "language",
+ "baseline_ids": 757,
+ "condition_ids": 755,
+ "ids_unchanged": 0.6962,
+ "added": 228,
+ "removed": 230,
+ "replay_n": 20,
+ "replay_ok": 5,
+ "replay_by_context": {
+  "text": [
+   5,
+   20
+  ]
+ },
+ "replay_errors": [
+  "NOT_FOUND",
+  "TIMEOUT"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. The slide-number checkbox was left off after being toggled twice; the shape shows a 15° rotation.",
+ "Thought": "Return to the slide Format inspector and enable the slide number once.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide number and verify the shape settings.",
+ "Comment": "Opening slide formatting."
+}

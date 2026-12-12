@@ -1,0 +1,14 @@
+{
+ "Observation": "Reflection is enabled on the selected Milestones shape.",
+ "Thought": "Open the Text inspector to check the current font settings before changing them.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the shape text to italic at 28 pt, then enable looping and idle restart.",
+ "Comment": "Reflection added; opening text formatting."
+}

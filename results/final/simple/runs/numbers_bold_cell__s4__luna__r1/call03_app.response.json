@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2 is selected, and the Text formatting panel shows bold is off.",
+ "Thought": "The selected cell's bold checkbox is available in the navigation forest and is currently off, so I will turn it on.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1579,\"entry_ref_id\":[7]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that bold is enabled for the selected cell, then finish.",
+ "Comment": "Turning on bold for the selected cell."
+}

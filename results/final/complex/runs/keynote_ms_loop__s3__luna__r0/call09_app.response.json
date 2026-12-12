@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is still visible, and the Document inspector shows Loop slideshow and Restart show if idle for both on. The Text inspector is not open, so the actual italic and font-size settings have not yet been verified on this screen.",
+ "Thought": "Open the Format inspector, then inspect the selected shape’s text controls before making any changes. Leave the slideshow toggles untouched.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text inspector’s italic state and font size; change either only if it is not italic or 28 pt. Confirm the settings and finish, preserving reflection and the enabled slideshow options.",
+ "Comment": "Opening Format inspector to verify the text formatting."
+}

@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the header row italic at 18 pt and centered, and give the table 2 header columns.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the table’s header-column count to 2 using its Table inspector control before styling the header row. | Actions: visit(, {"target_funcs": [{"id": 536}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 536, "name": "2", "pressed": ["Table", "Header Columns", "2"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Table", "Header Columns", "2"], "ok": true, "seconds": 2.92}], "dropped": [], "seconds": 2.92} | Comment: Setting the header-column count.
+Step 3: Thought: The header row needs to be selected before applying text formatting. I’ll select row 1 using its reference tab, then inspect the text-formatting controls. | Actions: click_input(AJ, {"button": "left", "double": false}) -> ok | Comment: Selecting the table’s header row.
+Step 4: Thought: The remaining task is to apply italic, 18 pt, and centered alignment to the selected header row. I’ll find the relevant Numbers text-formatting controls rather than use the unrelated font-size option under Settings. | Actions: search_controls(, {"query": "Text inspector font size text style alignment center italic"}) -> ok {"ok": true, "query": "Text inspector font size text style alignment center italic", "hits": [1581, 1676, 1572, 1574, 1564, 655, 1568, 604, 1570, 1566]} | Comment: Header-column count is confirmed at 2; locating text-formatting controls.
+Step 5: Thought: The remaining work is italic, 18 pt, and centered formatting. I’ll locate the Text inspector’s font-size control so I don’t use the unrelated 18 pt setting under Numbers Settings. | Actions: search_controls(, {"query": "Text inspector font size"}) -> ok {"ok": true, "query": "Text inspector font size", "hits": [1577, 1578, 78, 77, 841, 612, 840, 1537, 1511, 1411]} | Comment: Header-column count is set; locating the appropriate text-formatting controls.
+Step 6: Thought: The header-column count is already set to 2. I’ll apply italic, set the font size to 18 pt, and center-align the selected header row. | Actions: visit(, {"target_funcs": [{"id": 1581, "entry_ref_id": [7]}, {"id": 1577, "text": "18", "entry_ref_id": [7]}, {"id": 1676, "entry_ref_id": [7]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1581, "name": "italic", "pressed": ["Text", "italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 2.43}, {"index": 1, "kind": "edit", "id": 1577, "name": "Font size", "pressed": ["Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 2.17 | Comment: Applying the requested header-row text formatting.
+Step 7: Thought: The requested formatting and header-column count are in place, so no further changes are needed. | Actions: (no action) | Comment: Header row is italic, 18 pt, and centered; the table has 2 header columns.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

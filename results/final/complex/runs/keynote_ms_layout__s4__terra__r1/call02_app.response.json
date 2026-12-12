@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and Reflection is off.",
+ "Thought": "Enable the selected shape’s reflection using the retrieved control.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":28}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set rotation and text size, then enable automatic playback.",
+ "Comment": "Enabling reflection."
+}

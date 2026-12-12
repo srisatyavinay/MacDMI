@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has 6 rows, 1 header row, 1 header column, and no footer rows.",
+ "Thought": "The table inspector provides controls for each requested count. Start with the header rows.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header rows to 2, header columns to 2, and footer rows to 1; verify the existing last row remains.",
+ "Comment": "Opening the header row count menu."
+}

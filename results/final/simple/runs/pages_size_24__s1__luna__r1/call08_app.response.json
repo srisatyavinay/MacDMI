@@ -1,0 +1,24 @@
+{
+ "Observation": "The document text is visible and the font size field still shows 11 pt. The previous drag attempts did not leave a visible selection.",
+ "Thought": "I’ll reposition the insertion point at the start of the target sentence, move to the line start, and select to the line end. I’ll verify the selection before applying the size.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.094,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that only “Sales grew in every region this quarter.” is selected. If so, set the font size to 24 pt and verify the result.",
+ "Comment": "Selecting the target sentence by keyboard for a more precise range."
+}

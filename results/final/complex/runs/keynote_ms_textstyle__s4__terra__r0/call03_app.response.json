@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape has 22 pt text; bold and italic are both off.",
+ "Thought": "The font-size control needs to be located in the navigation forest so all requested settings can be applied reliably.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size text field\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply bold, italic, 40 pt font size, and 400 pt width; verify the results.",
+ "Comment": "Checking the available font-size control."
+}

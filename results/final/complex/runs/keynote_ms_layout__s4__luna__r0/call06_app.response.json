@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape remains selected; the canvas shows it rotated to 30°, and its font size is 36 pt. The remaining task is to enable automatic playback when the presentation opens.",
+ "Thought": "I’ll use the presentation-level Automatically play upon open checkbox from the navigation forest. This should leave the selected shape’s formatting intact.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1403,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that automatic playback is enabled, then finish.",
+ "Comment": "Configuring the presentation to play automatically when opened."
+}

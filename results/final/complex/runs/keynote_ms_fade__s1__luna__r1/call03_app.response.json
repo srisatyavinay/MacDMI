@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape now shows 40% opacity in the Style inspector. The Arrange inspector tab is visible, and the slide-number setting has not yet been enabled.",
+ "Thought": "Opacity is confirmed at 40%. Open Arrange to access the shape's rotation and height fields.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape's rotation to 15° and height to 250 pt in Arrange. Then enable slide numbers for all slides and verify the settings.",
+ "Comment": "Opacity is set; opening Arrange for rotation and height."
+}

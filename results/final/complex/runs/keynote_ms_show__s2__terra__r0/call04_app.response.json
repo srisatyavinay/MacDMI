@@ -1,0 +1,14 @@
+{
+ "Observation": "Automatically play upon open, Loop slideshow, and Restart show if idle are checked. The Slide menu offers Show Slide Numbers on All Slides.",
+ "Thought": "Enable slide numbers using the menu command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers are enabled.",
+ "Comment": "Enabling slide numbers on all slides."
+}

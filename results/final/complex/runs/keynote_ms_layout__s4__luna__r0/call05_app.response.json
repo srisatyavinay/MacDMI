@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape remains selected and is rotated to 30°. The Text inspector is open, with its font size currently 22 pt.",
+ "Thought": "Set the selected shape’s font size to 36 pt, then verify it before configuring automatic playback.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the font size, then enable “Automatically play upon open” in the presentation-level settings and verify it is on.",
+ "Comment": "Changing the selected shape’s text size to 36 pt."
+}

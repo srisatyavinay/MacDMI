@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four body paragraphs, and the insertion point is in the body. The current font is Baskerville.",
+ "Thought": "Select all body text, then identify Courier New in the font-family menu.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Courier New to the selected text and verify.",
+ "Comment": "Selecting the document text."
+}

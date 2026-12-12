@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-style menu is open for the selected sentence. Baskerville is shown in the Text sidebar and the size is 18 pt; SemiBold is available in the menu.",
+ "Thought": "Choose SemiBold, then enable Facing Pages in document settings and verify the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages in document settings, then confirm it is on.",
+ "Comment": "Selecting Baskerville SemiBold for the selected sentence."
+}

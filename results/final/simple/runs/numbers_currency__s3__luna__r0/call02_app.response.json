@@ -1,0 +1,14 @@
+{
+ "Observation": "The table shows prices 2.5 in B2 and 12 in B3. Neither target cell is selected; the Cell inspector contains a Currency format option.",
+ "Thought": "Select both price cells together, then apply the Currency format through the Cell inspector navigation control.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"E\",\"H\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Currency formatting to the selected cells and verify the result.",
+ "Comment": "Selecting B2 and B3."
+}

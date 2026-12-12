@@ -1,0 +1,14 @@
+{
+ "Observation": "Automatic playback, looping, and idle restart are enabled. The presentation has one slide, and its Slide Number option is off.",
+ "Thought": "Enabling Slide Number on the only slide will show numbers on all existing slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the slide number is enabled.",
+ "Comment": "Enabling the slide number."
+}

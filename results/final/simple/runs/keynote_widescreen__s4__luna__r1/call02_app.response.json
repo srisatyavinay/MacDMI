@@ -1,0 +1,14 @@
+{
+ "Observation": "The Keynote presentation is open. The slide is currently in a landscape layout, and the Document inspector tab is available; the navigation forest includes a slide-size aspect-ratio popup.",
+ "Thought": "Use the slide-size popup rather than the similarly named Wide option under Change Theme, which may change the theme instead of the document dimensions. First inspect the popup’s available options.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[1412]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) from the slide-size options, then verify the resulting slide size.",
+ "Comment": "Inspecting the slide-size aspect-ratio choices."
+}

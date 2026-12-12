@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 now has two header columns, and all five cells in row 1 are selected.",
+ "Thought": "Open the Text inspector to check the selected row’s current formatting before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set italic, 18 pt, and centered alignment; verify the result.",
+ "Comment": "Two header columns are in place; inspecting header-row text formatting."
+}

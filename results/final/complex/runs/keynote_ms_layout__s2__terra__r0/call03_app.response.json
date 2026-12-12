@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected Milestones shape now shows a reflection. Arrange displays its angle as 0°.",
+ "Thought": "Set the rotation and open the text inspector.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set text size to 36 pt, then enable automatic playback on open.",
+ "Comment": "Applying 30° rotation and opening text settings."
+}

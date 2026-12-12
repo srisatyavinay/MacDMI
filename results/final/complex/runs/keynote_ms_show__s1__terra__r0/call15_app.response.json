@@ -1,0 +1,8 @@
+{
+ "Observation": "Automatic playback, looping, and idle restart are checked. The slide number is visible on the slide after applying Show Slide Numbers on All Slides.",
+ "Thought": "All requested settings are enabled.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Enabled automatic playback on open, looping, idle restart, and slide numbers on all slides."
+}

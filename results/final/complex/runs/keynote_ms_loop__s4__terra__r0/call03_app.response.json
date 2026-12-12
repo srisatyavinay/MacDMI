@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected and Reflection is on.",
+ "Thought": "Open the Text inspector to check the current formatting before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set italic and 28 pt, then enable the document slideshow options.",
+ "Comment": "Reflection is enabled."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line remains highlighted, and the font family now shows Courier New. Typeface is Regular, size is 11 pt, and bold is off.",
+ "Thought": "The family change succeeded. I’ll apply bold and 16 pt to the selected line, then open the typeface menu to choose its Bold face. Facing pages is a document setting and will be handled after this.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Bold in the typeface menu. Verify bold and 16 pt, then open Document settings and turn on Facing Pages.",
+ "Comment": "Applying bold and 16 pt, and opening typeface options."
+}

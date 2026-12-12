@@ -1,0 +1,14 @@
+{
+ "Observation": "All document body text remains selected. The font family is Avenir Next and the typeface is Medium, but the font size is still 11 pt.",
+ "Thought": "The requested family and typeface are applied; set the selected text size to 13 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"13 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the font size now shows 13 pt and the selected document text retains Avenir Next Medium; then finish.",
+ "Comment": "Setting the selected text to 13 pt."
+}

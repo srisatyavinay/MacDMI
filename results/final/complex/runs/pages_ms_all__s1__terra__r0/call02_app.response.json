@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four short paragraphs; the body text appears selected and currently uses Helvetica Neue Regular at 11 pt.",
+ "Thought": "I will ensure all body text is selected, then choose the requested font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Avenir Next, set Medium and 13 pt, and verify.",
+ "Comment": "Selecting all document text and opening the font menu."
+}

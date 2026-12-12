@@ -1,0 +1,14 @@
+{
+ "Observation": "Only “Quarterly report” is selected. It is currently 11 pt and not bold.",
+ "Thought": "Find the font size control in the navigation forest before applying the formatting.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size text field\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the size to 20 pt, turn on bold, and choose red text.",
+ "Comment": "The first line is selected."
+}

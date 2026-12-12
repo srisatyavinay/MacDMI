@@ -1,0 +1,24 @@
+{
+ "Observation": "The Document inspector is open. “Automatically play upon open,” “Loop slideshow,” and “Restart show if idle for” are all off. The idle wait is set to 15 minutes.",
+ "Thought": "Enable the three playback options. Then locate the command for showing slide numbers on all slides and verify the result.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the three playback options are enabled, then find and apply the command to show slide numbers on all slides.",
+ "Comment": "Enabling automatic playback, looping, and idle restart."
+}

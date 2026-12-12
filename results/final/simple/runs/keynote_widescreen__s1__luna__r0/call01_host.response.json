@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with a presentation whose slide canvas appears to be 4:3. The slide navigator is on the left and the formatting inspector is on the right.",
+ "Thought": "The requested change can be made within Keynote by changing the presentation’s slide size to the Wide (16:9) preset.",
+ "CurrentSubtask": "Change the presentation’s slide size to Wide (16:9).",
+ "Message": [
+  "Look in the document settings for the slide-size options and select Wide (16:9)."
+ ],
+ "Status": "ASSIGN"
+}

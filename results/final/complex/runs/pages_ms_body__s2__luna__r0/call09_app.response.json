@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open and currently shows fonts from Lao MN through Noto Sans NKo. Times New Roman is farther down the alphabetized list.",
+ "Thought": "Continue scrolling within the open font list until Times New Roman is visible, then select it and adjust italic and 14 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\":-100}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman once it appears; then set italic and font size to 14 pt, and verify the result.",
+ "Comment": "Scrolling farther down the font list."
+}

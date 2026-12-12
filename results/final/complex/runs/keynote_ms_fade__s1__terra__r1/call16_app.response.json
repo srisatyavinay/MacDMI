@@ -1,0 +1,19 @@
+{
+ "Observation": "The shape is rotated 15°. The presentation contains one slide, but no slide number is visible.",
+ "Thought": "Select the slide in the navigator before checking its slide-number setting; the prior checkbox appeared disabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide number, then verify the shape’s height and opacity.",
+ "Comment": "Selecting the slide to check numbering."
+}

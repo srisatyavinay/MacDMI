@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected Milestones shape is visible with its Text inspector open. Its font size is 22 pt and italic is off; reflection is visibly enabled.",
+ "Thought": "Set the selected shape’s text to 28 pt and turn on italic, then inspect the document settings for slideshow loop and idle restart options.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Document inspector and set the slideshow to loop and restart when idle; verify the settings.",
+ "Comment": "Changing the Milestones text to 28 pt italic."
+}

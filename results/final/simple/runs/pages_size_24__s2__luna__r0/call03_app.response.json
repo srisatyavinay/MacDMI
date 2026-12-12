@@ -1,0 +1,14 @@
+{
+ "Observation": "The document is visible and the text selection appears to include the second sentence and subsequent lines, so it may be broader than the requested paragraph. The font-size field currently shows 11 pt.",
+ "Thought": "I should avoid applying 24 pt to a potentially overbroad selection. I’ll use Find to select the exact sentence, then set its size.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+f\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter the exact sentence in Find, confirm the matching text is selected, set the font size to 24 pt, and verify the result.",
+ "Comment": "Opening Find to target the exact sentence."
+}

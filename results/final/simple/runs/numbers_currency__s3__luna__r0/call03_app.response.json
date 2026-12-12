@@ -1,0 +1,14 @@
+{
+ "Observation": "The table is visible with B2 (2.5) and B3 (12); the previous attempt to select both via select_controls returned an AX error, and no range is selected.",
+ "Thought": "Select the adjacent cells by dragging across B2:B3, then use the Cell inspector’s Currency format control.",
+ "Actions": [
+  {
+   "Function": "drag_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"start_x\":0.22,\"start_y\":0.22,\"end_x\":0.22,\"end_y\":0.25}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify B2:B3 are selected, then apply Currency using the Cell inspector.",
+ "Comment": "Selecting the B2:B3 range with a drag."
+}

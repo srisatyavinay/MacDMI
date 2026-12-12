@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence now appears in Baskerville SemiBold at 18 pt. The Format sidebar is open; the Document tab is available.",
+ "Thought": "The text formatting is complete. I’ll open the document settings to locate the Facing Pages option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Facing Pages in the Document settings and verify it is on.",
+ "Comment": "Opening document settings."
+}

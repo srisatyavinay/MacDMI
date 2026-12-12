@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape has a visible reflection beneath it. Its Text inspector shows 22 pt and italic is off.",
+ "Thought": "Set the selected shape’s text to 28 pt and enable italic using the visible Text inspector controls, then configure slideshow playback options.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting, then open the Document inspector and enable loop and restart when idle in slideshow playback options.",
+ "Comment": "Setting the Milestones text to 28 pt italic."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer-row count menu is open with options 0–5. The selected Region cells remain highlighted in the table.",
+ "Thought": "Choose 1 to make the table's last row a footer row. Then I'll use the Text pane controls to format only the selected Region cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Confirm the footer row is applied. (2) Open Text controls, enable wrapping, set 14 pt, and bold the selected Region cells. (3) Verify the result.",
+ "Comment": "Setting the footer-row count to 1."
+}

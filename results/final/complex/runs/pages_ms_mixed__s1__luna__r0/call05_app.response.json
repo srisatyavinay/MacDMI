@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted. Baskerville is now the font family, while the typeface is Regular and size is 11 pt. The View menu is available for the facing-pages setting.",
+ "Thought": "Choose SemiBold from the font typeface menu, then set the size to 18 pt. After verifying those settings, use View to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select SemiBold in the typeface menu, set the size to 18 pt, then locate and enable facing pages in View settings.",
+ "Comment": "Opening Baskerville typeface options."
+}

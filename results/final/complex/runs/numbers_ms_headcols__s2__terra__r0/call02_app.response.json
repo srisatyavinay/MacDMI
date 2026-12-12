@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has one header column and one header row; the header row is selected.",
+ "Thought": "Set the header column count first, then format the selected header row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose two header columns, then set the header row to italic, 18 pt, and centered.",
+ "Comment": "Opening the header column count menu."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Two paragraphs are selected, and the font controls show Helvetica Neue Regular at 11 pt.",
+ "Thought": "Keep the current selection and choose the requested font family from the font menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman, apply Italic, set 14 pt, and verify.",
+ "Comment": "Opening the font family menu."
+}

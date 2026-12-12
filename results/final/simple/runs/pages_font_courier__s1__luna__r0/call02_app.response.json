@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages document is open with body text visible and the font family currently set to Baskerville. The body text area is available.",
+ "Thought": "I need to select the document text before changing its font. I focus the body and select all text, then I can apply Courier New through the font-family control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font-family control to Courier New, then verify that the change took effect.",
+ "Comment": "Selecting all document body text before changing the font."
+}

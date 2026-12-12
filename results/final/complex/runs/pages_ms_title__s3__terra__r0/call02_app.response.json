@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected. Its current font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "I will locate Georgia in the font-family menu, keeping the selected heading intact.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Georgia Bold at 28 pt, verify it, then enable and verify facing pages.",
+ "Comment": "Locating the Georgia font."
+}

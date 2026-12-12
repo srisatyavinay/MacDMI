@@ -1,0 +1,7 @@
+{
+ "Observation": "Keynote is open with a two-slide presentation. The Format sidebar is showing slide content styling, and the canvas appears landscape.",
+ "Thought": "The request is a presentation-level slide-size change, so assign the AppAgent to set the document’s slide size to Wide (16:9).",
+ "CurrentSubtask": "Change the presentation’s slide size to Wide (16:9).",
+ "Message": [],
+ "Status": "ASSIGN"
+}

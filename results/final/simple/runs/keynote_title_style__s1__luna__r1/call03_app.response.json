@@ -1,0 +1,24 @@
+{
+ "Observation": "The second slide is selected, and its title text is “Timeline.” The Text formatting sidebar shows 80 pt and italic off.",
+ "Thought": "Set the font size to 60 pt and turn on italic for the selected title, then check the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"60\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the title is italic and set to 60 pt.",
+ "Comment": "Applying 60 pt size and italic formatting to the title."
+}

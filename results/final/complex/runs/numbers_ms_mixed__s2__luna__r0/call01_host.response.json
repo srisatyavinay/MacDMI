@@ -1,0 +1,10 @@
+{
+ "Observation": "Numbers shows Table 1 with the Region cells for North, South, East, West, and North selected. The table has six rows including the header, and its footer-row count is currently 0.",
+ "Thought": "Apply bold, 14 pt text, and text wrapping to the selected Region cells. Then set the table to have one footer row so its last row becomes the footer.",
+ "CurrentSubtask": "Format the selected Region cells in bold at 14 pt with text wrapping on, and turn the table's last row into a footer row.",
+ "Message": [
+  "Use the Text controls for the selected cells; leave other cells unchanged.",
+  "In the Table pane, set the footer-row count to 1."
+ ],
+ "Status": "ASSIGN"
+}

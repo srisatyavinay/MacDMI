@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and Futura is visible as control V. The selected text “Quarterly report” remains highlighted.",
+ "Thought": "Choose Futura, then inspect the font-style controls to select Medium Italic and set 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "V",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Select Medium Italic in the Futura typeface options. (2) Set the selected text to 24 pt and verify the result.",
+ "Comment": "Selecting the Futura font family."
+}

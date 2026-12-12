@@ -1,0 +1,14 @@
+{
+ "Observation": "Help search found the menu command “Show Slide Numbers on All Slides.” The playback settings are enabled.",
+ "Thought": "Use the matching presentation-wide command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers are enabled.",
+ "Comment": "Applying slide numbers to all slides."
+}

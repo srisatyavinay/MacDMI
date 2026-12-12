@@ -1,0 +1,29 @@
+{
+ "Observation": "The selected cells are B2:B6. In the Text inspector, bold is off, font size is 10 pt, and Wrap text in cell is off.",
+ "Thought": "I’ll set the selected cells to bold and 14 pt, and enable wrapping. Then I’ll use the table footer-row control to make the last row a footer.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BF",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "BY",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the text formatting applied, then set the table footer row count to 1 and verify.",
+ "Comment": "Applying bold, 14 pt, and text wrapping to the selected cells."
+}

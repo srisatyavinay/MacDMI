@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected. Its Reflection checkbox is visible and off; the slideshow options and text formatting controls are not visible.",
+ "Thought": "I’ll enable reflection on the selected shape first, then inspect the result before handling text formatting and slideshow settings.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":28}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm reflection is enabled. Then make the shape text italic at 28 pt and enable slideshow looping and restart when idle, checking toggle states before changing them.",
+ "Comment": "Enabling reflection on the selected shape."
+}

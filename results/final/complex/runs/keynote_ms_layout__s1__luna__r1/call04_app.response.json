@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape is visibly rotated to 30° and shows a reflection. The Text inspector is open, and its font size is currently 22 pt.",
+ "Thought": "Set the selected shape’s text to 36 pt, then inspect document settings for automatic playback.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Document inspector for an option to play the presentation automatically when opened, enable it, and verify the setting.",
+ "Comment": "Setting the text size and opening Document settings."
+}

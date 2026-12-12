@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. Its Slide Number checkbox is off, while the shape is visibly rotated.",
+ "Thought": "Enable slide numbering on the slide after enabling its layout placeholder.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slide number is displayed and check the shape’s dimensions.",
+ "Comment": "Turning on the slide number."
+}

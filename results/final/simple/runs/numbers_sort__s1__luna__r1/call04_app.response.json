@@ -1,0 +1,14 @@
+{
+ "Observation": "The Organize sidebar is open on Categories. The Sort tab is visible as control V, and the table has Item, Price, and Qty columns.",
+ "Thought": "Open the Sort tab to configure sorting by Price in descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "V",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the sorting controls, choose Price as the sort column, set descending/highest-to-lowest order, and verify the rows are sorted.",
+ "Comment": "Opening the Sort controls."
+}

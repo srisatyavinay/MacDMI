@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected and is currently 200 pt wide.",
+ "Thought": "Open the Text inspector to check the current font formatting before changing any toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font formatting and size, then set the shape width to 400 pt.",
+ "Comment": "Inspecting the selected shape’s text formatting."
+}

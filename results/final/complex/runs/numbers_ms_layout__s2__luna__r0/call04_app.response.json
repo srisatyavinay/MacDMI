@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has 2 header rows set. The header column count is still 1 and the footer row count is 0.",
+ "Thought": "Set the header column count to 2 next, then set the footer row count to 1.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 2 in the header-column menu, then set the footer-row count to 1 and confirm the changes.",
+ "Comment": "Opening the header-column count menu."
+}

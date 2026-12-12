@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected; its current font is Baskerville Regular, 11 pt.",
+ "Thought": "Apply Georgia, the Bold typeface, and 28 pt to the selection.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":169},{\"id\":342},{\"id\":346,\"text\":\"28\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify heading formatting, then enable facing pages.",
+ "Comment": "Formatting the selected heading."
+}

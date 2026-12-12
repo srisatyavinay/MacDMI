@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu remains open and currently shows entries from Bangla Sangam MN through Diwan Kufi; Futura is farther down the list.",
+ "Thought": "Continue scrolling down in the open font list until the Futura family appears, then select Futura and apply Medium Italic and 24 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\":-15}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura from the font list; choose the Medium Italic typeface; set the font size to 24 pt; verify the selected text formatting.",
+ "Comment": "Scrolling the font list toward Futura."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Header Columns menu is open. The current selection is 1, and the menu offers 2 as option C.",
+ "Thought": "Choose 2 from the open menu to finish setting the table’s header-column count. The header row already appears italic and centered in the table; the previous visit set its font size to 18 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the table now has two header columns, then finish.",
+ "Comment": "Selecting two header columns."
+}

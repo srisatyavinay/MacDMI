@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is at 50% opacity, a slide number is visible, and Loop slideshow is off.",
+ "Thought": "Enable the loop setting using the modeled control.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that looping is enabled.",
+ "Comment": "Enabling slideshow looping."
+}

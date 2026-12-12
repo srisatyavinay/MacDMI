@@ -1,0 +1,14 @@
+{
+ "Observation": "Two paragraphs are selected, and the font controls show Baskerville Regular at 11 pt.",
+ "Thought": "Change the font using the inspector without disturbing the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Opening the font family menu."
+}

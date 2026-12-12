@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort controls are open, and sorting is set to apply to the entire table. No sort column has been added yet.",
+ "Thought": "Add a sort column so I can choose Price and set its order.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":218}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price as the sort column, set the order to highest-to-lowest, then run the sort and verify the table order.",
+ "Comment": "Opening the sort-column selector."
+}

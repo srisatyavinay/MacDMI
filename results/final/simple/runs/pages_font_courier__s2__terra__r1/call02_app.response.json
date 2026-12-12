@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains four lines of body text, currently in Baskerville.",
+ "Thought": "Select the entire body text, then choose the requested font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New and verify the selection.",
+ "Comment": "Selecting all document text and opening the font menu."
+}

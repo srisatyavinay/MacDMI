@@ -1,0 +1,19 @@
+{
+ "Observation": "Slide 2 is selected, and the title “Timeline” is active with the insertion point at its end. The Text inspector tab is available.",
+ "Thought": "Select all of the title text while it is active, then open the Text inspector so the italic and font-size controls apply to the whole title.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text tab, apply italic formatting and set the font size to 60 pt, then verify the result on the slide.",
+ "Comment": "Selecting the entire title and opening its text formatting controls."
+}

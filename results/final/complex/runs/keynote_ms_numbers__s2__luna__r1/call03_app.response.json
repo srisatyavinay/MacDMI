@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape’s opacity is now 50%, confirmed by the opacity field and slider. Slide numbers and slideshow looping still need to be enabled.",
+ "Thought": "Open the Slide menu to access the command for showing slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers on all slides, then turn on looping in the Document slideshow settings and verify both changes.",
+ "Comment": "Opacity is set; opening the Slide menu for slide numbers."
+}

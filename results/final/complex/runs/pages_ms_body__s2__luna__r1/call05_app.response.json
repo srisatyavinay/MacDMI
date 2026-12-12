@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and Times New Roman is visible as control AG. The selected paragraphs remain highlighted.",
+ "Thought": "Select Times New Roman from the open font menu; then set Italic and 14 pt using the sidebar controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "After confirming the font family is applied and the menu closes, set Italic and 14 pt, then verify the result.",
+ "Comment": "Choosing Times New Roman."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open and includes “Show Slide Numbers on All Slides.” The Milestones shape remains selected on the slide.",
+ "Thought": "Enable slide numbers using the visible Slide menu command; then check the resulting screen state before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that slide numbers are shown on all slides.",
+ "Comment": "Enabling slide numbers on all slides."
+}

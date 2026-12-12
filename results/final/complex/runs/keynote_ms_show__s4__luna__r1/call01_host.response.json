@@ -1,0 +1,10 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation. The Format inspector is visible; presentation playback and slide-number settings are not currently shown.",
+ "Thought": "This request can be completed in Keynote by changing the slideshow playback options and enabling slide numbers across the presentation.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, and restart when idle, and show slide numbers on all slides.",
+ "Message": [
+  "Look in the document or slideshow settings for automatic playback, looping, and the idle restart option.",
+  "Enable slide numbers for the presentation, ensuring the setting applies to all slides."
+ ],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is rotated 30°, its reflection is visible, and the font size reads 36 pt.",
+ "Thought": "The remaining setting is automatic playback on opening. Open the Document inspector to check its current state before changing it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check and enable automatic playback if needed.",
+ "Comment": "Shape formatting is complete."
+}

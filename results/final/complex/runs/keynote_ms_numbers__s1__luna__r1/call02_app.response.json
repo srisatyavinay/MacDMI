@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected blue shape is open in the Style inspector, with opacity at 100%.",
+ "Thought": "Set the selected shape’s opacity to 50% using the editable percentage field, then verify the updated value before configuring presentation-wide settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"50%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the opacity change. Then use Document settings to show slide numbers on all slides, enable slideshow looping, and verify both settings.",
+ "Comment": "Changing selected shape opacity to 50%."
+}

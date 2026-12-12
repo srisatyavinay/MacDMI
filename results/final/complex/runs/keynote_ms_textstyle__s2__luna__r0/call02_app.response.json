@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is “Milestones” (200 pt wide). The Text inspector tab is available, as is Arrange for setting its width.",
+ "Thought": "Open the Text inspector to apply bold, italic, and 40 pt to the selected shape’s text; then use Arrange to set its width to 400 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to bold and italic at 40 pt, set the shape width to 400 pt, and verify the result.",
+ "Comment": "Opening text formatting options for the selected shape."
+}

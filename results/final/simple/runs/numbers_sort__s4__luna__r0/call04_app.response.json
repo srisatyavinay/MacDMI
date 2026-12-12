@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open and the Add a Column menu is expanded with Item, Price, and Qty; Price is available as a menu item. The mode currently says Sort Entire Table, which would include the header row unless changed.",
+ "Thought": "I’ll add Price as the sort criterion, then change the sorting scope so the header row is excluded before applying descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Configure the new Price sort criterion to highest-to-lowest, ensure the header is excluded from sorting, apply Sort Now, and verify the resulting row order.",
+ "Comment": "Selecting Price as the sort column."
+}

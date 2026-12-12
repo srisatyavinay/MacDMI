@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected paragraphs are Times New Roman Italic, currently 11 pt.",
+ "Thought": "Set the selected text’s font size using the document inspector font-size field.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"14\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the size and selection.",
+ "Comment": "Setting the selected paragraphs to 14 pt."
+}

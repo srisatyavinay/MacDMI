@@ -1,0 +1,8 @@
+{
+ "Observation": "The selected shape is 400 pt wide. Its text is 40 pt, with bold and italic both on.",
+ "Thought": "All requested formatting is confirmed.",
+ "Actions": [],
+ "Status": "FINISH",
+ "Plan": "<FINISH>",
+ "Comment": "Set the shape to 400 pt wide and its text to bold italic at 40 pt."
+}

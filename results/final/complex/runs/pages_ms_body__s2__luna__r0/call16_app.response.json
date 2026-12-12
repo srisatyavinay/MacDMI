@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open at the beginning of the alphabetized list; Times New Roman is not visible. The selected paragraphs remain highlighted behind the menu.",
+ "Thought": "Scroll within the open font list to advance toward the T fonts, then inspect the menu position before selecting anything.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\":-100}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the scrolled font list and select Times New Roman; then set Italic and 14 pt and verify the result.",
+ "Comment": "Scrolling the open font menu toward Times New Roman."
+}

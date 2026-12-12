@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open and Courier New is visible. The line “Next steps are listed below.” remains selected.",
+ "Thought": "Select Courier New for the highlighted line.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AE",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set Bold and 16 pt, then enable facing pages.",
+ "Comment": "Choosing Courier New."
+}

@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the visible opacity field to 40% first. Then use the navigation forest to set the selected object's rotation and height and show slide numbers on all slides. | Actions: set_edit_text(AC, {"text": "40%"}) -> ok | Comment: Setting the selected shape's opacity to 40%.
+Step 3: Thought: Set the selected shape’s rotation and height through the Arrange inspector, then enable slide numbers on all slides. | Actions: visit(, {"target_funcs": [{"id": 2081, "text": "15°"}, {"id": 2071, "text": "250"}, {"id": 563}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"edit\", \"id\": 2081, \"name\": \"\", \"pressed\": [], \"fuzzy\": 0, \"retries\": 0, \"closed\": 0, \"ok\": fals {"ok": false, "results": [{"index": 0, "kind": "edit", "id": 2081, "name": "", "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0, "ok": false, "error": {"code": "PARSE_ERROR", "message": "node 2081 is in a shared subtree; entry_ref_id is required"}, "seconds": 0.0}], "dropped": [], "seconds": 0.0} | Comment: Applying the requested shape dimensions and slide-number setting.
+Step 4: Thought: Retry the rotation and height edits with the selected object's Arrange reference, then use the Slide menu control to show slide numbers on all slides. | Actions: visit(, {"target_funcs": [{"id": 2081, "text": "15", "entry_ref_id": [5]}, {"id": 2071, "text": "250", "entry_ref_id": [5]}, {"id": 563}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 2081, "name": "", "pressed": ["Arrange", ""], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Arrange", ""], "ok": true, "seconds": 2.88}, {"index": 1, "kind": "edit", "id": 2071, "name": "", "pressed": [""], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Arrange", ""], "ok": true, "seconds": 2.14}, {"index": 2, "kind": "control", "id" | Comment: Applying the requested rotation and height and enabling slide numbers.
+Step 5: Thought: The requested shape settings are visible, and the slide number is visible after the all-slides command was applied. | Actions: (no action) | Comment: Set the selected shape to 40% opacity, 15° rotation, and 250 pt height; enabled slide numbers on all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

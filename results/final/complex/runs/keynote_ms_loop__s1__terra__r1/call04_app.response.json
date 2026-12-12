@@ -1,0 +1,19 @@
+{
+ "Observation": "The shape has a visible reflection and italic text. Loop slideshow and restart when idle are both off.",
+ "Thought": "Enable both slideshow settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify both settings are enabled.",
+ "Comment": "Enabling looping and idle restart."
+}

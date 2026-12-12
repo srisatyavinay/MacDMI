@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide Size menu is open with Standard (4:3) selected and Widescreen (16:9) available.",
+ "Thought": "Choose the 16:9 menu item to change the presentation's slide size, then verify the result on screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the slide size now shows Widescreen (16:9), then finish.",
+ "Comment": "Selecting the 16:9 slide size."
+}

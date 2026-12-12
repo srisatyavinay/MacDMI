@@ -1,0 +1,24 @@
+{
+ "Observation": "The document contains the requested first line followed by three lines of body text.",
+ "Thought": "Select only the first line using the document-start and line-end shortcuts.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply 20 pt, bold, and red to the selection, then verify.",
+ "Comment": "Selecting the first line."
+}

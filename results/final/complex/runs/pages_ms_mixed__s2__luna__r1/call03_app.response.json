@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is set to Baskerville, and the size field shows 18 pt. The typeface menu is open with SemiBold available.",
+ "Thought": "Choose SemiBold for the selected sentence, then open document settings to enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify SemiBold is applied, then open Document settings and turn on Facing Pages.",
+ "Comment": "Choosing Baskerville SemiBold."
+}

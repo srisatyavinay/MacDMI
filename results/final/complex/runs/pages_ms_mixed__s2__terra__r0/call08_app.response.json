@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence appears enlarged; the previous step applied Baskerville SemiBold and 18 pt. Facing Pages is off.",
+ "Thought": "Turn on Facing Pages and verify it takes effect.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is on.",
+ "Comment": "Enabling facing pages."
+}

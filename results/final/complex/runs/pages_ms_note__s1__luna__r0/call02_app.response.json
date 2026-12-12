@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line “Next steps are listed below.” is highlighted. The Text formatting sidebar is open, showing Helvetica Neue, Regular, 11 pt, and bold off. The Document tab is available for page settings.",
+ "Thought": "Set the selected line’s font family first, then apply bold and 16 pt. After verifying the formatting, open document settings and enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, enable bold, set the size to 16 pt, then open Document settings and turn on facing pages.",
+ "Comment": "Opening the font family picker for the selected line."
+}

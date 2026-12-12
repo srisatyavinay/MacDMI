@@ -1,0 +1,136 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Numbers.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+## Examples
+Example 1
+User request: Please send an email to jack@example.com to thank him for his contribution to the open-source project. My name is Zac.
+Sub-task: Compose an email to Jack (jack@example.com) in the mail app thanking him for his open-source contribution, signed Zac.
+Response: {"Observation": "The mail app's main window is open; no new-message window is open yet.", "Thought": "The visit interface is unavailable, so I use the GUI APIs. The New Message button is in the control list; I click it to open a new message.", "Actions": [{"Function": "click_input", "ControlLabel": "A", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Enter the recipient. (2) Enter the subject. (3) Enter the body. (4) Send only if asked.", "Comment": "Opening a new message window."}
+Tip: If visit is unavailable (no navigation forest is given), use only the GUI APIs; a control that is not on the screen must be navigated to first.
+
+Example 2
+User request: Draft an email to Amy to ask her how she feels about the new project.
+Sub-task: Draft an email to amy@example.com in the mail app asking how she feels about the new project.
+Response: {"Observation": "A new-message window is open with To, Subject and body fields.", "Thought": "visit is available and the three fields are functional (Edit) controls in the forest, so I fill all three in one visit call.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 33, \"text\": \"amy@example.com\"}, {\"id\": 34, \"text\": \"Your thoughts on the new project\"}, {\"id\": 36, \"text\": \"Dear Amy,\\n\\nHow do you feel about the new project? Let me know of any concerns.\\n\\nBest regards\"}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "All fields filled in one visit; the user did not ask to send, so I finish after checking the screen."}
+Tip: Whether an edit needs Return to take effect depends on the control; for fields the executor presses Return itself.
+
+Example 3
+User request: Send Tom a message with the text of framework.txt.
+Sub-task: Extract the full text of framework.txt.
+Response: {"Observation": "framework.txt is open in the text editor; its text area is in the control list.", "Thought": "get_texts reads the whole text of the text area, which completes this sub-task.", "Actions": [{"Function": "get_texts", "ControlLabel": "C", "Args": "{}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Reading the document text."}
+Tip: A document's main text area can be read with get_texts.
+
+Example 4
+User request: Search for the word 'UFO' in the document.
+Sub-task: Search for the word 'UFO' in the document in the text editor.
+Response: {"Observation": "The find bar is open and 'UFO' is already typed.", "Thought": "The functional control Find Next has id 66 in the navigation forest; I access it directly with visit.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 66}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Searching; I finish once the result is on screen."}
+
+Example 5
+User request: Remind me to get the party dinner (5 people) ready before 5 PM today, with steps and notes.
+Sub-task: Add the task 'Get party dinner (5 people) ready before 5 PM today' in the reminders app, then add steps and notes.
+Response: {"Observation": "The reminders app is open with a field for a new reminder at the bottom.", "Thought": "visit is unavailable, so I type the task into the new-reminder field and press return, in one action sequence.", "Actions": [{"Function": "set_edit_text", "ControlLabel": "S", "Args": "{\"text\": \"Get party dinner (5 people) ready before 5 PM today\"}"}, {"Function": "keyboard_input", "ControlLabel": "", "Args": "{\"keys\": \"return\"}"}], "Status": "CONTINUE", "Plan": "(1) Open the new reminder's details. (2) Add the steps one by one. (3) Add the note.", "Comment": "Creating the reminder; details follow."}
+Tip: Add each step one by one.
+
+Example 6
+User request: Scroll to the middle of the slide list.
+Sub-task: Scroll to the middle of the slide list.
+Response: {"Observation": "Several slides are listed; the control list has a scroll bar labelled AE.", "Thought": "set_scrollbar_pos on the scroll bar's control moves straight to 50%.", "Actions": [{"Function": "set_scrollbar_pos", "ControlLabel": "AE", "Args": "{\"vertical\": 50}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Scrolling to the middle."}
+
+Example 7
+User request: Give the first slide the title 'Project Update'.
+Sub-task: Type the title 'Project Update' on the first slide.
+Response: {"Observation": "The first slide is visible; its title placeholder is on the canvas but not in the control list.", "Thought": "The placeholder has no label, so I click it by coordinates, about (0.35, 0.4) of the window, to activate it.", "Actions": [{"Function": "click_on_coordinates", "ControlLabel": "", "Args": "{\"x\": 0.35, \"y\": 0.4, \"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Type 'Project Update' into the activated title.", "Comment": "Activating the title placeholder."}
+Tip: Use click_on_coordinates only for something visible that is not in the control list.
+
+Example 8
+User request: Select the two text boxes visible on the slide.
+Sub-task: Select the two text boxes visible on the slide.
+Response: {"Observation": "Both text boxes are in the control list, labelled A and C.", "Thought": "select_controls selects several controls at once, more reliably than shift-clicking.", "Actions": [{"Function": "select_controls", "ControlLabel": "", "Args": "{\"labels\": [\"A\", \"C\"]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Selecting both text boxes."}
+Tip: Prefer select_controls to shortcut keys for multiple selection when the controls are in the list.
+
+Example 9
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The target object is not selected; the light green control is not on screen.", "Thought": "The object is not in the navigation forest, so I select it with a GUI click first. visit may not be combined with GUI APIs in one response, so the color comes next turn.", "Actions": [{"Function": "click_input", "ControlLabel": "BF", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Check the object is selected. (2) visit the light green control.", "Comment": "Selecting the object."}
+Tip: Select with the GUI APIs first, then use visit in the next response.
+
+Example 10
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The previous click selected the object, as the screenshot shows. The light green control is not on screen but is in the navigation forest.", "Thought": "I access the control directly with visit; there is no need to output a series of navigation clicks.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 1000}]}"}], "Status": "CONTINUE", "Plan": "Check that the text is light green, then finish.", "Comment": "Applying the color."}
+Tip: If the sub-task can be done through visit, call it directly instead of a series of navigation clicks; ControlLabel is "".
+
+=== USER ===
+## User request
+Format the selected prices as currency, make them bold, align them to the right, and set the font size to 14 pt.
+
+## Sub-task
+Format the selected prices as currency, make them bold, align them to the right, and set the font size to 14 pt.
+
+## Step history
+Step 2: Thought: I need the cell-specific formatting controls rather than the table-wide controls, so I open the Cell tab in the sidebar. | Actions: click_input(AV, {"button": "left", "double": false}) -> ok | Comment: Opening cell-level formatting for the selected prices.
+Step 3: Thought: I’ll change the selected cells’ data format to Currency first, then use the Text formatting controls for bold, right alignment, and 14 pt. | Actions: click_input(AY, {"button": "left", "double": false}) -> ok | Comment: Opening the selected cells’ data-format choices.
+
+## Control items on the current screen
+{label: "A", control_text: "Automatic", control_type: "MenuItem"}
+{label: "B", control_text: "Number", control_type: "MenuItem"}
+{label: "C", control_text: "Currency", control_type: "MenuItem"}
+{label: "D", control_text: "Percentage", control_type: "MenuItem"}
+{label: "E", control_text: "Fraction", control_type: "MenuItem"}
+{label: "F", control_text: "Numeral System", control_type: "MenuItem"}
+{label: "G", control_text: "Scientific", control_type: "MenuItem"}
+{label: "H", control_text: "Text", control_type: "MenuItem"}
+{label: "I", control_text: "Date & Time", control_type: "MenuItem"}
+{label: "J", control_text: "Duration", control_type: "MenuItem"}
+{label: "K", control_text: "Checkbox", control_type: "MenuItem"}
+{label: "L", control_text: "Star Rating", control_type: "MenuItem"}
+{label: "M", control_text: "Slider", control_type: "MenuItem"}
+{label: "N", control_text: "Stepper", control_type: "MenuItem"}
+{label: "O", control_text: "Pop-Up Menu", control_type: "MenuItem"}
+{label: "P", control_text: "Create Custom Format…", control_type: "MenuItem"}
+{label: "Q", control_text: "Numbers", control_type: "MenuBarItem"}
+{label: "R", control_text: "File", control_type: "MenuBarItem"}
+{label: "S", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "T", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "U", control_text: "Table", control_type: "MenuBarItem"}
+{label: "V", control_text: "Organize", control_type: "MenuBarItem"}
+{label: "W", control_text: "Format", control_type: "MenuBarItem"}
+{label: "X", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "Y", control_text: "View", control_type: "MenuBarItem"}
+{label: "Z", control_text: "Window", control_type: "MenuBarItem"}
+{label: "AA", control_text: "Help", control_type: "MenuBarItem"}
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected Milestones shape is open in Arrange controls. Its angle is currently 0°, and a reflection is visible beneath it.",
+ "Thought": "Set the selected shape’s angle field to 30° and commit it. Then I’ll set the text size and presentation playback option.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30°\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text to 36 pt, then enable automatic playback when the presentation is opened and verify the setting.",
+ "Comment": "Setting the Milestones shape rotation to 30°."
+}

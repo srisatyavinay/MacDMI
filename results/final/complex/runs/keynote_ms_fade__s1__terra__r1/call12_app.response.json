@@ -1,0 +1,14 @@
+{
+ "Observation": "The shape is rotated 15°, but Slide Number remains off despite repeated clicks. The presentation contains one slide.",
+ "Thought": "The slide layout may not have a slide-number placeholder enabled. Inspect the layout settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers in the slide layout, then verify the slide and shape settings.",
+ "Comment": "Checking the slide layout’s numbering options."
+}

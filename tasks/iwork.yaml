@@ -1,0 +1,638 @@
+# Evaluation tasks (20; decision 2026-12-01 "mixed set"; `numbers_freeze_ab` dropped 2026-12-02, so 19 are analysed;
+# plus 18 multi-surface `extra` tasks for the second round): the 12 hand-written ones (4 per app, one per tier:
+# single-step, deep navigation, stateful, multi-step) plus 8 adapted from OSWorld-W (paper §5.1), marked
+# `osworld: <OSWorld-W id>`, with the original instruction word for word (typos included) and a
+# synthetic AppleScript starting document instead of the original Office file.
+# fixture: AppleScript body run inside `tell <new document>` (a task's own `fixture` replaces its app's);
+# setup: env.apply_step steps after opening;
+# check: AppleScript expressions evaluated inside `tell application <app> / tell front document`,
+#        all must hold (ops: equals, contains, all_contain, same_items, num_eq, all_num_eq, red).
+# dropped: reason; the runner and the analysis skip the task (its raw runs are kept).
+apps:
+  pages:
+    fixture: |
+      set body text to "Quarterly report" & return & "Sales grew in every region this quarter." & return & "Costs stayed flat." & return & "Next steps are listed below."
+  numbers:
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 3
+        set column count to 3
+        set value of cell "A1" to "Item"
+        set value of cell "B1" to "Price"
+        set value of cell "C1" to "Qty"
+        set value of cell "A2" to "Pen"
+        set value of cell "B2" to 2.5
+        set value of cell "C2" to 4
+        set value of cell "A3" to "Book"
+        set value of cell "B3" to 12
+        set value of cell "C3" to 1
+      end tell
+  keynote:
+    fixture: |
+      set object text of default title item of slide 1 to "Project update"
+      set s2 to make new slide
+      set object text of default title item of s2 to "Timeline"
+
+tasks:
+  - id: pages_bold_title
+    app: pages
+    tier: single-step
+    prompt: "Make the selected text bold."
+    setup: [{select_paragraphs: body, start: 1, end: 1}]
+    check:
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Bold}
+  - id: pages_font_courier
+    app: pages
+    tier: deep-navigation
+    prompt: "Change the font of all the text in the document to Courier New."   # plain Courier is not installed on macOS 27
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: CourierNew}
+  - id: pages_size_24
+    app: pages
+    tier: stateful
+    prompt: "Set the font size of the second paragraph ('Sales grew in every region this quarter.') to 24 pt."
+    setup: []
+    check:
+      - {script: "size of paragraph 2 of body text", op: num_eq, expect: 24}
+      - {script: "size of paragraph 1 of body text", op: num_eq, expect: 11}
+  - id: pages_title_style
+    app: pages
+    tier: multi-step
+    prompt: "Make the first line, 'Quarterly report', 20 pt, bold and red."
+    setup: []
+    check:
+      - {script: "size of paragraph 1 of body text", op: num_eq, expect: 20}
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Bold}
+      - {script: "color of paragraph 1 of body text", op: red}
+
+  - id: numbers_bold_cell
+    app: numbers
+    tier: single-step
+    prompt: "Make the text in the selected cell bold."
+    # column A is a bold header column in Numbers' default table, so the task uses C2
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "C2:C2" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cell \"C2\" of table 1 of sheet 1", op: contains, expect: Bold}
+  - id: numbers_currency
+    app: numbers
+    tier: deep-navigation
+    prompt: "Format the prices in column B (cells B2 and B3) as currency."
+    setup: []
+    check:
+      - {script: "format of cell \"B2\" of table 1 of sheet 1", op: equals, expect: currency}
+      - {script: "format of cell \"B3\" of table 1 of sheet 1", op: equals, expect: currency}
+  - id: numbers_sort
+    app: numbers
+    tier: stateful
+    prompt: "Sort the rows of the table by Price, from highest to lowest."
+    setup: []
+    check:
+      - {script: "value of cell \"A2\" of table 1 of sheet 1", op: equals, expect: Book}
+      - {script: "value of cell \"A3\" of table 1 of sheet 1", op: equals, expect: Pen}
+  - id: numbers_total
+    app: numbers
+    tier: multi-step
+    prompt: "Add a new row at the bottom of the table with 'Total' in column A and, in column B, a formula that sums the prices above it."
+    setup: []
+    check:
+      - {script: "value of cell 1 of last row of table 1 of sheet 1", op: equals, expect: Total}
+      - {script: "value of cell 2 of last row of table 1 of sheet 1", op: num_eq, expect: 14.5}
+      - {script: "formula of cell 2 of last row of table 1 of sheet 1", op: contains, expect: SUM}
+
+  - id: keynote_new_slide
+    app: keynote
+    tier: single-step
+    prompt: "Add a new slide at the end of the presentation."
+    setup: []
+    check:
+      - {script: "count of slides", op: num_eq, expect: 3}
+  - id: keynote_dissolve
+    app: keynote
+    tier: deep-navigation
+    prompt: "Apply the Dissolve transition to the first slide."
+    setup: []
+    check:
+      - {script: "transition properties of slide 1", op: contains, expect: "transition effect:dissolve"}
+  - id: keynote_widescreen
+    app: keynote
+    tier: stateful
+    prompt: "Change the slide size of the presentation to Wide (16:9)."
+    setup: []
+    check:
+      - {script: "width", op: num_eq, expect: 1920}
+      - {script: "height", op: num_eq, expect: 1080}
+  - id: keynote_title_style
+    app: keynote
+    tier: multi-step
+    prompt: "On the second slide, make the title 'Timeline' italic and 60 pt."
+    setup: []
+    check:
+      - {script: "size of object text of default title item of slide 2", op: num_eq, expect: 60}
+      - {script: "font of object text of default title item of slide 2", op: contains, expect: Italic}
+
+  # ---- adapted from OSWorld-W (8) ----------------------------------------------------------------
+  - id: pages_font_times
+    app: pages
+    tier: deep-navigation
+    osworld: 0e763496-b6bb-4508-a427-fad0b6c3e195
+    prompt: 'Change the font to "Times New Roman" throughout the text.'
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: TimesNewRoman}
+  - id: pages_blank_page
+    app: pages
+    tier: stateful
+    osworld: ecc2413d-8a48-416e-a3a2-d30106ca36cb
+    prompt: "Hey, can you throw in a blank page right after this one?"
+    # Pages opened new documents in Screen View here (no pages; Page Break disabled), so main1 started this task
+    # with View > Exit Screen View; since 2026-12-03 the preference is off and env.require_page_view checks it
+    setup: []
+    check:
+      - {script: "count of pages", op: num_eq, expect: 2}
+      - {script: "body text of page 2", op: equals, expect: ""}
+      - {script: "body text of page 1", op: contains, expect: "Next steps are listed below."}
+
+  - id: numbers_freeze_ab
+    app: numbers
+    tier: deep-navigation
+    osworld: 4188d3a4-077d-46b7-9c86-23e1a036f6c1
+    # user decision 2026-12-02: dropped (raw runs kept; runner and analysis skip it)
+    dropped: "user decision 2026-12-02; its only failures (S3) came from visit pressing the checkmarked, on-by-default menu item Freeze Header Columns, which the forest stores without on/off state"
+    # Numbers freezes header columns only (frozen by default), so columns A and B must become header columns
+    prompt: "Help me freeze the columns A1 and B1 on this sheet to keep the headers always visible"
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 6
+        set column count to 6
+        set hdr to {"Name", "Region", "Q1", "Q2", "Q3", "Q4"}
+        set rows_ to {{"Ava", "North", 120, 135, 150, 160}, {"Ben", "South", 90, 95, 110, 105}, {"Cara", "East", 200, 210, 190, 220}, {"Dan", "West", 75, 80, 85, 90}, {"Eve", "North", 130, 125, 140, 150}}
+        repeat with c from 1 to 6
+          set value of cell c of row 1 to item c of hdr
+          repeat with r from 1 to 5
+            set value of cell c of row (r + 1) to item c of item r of rows_
+          end repeat
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "header column count of table 1 of sheet 1", op: num_eq, expect: 2}
+      - {script: "header columns frozen of table 1 of sheet 1", op: equals, expect: "true"}
+  - id: numbers_sort_amount
+    app: numbers
+    tier: stateful
+    osworld: 51b11269-2ca8-4b2a-9163-f21758420e78
+    prompt: "Could you help me to sort the records according to the amounts ascendingly?"
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 6
+        set column count to 3
+        set data_ to {{"Order", "Customer", "Amount"}, {1001, "Ava", 250}, {1002, "Ben", 75}, {1003, "Cara", 410}, {1004, "Dan", 120}, {1005, "Eve", 75.5}}
+        repeat with r from 1 to 6
+          repeat with c from 1 to 3
+            set value of cell c of row r to item c of item r of data_
+          end repeat
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "value of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: equals, expect: "Ben, Eve, Dan, Ava, Cara"}
+  - id: numbers_unique_names
+    app: numbers
+    tier: multi-step
+    osworld: abed40dc-063f-4598-8ba5-9fe749c0615d
+    prompt: 'Check the names in column "Names with duplicates" and put the unique ones in column "Unique Names". Keep the original order.'
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 7
+        set column count to 2
+        set value of cell "A1" to "Names with duplicates"
+        set value of cell "B1" to "Unique Names"
+        set names_ to {"Alice", "Bob", "Alice", "Carol", "Bob", "Dave"}
+        repeat with r from 1 to 6
+          set value of cell 1 of row (r + 1) to item r of names_
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "value of cells 2 thru 7 of column 2 of table 1 of sheet 1", op: equals,
+         expect: "Alice, Bob, Carol, Dave, missing value, missing value"}
+  - id: numbers_popup
+    app: numbers
+    tier: deep-navigation
+    osworld: ecb0df7a-4e8d-4a03-b162-053391d3afaf
+    prompt: 'Enable each cell in the column"Pass/Fail/Held" is a drop down list'
+    fixture: |
+      tell table 1 of sheet 1
+        set row count to 5
+        set column count to 3
+        set data_ to {{"Student", "Score", "Pass/Fail/Held"}, {"Ann", 82, "Pass"}, {"Raj", 45, "Fail"}, {"Li", 60, "Held"}, {"Tom", 91, "Pass"}}
+        repeat with r from 1 to 5
+          repeat with c from 1 to 3
+            set value of cell c of row r to item c of item r of data_
+          end repeat
+        end repeat
+      end tell
+    setup: []
+    check:
+      - {script: "format of cells 2 thru 5 of column 3 of table 1 of sheet 1", op: all_contain, expect: pop up menu}
+      - {script: "value of cells 2 thru 5 of column 3 of table 1 of sheet 1", op: equals, expect: "Pass, Fail, Held, Pass"}
+
+  - id: keynote_duplicate_last2
+    app: keynote
+    tier: multi-step
+    osworld: 9ec204e4-f0a3-42f8-8458-b772a6797cab
+    prompt: "Make a duplicate of the last two slides for me, please."
+    fixture: |
+      set object text of default title item of slide 1 to "Intro"
+      repeat with t in {"Plan", "Results", "Thanks"}
+        set s to make new slide
+        set object text of default title item of s to (t as text)
+      end repeat
+    setup: []
+    check:
+      - {script: "count of slides", op: num_eq, expect: 6}
+      - {script: "object text of default title item of every slide", op: same_items,
+         expect: [Intro, Plan, Results, Thanks, Results, Thanks]}
+  - id: keynote_portrait
+    app: keynote
+    tier: stateful
+    osworld: ce88f674-ab7a-43da-9201-468d38539e4a
+    prompt: "Please set my slides upright instead of sideways."
+    setup: []
+    check:
+      - {script: "(width < height)", op: equals, expect: "true"}
+
+  # Smoke-only tasks (extra: true; not in the main plan unless named with --tasks). One font per setting,
+  # none used before, so no run finds its target among the font menu's recently used fonts.
+  - id: pages_font_wingdings
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to Wingdings."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Wingdings-Regular}
+  - id: pages_font_wingdings2
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to Wingdings 2."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Wingdings2}
+  - id: pages_font_wingdings3
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to Wingdings 3."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Wingdings3}
+  # Second smoke set (fonts chosen by Sri Satya Vinay Venneti; checkers not pre-verified so the fonts stay unused)
+  - id: pages_font_ptmono
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to PT Mono."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: PTMono-Regular}
+  - id: pages_font_ptsans
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to PT Sans."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: PTSans-Regular}
+  - id: pages_font_ptsansnarrow
+    app: pages
+    tier: deep-navigation
+    extra: true
+    prompt: "Change the font of all the text in the document to PT Sans Narrow."
+    setup: []
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: PTSans-Narrow}
+
+  # ---- Multi-surface Numbers tasks (2026-12-02; `extra`, run by the numbers_ms plan, not in main1) ----------
+  # 3-4 changes on a pre-selected range or table, spread over the Format inspector's Cell / Text / Table tabs,
+  # popups and menus, so GUI-only needs several navigate-observe rounds where DMI can declare every target in
+  # one visit. No colours (swatches are not in the forest) and no toggles with an unknown default state. Every
+  # property is settable and readable through AppleScript; each check must fail on the fixture (wrap is off,
+  # alignment automatic, formats automatic) and all pass when solved (scripts/verify_checkers.py).
+  - id: numbers_ms_price
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Format the selected prices as currency, make them bold, align them to the right, and set the font size to 14 pt."
+    fixture: &ms_fixture |
+      tell table 1 of sheet 1
+        set row count to 6
+        set column count to 5
+        set data_ to {{"Item", "Region", "Units", "Price", "Margin"}, {"Laptop", "North", 12, 1250, 0.25}, {"Monitor", "South", 30, 320, 0.4}, {"Server", "East", 4, 2400, 0.18}, {"Mouse", "West", 150, 89.5, 0.33}, {"Tablet", "North", 25, 1575, 0.5}}
+        repeat with r from 1 to 6
+          repeat with c from 1 to 5
+            set value of cell c of row r to item c of item r of data_
+          end repeat
+        end repeat
+        set text wrap of every cell to false
+      end tell
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "D2:D6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "format of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_contain, expect: currency}
+      - {script: "font name of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_contain, expect: Bold}
+      - {script: "alignment of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_contain, expect: right}
+      - {script: "font size of cells 2 thru 6 of column 4 of table 1 of sheet 1", op: all_num_eq, expect: 14}
+  - id: numbers_ms_header
+    replaced_by: numbers_ms_headcols   # 2026-12-03: all four targets on the Text tab; kept for the earlier sweeps' records
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected header cells italic, set them to 18 pt, center them, and turn on text wrapping."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "A1:E1" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: Italic}
+      - {script: "font size of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_num_eq, expect: 18}
+      - {script: "alignment of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: center}
+      - {script: "text wrap of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: "true"}
+  - id: numbers_ms_layout
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Change the table to have 2 header rows and 2 header columns, and turn its last row into a footer row."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "C3:C3" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "header row count of table 1 of sheet 1", op: num_eq, expect: 2}
+      - {script: "header column count of table 1 of sheet 1", op: num_eq, expect: 2}
+      - {script: "footer row count of table 1 of sheet 1", op: num_eq, expect: 1}
+  - id: numbers_ms_percent
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Show the selected margins as percentages, make them italic, center them, and set the font size to 16 pt."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "E2:E6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "format of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_contain, expect: percent}
+      - {script: "font name of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_contain, expect: Italic}
+      - {script: "alignment of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_contain, expect: center}
+      - {script: "font size of cells 2 thru 6 of column 5 of table 1 of sheet 1", op: all_num_eq, expect: 16}
+  - id: numbers_ms_units
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Format the selected units as numbers, make them bold, align them to the left, and wrap the text in the cells."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "C2:C6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "format of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: number}
+      - {script: "font name of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: Bold}
+      - {script: "alignment of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: left}
+      - {script: "text wrap of cells 2 thru 6 of column 3 of table 1 of sheet 1", op: all_contain, expect: "true"}
+  - id: numbers_ms_mixed
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected regions bold at 14 pt with text wrapping on, and turn the table's last row into a footer row."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "B2:B6" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: all_contain, expect: Bold}
+      - {script: "font size of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: all_num_eq, expect: 14}
+      - {script: "text wrap of cells 2 thru 6 of column 2 of table 1 of sheet 1", op: all_contain, expect: "true"}
+      - {script: "footer row count of table 1 of sheet 1", op: num_eq, expect: 1}
+
+  # ---- Multi-surface Pages and Keynote tasks (2026-12-02, second round; `extra`, run by the `complex` plan) ------
+  # Same design as numbers_ms_*, limited to what the stored forests hold (no recrawl) and AppleScript can read.
+  # Pages: the selected paragraph's font family, typeface and size (Format > Style) plus Document > Facing Pages.
+  # Keynote: the selected shape's reflection, opacity, size and angle (Style / Arrange), its text font and size
+  # (Text), and the Document tab's playback checkboxes.
+  - id: pages_ms_title
+    app: pages
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the document."
+    setup: [{select_paragraphs: body, start: 1, end: 1}]
+    check:
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Georgia}
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Bold}
+      - {script: "size of paragraph 1 of body text", op: num_eq, expect: 28}
+      - {script: "facing pages", op: equals, expect: "true"}
+  - id: pages_ms_body
+    app: pages
+    tier: multi-surface
+    extra: true
+    prompt: "Set the selected paragraphs to Times New Roman Italic at 14 pt."
+    setup: [{select_paragraphs: body, start: 2, end: 3}]
+    check:
+      - {script: "font of paragraphs 2 thru 3 of body text", op: all_contain, expect: TimesNewRoman}
+      - {script: "font of paragraphs 2 thru 3 of body text", op: all_contain, expect: Italic}
+      - {script: "size of paragraphs 2 thru 3 of body text", op: all_num_eq, expect: 14}
+  - id: pages_ms_note
+    app: pages
+    tier: multi-surface
+    extra: true
+    prompt: "Format the selected line as Courier New Bold, 16 pt, and turn on facing pages."
+    setup: [{select_paragraphs: body, start: 4, end: 4}]
+    check:
+      - {script: "font of paragraph 4 of body text", op: contains, expect: CourierNew}
+      - {script: "font of paragraph 4 of body text", op: contains, expect: Bold}
+      - {script: "size of paragraph 4 of body text", op: num_eq, expect: 16}
+      - {script: "facing pages", op: equals, expect: "true"}
+  - id: pages_ms_all
+    app: pages
+    tier: multi-surface
+    extra: true
+    prompt: "Change all the text to Avenir Next Medium at 13 pt."
+    setup: [{keys: "cmd+a"}]
+    check:
+      - {script: "font of every paragraph of body text", op: all_contain, expect: AvenirNext}
+      - {script: "font of every paragraph of body text", op: all_contain, expect: Medium}
+      - {script: "size of every paragraph of body text", op: all_num_eq, expect: 13}
+  - id: pages_ms_heading
+    app: pages
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected text Futura Medium Italic, 24 pt."
+    setup: [{select_paragraphs: body, start: 1, end: 1}]
+    check:
+      - {script: "font of paragraph 1 of body text", op: contains, expect: Futura}
+      - {script: "font of paragraph 1 of body text", op: contains, expect: MediumItalic}
+      - {script: "size of paragraph 1 of body text", op: num_eq, expect: 24}
+  - id: pages_ms_mixed
+    app: pages
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected sentence Baskerville SemiBold at 18 pt, and turn on facing pages."
+    setup: [{select_paragraphs: body, start: 2, end: 2}]
+    check:
+      - {script: "font of paragraph 2 of body text", op: contains, expect: Baskerville}
+      - {script: "font of paragraph 2 of body text", op: contains, expect: SemiBold}
+      - {script: "size of paragraph 2 of body text", op: num_eq, expect: 18}
+      - {script: "facing pages", op: equals, expect: "true"}
+  - id: keynote_ms_geometry
+    replaced_by: keynote_ms_numbers   # 2026-12-03: targets visible once the shape is selected; kept for the earlier sweeps' records
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected shape 300 pt wide and 200 pt tall, and rotate it to 30°."
+    fixture: &ms_keynote |
+      set object text of default title item of slide 1 to "Roadmap"
+      tell slide 1 to make new shape with properties {position:{300, 420}, width:200, height:120, object text:"Milestones"}
+    setup: [{select: Milestones, wait: 1.5}]   # AX description 'Milestones, Rectangle'
+    check:
+      - {script: "width of shape 1 of slide 1", op: num_eq, expect: 300}
+      - {script: "height of shape 1 of slide 1", op: num_eq, expect: 200}
+      - {script: "rotation of shape 1 of slide 1", op: num_eq, expect: 30}
+  - id: keynote_ms_style
+    replaced_by: keynote_ms_layout   # 2026-12-03: targets visible once the shape is selected; kept for the earlier sweeps' records
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Add a reflection to the selected shape, set its opacity to 60%, and rotate it to 45°."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]   # AX description 'Milestones, Rectangle'
+    check:
+      - {script: "reflection showing of shape 1 of slide 1", op: equals, expect: "true"}
+      - {script: "opacity of shape 1 of slide 1", op: num_eq, expect: 60}
+      - {script: "rotation of shape 1 of slide 1", op: num_eq, expect: 45}
+  - id: keynote_ms_text
+    replaced_by: keynote_ms_textstyle   # 2026-12-03: targets visible once the shape is selected; kept for the earlier sweeps' records
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Make the text in the selected shape bold at 36 pt, and set the shape's opacity to 70%."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]   # AX description 'Milestones, Rectangle'
+    check:
+      - {script: "font of object text of shape 1 of slide 1", op: contains, expect: Bold}
+      - {script: "size of object text of shape 1 of slide 1", op: num_eq, expect: 36}
+      - {script: "opacity of shape 1 of slide 1", op: num_eq, expect: 70}
+  - id: keynote_ms_playback
+    replaced_by: keynote_ms_show   # 2026-12-03: targets visible once the shape is selected; kept for the earlier sweeps' records
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Set the presentation to play automatically when it is opened, to loop the slideshow, and to restart the show when it is idle."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]   # AX description 'Milestones, Rectangle'
+    check:
+      - {script: "auto play", op: equals, expect: "true"}
+      - {script: "auto loop", op: equals, expect: "true"}
+      - {script: "auto restart", op: equals, expect: "true"}
+  - id: keynote_ms_textgeo
+    replaced_by: keynote_ms_fade   # 2026-12-03: targets visible once the shape is selected; kept for the earlier sweeps' records
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Make the selected shape's text italic at 40 pt, and make the shape 400 pt wide."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]   # AX description 'Milestones, Rectangle'
+    check:
+      - {script: "font of object text of shape 1 of slide 1", op: contains, expect: Italic}
+      - {script: "size of object text of shape 1 of slide 1", op: num_eq, expect: 40}
+      - {script: "width of shape 1 of slide 1", op: num_eq, expect: 400}
+  - id: keynote_ms_mixed
+    replaced_by: keynote_ms_loop   # 2026-12-03: targets visible once the shape is selected; kept for the earlier sweeps' records
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Add a reflection to the selected shape, make its text 28 pt, and set the slideshow to loop."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]   # AX description 'Milestones, Rectangle'
+    check:
+      - {script: "reflection showing of shape 1 of slide 1", op: equals, expect: "true"}
+      - {script: "size of object text of shape 1 of slide 1", op: num_eq, expect: 28}
+      - {script: "auto loop", op: equals, expect: "true"}
+
+  # ---- Second-round replacements (2026-12-03): every complex task needs controls on at least two surfaces
+  # (inspector tabs, menus, pop-ups) that are not on the starting screen. Keynote's forest records its menus and
+  # inspector tabs but not the font or transition lists, so the Keynote tasks combine Slide/Format menus with
+  # the Style, Text, Arrange and Document tabs.
+  - id: numbers_ms_headcols
+    app: numbers
+    tier: multi-surface
+    extra: true
+    prompt: "Make the header row italic at 18 pt and centered, and give the table 2 header columns."
+    fixture: *ms_fixture
+    setup: [{applescript: 'tell application "Numbers" to set selection range of table 1 of sheet 1 of front document to range "A1:E1" of table 1 of sheet 1 of front document'}]
+    check:
+      - {script: "font name of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: Italic}
+      - {script: "font size of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_num_eq, expect: 18}
+      - {script: "alignment of cells 1 thru 5 of row 1 of table 1 of sheet 1", op: all_contain, expect: center}
+      - {script: "header column count of table 1 of sheet 1", op: num_eq, expect: 2}
+  - id: keynote_ms_numbers
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Show slide numbers on all slides, set the slideshow to loop, and make the selected shape 50% opaque."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]
+    check:
+      - {script: "slide numbers showing", op: equals, expect: "true"}
+      - {script: "auto loop", op: equals, expect: "true"}
+      - {script: "opacity of shape 1 of slide 1", op: num_eq, expect: 50}
+  - id: keynote_ms_layout
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Rotate the selected shape to 30°, give it a reflection, make its text 36 pt, and have the presentation play automatically when it is opened."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]
+    check:
+      - {script: "rotation of shape 1 of slide 1", op: num_eq, expect: 30}
+      - {script: "reflection showing of shape 1 of slide 1", op: equals, expect: "true"}
+      - {script: "size of object text of shape 1 of slide 1", op: num_eq, expect: 36}
+      - {script: "auto play", op: equals, expect: "true"}
+  - id: keynote_ms_textstyle
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Make the text in the selected shape bold and italic at 40 pt, and make the shape 400 pt wide."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]
+    check:
+      - {script: "font of object text of shape 1 of slide 1", op: contains, expect: Bold}
+      - {script: "font of object text of shape 1 of slide 1", op: contains, expect: Italic}
+      - {script: "size of object text of shape 1 of slide 1", op: num_eq, expect: 40}
+      - {script: "width of shape 1 of slide 1", op: num_eq, expect: 400}
+  - id: keynote_ms_show
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Set the presentation to play automatically when it is opened, loop, and restart when idle, and show slide numbers on all slides."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]
+    check:
+      - {script: "auto play", op: equals, expect: "true"}
+      - {script: "auto loop", op: equals, expect: "true"}
+      - {script: "auto restart", op: equals, expect: "true"}
+      - {script: "slide numbers showing", op: equals, expect: "true"}
+  - id: keynote_ms_fade
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]
+    check:
+      - {script: "opacity of shape 1 of slide 1", op: num_eq, expect: 40}
+      - {script: "rotation of shape 1 of slide 1", op: num_eq, expect: 15}
+      - {script: "height of shape 1 of slide 1", op: num_eq, expect: 250}
+      - {script: "slide numbers showing", op: equals, expect: "true"}
+  - id: keynote_ms_loop
+    app: keynote
+    tier: multi-surface
+    extra: true
+    prompt: "Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle."
+    fixture: *ms_keynote
+    setup: [{select: Milestones, wait: 1.5}]
+    check:
+      - {script: "reflection showing of shape 1 of slide 1", op: equals, expect: "true"}
+      - {script: "font of object text of shape 1 of slide 1", op: contains, expect: Italic}
+      - {script: "size of object text of shape 1 of slide 1", op: num_eq, expect: 28}
+      - {script: "auto loop", op: equals, expect: "true"}
+      - {script: "auto restart", op: equals, expect: "true"}

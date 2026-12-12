@@ -1,0 +1,24 @@
+{
+ "Observation": "The heading remains selected and its font is Georgia, Regular, 11 pt.",
+ "Thought": "Turn on bold and set the selected text to 28 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the heading formatting, then enable facing pages in Document settings.",
+ "Comment": "Applying bold and 28 pt to the selected heading."
+}

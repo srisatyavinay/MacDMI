@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open. Slide Size is currently set to Standard (4:3), and its popup is visible.",
+ "Thought": "Open the Slide Size popup and choose Wide (16:9), then verify the updated setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) from the popup and confirm the slide size changed.",
+ "Comment": "Opening the Slide Size menu."
+}

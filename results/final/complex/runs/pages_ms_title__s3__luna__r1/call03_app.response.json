@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading “Quarterly report” is highlighted. The text inspector shows Baskerville Regular at 11 pt and Bold off. Facing Pages is not enabled yet.",
+ "Thought": "Apply Georgia, Bold, and 28 pt to the selected heading, then turn on Facing Pages in the document settings using the functional controls in the navigation forest.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":169},{\"id\":348},{\"id\":346,\"text\":\"28\"},{\"id\":793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the heading displays Georgia Bold at 28 pt and that Facing Pages is on; finish after observing the result.",
+ "Comment": "Applying the requested text formatting and document layout setting."
+}

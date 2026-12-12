@@ -1,0 +1,9 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. The text inspector shows Helvetica Neue Regular, 11 pt.",
+ "Thought": "Both the text formatting and facing pages setting can be changed in Pages.",
+ "CurrentSubtask": "Format the selected line as Courier New Bold, 16 pt, and turn on facing pages.",
+ "Message": [
+  "Preserve the selected line as the target for the font changes."
+ ],
+ "Status": "ASSIGN"
+}

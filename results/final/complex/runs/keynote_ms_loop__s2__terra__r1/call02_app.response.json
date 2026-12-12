@@ -1,0 +1,19 @@
+{
+ "Observation": "The blue Milestones shape is selected, and Reflection is off.",
+ "Thought": "Enable reflection, then open the shape’s text formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set text to italic and 28 pt, then enable slideshow looping and idle restart.",
+ "Comment": "Enabling reflection and opening text formatting."
+}

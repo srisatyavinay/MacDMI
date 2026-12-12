@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide number is visible, the selected shape previously showed 50% opacity, and Loop slideshow is currently off.",
+ "Thought": "Turn on the loop setting using its navigation-forest control.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Loop slideshow is enabled.",
+ "Comment": "Enabling slideshow looping."
+}

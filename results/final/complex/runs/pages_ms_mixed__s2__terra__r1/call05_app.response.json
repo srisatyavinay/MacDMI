@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is formatted as Baskerville SemiBold at 18 pt. Facing Pages is currently off.",
+ "Thought": "Enable the Facing Pages checkbox.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is on.",
+ "Comment": "Turning on facing pages."
+}

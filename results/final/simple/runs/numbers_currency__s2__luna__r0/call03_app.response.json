@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2 and B3 are selected, and the Cell formatting sidebar is open. Data Format is currently set to Automatic.",
+ "Thought": "Use the Data Format menu to change the selected price cells to Currency, then verify the displayed formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency from the Data Format menu and confirm the two selected cells display as currency.",
+ "Comment": "Opening the data format choices for B2:B3."
+}

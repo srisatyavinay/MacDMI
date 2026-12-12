@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the text in the selected shape bold and italic at 40 pt, and make the shape 400 pt wide.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll set the selected shape’s text formatting in the Text tab, then set its width in Arrange and verify both changes. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Opening text formatting for the selected shape.
+Step 3: Thought: Set the font size to 40 pt and enable bold and italic, then switch to Arrange to set the shape width. | Actions: set_edit_text(O, {"text": "40 pt"}) -> ok; click_input(Q, {"button": "left", "double": false}) -> ok; click_input(R, {"button": "left", "double": false}) -> ok; click_input(H, {"button": "left", "double": false}) -> ok | Comment: Applied bold, italic, and 40 pt; opening Arrange next.
+Step 4: Thought: Set the selected shape's width to 400 pt, then verify the updated value and size on screen. | Actions: set_edit_text(R, {"text": "400 pt"}) -> ok | Comment: Changing the Milestones shape width to 400 pt.
+Step 5: Thought: The width change took effect. I’ll check the selected shape’s text controls to confirm 40 pt, bold, and italic before finishing. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Width is confirmed at 400 pt; checking text formatting.
+Step 6: Thought: The requested text formatting and shape width are all confirmed on screen. | Actions: (no action) | Comment: Confirmed bold, italic, 40 pt text and a 400 pt shape width.
+Step 8: Thought: Open Arrange and inspect the width field there; the canvas already suggests it is 400 pt, so change it only if the Arrange value differs. | Actions: click_input(H, {"button": "left", "double": false}) -> ok | Comment: Opening Arrange to verify the selected shape’s width.
+Step 9: Thought: The Arrange width already matches the requested value, so no change is needed. The value is confirmed on screen. | Actions: (no action) | Comment: Confirmed the selected “Milestones” shape is 400 pt wide in Arrange.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

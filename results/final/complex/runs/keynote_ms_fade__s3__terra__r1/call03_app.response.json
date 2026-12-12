@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape now has 40% opacity.",
+ "Thought": "I should inspect the Arrange settings, especially whether proportions are constrained, before changing height.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set height and rotation, then show slide numbers on all slides.",
+ "Comment": "Opacity is set; opening Arrange settings."
+}

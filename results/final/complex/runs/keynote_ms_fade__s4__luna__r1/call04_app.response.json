@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape is in the Arrange inspector. Its height is 120 pt, angle is 0°, and constrain proportions is off. Opacity was previously set and confirmed at 40%.",
+ "Thought": "Set the height and rotation directly in their editable fields, then use the presentation-wide Slide menu command to show slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the height and angle took effect, then enable Show Slide Numbers on All Slides and verify the presentation setting.",
+ "Comment": "Entering the requested height and angle."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide is selected, and its title text “Timeline” is active with the insertion point at the end. The Format inspector is on the Style tab; the Text tab is visible.",
+ "Thought": "Select the title text itself, then open the Text inspector to access its font formatting controls.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Text controls, set italic and 60 pt, then verify the formatting on screen.",
+ "Comment": "Selected the title text and opened the Text inspector."
+}

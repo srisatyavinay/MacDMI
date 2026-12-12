@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line remains highlighted, and the font menu shows Courier New.",
+ "Thought": "Select Courier New for the highlighted line.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AE",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold and 16 pt, then enable facing pages.",
+ "Comment": "Choosing Courier New."
+}

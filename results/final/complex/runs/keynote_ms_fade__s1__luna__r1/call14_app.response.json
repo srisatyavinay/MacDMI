@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape is rotated 15°, but its current height is 293.2 pt, not 250 pt. Opacity remains at 40%.",
+ "Thought": "Open Arrange to inspect the displayed height and rotation values, then correct the height if needed.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Arrange inspector values. If height is not 250 pt, correct it; confirm rotation is 15° before finishing. Leave opacity and slide numbering unchanged.",
+ "Comment": "Opening Arrange to verify the shape’s height and rotation."
+}

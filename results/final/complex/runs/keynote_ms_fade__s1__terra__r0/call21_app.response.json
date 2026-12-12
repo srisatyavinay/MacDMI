@@ -1,0 +1,19 @@
+{
+ "Observation": "Slide number 1 is visible after choosing Show Slide Numbers on All Slides. The Milestones shape is rotated 15°.",
+ "Thought": "The displayed 293.2-point height may be the rotated bounding box, so I’ll verify the shape’s actual height and opacity in the inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape’s height and opacity, correcting either if needed.",
+ "Comment": "Slide numbers are enabled; checking the shape settings."
+}

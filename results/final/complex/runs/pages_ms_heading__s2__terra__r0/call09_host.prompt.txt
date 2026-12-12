@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected text Futura Medium Italic, 24 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set the size and choose the requested font family while preserving the selection. | Actions: set_edit_text(O, {"text": "24"}) -> ok; click_input(M, {"button": "left"}) -> ok | Comment: Setting the font size and opening the font family menu.
+Step 3: Thought: Futura is alphabetically above the visible items, so scroll upward in the menu. | Actions: wheel_mouse_input(A, {"wheel_dist": 5}) -> ok | Comment: Finding Futura in the font menu.
+Step 4: Thought: Futura is just above the visible entries. Typing its name in the open menu should jump to it. | Actions: keyboard_input(, {"keys": "f"}) -> ok | Comment: Navigating to Futura.
+Step 5: Thought: Choose Futura, then set its typeface to Medium Italic. | Actions: click_input(D, {"button": "left"}) -> ok | Comment: Applying the Futura font family.
+Step 6: Thought: Open the typeface menu to select Medium Italic. | Actions: click_input(O, {"button": "left"}) -> ok | Comment: Opening the typeface menu.
+Step 7: Thought: Select Medium Italic from the menu. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Applying Medium Italic.
+Step 8: Thought: The requested formatting is applied. | Actions: (no action) | Comment: Formatted the selected text as Futura Medium Italic, 24 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

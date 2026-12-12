@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation settings for automatically playing on open, looping, and restarting when idle are all enabled. The slide canvas is visible, and no slide-number option is currently shown.",
+ "Thought": "I’ll open the Slide menu and inspect its commands for an option to show slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Slide menu for a show-slide-numbers command and enable it for all slides; then verify the result.",
+ "Comment": "Opening Slide to find the slide-number command."
+}

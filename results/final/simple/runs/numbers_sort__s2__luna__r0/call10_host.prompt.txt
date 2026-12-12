@@ -1,0 +1,33 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Sort the rows of the table by Price, from highest to lowest.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select the Price column header, then switch to Organize to access the table's sort controls. | Actions: click_input(B, {"button": "left", "double": false}) -> ok; click_input(BZ, {"button": "left", "double": false}) -> ok | Comment: Selecting the Price header and opening Organize.
+Step 3: Thought: Switch to Sort to access the sort rules for the selected Price column. | Actions: click_input(U, {"button": "left", "double": false}) -> ok | Comment: Opening the Sort controls.
+Step 4: Thought: Add Price as the sort column, then set the order to highest to lowest and run the sort. | Actions: click_input(Y, {"button": "left", "double": false}) -> ok | Comment: Opening the column selector to add Price as the sort key.
+Step 5: Thought: Choose Price as the sort key, then set descending order and apply the sort. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Selecting Price as the sort column.
+Step 6: Thought: Set the Price sort order to descending, then apply the sort and verify the row order. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Opening the sort order choices for Price.
+Step 7: Thought: Choose descending for the Price sort key, then verify the table order and run the sort if needed. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Selecting descending order for Price.
+Step 8: Thought: Apply the configured sort with Sort Now, then verify the table remains in highest-to-lowest Price order. | Actions: click_input(W, {"button": "left", "double": false}) -> ok | Comment: Applying the configured Price sort.
+Step 9: Thought: The visible row order is highest to lowest by Price, so the requested sort is complete. | Actions: (no action) | Comment: Applied the descending Price sort; the table is in highest-to-lowest order.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

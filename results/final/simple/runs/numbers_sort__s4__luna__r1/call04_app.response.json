@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort panel now has a rule for Price, currently set to Ascending (1, 2, 3...).",
+ "Thought": "Price is correctly selected as the sort key. Change its order to descending, then apply Sort Now and verify the rows reorder.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending/high-to-low order, then click Sort Now and verify that Book appears above Pen.",
+ "Comment": "Opening the Price sort-order options."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four body paragraphs, and all visible body text appears selected.",
+ "Thought": "I will explicitly select all body text before applying the requested font.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Avenir Next, Medium, and 13 pt; verify the selection’s formatting.",
+ "Comment": "Selecting all document body text."
+}

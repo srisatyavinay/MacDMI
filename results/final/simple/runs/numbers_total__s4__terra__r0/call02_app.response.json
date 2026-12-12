@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has three rows, with prices in B2 and B3; C3 is selected.",
+ "Thought": "Adding a row below the selected last row creates the total row.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":522}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enter Total in A4 and a sum formula in B4, then verify.",
+ "Comment": "Adding a row at the bottom."
+}

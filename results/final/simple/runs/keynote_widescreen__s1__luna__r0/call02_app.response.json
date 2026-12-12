@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open with the Format sidebar active. The Document tab is visible in the toolbar/sidebar selector.",
+ "Thought": "Slide-size settings are in document settings, so open the Document tab and inspect the available options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document settings, choose Wide (16:9), and verify the slide size changed.",
+ "Comment": "Opening document settings."
+}

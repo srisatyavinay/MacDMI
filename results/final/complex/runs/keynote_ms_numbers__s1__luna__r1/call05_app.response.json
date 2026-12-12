@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows “Loop slideshow” checked. The selected shape’s opacity was already verified at 50% in the prior step. Slide numbers are not currently visible, and the Slide menu is available.",
+ "Thought": "Looping is enabled. I’ll open the Slide menu to find the control for showing slide numbers across the presentation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Slide menu for a show-slide-numbers option, enable it for all slides, and verify the setting.",
+ "Comment": "Looping is enabled; locating the slide-number command."
+}

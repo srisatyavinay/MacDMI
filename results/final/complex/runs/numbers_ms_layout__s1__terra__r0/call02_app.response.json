@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has 1 header row, 1 header column, 0 footer rows, and 6 total rows.",
+ "Thought": "The Table sidebar provides count menus for each requested setting. Start with the header column count.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header columns and rows to 2, then set footer rows to 1 and verify the existing last row remains.",
+ "Comment": "Opening the header column count menu."
+}

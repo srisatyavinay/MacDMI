@@ -1,0 +1,14 @@
+{
+ "Observation": "The entire title “Timeline” is selected on slide 2, and it is not italic.",
+ "Thought": "Apply italic and set the font size to 60 pt using the text inspector controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2119,\"entry_ref_id\":[4]},{\"id\":2116,\"entry_ref_id\":[4],\"text\":\"60\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the title formatting.",
+ "Comment": "Applying italic and 60 pt to the selected title."
+}

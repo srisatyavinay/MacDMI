@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is shown at 15° rotation and 250 pt height. The opacity was set to 40% in the prior step. Slide numbers have not yet been enabled.",
+ "Thought": "The shape settings are confirmed in the current inspector. I’ll open the Slide menu to find the command for showing slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the command to show slide numbers on all slides and verify the result.",
+ "Comment": "Shape settings are in place; opening Slide menu for slide numbers."
+}

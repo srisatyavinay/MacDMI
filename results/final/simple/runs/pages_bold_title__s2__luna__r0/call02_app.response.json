@@ -1,0 +1,14 @@
+{
+ "Observation": "The text “Quarterly report” is selected in the document, and the bold control is currently off.",
+ "Thought": "The selected text is already active, so I can apply bold directly using the bold checkbox.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that bold is enabled for the selected text, then finish.",
+ "Comment": "Applying bold to the selected text."
+}

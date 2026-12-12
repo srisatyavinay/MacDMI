@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2 is selected, and the Text inspector shows bold off.",
+ "Thought": "Enable bold for the selected cell using its bold checkbox.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "AE",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that bold is enabled for the selected cell, then finish.",
+ "Comment": "Turning on bold for the selected cell."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. Its Slide Number option remains off after editing the layout; looping and shape opacity were set earlier.",
+ "Thought": "The slide-level option has not enabled numbering, so I will look for the presentation-wide command in Keynote Help.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable the presentation-wide slide-number setting, then verify it.",
+ "Comment": "Looking for the global slide-number command."
+}

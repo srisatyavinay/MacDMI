@@ -1,0 +1,14 @@
+{
+ "Observation": "Automatic playback, looping, and idle restart are enabled. The Help menu is open.",
+ "Thought": "Search Help for the slide-number command.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "A",
+   "Args": "{\"text\":\"slide number\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbering, then verify.",
+ "Comment": "Searching for slide-number settings."
+}

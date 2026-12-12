@@ -1,0 +1,19 @@
+{
+ "Observation": "The shape is rotated 15°, and the document inspector is open. The presentation has one slide.",
+ "Thought": "Slide number visibility is likely in the slide’s Format inspector, so select the slide and open Format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers in the slide inspector and verify the setting.",
+ "Comment": "Opening slide formatting."
+}

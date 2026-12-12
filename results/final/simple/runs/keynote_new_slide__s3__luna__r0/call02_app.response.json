@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has two slides, and the second (last) slide is selected.",
+ "Thought": "The Slide menu’s New Slide command will add a slide after the selected last slide, so I’ll use that functional control.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":557}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the presentation to confirm a new slide was added at the end.",
+ "Comment": "Adding a slide after the currently selected last slide."
+}

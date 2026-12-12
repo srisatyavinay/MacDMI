@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is displayed at 18 pt in Baskerville. The font-style menu is open with SemiBold available, and the View menu is visible in the menu bar.",
+ "Thought": "Choose SemiBold for the selected sentence, then inspect the document view settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open View or Pages settings, enable Facing Pages, and verify the setting is on.",
+ "Comment": "Applying SemiBold to the selected sentence."
+}

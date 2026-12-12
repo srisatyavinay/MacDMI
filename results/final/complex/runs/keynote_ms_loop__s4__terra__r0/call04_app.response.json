@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape has a reflection. Its text is 22 pt and italic is off.",
+ "Thought": "Find the font size control in the navigation forest so both text changes can be applied reliably.",
+ "Actions": [
+  {
+   "Function": "search_controls",
+   "ControlLabel": "",
+   "Args": "{\"query\":\"Font size text\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set text to italic and 28 pt, then enable slideshow loop and restart when idle.",
+ "Comment": "Checking text formatting controls."
+}

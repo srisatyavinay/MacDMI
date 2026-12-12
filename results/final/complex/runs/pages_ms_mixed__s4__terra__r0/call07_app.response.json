@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is visibly enlarged, and Facing Pages is currently off. Baskerville SemiBold was applied in the preceding steps.",
+ "Thought": "Turn on the Facing Pages setting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 793}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is on.",
+ "Comment": "Enabling facing pages."
+}

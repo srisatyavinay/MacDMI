@@ -1,0 +1,19 @@
+{
+ "Observation": "The Find & Replace window is open with “sri” in the search field. The document sentence is visible in the previous screenshot, and the search field and Search button are available.",
+ "Thought": "I’ll replace the current query with the exact target sentence and run the search so I can format only that matching text.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "B",
+   "Args": "{\"text\":\"Sales grew in every region this quarter.\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the search result in the document. If the exact sentence is selected, set its font size to 24 pt and verify the change.",
+ "Comment": "Searching for the exact target sentence."
+}

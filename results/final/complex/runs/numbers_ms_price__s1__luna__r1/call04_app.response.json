@@ -1,0 +1,14 @@
+{
+ "Observation": "The data-format menu is open for the selected Price cells, with Currency available.",
+ "Thought": "I’ll apply Currency to the selected cells, then inspect the formatting pane before setting the remaining requested options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected cells to bold, right-aligned, and 14 pt; verify the applied formatting.",
+ "Comment": "Applying Currency format to the selected Price cells."
+}

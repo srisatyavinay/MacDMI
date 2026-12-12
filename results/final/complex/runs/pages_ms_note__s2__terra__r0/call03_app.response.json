@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line remains highlighted, and the font menu is open around Helvetica.",
+ "Thought": "Courier New is earlier in the alphabet, so I will scroll upward in the font menu.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "B",
+   "Args": "{\"wheel_dist\": 8}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New, set bold and 16 pt, then enable facing pages.",
+ "Comment": "Locating Courier New in the font menu."
+}

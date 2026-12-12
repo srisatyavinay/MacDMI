@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort rule targets Price for the entire table, but its order is Ascending.",
+ "Thought": "Open the order menu to choose descending.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AA",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose descending and apply the sort.",
+ "Comment": "Changing the Price sort order."
+}

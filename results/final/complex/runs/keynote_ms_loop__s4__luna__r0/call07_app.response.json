@@ -1,0 +1,19 @@
+{
+ "Observation": "The Document inspector is open. “Loop slideshow” and “Restart show if idle for” are both off; the idle timeout is currently 15 minutes.",
+ "Thought": "Enable both requested slideshow options. The existing timeout can remain unchanged because no duration was specified.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "J",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "K",
+   "Args": "{\"on\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify both slideshow settings are enabled, then finish.",
+ "Comment": "Turning on looping and idle restart."
+}

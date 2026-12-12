@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is visibly larger and bold in Courier New. Facing Pages is currently off.",
+ "Thought": "Turn on Facing Pages in the document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is enabled.",
+ "Comment": "Enabling facing pages."
+}

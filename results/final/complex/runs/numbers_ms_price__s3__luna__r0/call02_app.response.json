@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price values in D2:D6 are selected, and the Format sidebar is open on the Table tab. The Cell and Text format controls are available in the navigation forest.",
+ "Thought": "Apply the Currency cell format, then set the selected cells’ text to bold, right-aligned, and 14 pt through the Cell and Text inspector controls.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1719,\"entry_ref_id\":[6]},{\"id\":1579,\"entry_ref_id\":[7]},{\"id\":1677,\"entry_ref_id\":[7]},{\"id\":1577,\"entry_ref_id\":[7],\"text\":\"14\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the resulting cell format and text settings on screen, then finish.",
+ "Comment": "Applying currency, bold, right alignment, and 14 pt to the selected Price cells."
+}

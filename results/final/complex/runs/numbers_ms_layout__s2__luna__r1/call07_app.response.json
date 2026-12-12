@@ -1,0 +1,14 @@
+{
+ "Observation": "The Footer Rows menu is open. The table already shows 2 header rows and 2 header columns; the footer count is currently 0.",
+ "Thought": "Choose 1 from the open footer-row menu to add one footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the footer-row count is 1 and that the last row is designated as a footer, then finish.",
+ "Comment": "Setting Footer Rows to 1."
+}

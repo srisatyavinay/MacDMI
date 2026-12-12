@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a Price column with values 2.5 for Pen and 12 for Book; the rows are currently in ascending Price order. The Table formatting sidebar is open.",
+ "Thought": "I’ll open the Price column’s reference-tab menu and choose its descending sort option, which should keep each row’s Item and Qty together.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Price column menu and choose the option to sort descending by Price; verify the row order.",
+ "Comment": "Opening the Price column menu."
+}

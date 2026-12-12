@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four paragraphs, apparently selected; the inspector currently shows Baskerville Regular, 11 pt.",
+ "Thought": "I will explicitly select the entire body before applying the new formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Avenir Next, Medium, and 13 pt, then verify.",
+ "Comment": "Selecting the full document body."
+}

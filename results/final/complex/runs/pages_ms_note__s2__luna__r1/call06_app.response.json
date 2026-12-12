@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line now visibly uses Courier New Bold at 16 pt. The Document settings tab is available; Facing Pages has not yet been enabled.",
+ "Thought": "The line formatting is complete and limited to the highlighted line. Open Document settings to locate the Facing Pages option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and enable Facing Pages in the Document settings, then verify it is on.",
+ "Comment": "Opening document settings to turn on Facing Pages."
+}

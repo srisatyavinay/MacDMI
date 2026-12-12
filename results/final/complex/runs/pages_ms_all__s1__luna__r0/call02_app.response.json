@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains body text, and the Format sidebar currently shows Helvetica Neue Regular at 11 pt. The body text area is available.",
+ "Thought": "Select all document text in the body first, then change its font family, typeface, and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to Avenir Next Medium and 13 pt, then verify the sidebar reflects the changes.",
+ "Comment": "Selecting all document text."
+}

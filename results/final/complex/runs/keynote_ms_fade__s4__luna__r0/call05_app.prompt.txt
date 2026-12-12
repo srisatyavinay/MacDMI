@@ -1,0 +1,227 @@
+=== SYSTEM ===
+- You are the AppAgent of a UI-focused agent framework for macOS. You complete the sub-task the HostAgent assigned in the application Keynote.
+- You get the current screenshot of the application window: the left half is the clean window, the right half the same window with every visible control item boxed and labelled with letters. From the second step on, you also get the previous step's screenshot with the controls you acted on boxed in red, so you can compare before and after.
+- You get the list of control items on the current screen: {label, control_text, control_type, datavalue}. datavalue is the control's current value (its text, the selected item, on/off, a scroll position, a table cell's content); it is left out when empty. Empty table cells are listed together as (control_text, label) pairs, where control_text is the cell address such as "B4". Labels are letters and change every step. Only controls that are visible right now are labelled.
+- You get the history of your previous steps (thoughts, actions and their results). Use it to check whether earlier actions took effect and do not repeat actions that already worked.
+
+## APIs
+- click_input(ControlLabel, Args: {"button": "left"|"right", "double": false}): click a control item.
+- click_on_coordinates(Args: {"x": 0..1, "y": 0..1, "button": "left", "double": false}): click a point given as fractions of the width and height of the clean screenshot (top-left is 0,0). Use it for things that are not in the control list, e.g. a position in the document.
+- drag_on_coordinates(Args: {"start_x": 0..1, "start_y": 0..1, "end_x": 0..1, "end_y": 0..1}): drag with the left button, fractions of the clean screenshot.
+- set_edit_text(ControlLabel, Args: {"text": "..."}): replace the text of an editable control (TextField/TextArea/ComboBox).
+- keyboard_input(Args: {"keys": "cmd+b"}): press a key or shortcut, e.g. "cmd+a", "return", "escape", "shift+right". Shortcuts are not verified and can be error-prone.
+- type_text(Args: {"text": "..."}): type text at the current insertion point.
+- wheel_mouse_input(ControlLabel, Args: {"wheel_dist": -5}): scroll over a control (negative scrolls down).
+- visit(Args: {"target_funcs": [...]}) — declarative access. ControlLabel must be "". target_funcs is a JSON array executed in order; each element is one of:
+    {"id": <number>}                                  click the functional control with that id in the navigation forest
+    {"id": <number>, "text": "<text>"}                for an Edit control: enter (overwrite) the text
+    {"id": <number>, "entry_ref_id": [<ref>, ...]}    for a control inside a shared subtree: the reference stub(s) to enter it, from the main tree inwards
+    {"shortcut_key": "<keys>"}                        e.g. "cmd+s"; use only when no control can do it
+  The executor navigates to each control from the current screen by itself (opening menus, inspector tabs, popovers), then clicks it or enters the text. Give only functional (leaf) controls; navigation (non-leaf) controls are ignored. Use visit for any control that appears in the navigation forest, whether or not it is on the screen now.
+- further_query(Args: {"ids": [<number>, ...]}) — return the full sub-structure below these forest nodes (for example all options of a popup); [-1] returns the whole forest.
+- select_lines(ControlLabel, Args: {"start": 1, "end": 2}): select lines (1-based, inclusive) of a text control on the current screen.
+- select_paragraphs(ControlLabel, Args: {"start": 1, "end": 1}): select non-empty paragraphs (1-based) of a text control.
+- select_controls(Args: {"labels": ["A", "B"]}): select one or several controls (e.g. objects on the canvas).
+- set_scrollbar_pos(ControlLabel, Args: {"vertical": 0..100, "horizontal": 0..100}): scroll the scroll area containing the control to a percentage.
+- get_texts(ControlLabel, Args: {}): read the full text of a control (active mode).
+- set_toggle_state(ControlLabel, Args: {"on": true}): set a checkbox / toggle to on or off.
+- set_texts(ControlLabel, Args: {"text": "..."}): set the value of a text control directly.
+- search_controls(Args: {"query": "..."}) — search the app's full navigation forest by meaning; the best-matching functional controls, with their ids and paths, are added to the retrieved controls shown from the next step on.
+
+## Navigation forest of Keynote (retrieved)
+You do not see the whole navigation forest. Each step's prompt has a section "Controls retrieved from the navigation forest": the functional (leaf) controls of Keynote that best match your sub-task, found by semantic search. Each is written as name(type)(desc:...)_id  path: Parent_id > ... > Parent_id; the path lists the navigation controls that lead to it (menus, inspector tabs, popovers). A control inside a shared subtree also shows [entry_ref_id: [...]]: pass it in its visit command. The list is ranked by similarity, not checked: read the names, descriptions and paths before choosing, and never visit a control only because it is first.
+## Status
+- "CONTINUE": the sub-task needs further actions; give the actions to take now.
+- "FINISH": the sub-task is complete. Only output FINISH after you have observed the effect of your last action on the screen; when you output FINISH, give no actions.
+- "FAIL": the sub-task cannot be completed (e.g. the same action repeatedly has no effect).
+
+## Rules
+- Respond only with a JSON object with the keys:
+  "Observation": the current state of the application relevant to the sub-task,
+  "Thought": your reasoning for this step,
+  "Actions": the list of actions to execute now, in order; each is {"Function": <API name>, "ControlLabel": <label or "">, "Args": <JSON object as a string, e.g. "{\"button\": \"left\"}">},
+  "Status": one of CONTINUE, FINISH, FAIL,
+  "Plan": the remaining steps after this one ("<FINISH>" if none),
+  "Comment": a short summary of progress; when finishing, summarize what was done.
+- Several GUI actions may be given in one response only if every control they use is in the current control list (an action sequence).
+- Act on a labelled control through its label. Use click_on_coordinates only for something you can see in the screenshot that has no label.
+- Lists and menus may hold more items than are visible, and items out of view have no label. To reach them, scroll with wheel_mouse_input over the list or its scroll bar; in an open menu or list you can also type the first letters of the item, or use the arrow keys and press return.
+- visit may not be combined with any other API in the same response (it may contain several commands and edit-text commands itself).
+- After a visit that changes what is on screen, observe the result in the next step before acting further.
+- Prefer visit over sequences of GUI clicks whenever the needed controls are in the navigation forest. If visit cannot do it, fall back to the GUI APIs.
+- The state and observation APIs act only on controls of the current screen, by their letter label; never pass forest ids to them.
+- If the control you need is not among the retrieved controls, call search_controls with the words Keynote would use for it (menu, tab or button names, or what you see on screen), not the user's wording. To list every option under a navigation control from a path (for example all items of a popup), call further_query with that path node's id. A missing control does not mean the app cannot do it: search again or use the GUI APIs.
+- Build target_funcs from functional controls only: the executor walks the path itself, so never list navigation controls or shortcut keys to "walk the path". When the sub-task needs several functional controls, declare them all in one target_funcs array in execution order instead of one per turn; put a prerequisite first (e.g. [{"id": 280}, {"id": 300}] when 300 only becomes enabled after 280).
+- Toggles (checkboxes, checkmarked menu items, style buttons such as bold) flip their current state: check their state in the screenshot or control list first, and do not access one that is already as wanted; to turn several off, access each that is on.
+- A modal dialog or sheet blocks controls outside it: confirm or close it before accessing others.
+- The forest may be incomplete, and a newly opened window may show default values you cannot know: access the modelled controls first, then decide the next step from what you observe.
+- If several ways can do the task, choose the most reliable one.
+- Do not save, close, export, share or print documents unless the request asks for it.
+- The application's starting state may be arbitrary; select the object you need to operate on first when necessary.
+
+## Examples
+Example 1
+User request: Please send an email to jack@example.com to thank him for his contribution to the open-source project. My name is Zac.
+Sub-task: Compose an email to Jack (jack@example.com) in the mail app thanking him for his open-source contribution, signed Zac.
+Response: {"Observation": "The mail app's main window is open; no new-message window is open yet.", "Thought": "The visit interface is unavailable, so I use the GUI APIs. The New Message button is in the control list; I click it to open a new message.", "Actions": [{"Function": "click_input", "ControlLabel": "A", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Enter the recipient. (2) Enter the subject. (3) Enter the body. (4) Send only if asked.", "Comment": "Opening a new message window."}
+Tip: If visit is unavailable (no navigation forest is given), use only the GUI APIs; a control that is not on the screen must be navigated to first.
+
+Example 2
+User request: Draft an email to Amy to ask her how she feels about the new project.
+Sub-task: Draft an email to amy@example.com in the mail app asking how she feels about the new project.
+Response: {"Observation": "A new-message window is open with To, Subject and body fields.", "Thought": "visit is available and the three fields are functional (Edit) controls in the forest, so I fill all three in one visit call.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 33, \"text\": \"amy@example.com\"}, {\"id\": 34, \"text\": \"Your thoughts on the new project\"}, {\"id\": 36, \"text\": \"Dear Amy,\\n\\nHow do you feel about the new project? Let me know of any concerns.\\n\\nBest regards\"}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "All fields filled in one visit; the user did not ask to send, so I finish after checking the screen."}
+Tip: Whether an edit needs Return to take effect depends on the control; for fields the executor presses Return itself.
+
+Example 3
+User request: Send Tom a message with the text of framework.txt.
+Sub-task: Extract the full text of framework.txt.
+Response: {"Observation": "framework.txt is open in the text editor; its text area is in the control list.", "Thought": "get_texts reads the whole text of the text area, which completes this sub-task.", "Actions": [{"Function": "get_texts", "ControlLabel": "C", "Args": "{}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Reading the document text."}
+Tip: A document's main text area can be read with get_texts.
+
+Example 4
+User request: Search for the word 'UFO' in the document.
+Sub-task: Search for the word 'UFO' in the document in the text editor.
+Response: {"Observation": "The find bar is open and 'UFO' is already typed.", "Thought": "The functional control Find Next has id 66 in the navigation forest; I access it directly with visit.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 66}]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Searching; I finish once the result is on screen."}
+
+Example 5
+User request: Remind me to get the party dinner (5 people) ready before 5 PM today, with steps and notes.
+Sub-task: Add the task 'Get party dinner (5 people) ready before 5 PM today' in the reminders app, then add steps and notes.
+Response: {"Observation": "The reminders app is open with a field for a new reminder at the bottom.", "Thought": "visit is unavailable, so I type the task into the new-reminder field and press return, in one action sequence.", "Actions": [{"Function": "set_edit_text", "ControlLabel": "S", "Args": "{\"text\": \"Get party dinner (5 people) ready before 5 PM today\"}"}, {"Function": "keyboard_input", "ControlLabel": "", "Args": "{\"keys\": \"return\"}"}], "Status": "CONTINUE", "Plan": "(1) Open the new reminder's details. (2) Add the steps one by one. (3) Add the note.", "Comment": "Creating the reminder; details follow."}
+Tip: Add each step one by one.
+
+Example 6
+User request: Scroll to the middle of the slide list.
+Sub-task: Scroll to the middle of the slide list.
+Response: {"Observation": "Several slides are listed; the control list has a scroll bar labelled AE.", "Thought": "set_scrollbar_pos on the scroll bar's control moves straight to 50%.", "Actions": [{"Function": "set_scrollbar_pos", "ControlLabel": "AE", "Args": "{\"vertical\": 50}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Scrolling to the middle."}
+
+Example 7
+User request: Give the first slide the title 'Project Update'.
+Sub-task: Type the title 'Project Update' on the first slide.
+Response: {"Observation": "The first slide is visible; its title placeholder is on the canvas but not in the control list.", "Thought": "The placeholder has no label, so I click it by coordinates, about (0.35, 0.4) of the window, to activate it.", "Actions": [{"Function": "click_on_coordinates", "ControlLabel": "", "Args": "{\"x\": 0.35, \"y\": 0.4, \"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Type 'Project Update' into the activated title.", "Comment": "Activating the title placeholder."}
+Tip: Use click_on_coordinates only for something visible that is not in the control list.
+
+Example 8
+User request: Select the two text boxes visible on the slide.
+Sub-task: Select the two text boxes visible on the slide.
+Response: {"Observation": "Both text boxes are in the control list, labelled A and C.", "Thought": "select_controls selects several controls at once, more reliably than shift-clicking.", "Actions": [{"Function": "select_controls", "ControlLabel": "", "Args": "{\"labels\": [\"A\", \"C\"]}"}], "Status": "CONTINUE", "Plan": "<FINISH>", "Comment": "Selecting both text boxes."}
+Tip: Prefer select_controls to shortcut keys for multiple selection when the controls are in the list.
+
+Example 9
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The target object is not selected; the light green control is not on screen.", "Thought": "The object is not in the navigation forest, so I select it with a GUI click first. visit may not be combined with GUI APIs in one response, so the color comes next turn.", "Actions": [{"Function": "click_input", "ControlLabel": "BF", "Args": "{\"button\": \"left\", \"double\": false}"}], "Status": "CONTINUE", "Plan": "(1) Check the object is selected. (2) visit the light green control.", "Comment": "Selecting the object."}
+Tip: Select with the GUI APIs first, then use visit in the next response.
+
+Example 10
+User request: Make the text of the target object light green.
+Sub-task: First select the object, then access the light green text color control.
+Response: {"Observation": "The previous click selected the object, as the screenshot shows. The light green control is not on screen but is in the navigation forest.", "Thought": "I access the control directly with visit; there is no need to output a series of navigation clicks.", "Actions": [{"Function": "visit", "ControlLabel": "", "Args": "{\"target_funcs\": [{\"id\": 1000}]}"}], "Status": "CONTINUE", "Plan": "Check that the text is light green, then finish.", "Comment": "Applying the color."}
+Tip: If the sub-task can be done through visit, call it directly instead of a series of navigation clicks; ControlLabel is "".
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Sub-task
+Set the selected shape’s opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Step history
+Step 2: Thought: Set opacity using the visible percentage field, then inspect the updated screen before setting the shape’s rotation and height. Slide numbers will be enabled separately for all slides. | Actions: set_edit_text(AC, {"text": "40%"}) -> ok | Comment: Entering 40% opacity for the selected shape.
+Step 3: Thought: Enable slide numbers for all slides through its functional menu item, then inspect the resulting screen before setting the selected shape’s rotation and height. | Actions: visit(, {"target_funcs": [{"id": 563}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 563, "name": "Show Slide Numbers on All Slides", "pressed": ["Slide", "Show Slide Numbers on All Slides"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Slide", "Show Slide Numbers on All Slides"], "ok": true, "seconds": 2.12}], "dropped": [], "seconds": 2.12} | Comment: Opacity is confirmed at 40%; enabling slide numbers for all slides.
+Step 4: Thought: Open the Arrange inspector to set the selected shape’s rotation and height, then verify the values. | Actions: click_input(I, {"button": "left", "double": false}) -> ok | Comment: Opacity and slide numbers are done; opening Arrange for the remaining shape adjustments.
+
+## Controls retrieved from the navigation forest
+Search "Set the selected shape’s opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.":
+- Show Slide Numbers on All Slides(MenuItem)_563  path: Slide_556
+- Opacity(Slider)(desc:color slider)_1838  path: (top level)  [entry_ref_id: [26]]
+- Rotate to Horizontal(MenuItem)_1375  path: Audio_1373 > Record…_1374  [entry_ref_id: [128]]
+- [unnamed](TextArea)(desc:Size: 874.0 points wide, 170.0 points tall, Position: Horizontally centered, 2.6...)_2  path: (top level)
+- Slide Number(CheckBox)(desc:Select to add a slide number.)_383  path: Edit_278 > Find_292 > Find…_293 > Next_378
+- Draw with Pen(Button)(desc:Draw your own custom shape)_948  path: Customize Presenter Display…_826 > Cancel_833 > Shape_935
+- Rotate to Horizontal(MenuItem)_199  path: Keynote_131 > Settings…_133 > Slideshow_186 > Open Display Settings_198
+- 24 pt(MenuItem)_173  path: Keynote_131 > Settings…_133 > [unnamed]_165
+- [unnamed](Incrementor)(desc:Set the distance from the object’s top-left corner to the top edge of the slide.)_2075  path: (top level)  [entry_ref_id: [5]]
+- Draw with Pen(Button)(desc:Draw your own custom shape)_1078  path: Customize Presenter Display…_826 > OK_963 > Shape_1065
+- Rotate to Horizontal(MenuItem)_1401  path: Change Theme_1393  [entry_ref_id: [128]]
+- [unnamed](TextArea)(desc:Size: 240.0 points wide, 32.4 points tall, Position: 27.3% from left, 49.4% from...)_36  path: Title_35
+- Slide Number(CheckBox)(desc:Select to add a slide number.)_305  path: Edit_278 > Find_292 > Find…_293 > Previous_300
+- Scale placed images to fit on slide(CheckBox)(desc:Select to auto-shrink large added images so that they fit on slides.)_138  path: Keynote_131 > Settings…_133
+- Create Shape Style(MenuItem)_748  path: (top level)
+- Rotate to Horizontal(MenuItem)_272  path: File_264 > Change Theme..._266
+- [unnamed](TextArea)(desc:Size: 240.0 points wide, 32.4 points tall, Position: 27.3% from left, 49.4% from...)_38  path: Caption_37
+- Show slide layout names(CheckBox)(desc:Select to show slide layout names when adding a slide.)_143  path: Keynote_131 > Settings…_133
+- Show pointer only on slides with links or movies(RadioButton)(desc:Select to make the pointer visible only on slides with links or movies.)_202  path: Keynote_131 > Settings…_133 > Slideshow_186
+- Draw with Pen(Button)(desc:Draw your own custom shape)_116  path: Shape_103
+
+## Control items on the current screen
+{label: "A", control_text: "", control_type: "Row"}
+{label: "B", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "C", control_text: "Size: 824.0 points wide, 260.0 points tall, Position: Horizontally centered, 16.8% from top", control_type: "TextArea", datavalue: "Roadmap"}
+{label: "D", control_text: "Size: 824.0 points wide, 89.0 points tall, Position: Horizontally centered, 51.7% from top", control_type: "TextArea", datavalue: "Double-click to edit"}
+{label: "E", control_text: "Size: 200.0 points wide, 120.0 points tall, Position: 29.3% from left, 54.7% from top", control_type: "TextArea", datavalue: "Milestones"}
+{label: "F", control_text: "Size: 17.9 points wide, 25.5 points tall, Position: 49.1% from left, 95.3% from top", control_type: "TextArea", datavalue: "￼"}
+{label: "G", control_text: "Style", control_type: "RadioButton", datavalue: "off"}
+{label: "H", control_text: "Text", control_type: "RadioButton", datavalue: "off"}
+{label: "I", control_text: "Arrange", control_type: "RadioButton", datavalue: "on"}
+{label: "J", control_text: "Three layered squares in perspective with the bottom layer filled", control_type: "Button"}
+{label: "K", control_text: "Three layered squares in perspective with the top layer filled", control_type: "Button"}
+{label: "L", control_text: "Two layered squares in perspective with the bottom layer filled", control_type: "Button"}
+{label: "M", control_text: "Two layered squares in perspective with the top layer filled", control_type: "Button"}
+{label: "N", control_text: "Align", control_type: "MenuButton"}
+{label: "O", control_text: "Distribute", control_type: "MenuButton"}
+{label: "P", control_text: "Constrain proportions", control_type: "CheckBox", datavalue: "off"}
+{label: "Q", control_text: "Set the object width.", control_type: "Incrementor", datavalue: "200.0"}
+{label: "R", control_text: "Set the object height.", control_type: "TextField", datavalue: "120 pt"}
+{label: "S", control_text: "Set the object width.", control_type: "TextField", datavalue: "200 pt"}
+{label: "T", control_text: "Set the object height.", control_type: "Incrementor", datavalue: "120.0"}
+{label: "U", control_text: "Set the distance from the object’s top-left corner to the left edge of the slide.", control_type: "TextField", datavalue: "300 pt"}
+{label: "V", control_text: "Set the distance from the object’s top-left corner to the top edge of the slide.", control_type: "Incrementor", datavalue: "420.0"}
+{label: "W", control_text: "Set the distance from the object’s top-left corner to the top edge of the slide.", control_type: "TextField", datavalue: "420 pt"}
+{label: "X", control_text: "Set the distance from the object’s top-left corner to the left edge of the slide.", control_type: "Incrementor", datavalue: "300.0"}
+{label: "Y", control_text: "Set the angle of the object.", control_type: "Incrementor", datavalue: "0.0"}
+{label: "Z", control_text: "Flip vertically", control_type: "Button"}
+{label: "AA", control_text: "Flip horizontally", control_type: "Button"}
+{label: "AB", control_text: "Set the angle of the object.", control_type: "TextField", datavalue: "0°"}
+{label: "AC", control_text: "Change the angle of the object.", control_type: "Slider", datavalue: "90.0"}
+{label: "AD", control_text: "Lock", control_type: "Button"}
+{label: "AE", control_text: "Unlock", control_type: "Button"}
+{label: "AF", control_text: "Group", control_type: "Button"}
+{label: "AG", control_text: "Ungroup", control_type: "Button"}
+{label: "AH", control_text: "vertical scroll bar", control_type: "ScrollBar", datavalue: "0%"}
+{label: "AI", control_text: "View", control_type: "MenuButton"}
+{label: "AJ", control_text: "Play", control_type: "Button"}
+{label: "AK", control_text: "Add Slide", control_type: "Button"}
+{label: "AL", control_text: "Assistant", control_type: "Button"}
+{label: "AM", control_text: "Content Hub", control_type: "Button"}
+{label: "AN", control_text: "Table", control_type: "Button"}
+{label: "AO", control_text: "Chart", control_type: "Button"}
+{label: "AP", control_text: "Text", control_type: "Button"}
+{label: "AQ", control_text: "Shape", control_type: "Button"}
+{label: "AR", control_text: "Media", control_type: "MenuButton"}
+{label: "AS", control_text: "Comment", control_type: "Button"}
+{label: "AT", control_text: "Zoom", control_type: "MenuButton"}
+{label: "AU", control_text: "Format", control_type: "RadioButton", datavalue: "on"}
+{label: "AV", control_text: "Animate", control_type: "RadioButton", datavalue: "off"}
+{label: "AW", control_text: "Document", control_type: "RadioButton", datavalue: "off"}
+{label: "AX", control_text: "more toolbar items", control_type: "PopUpButton"}
+{label: "AY", control_text: "Keynote", control_type: "MenuBarItem"}
+{label: "AZ", control_text: "File", control_type: "MenuBarItem"}
+{label: "BA", control_text: "Edit", control_type: "MenuBarItem"}
+{label: "BB", control_text: "Insert", control_type: "MenuBarItem"}
+{label: "BC", control_text: "Slide", control_type: "MenuBarItem"}
+{label: "BD", control_text: "Format", control_type: "MenuBarItem"}
+{label: "BE", control_text: "Arrange", control_type: "MenuBarItem"}
+{label: "BF", control_text: "View", control_type: "MenuBarItem"}
+{label: "BG", control_text: "Play", control_type: "MenuBarItem"}
+{label: "BH", control_text: "Window", control_type: "MenuBarItem"}
+{label: "BI", control_text: "Help", control_type: "MenuBarItem"}
+
+## Texts of data items (passive get_texts)
+[TextArea] Roadmap
+[TextArea] Double-click to edit
+[TextArea] Milestones
+[TextArea] ￼
+
+=== IMAGES ===
+[Previous step's screenshot (the controls you acted on in the last step are boxed in red):] <image>
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

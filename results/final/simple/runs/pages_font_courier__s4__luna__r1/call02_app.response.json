@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages document contains a short body of text, and the Format sidebar shows Baskerville. The body text area is available as control D.",
+ "Thought": "Select all document text in the body first, then set the selected text’s font family to Courier New using the font-family control in the navigation forest.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "With all text selected, set the font family to Courier New and verify the result on screen.",
+ "Comment": "Selecting all text in the document."
+}

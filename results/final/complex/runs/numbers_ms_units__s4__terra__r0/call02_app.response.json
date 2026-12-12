@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 in the Units column are selected.",
+ "Thought": "First inspect the Cell formatting controls to set the data format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set number format, then check and apply bold, left alignment, and wrapping.",
+ "Comment": "Inspecting the selected cells’ format."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open, and the two target paragraphs remain selected.",
+ "Thought": "Use menu type-ahead to find Times New Roman without changing the selection.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Locating the requested font."
+}

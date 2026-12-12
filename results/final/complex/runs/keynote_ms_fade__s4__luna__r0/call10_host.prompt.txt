@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Set opacity using the visible percentage field, then inspect the updated screen before setting the shape’s rotation and height. Slide numbers will be enabled separately for all slides. | Actions: set_edit_text(AC, {"text": "40%"}) -> ok | Comment: Entering 40% opacity for the selected shape.
+Step 3: Thought: Enable slide numbers for all slides through its functional menu item, then inspect the resulting screen before setting the selected shape’s rotation and height. | Actions: visit(, {"target_funcs": [{"id": 563}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 563, "name": "Show Slide Numbers on All Slides", "pressed": ["Slide", "Show Slide Numbers on All Slides"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Slide", "Show Slide Numbers on All Slides"], "ok": true, "seconds": 2.12}], "dropped": [], "seconds": 2.12} | Comment: Opacity is confirmed at 40%; enabling slide numbers for all slides.
+Step 4: Thought: Open the Arrange inspector to set the selected shape’s rotation and height, then verify the values. | Actions: click_input(I, {"button": "left", "double": false}) -> ok | Comment: Opacity and slide numbers are done; opening Arrange for the remaining shape adjustments.
+Step 5: Thought: Set the height and rotation using their visible text fields. Proportions are unconstrained, so changing height will not alter width. | Actions: set_edit_text(R, {"text": "250 pt"}) -> ok; set_edit_text(AB, {"text": "15°"}) -> ok | Comment: Entering the requested height and rotation.
+Step 6: Thought: All requested changes are reflected in the current state; slide numbers are visible and were enabled for all slides. | Actions: (no action) | Comment: Set the selected shape to 40% opacity, 15° rotation, and 250 pt tall, and enabled slide numbers on all slides.
+Step 8: Thought: Open the Style inspector and inspect the opacity value before changing anything. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Opening Style to verify the selected shape’s opacity.
+Step 9: Thought: The opacity already matches the requested value, so no change is needed. | Actions: (no action) | Comment: Verified the selected shape’s opacity is 40%; left all other settings unchanged.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

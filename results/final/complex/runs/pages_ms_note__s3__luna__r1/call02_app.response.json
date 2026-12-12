@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. The Format sidebar shows Baskerville, Regular, 11 pt, and bold is off; facing pages is not currently shown.",
+ "Thought": "I’ll inspect the font-family choices in the navigation forest, then apply Courier New, Bold, and 16 pt, and enable Facing Pages in the document settings.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, set Bold and 16 pt, then turn on Facing Pages and verify the result.",
+ "Comment": "Checking the available font-family control."
+}

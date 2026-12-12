@@ -1,0 +1,24 @@
+{
+ "Observation": "The document body shows four separate paragraphs, and the target sentence is the second line. The font size field currently shows 11 pt.",
+ "Thought": "I’ll place the insertion point in the target sentence, select that line, and set its font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.25,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected paragraph to 24 pt, then verify the resulting size.",
+ "Comment": "Selecting the second paragraph."
+}

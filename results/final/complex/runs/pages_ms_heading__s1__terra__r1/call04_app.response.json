@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open at the F fonts, with Farah highlighted; Futura is not yet visible.",
+ "Thought": "Scroll down slightly in the font menu to reveal Futura.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AG",
+   "Args": "{\"wheel_dist\":-4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, then set Medium Italic and 24 pt.",
+ "Comment": "Navigating to Futura in the font menu."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "All document body text is selected. The format sidebar shows Helvetica Neue, Regular, and 11 pt.",
+ "Thought": "The whole document selection is active, so I can change its font settings. I’ll choose the Avenir Next family first, then set the Medium typeface and 13 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Avenir Next in the font-family menu, set Medium and 13 pt, then verify the applied settings.",
+ "Comment": "Opening the font-family menu for the selected text."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is set to Futura, 24 pt, and the typeface menu is open.",
+ "Thought": "Select Medium Italic from the menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected typeface, then finish.",
+ "Comment": "Applying Medium Italic."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The Milestones shape is selected, and Reflection is off in the Style inspector.",
+ "Thought": "Enable reflection, then open Arrange to set the rotation.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set rotation and text size, then enable automatic playback.",
+ "Comment": "Enabling reflection and opening Arrange."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is visibly Courier New, Bold, and 16 pt. The Format sidebar is open; the Document tab is available.",
+ "Thought": "The text formatting is complete. Open the Document settings to locate the facing-pages option.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and enable facing pages in the Document settings, then verify it is on.",
+ "Comment": "Opening document settings."
+}

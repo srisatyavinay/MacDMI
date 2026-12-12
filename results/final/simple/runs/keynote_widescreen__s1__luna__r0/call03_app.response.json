@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document settings are open, and Slide Size is currently set to Standard (4:3).",
+ "Thought": "Open the Slide Size menu and choose Wide (16:9).",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Wide (16:9) from the Slide Size menu, then verify the setting changed.",
+ "Comment": "Opening the slide-size options."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected. The font is Helvetica Neue Regular at 11 pt, and bold is off.",
+ "Thought": "I need to change only the selected line. First I’ll inspect the font-family options so I can choose Courier New; I’ll set bold and size, then enable Facing Pages in document settings.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, set Bold and 16 pt for the selected line, then enable Facing Pages in document settings and verify the result.",
+ "Comment": "Checking the font-family choices before applying the formatting."
+}

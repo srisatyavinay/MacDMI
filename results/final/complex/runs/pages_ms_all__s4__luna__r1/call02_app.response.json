@@ -1,0 +1,19 @@
+{
+ "Observation": "The Pages document contains body text, and the Format sidebar shows Baskerville Regular at 11 pt. The body text area is available.",
+ "Thought": "To apply the change to all document text rather than just the current insertion point, select all text in the document first. Then I can set the family, typeface, and size in the sidebar.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to Avenir Next, choose the Medium typeface, and set the size to 13 pt. Verify the resulting formatting before finishing.",
+ "Comment": "Selecting all document text before changing its formatting."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is enlarged to 24 pt, and the font-family menu is open near Helvetica Neue.",
+ "Thought": "Futura is alphabetically above the visible items, so scroll upward in the menu.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\": 5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, then select Medium Italic and verify the size.",
+ "Comment": "Finding Futura in the font menu."
+}

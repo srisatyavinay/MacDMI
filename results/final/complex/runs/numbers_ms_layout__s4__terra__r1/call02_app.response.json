@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is selected and currently has 1 header row, 1 header column, 0 footer rows, and 6 total rows.",
+ "Thought": "The Table menu offers the requested counts. Apply all three, then check whether the existing last row became the footer.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":528},{\"id\":536},{\"id\":544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the header and footer counts and that the original last row remains the footer.",
+ "Comment": "Setting the header and footer counts."
+}

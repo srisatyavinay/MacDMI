@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is “Milestones.” Its Reflection checkbox is on and the reflection is visible beneath the shape. The Style inspector is open; text formatting and slideshow settings are not yet displayed.",
+ "Thought": "Reflection is confirmed. I’ll apply italic to the selected shape’s text, then inspect the screen before setting its size and slideshow options.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2119}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify italic formatting, set the selected text to 28 pt, then enable Loop slideshow and Restart show if idle and confirm the settings.",
+ "Comment": "Reflection is enabled; applying italic to the shape’s text."
+}

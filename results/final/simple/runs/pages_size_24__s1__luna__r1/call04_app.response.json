@@ -1,0 +1,19 @@
+{
+ "Observation": "The body text is active and a selection is visible across the text; the font size field currently shows 11 pt. The target sentence is on the second line.",
+ "Thought": "I’ll apply 24 pt to the current selection and inspect the result to confirm only the target paragraph changed.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the paragraph sizes on screen; if any other paragraph changed, correct the selection and restore those paragraphs.",
+ "Comment": "Applying 24 pt to the selected text."
+}

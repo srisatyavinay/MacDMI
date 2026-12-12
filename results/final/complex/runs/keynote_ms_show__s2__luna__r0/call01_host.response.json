@@ -1,0 +1,10 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation; the slide navigator shows slide 1, and the slide is selected for editing.",
+ "Thought": "The requested playback behavior and slide numbering can be configured within Keynote. Assign the full task, making clear that numbering should appear throughout the presentation.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, and restart when idle; show slide numbers on all slides.",
+ "Message": [
+  "Use Keynote’s presentation or document settings to configure automatic playback, looping, and restarting when idle.",
+  "Enable slide numbers across all slides, not just the currently selected slide."
+ ],
+ "Status": "ASSIGN"
+}

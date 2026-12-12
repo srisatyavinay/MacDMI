@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu remains open, showing fonts from Damascus through Helvetica Neue; Times New Roman is not visible yet.",
+ "Thought": "Continue scrolling down the open font list until Times New Roman appears, then select it and set italic and 14 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AE",
+   "Args": "{\"wheel_dist\":-10}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman from the font list, then apply italic and 14 pt. Verify the formatting on the selected paragraphs.",
+ "Comment": "Scrolling farther down the font menu."
+}

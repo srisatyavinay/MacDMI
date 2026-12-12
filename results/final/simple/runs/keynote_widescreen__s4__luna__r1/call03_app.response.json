@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is open and the slide-size control is available in the navigation forest as a popup button. The current slide appears to be in text-edit mode, but changing the document size is independent of that selection.",
+ "Thought": "Open the document’s slide-size popup directly. The similarly named Wide item under Change Theme could affect the theme instead, so use the dedicated slide-size control.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1412,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the slide-size options, choose Wide (16:9), then verify the slide dimensions changed.",
+ "Comment": "Opening the dedicated slide-size chooser."
+}

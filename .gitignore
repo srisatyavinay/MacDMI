@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Upstream DMI clone and extracted topologies (scripts/extract_upstream_topologies.py)
+docs/reference/
+
+# Embedding vectors for S4 retrieval (rebuilt from the topologies)
+.cache/
+
+# LaTeX build logs
+paper/report/*.log
+paper/report/*.blg
+paper/report/*.aux
+paper/report/*.out
+
+# macOS
+.DS_Store

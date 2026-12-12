@@ -1,0 +1,19 @@
+{
+ "Observation": "All four paragraphs remain selected, and the inspector shows Avenir Next Medium at 11 pt.",
+ "Thought": "Set the selected text’s font size to 13 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"13\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text shows 13 pt, then finish.",
+ "Comment": "Setting the font size to 13 pt."
+}

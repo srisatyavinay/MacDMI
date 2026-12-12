@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells C2:C6 are selected, and the Cell inspector shows Automatic data format.",
+ "Thought": "Choose Number from the data format menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set Number format, then apply bold, left alignment, and wrapping in the Text inspector.",
+ "Comment": "Opening the data format menu."
+}

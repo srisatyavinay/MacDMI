@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open near the T fonts; the two paragraphs remain selected.",
+ "Thought": "Times New Roman is just below the visible entries, so scroll slightly farther down.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AF",
+   "Args": "{\"wheel_dist\": -4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Continuing down the font list."
+}

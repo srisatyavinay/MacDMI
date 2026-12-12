@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is shown in Arrange with its width currently 200 pt; the text styling was applied in the previous step.",
+ "Thought": "Set the selected shape’s width field to 400 pt, then verify the resulting width on screen.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the Milestones shape is 400 pt wide, then finish.",
+ "Comment": "Setting the selected shape width to 400 pt."
+}

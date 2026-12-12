@@ -1,0 +1,14 @@
+{
+ "Observation": "The Keynote presentation is open, and the Document inspector tab is available. The navigation forest includes the slide-size aspect-ratio popup.",
+ "Thought": "Use the modeled slide-size popup, then inspect its options and choose Wide (16:9).",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1412}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) from the slide-size options, then verify the presentation size changed.",
+ "Comment": "Opening the slide-size selector."
+}

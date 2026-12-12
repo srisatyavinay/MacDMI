@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected and visibly rotated 30°. Its reflection is visible, and “Automatically play upon open” is on. The Document inspector is open, so the shape’s text size is not displayed.",
+ "Thought": "Leave rotation, reflection, and automatic playback unchanged. Switch to Format to inspect the selected shape’s Text controls, then confirm or set 36 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selected shape’s Text formatting controls. If its font size is not 36 pt, set it to 36 pt; confirm the displayed value before finishing.",
+ "Comment": "Opening Format to verify the Milestones text size."
+}

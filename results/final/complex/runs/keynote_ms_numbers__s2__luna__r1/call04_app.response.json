@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open with “Show Slide Numbers on All Slides” available. The selected shape’s opacity is already visibly set to 50%.",
+ "Thought": "Choose the slide-number command now, then open the Document inspector to enable looping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers were applied, then open the Document inspector and turn on Loop slideshow.",
+ "Comment": "Applying slide numbers to all slides."
+}

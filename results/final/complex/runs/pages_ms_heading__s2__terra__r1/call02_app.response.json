@@ -1,0 +1,14 @@
+{
+ "Observation": "The two words “Quarterly report” are selected, currently in Baskerville Regular at 11 pt.",
+ "Thought": "Choose the requested font family first, preserving the text selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Futura, then Medium Italic and 24 pt; verify the settings.",
+ "Comment": "Opening the font family menu."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows Slide Size set to Standard (4:3).",
+ "Thought": "The slide size menu is visible, but its options are not in the navigation forest. I’ll open it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9), then verify the setting.",
+ "Comment": "Opening the slide size menu."
+}

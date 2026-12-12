@@ -1,0 +1,14 @@
+{
+ "Observation": "The color preset palette is open while “Quarterly report” remains selected; the inspector shows Bold and 20 pt already applied. The palette includes a red 51 preset.",
+ "Thought": "Choose the vivid red 51 preset for the selected first line, then verify the result on screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that only “Quarterly report” is red, bold, and 20 pt; then finish.",
+ "Comment": "Applying the red text color."
+}

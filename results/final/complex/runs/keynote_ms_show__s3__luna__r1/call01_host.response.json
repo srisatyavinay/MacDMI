@@ -1,0 +1,7 @@
+{
+ "Observation": "Keynote is open with a one-slide presentation named “Roadmap.” The slide navigator shows a slide number, but slide numbers are not visibly displayed on the slide itself. No slideshow playback settings are currently open.",
+ "Thought": "The request can be completed in Keynote by changing presentation playback settings and enabling slide numbers throughout the deck.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, and restart when idle; show slide numbers on all slides.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

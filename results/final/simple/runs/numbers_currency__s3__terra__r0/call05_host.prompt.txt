@@ -1,0 +1,28 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the prices in column B (cells B2 and B3) as currency.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select the two adjacent price cells before applying the currency format. | Actions: click_input(E, {"button": "left"}) -> ok; keyboard_input(, {"keys": "shift+down"}) -> ok | Comment: Selecting B2 and B3.
+Step 3: Thought: Apply the Currency data format to the selected cells. | Actions: visit(, {"target_funcs": [{"id": 1719, "entry_ref_id": [6]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1719, "name": "Currency", "pressed": ["Cell", "", "Currency"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Currency"], "ok": true, "seconds": 3.0}], "dropped": [], "seconds": 3.0} | Comment: Applying currency formatting.
+Step 4: Thought: The requested currency formatting has been applied to both cells. | Actions: (no action) | Comment: Formatted B2 and B3 as currency.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

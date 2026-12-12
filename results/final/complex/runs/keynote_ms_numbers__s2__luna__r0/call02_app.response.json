@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is the blue “Milestones” rectangle. Its opacity is currently 100%; the selected object controls are open in the Style inspector.",
+ "Thought": "Set the selected shape’s opacity field to 50%, then inspect the result before moving on to the slide-wide settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"50%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape opacity, then turn on slide numbers for all slides and enable slideshow looping in Document settings.",
+ "Comment": "Setting the selected shape to 50% opacity."
+}

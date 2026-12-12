@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Rotate the selected shape to 30°, give it a reflection, make its text 36 pt, and have the presentation play automatically when it is opened.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Turn on reflection while the control is visible, then open Arrange to set the rotation. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok; click_input(H, {"button": "left", "double": false}) -> ok | Comment: Applying reflection and opening Arrange.
+Step 3: Thought: Set the rotation angle to 30°, commit it, then open Text to change the font size. | Actions: set_edit_text(AA, {"text": "30"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(G, {"button": "left", "double": false}) -> ok | Comment: Setting the shape rotation and opening its text controls.
+Step 4: Thought: Set the selected shape’s text size to 36 pt, commit it, then open Document settings to locate the automatic-play option. | Actions: set_edit_text(O, {"text": "36"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BB, {"button": "left", "double": false}) -> ok | Comment: Applying 36 pt text and opening Document settings.
+Step 5: Thought: Enable automatic playback on open, then verify the checkbox is on before finishing. | Actions: click_input(I, {"button": "left", "double": false}) -> ok | Comment: Turning on automatic playback when the presentation opens.
+Step 6: Thought: The requested changes have been applied, and the automatic-play setting is visibly enabled. I can finish. | Actions: (no action) | Comment: Rotated the shape to 30°, applied a reflection, set its text to 36 pt, and enabled automatic playback on open.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

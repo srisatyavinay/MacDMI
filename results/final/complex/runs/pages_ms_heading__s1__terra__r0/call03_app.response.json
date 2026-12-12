@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open near the G–K fonts; the text remains selected.",
+ "Thought": "Futura is just above the visible range, so scroll upward in the menu.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "B",
+   "Args": "{\"wheel_dist\": 4}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, choose Medium Italic, and set 24 pt.",
+ "Comment": "Navigating to Futura."
+}

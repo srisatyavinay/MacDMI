@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family chooser is open and currently scrolled around the G–K fonts; Georgia is not visible in the listed controls.",
+ "Thought": "Use type-to-select in the open font menu to jump to Georgia, then verify the result before setting weight and size.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"g\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia from the font menu. Set the selected heading to Bold and 28 pt, then open document settings and enable Facing Pages; verify the changes.",
+ "Comment": "Jumping to the Georgia font entry."
+}

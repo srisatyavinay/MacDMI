@@ -1,0 +1,10 @@
+{
+ "Observation": "Keynote is open with the blue “Milestones” shape selected on the slide. The right sidebar shows Style controls, including Reflection; Arrange and Text tabs are also visible.",
+ "Thought": "All requested changes can be made in Keynote. The selected shape is the target for rotation, reflection, and text formatting; automatic playback is a presentation-level setting.",
+ "CurrentSubtask": "Set the selected “Milestones” shape to a 30° rotation, enable its reflection, and set its text to 36 pt. Configure the presentation to play automatically when opened.",
+ "Message": [
+  "Use the Arrange controls for the selected shape’s rotation and the Style controls for Reflection; use the Text controls for font size.",
+  "After formatting the shape, locate the presentation’s playback settings and enable automatic playback when opened."
+ ],
+ "Status": "ASSIGN"
+}

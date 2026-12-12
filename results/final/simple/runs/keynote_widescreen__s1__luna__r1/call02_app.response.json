@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open with the Format inspector selected. The Document inspector tab is visible in the toolbar on the right.",
+ "Thought": "Slide size is a presentation-level setting, so open the Document inspector and locate the slide size control.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AT",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Document settings and choose the Wide (16:9) slide size.",
+ "Comment": "Opening presentation-level settings."
+}

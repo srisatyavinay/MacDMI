@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with one slide, and the Format sidebar is showing a selected shape.",
+ "Thought": "The requested playback and slide-number settings can be configured in Keynote.",
+ "CurrentSubtask": "Set the presentation to play automatically when opened, loop, and restart when idle, and show slide numbers on all slides.",
+ "Message": [
+  "Use the presentation’s document settings for playback options and slide numbering. Keep the existing idle restart interval unless a change is required."
+ ],
+ "Status": "ASSIGN"
+}

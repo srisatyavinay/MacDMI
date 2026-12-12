@@ -1,0 +1,11 @@
+{
+ "Observation": "Keynote is open with a single slide visible. A blue “Milestones” shape is selected, and its opacity currently reads 100%.",
+ "Thought": "The request involves slide-number display, slideshow playback settings, and the selected shape’s opacity. Assign all three changes to the Keynote AppAgent.",
+ "CurrentSubtask": "Show slide numbers on all slides, set the slideshow to loop, and make the selected shape 50% opaque.",
+ "Message": [
+  "Use the document or slide controls to enable slide numbers throughout the presentation, and the slideshow playback settings to enable looping.",
+  "In the selected shape’s Style inspector, change opacity from 100% to 50%.",
+  "Verify each setting after applying it."
+ ],
+ "Status": "ASSIGN"
+}

@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select only the first line in the body before changing its formatting, so the remaining paragraphs are unaffected. | Actions: select_lines(D, {"start": 1, "end": 1}) -> ok | Comment: Selecting only “Quarterly report.”
+Step 3: Thought: Set the selected line to 20 pt and turn bold on; then apply red text color and verify the result. | Actions: set_edit_text(O, {"text": "20 pt"}) -> ok; click_input(Q, {"button": "left", "double": false}) -> ok | Comment: Setting the selected line to 20 pt and bold.
+Step 4: Thought: Apply the red text-color preset to the selected line, then verify the displayed result. | Actions: visit(, {"target_funcs": [{"id": 455}]}) -> ok {"ok": true, "results": [], "dropped": [{"id": 455, "name": "red 51"}], "seconds": 0.0} | Comment: Applying the red text-color preset.
+Step 5: Thought: Open the text-color fill preset picker using its visible control, then select a red preset from the palette once it appears. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Opening the text-color preset palette.
+Step 6: Thought: Choose the red 51 preset, then inspect the resulting text color on screen before finishing. | Actions: click_input(K, {"button": "left", "double": false}) -> ok | Comment: Applying the red text-color preset.
+Step 7: Thought: The formatting is applied and visible on the selected first line, so the task is complete. | Actions: (no action) | Comment: Formatted only “Quarterly report” to 20 pt, bold, and red.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

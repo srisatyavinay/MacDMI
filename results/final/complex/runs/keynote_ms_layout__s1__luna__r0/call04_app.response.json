@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape is rotated to 30° and its reflection is visible beneath it. Arrange is open; the Text tab is available.",
+ "Thought": "The rotation and reflection are in place. Open Text controls to set the shape’s font size, then use Document settings to enable automatic playback.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text to 36 pt, then open Document settings and enable automatic playback when opened.",
+ "Comment": "Rotation and reflection confirmed; opening text formatting."
+}

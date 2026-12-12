@@ -1,0 +1,24 @@
+{
+ "Observation": "The second paragraph is visible on one line, and the font size is currently 11 pt.",
+ "Thought": "Select only the text of the second paragraph before changing its font size.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.181,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 24 pt and verify.",
+ "Comment": "Selecting the second paragraph."
+}

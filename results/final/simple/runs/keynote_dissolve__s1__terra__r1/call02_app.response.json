@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide is selected and its title is being edited. The first slide is visible in the navigator.",
+ "Thought": "Select the first slide and open the Animate inspector to configure its transition.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Dissolve transition and verify it.",
+ "Comment": "Opening transition settings for the first slide."
+}

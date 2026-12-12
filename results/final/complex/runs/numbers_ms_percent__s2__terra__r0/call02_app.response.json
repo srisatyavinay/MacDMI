@@ -1,0 +1,14 @@
+{
+ "Observation": "Margin cells E2:E6 are selected.",
+ "Thought": "Use the Cell inspector to change their number format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set percentage format, then italicize, center, and set 16 pt.",
+ "Comment": "Opening cell formatting."
+}

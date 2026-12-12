@@ -1,0 +1,14 @@
+{
+ "Observation": "The footer row count menu is open, and the header row and column counts both show 2.",
+ "Thought": "Select 1 to turn the existing last row into a footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the footer row and table contents.",
+ "Comment": "Setting one footer row."
+}

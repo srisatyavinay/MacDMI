@@ -1,0 +1,19 @@
+{
+ "Observation": "Document settings are open. “Loop slideshow” is off, and the selected Milestones shape appears translucent after the previous opacity change. Slide-number controls are not visible in this panel.",
+ "Thought": "Enable looping, then inspect Keynote’s View menu for the slide-number option. The opacity change was already applied in the previous step.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the View menu for a command to show slide numbers on all slides; enable it and verify the resulting settings.",
+ "Comment": "Enabled slideshow looping and opened View to locate slide-number settings."
+}

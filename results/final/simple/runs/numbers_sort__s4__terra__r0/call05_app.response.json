@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort inspector is open with Sort Entire Table selected, and the column menu lists Price.",
+ "Thought": "Choose Price as the sort key, then set descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the Price sort order to descending and apply it.",
+ "Comment": "Adding Price as the sort column."
+}

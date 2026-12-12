@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body contains four lines, with “Quarterly report” as the first line. The body text is available as control D, and the formatting controls show 11 pt, bold off, and a text color control.",
+ "Thought": "Select only the first line in the body before applying any formatting, as requested.",
+ "Actions": [
+  {
+   "Function": "select_lines",
+   "ControlLabel": "D",
+   "Args": "{\"start\":1,\"end\":1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the first line is selected, then set its font size to 20 pt, turn bold on, and apply red text color.",
+ "Comment": "Selecting the first line only."
+}

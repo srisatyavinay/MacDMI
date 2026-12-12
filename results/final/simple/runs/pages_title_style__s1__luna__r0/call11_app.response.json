@@ -1,0 +1,14 @@
+{
+ "Observation": "The Text Color palette is open, and the selected first line remains 20 pt and bold. Red swatches are visible, including “red 51” (K).",
+ "Thought": "Choose the stronger red swatch for the selected text, then verify the resulting color on the document.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that only “Quarterly report” is red while remaining lines are unchanged; then finish.",
+ "Comment": "Applying the red text color to the selected first line."
+}

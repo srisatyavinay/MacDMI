@@ -1,0 +1,24 @@
+{
+ "Observation": "The Document inspector is open. “Loop slideshow” and “Restart show if idle for” are both off; the selected Milestones shape remains visible on the slide.",
+ "Thought": "Enable both presentation settings, then return to the selected shape’s Text inspector to check and correct its font size to 28 pt while retaining italics.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify looping and restart-on-idle are enabled, then set the selected Milestones text to 28 pt and verify italics.",
+ "Comment": "Turning on loop and idle restart, then opening Format to finish the text formatting."
+}

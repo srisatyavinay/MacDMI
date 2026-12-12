@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line is “Next steps are listed below.” It is Baskerville Regular, 11 pt, with bold off.",
+ "Thought": "Apply Courier New, Bold, and 16 pt to the existing selection. Then inspect the facing-pages setting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":151},{\"id\":342},{\"id\":346,\"text\":\"16\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the formatting, then enable facing pages.",
+ "Comment": "Formatting the selected line."
+}

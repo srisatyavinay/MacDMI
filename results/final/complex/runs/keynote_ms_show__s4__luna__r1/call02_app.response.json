@@ -1,0 +1,14 @@
+{
+ "Observation": "A Keynote presentation is open with a slide object selected. The slideshow options are not visible; the Document tab is available in the inspector.",
+ "Thought": "I should inspect the presentation’s document settings to see which playback options are already enabled before changing any toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the slideshow settings and enable automatic play, looping, and restart when idle as needed; then enable slide numbers on all slides and verify the result.",
+ "Comment": "Opening the Document inspector to inspect slideshow settings."
+}

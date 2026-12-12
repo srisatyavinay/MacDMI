@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Quarterly report” line remains highlighted and is already 20 pt and bold. The text-color preset palette is open, with “red 51” visible as control K.",
+ "Thought": "Choose the standard red preset for the selected first line, then verify the result on the next screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the selected line has red text while remaining 20 pt and bold, then finish.",
+ "Comment": "Applying the red preset to the selected first line."
+}

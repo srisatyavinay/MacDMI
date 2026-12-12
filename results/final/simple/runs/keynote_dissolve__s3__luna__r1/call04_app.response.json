@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide 1 is selected and the Animate inspector is open on Transitions. It currently shows “No Transition Effect” with an “Add an Effect” button.",
+ "Thought": "Open the transition effects chooser, then select Dissolve from the available effects.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Dissolve from the transition effects menu and verify it appears on slide 1.",
+ "Comment": "Opening the transition effect chooser."
+}

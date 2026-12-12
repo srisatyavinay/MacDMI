@@ -1,0 +1,14 @@
+{
+ "Observation": "The only slide is selected. Slide Number is off and appears disabled in the slide inspector.",
+ "Thought": "The presentation-wide setting may be in the Document inspector, so inspect it again.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AG",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find the presentation-wide slide-number option; verify the shape settings.",
+ "Comment": "Checking document-wide settings."
+}

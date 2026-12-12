@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected and the Transitions inspector shows “No Transition Effect” with an Add an Effect button.",
+ "Thought": "Dissolve is available as a functional control in the navigation forest under Add an Effect. I’ll apply it directly using visit, then verify the resulting transition on screen.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1440,\"entry_ref_id\":[127]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the first slide now shows the Dissolve transition, then finish.",
+ "Comment": "Applying Dissolve to the selected first slide."
+}

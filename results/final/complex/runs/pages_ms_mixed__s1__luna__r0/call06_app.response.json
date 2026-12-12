@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted, and the Baskerville typeface menu is open with SemiBold available. The size control currently shows 11 pt.",
+ "Thought": "Choose SemiBold, then set the selected sentence’s size to 18 pt and enable facing pages in the View settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 18 pt. Then open View and turn on facing pages; verify the layout.",
+ "Comment": "Choosing SemiBold for the selected sentence."
+}

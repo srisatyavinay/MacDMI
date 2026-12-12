@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open. The selected shape visibly has height 250 pt and rotation 15°; the menu item “Show Slide Numbers on All Slides” is available.",
+ "Thought": "The shape adjustments took effect. I’ll enable slide numbers across all slides and then verify the menu closes and the slide reflects the change.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers were enabled on all slides, then finish.",
+ "Comment": "Enabling slide numbers on all slides."
+}

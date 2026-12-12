@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open, and Georgia is visible as control AD. The selected heading remains highlighted in the document.",
+ "Thought": "Choose Georgia, then set the selected heading to Bold and 28 pt using the Text inspector. After that, enable Facing Pages in document settings and verify it is on.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set Bold and 28 pt on the selected heading, then enable Facing Pages in the document settings and verify the change.",
+ "Comment": "Selecting Georgia for the heading."
+}

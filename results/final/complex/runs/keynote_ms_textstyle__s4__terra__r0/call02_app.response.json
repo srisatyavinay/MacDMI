@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected; it is currently 200 pt wide. The Style inspector is open.",
+ "Thought": "I need to inspect the current text formatting before changing the bold and italic toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the text formatting, set bold, italic and 40 pt, then set the width to 400 pt.",
+ "Comment": "Opening the shape’s text inspector."
+}

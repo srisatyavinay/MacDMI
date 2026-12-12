@@ -1,0 +1,14 @@
+{
+ "Observation": "The transition effect chooser is open. “Dissolve” appears under Recent Effects (B) and again in the effect list (F); no effect is selected yet.",
+ "Thought": "Select the visible Dissolve option to apply it to the currently selected first slide, then verify the transition setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the first slide's transition is set to Dissolve, then finish.",
+ "Comment": "Selecting Dissolve for slide 1."
+}

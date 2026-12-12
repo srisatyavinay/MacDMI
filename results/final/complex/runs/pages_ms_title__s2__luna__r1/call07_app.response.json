@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected heading is now in Georgia. Its typeface is Regular, size 11 pt, and bold is off; the Text inspector is open.",
+ "Thought": "Set bold and 28 pt using the visible controls, then open the document settings to enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"28 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify bold and 28 pt took effect, then open Document settings, enable Facing Pages, and verify it is on.",
+ "Comment": "Applying bold and 28 pt to the selected heading."
+}

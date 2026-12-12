@@ -1,0 +1,14 @@
+{
+ "Observation": "Price cells D2:D6 are selected.",
+ "Thought": "Use the Cell inspector to set the data format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set currency, then apply bold, right alignment, and 14 pt in the Text inspector.",
+ "Comment": "Opening cell formatting."
+}

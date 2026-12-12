@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide, “Project update,” is selected.",
+ "Thought": "Open the Animate inspector to access slide transitions.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Dissolve transition and verify it.",
+ "Comment": "Opening transition settings for the first slide."
+}

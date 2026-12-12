@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide's title “Timeline” is selected. The Text inspector shows its font size as 80 pt and italic is off.",
+ "Thought": "Set the selected title's size to 60 pt and turn on italic.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "N",
+   "Args": "{\"text\":\"60 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the title is 60 pt and italic, then finish.",
+ "Comment": "Applying 60 pt and italic formatting to the selected title."
+}

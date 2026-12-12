@@ -1,0 +1,14 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. The Text inspector shows Helvetica Neue Regular at 11 pt; Facing Pages is in the Document inspector.",
+ "Thought": "I’ll change the selected text’s font family first, then inspect the available typefaces and set the size. I’ll turn on Facing Pages afterward.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Baskerville, set the typeface to SemiBold (or the closest available semibold weight), set 18 pt, then open Document settings and enable Facing Pages.",
+ "Comment": "Opening the font-family selector for the selected sentence."
+}

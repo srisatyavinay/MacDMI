@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide inspector shows Slide Number off, and the Edit Slide Layout button is visible.",
+ "Thought": "The slide-number checkbox appears disabled, so inspect the slide layout for its placeholder.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the slide-number placeholder in the layout, then show the number on the slide.",
+ "Comment": "Opening the slide layout editor."
+}

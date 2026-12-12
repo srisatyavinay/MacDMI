@@ -1,0 +1,14 @@
+{
+ "Observation": "The second paragraph is selected, and the font size is currently 11 pt.",
+ "Thought": "Set the selected text’s font size to 24 pt using the font size field.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":346,\"text\":\"24\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraph is 24 pt.",
+ "Comment": "Applying 24 pt to the selected paragraph."
+}

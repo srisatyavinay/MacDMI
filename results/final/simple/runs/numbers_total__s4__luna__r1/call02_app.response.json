@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a header row and two data rows, with the last row containing Book, 12, and 1. Cell C3 is selected.",
+ "Thought": "Insert a row below the last table row, then enter the label and sum formula in the new bottom row.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":522}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the inserted row, then enter “Total” in column A and a formula in column B summing the price cells above it.",
+ "Comment": "Adding a row below the current last row."
+}

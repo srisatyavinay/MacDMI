@@ -1,0 +1,14 @@
+{
+ "Observation": "The header-row count menu is open. The option “2” is visible as control C.",
+ "Thought": "Select 2 header rows, then inspect the table controls to set the header columns and footer row count.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set header columns to 2 and footer rows to 1 (the last row), then verify the table settings.",
+ "Comment": "Setting the header-row count to 2."
+}

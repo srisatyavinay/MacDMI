@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price header cell B1 is selected, and the Format sidebar is open. The Organize sidebar tab is visible.",
+ "Thought": "Open Organize to find the table sorting controls, then sort by Price in descending order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BZ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Organize sidebar for sort controls and set Price to descending/highest to lowest. Verify the row order afterward.",
+ "Comment": "Opening the Organize sidebar."
+}

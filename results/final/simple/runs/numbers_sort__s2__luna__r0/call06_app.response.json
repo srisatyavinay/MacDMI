@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort pane is open with Price selected as the sort key. The order is still Ascending, and Sort Now is available.",
+ "Thought": "Set the Price sort order to descending, then apply the sort and verify the row order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Z",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the descending option, click Sort Now, and verify that Book (Price 12) appears above Pen (Price 2.5).",
+ "Comment": "Opening the sort order choices for Price."
+}

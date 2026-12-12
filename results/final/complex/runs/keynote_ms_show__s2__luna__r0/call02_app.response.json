@@ -1,0 +1,14 @@
+{
+ "Observation": "Keynote is open on a slide with the Format sidebar shown. The Document settings tab is available, and the Slide menu can be used to show slide numbers on all slides.",
+ "Thought": "I’ll open the document settings to configure automatic playback, looping, and idle restart, then enable slide numbers for all slides from the Slide menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set play automatically upon open, looping, and restart if idle in Document settings. Then use the Slide menu to show slide numbers on all slides and verify the settings.",
+ "Comment": "Opening the presentation’s Document settings."
+}

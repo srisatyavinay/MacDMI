@@ -1,0 +1,14 @@
+{
+ "Observation": "The only slide is selected. Slide Number is off and appears disabled; looping was enabled earlier. The blue Milestones shape is visible.",
+ "Thought": "First set the requested shape opacity, then resolve slide numbering.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the shape opacity to 50%, then enable slide numbers.",
+ "Comment": "Selecting the Milestones shape."
+}

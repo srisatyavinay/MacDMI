@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B6 are selected, and the table currently has no footer rows.",
+ "Thought": "Convert the last row to a footer first, then apply formatting to the full range so B6 retains it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set one footer row, reselect B2:B6, and apply bold, 14 pt, and wrapping.",
+ "Comment": "Opening the footer row count menu."
+}

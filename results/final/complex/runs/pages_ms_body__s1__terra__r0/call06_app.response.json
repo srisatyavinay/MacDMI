@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected paragraphs remain highlighted, and Times New Roman is visible in the font menu.",
+ "Thought": "Select the requested font family, then adjust the style and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AC",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font style to Italic and size to 14 pt, then verify.",
+ "Comment": "Applying Times New Roman to the selection."
+}

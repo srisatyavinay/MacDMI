@@ -1,0 +1,19 @@
+{
+ "Observation": "The document contains four paragraphs in the Body text area; the font inspector currently shows Helvetica Neue Regular, 11 pt.",
+ "Thought": "I should select the document text before applying the formatting. I’ll focus the Body area and select all its text, then set the font family, typeface, and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to Avenir Next Medium at 13 pt, then verify the resulting formatting.",
+ "Comment": "Selecting all text in the body before applying the requested font."
+}

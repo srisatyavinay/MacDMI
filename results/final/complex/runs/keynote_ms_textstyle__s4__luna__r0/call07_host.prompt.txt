@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the text in the selected shape bold and italic at 40 pt, and make the shape 400 pt wide.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: First open the Text tab to inspect the text formatting controls and determine whether bold or italic are already enabled before changing them. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Opening text formatting controls for the selected shape.
+Step 3: Thought: I should locate the actual text-formatting font-size control in Keynote’s navigation forest before applying the changes. The currently visible bold and italic controls are also available directly, and the width control is available through the Layout inspector. | Actions: search_controls(, {"query": "Font size text formatting set selected text font size"}) -> ok {"ok": true, "query": "Font size text formatting set selected text font size", "hits": [2116, 2117, 2114, 578, 2115, 587, 588, 584, 2099, 583]} | Comment: Finding the text font-size control before changing the selected shape.
+Step 4: Thought: Set bold and italic on, enter 40 pt for the font size, and set the object width to 400 pt using the corresponding functional controls. | Actions: visit(, {"target_funcs": [{"id": 2118, "entry_ref_id": [4]}, {"id": 2119, "entry_ref_id": [4]}, {"id": 2116, "text": "40 pt", "entry_ref_id": [4]}, {"id": 207) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2118, "name": "bold", "pressed": ["bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "bold"], "ok": true, "seconds": 1.53}, {"index": 1, "kind": "control", "id": 2119, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 1.53}, {"index": 2, "kin | Comment: Applying the requested text formatting and width.
+Step 5: Thought: The prior formatting action was issued, but I should inspect the Text tab to verify the size is 40 pt before finishing. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Opening Text inspector to verify the applied font size.
+Step 6: Thought: The requested text formatting and shape width are all confirmed in the current screen. | Actions: (no action) | Comment: Confirmed bold italic text at 40 pt and a 400 pt shape width.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

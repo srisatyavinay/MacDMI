@@ -1,0 +1,14 @@
+{
+ "Observation": "The first slide is selected, and the Transitions inspector shows no transition effect.",
+ "Thought": "The queried Dissolve item belongs to object builds, so I will open the slide transition picker instead.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Dissolve from the transition picker and verify it.",
+ "Comment": "Opening the slide transition picker."
+}

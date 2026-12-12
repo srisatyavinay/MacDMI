@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector is open, and Facing Pages is currently off. The selected heading remains visible on the page.",
+ "Thought": "Enable the Facing Pages checkbox, then verify that it is on in the resulting screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Facing Pages is enabled, then finish.",
+ "Comment": "Turning on Facing Pages for the document."
+}

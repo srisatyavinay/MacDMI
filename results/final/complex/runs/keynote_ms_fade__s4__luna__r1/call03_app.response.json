@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape's opacity field now shows 40%, confirming that change. The Format inspector is still on Style; Arrange is available as a visible tab.",
+ "Thought": "I should open Arrange to set the shape's rotation and height, then enable slide numbers for all slides through the presentation-wide Slide menu command.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "H",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Set rotation to 15° and height to 250 pt in Arrange. (2) Enable slide numbers on all slides. (3) Verify the resulting settings.",
+ "Comment": "Opacity is confirmed at 40%; opening Arrange for shape dimensions."
+}

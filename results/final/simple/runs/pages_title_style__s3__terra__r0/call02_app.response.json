@@ -1,0 +1,14 @@
+{
+ "Observation": "The document contains “Quarterly report” as the first line, followed by three other paragraphs.",
+ "Thought": "Select only the first line before applying the requested character formatting.",
+ "Actions": [
+  {
+   "Function": "select_lines",
+   "ControlLabel": "D",
+   "Args": "{\"start\":1,\"end\":1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply 20 pt, bold, and red to the selected line, then verify.",
+ "Comment": "Selecting the first line."
+}

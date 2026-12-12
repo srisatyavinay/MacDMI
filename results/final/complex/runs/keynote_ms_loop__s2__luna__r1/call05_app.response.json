@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected. Its text controls show 28 pt and italic on, and a reflection is visible beneath the shape. The slideshow settings are not currently displayed, so I can’t verify the loop and idle-restart options yet.",
+ "Thought": "The previous step’s clicks on the slideshow checkboxes are not enough to confirm they are enabled. Open Document settings and inspect their current values before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that Loop slideshow and Restart show if idle are both enabled; enable either if needed, then finish.",
+ "Comment": "Verifying the slideshow settings."
+}

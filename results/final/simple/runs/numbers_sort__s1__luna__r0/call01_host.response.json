@@ -1,0 +1,7 @@
+{
+ "Observation": "Numbers shows a table with Item, Price, and Qty columns. The data rows are Pen (2.5, Qty 4) and Book (12, Qty 1).",
+ "Thought": "Sort the table by the Price column in descending order so the highest price appears first, keeping each row’s values together.",
+ "CurrentSubtask": "Sort the table rows by Price, from highest to lowest.",
+ "Message": [],
+ "Status": "ASSIGN"
+}

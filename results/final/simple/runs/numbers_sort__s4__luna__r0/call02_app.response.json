@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has one header row (Item, Price, Qty) and two data rows: Pen at 2.5 and Book at 12. The Price header is visible; the Format sidebar is open.",
+ "Thought": "I’ll select the Price header and use its sorting controls, keeping the single header row excluded from sorting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Organize sorting controls for Price, sort descending, and verify the data order while the header remains at the top.",
+ "Comment": "Selecting the Price header before configuring the sort."
+}

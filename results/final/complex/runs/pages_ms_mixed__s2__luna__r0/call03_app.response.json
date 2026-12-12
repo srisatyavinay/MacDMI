@@ -1,0 +1,19 @@
+{
+ "Observation": "The font-family menu is open and currently scrolled around G–K; the selected sentence remains highlighted in the document.",
+ "Thought": "Baskerville is earlier in the alphabet and isn’t currently visible. I’ll use the menu’s type-to-select behavior to jump to Baskerville, then choose its SemiBold face and set the size.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Baskerville\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Baskerville SemiBold, set the selected sentence to 18 pt, then turn on Facing Pages in the Document inspector and verify the result.",
+ "Comment": "Jumping to and selecting Baskerville in the font menu."
+}

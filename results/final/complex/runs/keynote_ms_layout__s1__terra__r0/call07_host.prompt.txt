@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Rotate the selected shape to 30°, give it a reflection, make its text 36 pt, and have the presentation play automatically when it is opened.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enable reflection, then open the Arrange inspector to set rotation. | Actions: click_input(Z, {"button": "left"}) -> ok; click_input(H, {"button": "left"}) -> ok | Comment: Enabling reflection and opening arrangement settings.
+Step 3: Thought: Set the angle to 30°, then open the Text inspector. | Actions: set_edit_text(AA, {"text": "30"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(G, {"button": "left"}) -> ok | Comment: Reflection is enabled; setting rotation and opening text settings.
+Step 4: Thought: Set the selected shape’s font size to 36 pt, then open document settings. | Actions: set_edit_text(O, {"text": "36"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BB, {"button": "left"}) -> ok | Comment: Setting the text size and opening document settings.
+Step 5: Thought: Enable automatic playback when the presentation opens. | Actions: click_input(I, {"button": "left"}) -> ok | Comment: Enabling automatic playback on open.
+Step 6: Thought: All requested changes have been applied. | Actions: (no action) | Comment: Updated the shape’s rotation, reflection, and text size, and enabled automatic playback on open.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

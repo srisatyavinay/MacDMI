@@ -1,0 +1,10 @@
+{
+ "Observation": "The sentence “Sales grew in every region this quarter.” is selected. The Text sidebar is open and shows Helvetica Neue, Regular, and 11 pt. The document is displayed as a single page.",
+ "Thought": "The selected sentence needs its font family, weight, and size changed; facing pages also needs to be enabled for the document.",
+ "CurrentSubtask": "Set the selected sentence to Baskerville SemiBold at 18 pt, then turn on facing pages.",
+ "Message": [
+  "Use the Text sidebar’s font controls for the selected sentence.",
+  "Look in the document or view settings for the facing-pages option."
+ ],
+ "Status": "ASSIGN"
+}

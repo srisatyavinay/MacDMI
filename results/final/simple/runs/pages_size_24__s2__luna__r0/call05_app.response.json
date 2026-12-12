@@ -1,0 +1,14 @@
+{
+ "Observation": "Find & Replace is open with the exact sentence in the search field, and a Recent Searches dropdown is displayed.",
+ "Thought": "The sentence is already entered. I’ll press Return to run the search, then inspect the document selection before changing its font size.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check whether the exact sentence is selected in the document; if so, set its font size to 24 pt and verify the result.",
+ "Comment": "Running the exact-sentence search."
+}

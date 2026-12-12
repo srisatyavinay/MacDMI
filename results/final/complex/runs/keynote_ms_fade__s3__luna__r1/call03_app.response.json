@@ -1,0 +1,19 @@
+{
+ "Observation": "The blue “Milestones” shape remains selected in the Arrange inspector. Its height is 120 pt and angle is 0°; the opacity was set to 40% in the previous step.",
+ "Thought": "Set the selected shape’s height and rotation using the Arrange inspector fields, then enable slide numbers across the presentation.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "Q",
+   "Args": "{\"text\":\"250 pt\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"15°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape height and angle, then enable Show Slide Numbers on All Slides.",
+ "Comment": "Entering 250 pt for height and 15° for rotation."
+}

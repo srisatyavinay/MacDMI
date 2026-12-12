@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a new row at the bottom of the table with 'Total' in column A and, in column B, a formula that sums the prices above it.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Add one row through the table's row-count field, then enter Total in A4 and a SUM formula in B4. | Actions: set_edit_text(AK, {"text": "4"}) -> ok | Comment: Increasing the table to four rows to create a bottom row.
+Step 3: Thought: Enter “Total” in A4 first, then check the updated table before adding the SUM formula in B4. | Actions: click_input(J, {"button": "left", "double": false}) -> ok; type_text(, {"text": "Total"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Adding the Total label in column A.
+Step 4: Thought: Enter a SUM formula in the bottom row's Price cell, summing the prices above. | Actions: click_input(K, {"button": "left", "double": false}) -> ok; type_text(, {"text": "=SUM(B2:B3)"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Entering the sum of the prices above in B4.
+Step 5: Thought: The requested label and sum formula are present and the formula result is visible, so the task is complete. | Actions: (no action) | Comment: Added the Total row label and a formula in B4 summing the prices above.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

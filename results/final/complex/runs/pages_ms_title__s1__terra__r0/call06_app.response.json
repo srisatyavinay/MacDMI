@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected heading is Georgia Bold, 28 pt.",
+ "Thought": "Open the Document inspector to find the facing-pages setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable facing pages and verify the setting.",
+ "Comment": "Heading formatting is complete; opening document settings."
+}

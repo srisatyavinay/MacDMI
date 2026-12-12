@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the text in the selected shape bold and italic at 40 pt, and make the shape 400 pt wide.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I can set the text size and shape width through the inspector controls, then inspect the bold and italic states. | Actions: visit(, {"target_funcs": [{"id": 2116, "entry_ref_id": [4], "text": "40"}, {"id": 2072, "entry_ref_id": [5], "text": "400"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 2116, "name": "Font size", "pressed": ["Text", "Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 3.01}, {"index": 1, "kind": "edit", "id": 2072, "name": "", "pressed": ["Arrange", ""], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Arrange", ""], "ok": true, "seconds": 2.97}], "dr | Comment: Setting the font size and shape width.
+Step 3: Thought: I need to inspect the bold and italic states before changing them. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Opening text formatting controls.
+Step 4: Thought: Turn on both text style controls. | Actions: visit(, {"target_funcs": [{"id": 2118, "entry_ref_id": [4]}, {"id": 2119, "entry_ref_id": [4]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2118, "name": "bold", "pressed": ["bold"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "bold"], "ok": true, "seconds": 1.53}, {"index": 1, "kind": "control", "id": 2119, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 1.54}], "dropped": [], " | Comment: Applying bold and italic.
+Step 5: Thought: All requested formatting is confirmed. | Actions: (no action) | Comment: Set the shape to 400 pt wide and its text to bold italic at 40 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

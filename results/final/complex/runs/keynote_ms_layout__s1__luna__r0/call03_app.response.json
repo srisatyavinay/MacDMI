@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is selected and the Arrange panel is open. Reflection appears enabled, and the angle field currently shows 0°.",
+ "Thought": "Set the selected shape’s angle to 30° first, then check the result before changing its text formatting.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AA",
+   "Args": "{\"text\":\"30°\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the rotation, set the shape text to 36 pt, then enable automatic playback in the presentation’s playback settings.",
+ "Comment": "Setting the shape’s rotation to 30°."
+}

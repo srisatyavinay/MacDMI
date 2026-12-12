@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected and its control value shows Rotation Angle: 30 degrees. Its reflection is visible beneath it, and Automatically play upon open is checked. The Text inspector can now be accessed for the font-size setting.",
+ "Thought": "The previous attempt to set the text size failed because the shape was not selected. It has been reselected, so I’ll set the font size to 36 pt through the Text inspector and then verify the result.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2116,\"entry_ref_id\":[4],\"text\":\"36\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that the Milestones text is set to 36 pt; then finish.",
+ "Comment": "Setting the selected shape’s text size to 36 pt."
+}

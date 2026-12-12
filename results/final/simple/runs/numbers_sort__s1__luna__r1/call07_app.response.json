@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open with Price selected as the sort column. The order is currently Ascending, and the Sort Now button is available.",
+ "Thought": "Change the sort order to descending, then apply the sort and verify the table order.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AA",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the descending order, click Sort Now, and confirm that the table rows are ordered by Price from highest to lowest.",
+ "Comment": "Opening the sort-order menu."
+}

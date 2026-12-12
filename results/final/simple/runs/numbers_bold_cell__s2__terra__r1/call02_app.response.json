@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2, containing 4, is selected.",
+ "Thought": "The Text inspector will show whether bold is already enabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "V",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable bold if needed, then verify it.",
+ "Comment": "Opening text formatting for the selected cell."
+}

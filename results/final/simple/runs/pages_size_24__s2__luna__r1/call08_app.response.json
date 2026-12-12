@@ -1,0 +1,24 @@
+{
+ "Observation": "The document is visible with the target sentence on its own line. No text is currently selected, and the font size field shows 11 pt.",
+ "Thought": "I’ll select only the target sentence by clicking its line and extending the selection from the line start to its end, then set its size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.2,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"home\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+end\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the selection, apply 24 pt to the selected target sentence, and verify the result.",
+ "Comment": "Selecting the target sentence precisely before applying formatting."
+}

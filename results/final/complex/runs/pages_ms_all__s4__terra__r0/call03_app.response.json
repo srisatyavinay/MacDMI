@@ -1,0 +1,14 @@
+{
+ "Observation": "All 17 words of the document body are selected. The current font is Helvetica Neue Regular at 11 pt.",
+ "Thought": "Apply the requested font family and typeface to the selection, then set the size.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\": [{\"id\": 114}, {\"id\": 340}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the size to 13 pt and verify all three settings.",
+ "Comment": "Applying Avenir Next Medium to the selected text."
+}

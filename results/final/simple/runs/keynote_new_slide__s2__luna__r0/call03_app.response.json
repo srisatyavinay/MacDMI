@@ -1,0 +1,14 @@
+{
+ "Observation": "The Add a Slide layout chooser is open, and the Blank layout is visible as control N.",
+ "Thought": "Click Blank to append a new slide without adding placeholder content.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the new slide was added at the end of the presentation, then finish.",
+ "Comment": "Selecting the Blank layout for the new slide."
+}

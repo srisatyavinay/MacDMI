@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Units cells (C2:C6) are still selected. The Text formatting sidebar is open; bold is off, left alignment is off, and Wrap text in cell is off.",
+ "Thought": "Apply the three requested text settings to the selected Units range.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BO",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that bold, left alignment, and text wrapping are enabled for the selected Units cells, then finish.",
+ "Comment": "Enabling bold, left alignment, and text wrapping."
+}

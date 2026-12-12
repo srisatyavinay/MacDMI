@@ -1,0 +1,19 @@
+{
+ "Observation": "Slide 2 is active and the title text “Timeline” is visible with an insertion caret at its end. The title text control is available, and the Text inspector tab is visible.",
+ "Thought": "Select all of the title text in the active text field, then open the Text inspector to access italic and font-size controls.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Use the Text inspector to italicize the selected title and set its size to 60 pt, then verify the result on slide 2.",
+ "Comment": "Selecting the title text and opening text-format options."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has three rows, with prices 2.5 and 12 in B2:B3. The Table inspector shows a Rows field set to 3.",
+ "Thought": "Increase the table to four rows, then enter Total in A4 and a SUM formula over the prices above in B4.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AK",
+   "Args": "{\"text\":\"4\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the updated table, then enter Total in the new bottom row and a formula in column B that sums the prices above it.",
+ "Comment": "Adding a fourth row to the table."
+}

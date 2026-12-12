@@ -1,0 +1,14 @@
+{
+ "Observation": "The Help menu is open, and the slide-level Slide Number checkbox remains unchecked.",
+ "Thought": "Search the Help menu for a presentation-wide slide-number command.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "A",
+   "Args": "{\"text\":\"slide numbers\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the search results and enable slide numbers.",
+ "Comment": "Searching for the slide-number command."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The body contains four paragraphs, with “Quarterly report” as the first paragraph. The insertion point is at the end of the body and no text is selected.",
+ "Thought": "Select only the first paragraph so formatting applies to the entire “Quarterly report” line and not the rest of the document.",
+ "Actions": [
+  {
+   "Function": "select_paragraphs",
+   "ControlLabel": "D",
+   "Args": "{\"start\":1,\"end\":1}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selection to 20 pt, bold, and red, then verify the formatting.",
+ "Comment": "Selecting the complete first line."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a header and two data rows, and the Table inspector shows 3 rows total. The visible rows field can increase the table to 4 rows.",
+ "Thought": "Add one row through the table's row-count field, then enter Total in A4 and a SUM formula in B4.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AK",
+   "Args": "{\"text\":\"4\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the fourth row appears. Enter “Total” in A4 and a formula summing the prices above it in B4.",
+ "Comment": "Increasing the table to four rows to create a bottom row."
+}

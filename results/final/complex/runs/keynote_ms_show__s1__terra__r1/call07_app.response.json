@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide, and its Slide Number checkbox is currently off. Playback settings were enabled earlier.",
+ "Thought": "The previous click left slide numbering off, so turn it on and verify.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that slide numbering is enabled.",
+ "Comment": "Turning slide numbering on for the slide."
+}

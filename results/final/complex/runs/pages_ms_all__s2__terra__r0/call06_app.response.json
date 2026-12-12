@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text is selected, Avenir Next is applied, and the typeface menu is open.",
+ "Thought": "Select Medium, then set the font size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the size to 13 pt and verify.",
+ "Comment": "Applying the Medium typeface."
+}

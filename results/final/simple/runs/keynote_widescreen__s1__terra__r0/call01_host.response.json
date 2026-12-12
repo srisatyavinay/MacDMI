@@ -1,0 +1,7 @@
+{
+ "Observation": "A Keynote presentation with two slides is open, and the current slide appears to use a standard 4:3 aspect ratio.",
+ "Thought": "The slide size is a presentation-wide document setting.",
+ "CurrentSubtask": "Change the presentation’s slide size to Wide (16:9).",
+ "Message": [],
+ "Status": "ASSIGN"
+}

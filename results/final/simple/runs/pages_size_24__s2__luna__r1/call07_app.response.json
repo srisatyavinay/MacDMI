@@ -1,0 +1,19 @@
+{
+ "Observation": "The screenshot shows 24 pt applied to only part of the target sentence and to following paragraphs; the inspector reports mixed formatting. The target sentence is visible on the second text line.",
+ "Thought": "I should undo the last formatting change, then select the target paragraph directly by triple-clicking within its visible line. I’ll verify the selection before applying the size again.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+z\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.2,\"y\":0.203,\"button\":\"left\",\"double\":true}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect whether only the target paragraph is selected. If so, set the font size to 24 pt and verify the result.",
+ "Comment": "Undoing the broad formatting and selecting the target paragraph directly."
+}

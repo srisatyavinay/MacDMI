@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence remains highlighted. The font menu is open with Baskerville options; SemiBold is visible as control C. The inspector shows 18 pt.",
+ "Thought": "Select SemiBold for the highlighted sentence. Facing Pages was already turned on in the previous step.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the sentence uses Baskerville SemiBold at 18 pt and Facing Pages is enabled.",
+ "Comment": "Applying Baskerville SemiBold to the selected sentence."
+}

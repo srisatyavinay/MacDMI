@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected “Milestones” shape is still visible at 30°, while the Document inspector is open. The history indicates its text size was set and confirmed as 36 pt, but that value is not visible in the current inspector.",
+ "Thought": "To verify the font size from the current screen rather than rely only on history, I’ll open the Format inspector for the selected shape and inspect its text settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AH",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the selected shape’s Text settings; if the font size is not 36 pt, set it to 36 pt, then verify the result.",
+ "Comment": "Opening the Format inspector to verify the selected shape’s text size."
+}

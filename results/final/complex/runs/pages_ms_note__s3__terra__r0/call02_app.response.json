@@ -1,0 +1,14 @@
+{
+ "Observation": "The line “Next steps are listed below.” is selected; its font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "I will locate Courier New in the font-family menu while preserving the selection.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Courier New Bold at 16 pt, then enable facing pages.",
+ "Comment": "Locating the requested font."
+}

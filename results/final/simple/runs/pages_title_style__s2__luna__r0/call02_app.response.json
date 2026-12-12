@@ -1,0 +1,24 @@
+{
+ "Observation": "The document body is visible with “Quarterly report” as the first line, and the Text inspector is open. No text is selected yet.",
+ "Thought": "I’ll place the insertion point in the first line and select just that line’s text, then apply the requested formatting to the selection.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.15,\"y\":0.173,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selection to 20 pt, enable bold, choose red text color, then verify the result.",
+ "Comment": "Selecting only “Quarterly report” in the first line."
+}

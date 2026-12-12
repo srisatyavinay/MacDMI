@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide. Its Slide Number checkbox remains off after the earlier attempt.",
+ "Thought": "The slide layout may need a slide-number placeholder enabled before the slide can show it. Open the layout editor.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "R",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable slide numbers in the layout, then return to the slide and verify.",
+ "Comment": "Inspecting the slide layout’s number placeholder."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B6 in the Region column are selected. The table currently has no footer rows.",
+ "Thought": "Inspect the selected cells’ text formatting before changing any toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AW",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set bold, 14 pt and wrapping for the selection, then set one footer row.",
+ "Comment": "Inspecting the selected Region cells’ formatting."
+}

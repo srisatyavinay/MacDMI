@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide menu is open with “Show Slide Numbers on All Slides” available. Loop slideshow remains visibly checked in the Document inspector.",
+ "Thought": "Click the slide-number command to enable numbering throughout the presentation, then verify the result on screen.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify slide numbers are shown on all slides; confirm looping and the shape’s 50% opacity remain set, then finish.",
+ "Comment": "Applying slide numbers across all slides."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The single slide is selected. Its Slide Number checkbox is off; the shape is visibly rotated 15°.",
+ "Thought": "The presentation has one slide, so enabling its slide-number checkbox covers all existing slides. I’ll try the checkbox again now that the layout was edited.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slide number and the shape’s settings.",
+ "Comment": "Enabling the slide number on the existing slide."
+}

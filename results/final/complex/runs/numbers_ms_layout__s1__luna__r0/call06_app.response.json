@@ -1,0 +1,14 @@
+{
+ "Observation": "The table inspector shows Header row count 2, Header column count 2, and Footer row count 0. The table has six rows, so setting the footer count to 1 will make the last row the footer.",
+ "Thought": "The two requested header settings are already applied. I’ll open the footer-row count menu and choose one footer row.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BJ",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose 1 in the footer-row count menu, then verify the footer count is 1.",
+ "Comment": "Opening the footer-row count menu."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation is still showing the Format inspector. The earlier visit failed because the slide-size control is in a shared Document-inspector subtree.",
+ "Thought": "Retry the modeled slide-size control with the required reference into the Document inspector subtree.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1412,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Wide (16:9) in the slide-size selector, then verify the presentation changed to that size.",
+ "Comment": "Retrying access to the slide-size selector using its shared-subtree reference."
+}

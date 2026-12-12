@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line now visibly uses Courier New Bold at 16 pt. The Document settings sidebar is not open yet; the Document tab is available.",
+ "Thought": "The font family, bold style, and 16 pt size are confirmed. I’ll open Document settings to enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find the Facing Pages checkbox in Document settings, turn it on, and verify it is enabled.",
+ "Comment": "Opening Document settings."
+}

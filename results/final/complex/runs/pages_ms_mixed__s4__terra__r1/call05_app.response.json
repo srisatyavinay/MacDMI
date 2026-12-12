@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is Baskerville at 18 pt. The open typeface menu offers SemiBold.",
+ "Thought": "Choose the requested typeface, then inspect the facing-pages setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Turn on facing pages and verify the result.",
+ "Comment": "Applying SemiBold to the selected sentence."
+}

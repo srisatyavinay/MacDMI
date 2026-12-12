@@ -1,0 +1,14 @@
+{
+ "Observation": "Only the second paragraph is selected, and the font size field shows 11 pt.",
+ "Thought": "Set the selected text’s font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected paragraph is 24 pt.",
+ "Comment": "Applying 24 pt to the selected paragraph."
+}

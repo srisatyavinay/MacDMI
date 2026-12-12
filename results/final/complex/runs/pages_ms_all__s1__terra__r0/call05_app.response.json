@@ -1,0 +1,14 @@
+{
+ "Observation": "All document text remains selected, and the font family is Avenir Next. The current typeface is Regular and the size is 11 pt.",
+ "Thought": "Choose Medium from the typeface menu, then change the size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Medium, set the size to 13 pt, and verify.",
+ "Comment": "Opening the typeface menu."
+}

@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Format the selected units as numbers, make them bold, align them to the left, and wrap the text in the cells.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I need to apply number formatting and cell text options to the selected range. The retrieved options include bold, left alignment, and wrap text controls, but there is no clear number-format selector yet. I’ll search specifically for the cell data format control first. | Actions: search_controls(, {"query": "Cell data format number format popup"}) -> ok {"ok": true, "query": "Cell data format number format popup", "hits": [1734, 1733, 1732, 701, 1739, 756, 1738, 1718, 765, 838]} | Comment: Looking up the correct cell number-format control.
+Step 3: Thought: Set the selected range's data format to Number first. Then I’ll inspect the Cell formatting controls before changing bold, alignment, and wrapping so I don’t toggle an option that is already set. | Actions: visit(, {"target_funcs": [{"id": 1718, "entry_ref_id": [6]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1718, "name": "Number", "pressed": ["Cell", "", "Number"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Cell", "", "Number"], "ok": true, "seconds": 3.01}], "dropped": [], "seconds": 3.01} | Comment: Applying Number format to the selected Units cells.
+Step 4: Thought: Number formatting is applied. I’ll open the Text inspector and check the current states before changing any toggles. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Number format applied; opening Text settings for the remaining formatting.
+Step 5: Thought: Enable bold, left alignment, and text wrapping for the selected cells. Choosing left alignment should replace natural alignment. | Actions: click_input(BF, {"button": "left", "double": false}) -> ok; click_input(BO, {"button": "left", "double": false}) -> ok; click_input(BY, {"button": "left", "double": false}) -> ok | Comment: Applying bold, left alignment, and wrapping.
+Step 6: Thought: The requested formatting is in place; the current screen confirms the text formatting states. | Actions: (no action) | Comment: Formatted the selected Units cells as numbers, bold, left-aligned, and wrapped.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

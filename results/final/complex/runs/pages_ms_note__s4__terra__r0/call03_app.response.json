@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected line is Courier New Bold, currently 11 pt.",
+ "Thought": "Set the visible font size field to 16 pt, then open the Document inspector to check Facing Pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"16\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check and enable Facing Pages, then verify.",
+ "Comment": "Setting the selected line to 16 pt."
+}

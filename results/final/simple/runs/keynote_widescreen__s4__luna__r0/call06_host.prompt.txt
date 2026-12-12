@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the slide size of the presentation to Wide (16:9).
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Use the modeled slide-size popup, then inspect its options and choose Wide (16:9). | Actions: visit(, {"target_funcs": [{"id": 1412}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 1412, \"name\": \"\", \"pressed\": [], \"fuzzy\": 0, \"retries\": 0, \"closed\": 0, \"ok\": f {"ok": false, "results": [{"index": 0, "kind": "control", "id": 1412, "name": "", "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0, "ok": false, "error": {"code": "PARSE_ERROR", "message": "node 1412 is in a shared subtree; entry_ref_id is required"}, "seconds": 0.0}], "dropped": [], "seconds": 0.0} | Comment: Opening the slide-size selector.
+Step 3: Thought: Retry the modeled slide-size popup with its required entry_ref_id, then inspect the available choices before selecting Wide. | Actions: visit(, {"target_funcs": [{"id": 1412, "entry_ref_id": [128]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1412, "name": "", "pressed": ["Document", ""], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", ""], "ok": true, "seconds": 2.21}], "dropped": [], "seconds": 2.21} | Comment: Opening the slide-size selector using its required reference.
+Step 4: Thought: Select Widescreen (16:9), then verify the updated slide size in the next screen state. | Actions: click_input(B, {"button": "left", "double": false}) -> ok | Comment: Choosing Widescreen (16:9).
+Step 5: Thought: The requested slide size is applied and visible in the current state. | Actions: (no action) | Comment: Changed the presentation’s slide size to Wide (16:9).
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

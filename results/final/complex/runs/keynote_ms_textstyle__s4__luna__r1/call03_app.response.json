@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected Milestones shape is open in the Text inspector. Font size is 22 pt, and bold and italic are both off.",
+ "Thought": "I can set the two text-style toggles and font size using the visible controls, then check the result before setting the shape width in Arrange.",
+ "Actions": [
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "Q",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_toggle_state",
+   "ControlLabel": "R",
+   "Args": "{\"on\":true}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"40 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that bold and italic are enabled and the size is 40 pt. Then open Arrange, set the selected shape's width to 400 pt, and verify the result.",
+ "Comment": "Applying bold, italic, and 40 pt to the Milestones text."
+}

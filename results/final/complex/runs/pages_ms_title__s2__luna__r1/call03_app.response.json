@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently scrolled around the B–D fonts; Georgia is not visible.",
+ "Thought": "Use the menu’s type-to-select behavior to jump to Georgia, then choose it.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"g\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia from the menu. Then set the heading to Bold and 28 pt using the Text inspector, and enable Facing Pages in document settings.",
+ "Comment": "Jumping to Georgia in the open font menu."
+}

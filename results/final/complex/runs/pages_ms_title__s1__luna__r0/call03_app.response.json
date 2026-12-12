@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently scrolled around G–K; Georgia is not visible among the labelled items.",
+ "Thought": "I can use the open menu’s type-to-select behavior to find Georgia, then continue to the document layout controls.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Georgia\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm Georgia is selected, then open Document layout controls and enable Facing Pages.",
+ "Comment": "Searching the open font menu for Georgia."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Futura typeface menu is open, with Medium Italic visible. The font size currently appears to be 11 pt.",
+ "Thought": "Select Medium Italic, then inspect the updated screen before changing the size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the font size to 24 pt and verify the applied typeface and size.",
+ "Comment": "Selecting Futura Medium Italic."
+}

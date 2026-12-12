@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected first line now appears bold at 20 pt. Its text color is still black.",
+ "Thought": "Apply the red text-color preset to the selected line, then verify the displayed result.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":455}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that “Quarterly report” is red and remains 20 pt and bold; then finish.",
+ "Comment": "Applying the red text-color preset."
+}

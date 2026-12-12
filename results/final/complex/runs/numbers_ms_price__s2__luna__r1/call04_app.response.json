@@ -1,0 +1,14 @@
+{
+ "Observation": "The Cell inspector’s Data Format menu is open for the selected Price cells, and Currency is available.",
+ "Thought": "Choose Currency for the selected range, then verify the change before continuing with text formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Currency is applied; switch to the Text inspector, make the selection bold and right-aligned, and set the font size to 14 pt.",
+ "Comment": "Applying currency formatting to the selected prices."
+}

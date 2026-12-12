@@ -1,0 +1,14 @@
+{
+ "Observation": "A confirmation warns that editing the slide layout may change slides based on it. The only slide's Slide Number checkbox was unchecked in the previous screen.",
+ "Thought": "Inspect the layout's slide-number placeholder so numbering can be enabled.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the layout's slide-number placeholder if needed, then enable the slide number on the slide and verify.",
+ "Comment": "Opening the slide layout editor."
+}

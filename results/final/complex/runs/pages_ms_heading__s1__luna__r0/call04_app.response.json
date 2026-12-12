@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected text remains highlighted. The font family is Futura and the typeface is Medium; italic is off and the size is 11 pt.",
+ "Thought": "The family and typeface are already correct. I’ll turn on italic and set the size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"24 pt\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that italic is on and the selected text size is 24 pt.",
+ "Comment": "Applying italic and 24 pt."
+}

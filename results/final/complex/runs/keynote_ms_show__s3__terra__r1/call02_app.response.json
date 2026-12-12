@@ -1,0 +1,14 @@
+{
+ "Observation": "A slide is open and the Document inspector is closed, so the playback checkbox states are not yet visible.",
+ "Thought": "Open the Document inspector to inspect the presentation-wide settings before changing toggles.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable the requested playback settings and show slide numbers on all slides.",
+ "Comment": "Opening presentation settings."
+}

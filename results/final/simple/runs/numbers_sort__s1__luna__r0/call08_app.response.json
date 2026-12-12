@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-direction menu is open. Ascending is currently selected, and “Descending (3, 2, 1...)” is available.",
+ "Thought": "Choose descending, then apply the sort and verify that the higher Price row appears first.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Click Sort Now, then confirm the table rows are ordered by Price from highest to lowest.",
+ "Comment": "Selecting descending order."
+}

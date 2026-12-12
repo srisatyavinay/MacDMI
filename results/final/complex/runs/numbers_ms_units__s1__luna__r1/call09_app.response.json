@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units cells remain selected, and the Text controls visibly confirm bold, left alignment, and Wrap text in cell are active. The data format is not visible in this panel.",
+ "Thought": "Open the Cell formatting pane to verify whether Number format is selected. If it already is, preserve the current text settings without changing them.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the data format shown in the Cell pane; apply Number only if it is not already selected, then confirm the result.",
+ "Comment": "Checking the selected Units cells’ data format."
+}

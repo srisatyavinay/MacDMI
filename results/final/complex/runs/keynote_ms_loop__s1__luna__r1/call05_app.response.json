@@ -1,0 +1,19 @@
+{
+ "Observation": "The Document inspector is open. The selected Milestones shape remains visible, and the inspector shows Loop slideshow and Restart show if idle for both off. The previous screenshot confirms its text is italic at 28 pt and shows a reflection beneath the shape.",
+ "Thought": "Reflection and text formatting are already in place. I’ll enable the two requested slideshow options; I’ll leave the idle interval at its existing setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Loop slideshow and Restart show if idle for are on, then finish.",
+ "Comment": "Enabling slideshow looping and idle restart."
+}

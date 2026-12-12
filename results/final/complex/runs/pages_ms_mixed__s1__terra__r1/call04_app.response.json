@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected sentence is Baskerville SemiBold at 11 pt.",
+ "Thought": "Set the font size to 18 pt, then open the document settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable facing pages and verify the result.",
+ "Comment": "Setting the selected sentence to 18 pt and opening document settings."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The first line “Quarterly report” remains selected. The font-size field shows 11 pt, and bold is off.",
+ "Thought": "Set the selected line to 20 pt and turn bold on; then apply red text color and verify the result.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply red text color to the still-selected first line, then verify that it is 20 pt and bold red.",
+ "Comment": "Setting the selected line to 20 pt and bold."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected region cells are visibly bold at 14 pt, and “Wrap text in cell” is checked. The visit action to set Footer Rows to 1 returned successfully, but the current Text inspector view does not show the footer-row setting, so I’ll verify it in the Table inspector.",
+ "Thought": "I should inspect the table’s footer-row count before finishing, since the last action’s effect should be observed on screen.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":768}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Table inspector’s Footer Rows value and finish if it is 1.",
+ "Comment": "Opening the Table inspector to verify the footer row."
+}

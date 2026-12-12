@@ -1,0 +1,19 @@
+{
+ "Observation": "The View menu is open, and the Text sidebar shows Baskerville, SemiBold, and 18 pt for the selected sentence. The View menu does not contain a facing-pages option.",
+ "Thought": "Dismiss the menu and open the document settings in the toolbar, where Pages typically provides the Facing Pages control.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  },
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.975,\"y\":0.028,\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Locate and enable Facing Pages in document settings, then verify it is on.",
+ "Comment": "The sentence formatting is set; opening document settings for Facing Pages."
+}

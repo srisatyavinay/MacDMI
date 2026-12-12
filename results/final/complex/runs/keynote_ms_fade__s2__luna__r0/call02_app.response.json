@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape is shown with the Style inspector open. Its opacity field currently reads 100%.",
+ "Thought": "Set the selected shape’s opacity directly to 40%, then use the Arrange inspector for rotation and height, and the Slide menu for slide numbers.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "AC",
+   "Args": "{\"text\":\"40%\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "(1) Open Arrange and set rotation to 15° and height to 250 pt. (2) Show slide numbers on all slides.",
+ "Comment": "Setting the selected shape’s opacity to 40%."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Region cells B2:B6 are selected. They are 10 pt, not bold, and wrapping is off. The table has no footer rows.",
+ "Thought": "Apply the three text settings to the current selection, then make the last row a footer using the table’s footer-row count.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1577,\"entry_ref_id\":[7],\"text\":\"14\"},{\"id\":1579,\"entry_ref_id\":[7]},{\"id\":1685,\"entry_ref_id\":[7]},{\"id\":68}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the formatting and footer row.",
+ "Comment": "Applying the requested text formatting and one footer row."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Milestones shape is shown with its Text inspector open; the document settings are not currently visible. The prior history says the slideshow settings were enabled, but I need to verify their current states.",
+ "Thought": "Open the Document inspector and inspect the loop and idle-restart checkboxes; only enable any that are off.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the visible values for Loop slideshow and Restart show if idle; enable either one if off, then verify both are on.",
+ "Comment": "Opening Document settings to verify slideshow playback options."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The document has four paragraphs, and the insertion point is at the end of the fourth. The font size is currently 11 pt.",
+ "Thought": "Move to the beginning of the document, then select the second paragraph’s text without selecting the other paragraphs.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+up\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"down\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+cmd+right\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selection, then set its font size to 24 pt.",
+ "Comment": "Selecting the second paragraph."
+}

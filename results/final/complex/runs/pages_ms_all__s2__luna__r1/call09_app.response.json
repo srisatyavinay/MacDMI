@@ -1,0 +1,14 @@
+{
+ "Observation": "The document body text remains selected. The font family is Avenir Next, but the typeface is Regular and the size is 11 pt.",
+ "Thought": "Open the typeface menu and select Medium, then set the font size to 13 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Medium from the typeface menu, enter 13 pt in the font size field, and verify the updated formatting.",
+ "Comment": "Opening the typeface menu for the selected text."
+}

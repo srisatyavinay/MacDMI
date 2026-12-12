@@ -1,0 +1,14 @@
+{
+ "Observation": "The Avenir Next typeface menu is open. Medium is available as a menu item, and all document text remains selected.",
+ "Thought": "Choose Medium, then set the selected text to 13 pt and verify the resulting formatting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text to 13 pt, then verify the font family, typeface, and size on screen.",
+ "Comment": "Selecting Avenir Next Medium."
+}

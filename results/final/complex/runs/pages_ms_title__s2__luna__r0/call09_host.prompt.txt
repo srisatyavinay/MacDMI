@@ -1,0 +1,32 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the document.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll change the selected text’s font family first, then set the weight and size. After verifying those changes, I’ll open the document settings and enable Facing Pages. | Actions: click_input(M, {"button": "left", "double": false}) -> ok | Comment: Opening the font-family chooser for the selected heading.
+Step 3: Thought: Use type-to-select in the open font menu to jump to Georgia, then verify the result before setting weight and size. | Actions: keyboard_input(, {"keys": "g"}) -> ok | Comment: Jumping to the Georgia font entry.
+Step 4: Thought: Select Georgia from the open font menu, then verify the formatting controls before setting Bold and 28 pt. | Actions: click_input(F, {"button": "left", "double": false}) -> ok | Comment: Selecting Georgia for the selected heading.
+Step 5: Thought: Apply Bold and change the font size to 28 pt, then verify those changes before enabling Facing Pages in document settings. | Actions: click_input(R, {"button": "left", "double": false}) -> ok; set_edit_text(P, {"text": "28 pt"}) -> ok | Comment: Applying Bold and setting the selected heading to 28 pt.
+Step 6: Thought: The requested heading formatting is verified. I’ll switch to the Document inspector to find the Facing Pages setting. | Actions: click_input(BI, {"button": "left", "double": false}) -> ok | Comment: Heading formatting is confirmed; opening document settings.
+Step 7: Thought: The heading formatting is confirmed from the previous step. I’ll enable Facing Pages in the document settings, then verify it is on. | Actions: click_input(AD, {"button": "left", "double": false}) -> ok | Comment: Enabling Facing Pages.
+Step 8: Thought: Both requested changes are complete and verified; no further action is needed. | Actions: (no action) | Comment: The selected heading is Georgia Bold at 28 pt, and Facing Pages is enabled.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

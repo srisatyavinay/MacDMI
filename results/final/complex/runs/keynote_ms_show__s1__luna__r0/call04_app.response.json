@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document inspector shows “Automatically play upon open,” “Loop slideshow,” and “Restart show if idle for” all checked. Slide numbers are visible in the slide thumbnail, but the all-slides command has not yet been checked.",
+ "Thought": "The playback settings are confirmed. I’ll open the Slide menu to locate the command to show slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Slide menu, choose the command to show slide numbers on all slides, then verify the result.",
+ "Comment": "Playback options are enabled; locating the all-slides numbering command."
+}

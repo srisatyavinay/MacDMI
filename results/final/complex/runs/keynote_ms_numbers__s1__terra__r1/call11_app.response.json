@@ -1,0 +1,19 @@
+{
+ "Observation": "The Title slide layout is open, and its Slide Number placeholder is off.",
+ "Thought": "Enable the slide-number placeholder on the layout, then return to the slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the slide number is visible on the slide.",
+ "Comment": "Enabling the slide-number placeholder for the slide’s layout."
+}

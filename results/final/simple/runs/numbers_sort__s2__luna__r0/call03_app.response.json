@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is visible with the Price header selected. The Organize sidebar is open on Categories, and the Sort tab is available.",
+ "Thought": "Switch to Sort to access the sort rules for the selected Price column.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Sort controls, set Price to descending (highest to lowest), and verify the row order.",
+ "Comment": "Opening the Sort controls."
+}

@@ -1,0 +1,10 @@
+{
+ "Observation": "Keynote is open with a blue “Milestones” shape selected on the slide. The Style inspector shows a Reflection option; the Text and slideshow settings are not currently open.",
+ "Thought": "The request can be completed entirely in Keynote. Apply the shape and text formatting to the selected shape, then configure the slideshow’s playback settings.",
+ "CurrentSubtask": "Add a reflection to the selected “Milestones” shape, make its text italic at 28 pt, and set the slideshow to loop and restart when idle.",
+ "Message": [
+  "Keep the “Milestones” shape as the target for the reflection and text formatting.",
+  "Configure looping and restart-on-idle in the slideshow or presentation settings."
+ ],
+ "Status": "ASSIGN"
+}

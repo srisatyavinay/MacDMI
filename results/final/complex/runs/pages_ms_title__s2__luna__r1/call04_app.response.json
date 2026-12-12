@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu remains open and is scrolled to entries beginning around Bodoni through Galvji. The previous type-ahead landed on Galvji, not Georgia.",
+ "Thought": "Use the menu’s type-to-select behavior with the full font name to find Georgia.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"g e o r g i a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Georgia, then set Bold and 28 pt in the Text inspector. Enable Facing Pages in document settings and verify the changes.",
+ "Comment": "Searching the open font menu for Georgia."
+}

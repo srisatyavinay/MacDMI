@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected text is now Futura Medium at 11 pt, with italic off.",
+ "Thought": "Turn on italic and set the font size to 24 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the typeface and size.",
+ "Comment": "Applying italic and 24 pt."
+}

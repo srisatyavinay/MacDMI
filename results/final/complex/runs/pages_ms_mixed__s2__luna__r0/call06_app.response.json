@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected sentence now shows Baskerville with SemiBold selected, but the font size is still 11 pt. The Document inspector tab is available.",
+ "Thought": "Set the selected sentence to 18 pt, then open the Document inspector to enable Facing Pages.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"18\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BI",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the updated font size and locate the Facing Pages option in the Document inspector; turn it on and verify it.",
+ "Comment": "Setting the font size to 18 pt and opening the Document inspector."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The sort-column menu is open with Item, Price, and Qty options; Price is available as menu item B.",
+ "Thought": "Choose Price as the sort column, then set the direction to descending and apply the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the Price sort order to highest-to-lowest, then click Sort Now and verify the row order.",
+ "Comment": "Selecting Price as the sort column."
+}

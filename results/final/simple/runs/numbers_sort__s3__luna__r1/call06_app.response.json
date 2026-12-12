@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort inspector is open and the Add a Column menu is expanded with Item, Price, and Qty options. The table rows are currently Pen (2.5) and Book (12).",
+ "Thought": "Choose Price as the sort column, then inspect its sort-order setting before applying the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the Price sort rule and set it to descending/highest-to-lowest, then apply Sort Now and verify the row order.",
+ "Comment": "Selecting Price as the sort column."
+}

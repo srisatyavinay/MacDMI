@@ -1,0 +1,14 @@
+{
+ "Observation": "The two target paragraphs remain selected, and the font menu is open at Tahoma.",
+ "Thought": "Times New Roman is farther down the alphabetized menu, so scroll to it.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "AG",
+   "Args": "{\"wheel_dist\":-5}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Times New Roman, then set Italic and 14 pt.",
+ "Comment": "Locating Times New Roman in the font menu."
+}

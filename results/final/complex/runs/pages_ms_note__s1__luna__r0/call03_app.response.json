@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and currently shows fonts from Grantha/Gujarati through Kohinoor Bangla; Courier New is not visible.",
+ "Thought": "Use the open menu’s type-to-select behavior to jump to Courier New, then choose it once visible or highlighted.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"c\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Courier New; set the line to bold and 16 pt; then open document settings and enable facing pages, verifying the changes.",
+ "Comment": "Jumping to the Courier font in the open font picker."
+}

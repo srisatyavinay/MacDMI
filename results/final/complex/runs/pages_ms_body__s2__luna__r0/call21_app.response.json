@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open, but Times New Roman is not among the visible options. The selected paragraphs remain highlighted in the document behind the menu.",
+ "Thought": "Use the menu’s type-to-select behavior to jump toward the T fonts, then inspect the result before choosing a font.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"t\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Times New Roman once it is visible, then set italic and 14 pt and verify the formatting.",
+ "Comment": "Trying to jump to the T fonts in the open family menu."
+}

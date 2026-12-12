@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Turn on Reflection while the shape remains selected. Then format its text and enable the two playback options. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Adding the reflection to the selected shape.
+Step 3: Thought: Keep the shape selected and open the Text inspector to check the current italic and font-size settings before changing them. | Actions: click_input(G, {"button": "left", "double": false}) -> ok | Comment: Reflection is applied; opening text formatting controls.
+Step 4: Thought: Set the selected shape’s text to 28 pt and turn italic on, then inspect the result before configuring slideshow playback. | Actions: set_edit_text(O, {"text": "28 pt"}) -> ok; set_toggle_state(R, {"on": true}) -> ok | Comment: Applying italic and 28 pt to the selected shape’s text.
+Step 5: Thought: The shape formatting is visibly applied. Use the modeled slideshow options to enable looping and restart when idle. | Actions: visit(, {"target_funcs": [{"id": 1404}, {"id": 1405}]}) -> ERROR {"code": "FAILED", "message": "{\"ok\": false, \"results\": [{\"index\": 0, \"kind\": \"control\", \"id\": 1404, \"name\": \"Loop slideshow\", \"pressed\": [], \"fuzzy\": 0, \"retries\": 0, \"closed\" {"ok": false, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": [], "fuzzy": 0, "retries": 0, "closed": 0, "ok": false, "error": {"code": "PARSE_ERROR", "message": "node 1404 is in a shared subtree; entry_ref_id is required"}, "seconds": 0.0}], "dropped": [], "seconds": 0.0} | Comment: Enabling slideshow looping and restart-on-idle.
+Step 6: Thought: Use the Document inspector reference for the current Keynote window to reach both slideshow playback checkboxes. | Actions: visit(, {"target_funcs": [{"id": 1404, "entry_ref_id": [128]}, {"id": 1405, "entry_ref_id": [128]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": ["Document", "Loop slideshow"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Loop slideshow"], "ok": true, "seconds": 2.35}, {"index": 1, "kind": "control", "id": 1405, "name": "Restart show if idle for", "pressed": ["Restart show if idle for"], "fuzzy": 0, "retries": 0, "close | Comment: Accessing Loop slideshow and Restart show if idle through the current Document inspector.
+Step 7: Thought: All requested formatting and slideshow playback settings are in place and visible. | Actions: (no action) | Comment: Added the reflection, formatted the shape text as italic at 28 pt, and enabled slideshow looping and restart when idle.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

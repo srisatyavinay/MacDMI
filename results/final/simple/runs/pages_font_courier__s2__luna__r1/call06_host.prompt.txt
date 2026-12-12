@@ -1,0 +1,29 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Change the font of all the text in the document to Courier New.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select all text in the document first, then use the Font family control in the Text sidebar to choose Courier New. | Actions: keyboard_input(, {"keys": "cmd+a"}) -> ok | Comment: Selecting all document text.
+Step 3: Thought: The text selection is in place. Open the Font family control in the Text sidebar and choose Courier New. | Actions: click_input(M, {"button": "left", "double": false}) -> ok | Comment: Opening the Font family menu.
+Step 4: Thought: Select Courier New from the open Font menu to apply it to the selected text. | Actions: click_input(AE, {"button": "left", "double": false}) -> ok | Comment: Choosing Courier New from the Text sidebar Font menu.
+Step 5: Thought: The font change is confirmed in the sidebar and on the document, so the requested sub-task is complete. | Actions: (no action) | Comment: Changed the selected document text to Courier New using the Text sidebar.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

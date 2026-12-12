@@ -1,0 +1,14 @@
+{
+ "Observation": "The Add a Slide chooser is open. The presentation currently has two slides, with the second slide selected; choosing a layout will add the new slide after it.",
+ "Thought": "Select the Blank layout to create a new slide at the end without adding placeholder content.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "N",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that a third slide was added at the end, then finish.",
+ "Comment": "Choosing Blank for the new final slide."
+}

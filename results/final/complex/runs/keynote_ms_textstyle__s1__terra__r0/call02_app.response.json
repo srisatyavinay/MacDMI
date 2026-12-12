@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and the Format sidebar is on Style.",
+ "Thought": "Open the Text section to format the existing text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the text to bold italic at 40 pt, then set the shape width to 400 pt in Arrange.",
+ "Comment": "Opening text formatting."
+}

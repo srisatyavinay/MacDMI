@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Rotate the selected shape to 30°, give it a reflection, make its text 36 pt, and have the presentation play automatically when it is opened.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enable reflection directly on the selected shape. Then I can set its rotation, text size, and presentation playback setting through their functional controls. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Enabling reflection on the selected shape.
+Step 3: Thought: Use the Arrange angle field to set 30°, the Text font-size field to 36 pt, and turn on automatic playback in the Document settings. | Actions: visit(, {"target_funcs": [{"id": 2081, "entry_ref_id": [5], "text": "30"}, {"id": 2116, "entry_ref_id": [4], "text": "36"}, {"id": 1403, "entry_ref_id": [128]) -> ok {"ok": true, "results": [{"index": 0, "kind": "edit", "id": 2081, "name": "", "pressed": ["Arrange", ""], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Arrange", ""], "ok": true, "seconds": 2.87}, {"index": 1, "kind": "edit", "id": 2116, "name": "Font size", "pressed": ["Text", "Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 2.97}, {"in | Comment: Applying the requested rotation, text size, and playback preference.
+Step 4: Thought: The earlier visit attempted to set the text size to 36 pt. I should inspect the selected shape’s Text settings to confirm the result before finishing. | Actions: click_input(AH, {"button": "left", "double": false}) -> ok | Comment: Opening the Format inspector to verify the text size.
+Step 5: Thought: All requested settings are in place and the latest screen confirms the rotation and font size; the reflection and automatic playback setting are also visibly confirmed. | Actions: (no action) | Comment: Set the Milestones shape to 30°, enabled its reflection, set its text to 36 pt, and enabled automatic playback on open.
+Step 7: Thought: To verify automatic playback without accidentally toggling it, open the Document inspector and inspect the setting before taking any action on it. | Actions: click_input(BB, {"button": "left", "double": false}) -> ok | Comment: Opening Document settings to verify automatic playback.
+Step 8: Thought: The requested setting is already enabled and visibly confirmed, so I should not toggle it. | Actions: (no action) | Comment: Confirmed that the presentation is set to play automatically when opened.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enable reflection on the selected shape, then switch to the Text inspector to format its text. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok; click_input(G, {"button": "left", "double": false}) -> ok | Comment: Enabling reflection and opening text formatting.
+Step 3: Thought: Set the selected shape’s text to 28 pt and enable italic using the visible Text inspector controls, then configure slideshow playback options. | Actions: set_edit_text(O, {"text": "28"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(R, {"button": "left", "double": false}) -> ok | Comment: Setting the Milestones text to 28 pt italic.
+Step 4: Thought: The text formatting is complete. I’ll open the Document inspector to locate slideshow playback options for looping and restarting when idle. | Actions: click_input(BB, {"button": "left", "double": false}) -> ok | Comment: Opening the Document inspector to configure slideshow playback.
+Step 5: Thought: Reflection and text formatting are already in place. I’ll enable the two requested slideshow options; I’ll leave the idle interval at its existing setting. | Actions: click_input(J, {"button": "left", "double": false}) -> ok; click_input(K, {"button": "left", "double": false}) -> ok | Comment: Enabling slideshow looping and idle restart.
+Step 6: Thought: The requested reflection and text formatting were applied in earlier steps, and the current screen confirms both slideshow options are enabled. | Actions: (no action) | Comment: Added reflection, formatted the Milestones text as italic at 28 pt, and enabled looping and idle restart.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

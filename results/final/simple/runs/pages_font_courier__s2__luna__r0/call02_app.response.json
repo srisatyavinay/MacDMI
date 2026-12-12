@@ -1,0 +1,19 @@
+{
+ "Observation": "The document body contains the visible report text, and the Format sidebar shows its current font as Baskerville. The header fields are empty.",
+ "Thought": "Select all text in the document body, then use the font-family control to apply Courier New.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "D",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "With the text selected, choose Courier New in the font-family control and verify the change.",
+ "Comment": "Selecting all document body text."
+}

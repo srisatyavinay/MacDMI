@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape contains “Milestones”; its text is bold italic at 40 pt, and its width is currently 200 pt.",
+ "Thought": "Set the selected shape’s width to 400 pt using the Arrange sidebar.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the width, then finish.",
+ "Comment": "Setting the shape width to 400 pt."
+}

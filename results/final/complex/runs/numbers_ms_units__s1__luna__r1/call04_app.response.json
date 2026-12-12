@@ -1,0 +1,14 @@
+{
+ "Observation": "The Data Format menu is open for the selected Units cells, and Number is available.",
+ "Thought": "Apply Number format to the selected cells, then access the text controls for bold, left alignment, and wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text formatting tab; enable bold, left alignment, and text wrapping. Verify the settings on screen.",
+ "Comment": "Selecting Number format for the Units cells."
+}

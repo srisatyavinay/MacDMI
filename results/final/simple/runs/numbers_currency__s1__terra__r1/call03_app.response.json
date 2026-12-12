@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells B2:B3 are selected, and the Cell panel shows Data Format set to Automatic.",
+ "Thought": "Open the Data Format menu and choose Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Y",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Currency and verify both cells.",
+ "Comment": "Opening the data format menu."
+}

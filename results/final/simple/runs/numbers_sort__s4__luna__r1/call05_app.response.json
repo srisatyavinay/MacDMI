@@ -1,0 +1,14 @@
+{
+ "Observation": "The Price sort-order menu is open. Ascending is selected, and Descending (3, 2, 1...) is available.",
+ "Thought": "Select the descending option for Price, then apply the sort after verifying the updated setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Descending is selected, then click Sort Now and confirm the table rows reorder.",
+ "Comment": "Selecting highest-to-lowest order."
+}

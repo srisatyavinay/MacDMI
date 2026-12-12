@@ -1,0 +1,14 @@
+{
+ "Observation": "The Footer Rows menu is open with options 0 through 5; the selected cells remain highlighted in the table.",
+ "Thought": "Choose one footer row as requested. Then use the Text inspector to apply bold, 14 pt, and wrapping to the selected cells.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open the Text inspector and set bold, 14 pt, and text wrapping on for the selected cells; verify the changes.",
+ "Comment": "Setting the table to have one footer row."
+}

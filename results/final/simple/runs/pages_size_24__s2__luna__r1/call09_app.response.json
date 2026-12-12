@@ -1,0 +1,19 @@
+{
+ "Observation": "The document text is visible, but the current orange selection includes the target sentence and subsequent paragraphs. The font size remains 11 pt.",
+ "Thought": "I should replace the broad selection with only the target line. I’ll place the insertion point at the end of “Sales grew in every region this quarter.” and select backward to that line’s start, then verify before applying the size.",
+ "Actions": [
+  {
+   "Function": "click_on_coordinates",
+   "ControlLabel": "",
+   "Args": "{\"x\":0.30,\"y\":0.19,\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+shift+left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that only “Sales grew in every region this quarter.” is selected; then set the font size to 24 pt and confirm the result.",
+ "Comment": "Selecting only the target sentence from its end."
+}

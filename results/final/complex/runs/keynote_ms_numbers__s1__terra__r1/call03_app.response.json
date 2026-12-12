@@ -1,0 +1,19 @@
+{
+ "Observation": "The shape appears translucent after the opacity change. Loop slideshow is currently off, and the document has one slide.",
+ "Thought": "Enable looping, then inspect the View menu for slide-number settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable slide numbers, then verify the settings.",
+ "Comment": "Enabling looping and looking for slide-number controls."
+}

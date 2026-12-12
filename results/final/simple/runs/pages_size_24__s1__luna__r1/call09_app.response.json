@@ -1,0 +1,19 @@
+{
+ "Observation": "The target paragraph “Sales grew in every region this quarter.” is highlighted, and the word count shows 7 words selected. The font size field currently shows 11 pt.",
+ "Thought": "The visible selection is exactly the target paragraph, so I can apply 24 pt to that selection only.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the target paragraph is 24 pt and the other paragraphs remain unchanged.",
+ "Comment": "Applying 24 pt to the selected seven-word paragraph."
+}

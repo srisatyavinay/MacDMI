@@ -1,0 +1,14 @@
+{
+ "Observation": "The “Milestones” shape is still selected and the canvas reports a 30° rotation. The Arrange inspector is open; reflection was enabled in the previous step.",
+ "Thought": "Next I’ll open the Text inspector so I can set the selected shape’s font size to 36 pt, keeping the shape selected.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s text to 36 pt, then enable the presentation-level “Automatically play upon open” setting and verify the result.",
+ "Comment": "Opening the Text inspector for the selected shape."
+}

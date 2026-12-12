@@ -1,0 +1,14 @@
+{
+ "Observation": "The Document sidebar is open. Facing Pages is currently off, and the selected sentence visibly has Baskerville SemiBold at 18 pt.",
+ "Thought": "The font formatting is already applied. I’ll turn on the Facing Pages checkbox and then verify its state.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AD",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Facing Pages is on, then finish.",
+ "Comment": "Enabling Facing Pages."
+}

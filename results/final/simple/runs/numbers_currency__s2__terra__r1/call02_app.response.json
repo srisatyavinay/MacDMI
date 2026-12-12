@@ -1,0 +1,24 @@
+{
+ "Observation": "Cells B2 and B3 contain 2.5 and 12. The Table inspector is open.",
+ "Thought": "Select the two price cells, then open the Cell inspector to change their data format.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Currency in the Cell inspector and verify both cells.",
+ "Comment": "Selecting the price cells and opening their formatting options."
+}

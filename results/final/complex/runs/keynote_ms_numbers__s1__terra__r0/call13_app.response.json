@@ -1,0 +1,14 @@
+{
+ "Observation": "The slide-number checkbox is disabled and off, despite the layout edit. The presentation has one slide.",
+ "Thought": "A presentation-wide command may be needed to enable slide numbers. I’ll inspect the View menu.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AP",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Find and enable the presentation-wide slide-number option, then verify it.",
+ "Comment": "Looking for the slide-number command."
+}

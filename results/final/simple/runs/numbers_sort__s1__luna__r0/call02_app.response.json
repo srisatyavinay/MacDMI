@@ -1,0 +1,14 @@
+{
+ "Observation": "The table has a Price column with Pen at 2.5 and Book at 12; the Table format sidebar is open.",
+ "Thought": "I’ll select a cell in the Price column, then open the Organize controls to access sorting options.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Open Organize, set sorting by Price in descending order, and verify that Book appears before Pen.",
+ "Comment": "Selecting the Price header to prepare sorting."
+}

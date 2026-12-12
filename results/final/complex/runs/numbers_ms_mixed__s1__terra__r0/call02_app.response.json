@@ -1,0 +1,14 @@
+{
+ "Observation": "B2:B6 is selected, and the table has six rows and no footer row.",
+ "Thought": "Convert the existing last row to a footer before applying formatting, so the formatting can be applied consistently afterward.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BK",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set one footer row, then format B2:B6 and verify.",
+ "Comment": "Opening the footer row count menu."
+}

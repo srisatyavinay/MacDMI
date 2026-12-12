@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells show bold, 14 pt text with wrapping enabled. The last row is not yet a footer.",
+ "Thought": "The formatting succeeded. Set one footer row using the Table menu.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":544}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the last row is a footer and the data remains intact.",
+ "Comment": "Setting one footer row."
+}

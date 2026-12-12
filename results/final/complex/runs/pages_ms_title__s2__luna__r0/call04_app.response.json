@@ -1,0 +1,14 @@
+{
+ "Observation": "The font-family menu is open and Georgia is visible as control F. The selected heading remains highlighted in the document.",
+ "Thought": "Select Georgia from the open font menu, then verify the formatting controls before setting Bold and 28 pt.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "F",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify Georgia is applied, then set Bold and 28 pt; open document settings and enable Facing Pages; verify the changes.",
+ "Comment": "Selecting Georgia for the selected heading."
+}

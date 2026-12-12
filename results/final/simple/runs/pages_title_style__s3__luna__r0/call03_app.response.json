@@ -1,0 +1,24 @@
+{
+ "Observation": "The first paragraph, “Quarterly report,” is selected. The inspector shows 11 pt, bold off, and black text color.",
+ "Thought": "Set the selected line to 20 pt and bold, then choose red for its text color.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red text color for the selected first line, then confirm the formatting on screen.",
+ "Comment": "Applying 20 pt and bold to the selected first line."
+}

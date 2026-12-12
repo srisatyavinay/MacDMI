@@ -1,0 +1,14 @@
+{
+ "Observation": "Cells D2:D6 are selected, excluding the Price header.",
+ "Thought": "Open the Cell inspector to set the data format without changing the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AV",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set currency format, then apply bold, right alignment, and 14 pt text.",
+ "Comment": "The five price cells are selected."
+}

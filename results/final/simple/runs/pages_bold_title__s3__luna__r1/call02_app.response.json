@@ -1,0 +1,14 @@
+{
+ "Observation": "The two-word heading “Quarterly report” is selected, and the Bold checkbox is off.",
+ "Thought": "Click the Bold checkbox to apply bold to the selected text.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that Bold is on for the selected text, then finish.",
+ "Comment": "Applying bold to the selected heading."
+}

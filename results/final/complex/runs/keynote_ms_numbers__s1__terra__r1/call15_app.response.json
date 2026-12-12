@@ -1,0 +1,14 @@
+{
+ "Observation": "Slide numbers are now enabled, and slide 1 displays its number. Looping was enabled earlier. The blue “Milestones” shape is visible on the slide.",
+ "Thought": "Select the shape to access its opacity setting.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected shape’s opacity to 50% and verify.",
+ "Comment": "Selecting the Milestones shape."
+}

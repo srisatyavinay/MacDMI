@@ -1,0 +1,9 @@
+{
+ "Observation": "Table 1 is selected. The Table sidebar shows one header row, one header column, and no footer rows.",
+ "Thought": "The table’s Headers & Footer settings can be used to change the existing rows and columns without adding data.",
+ "CurrentSubtask": "Change Table 1 to have 2 header rows, 2 header columns, and 1 footer row, so its existing last row becomes the footer.",
+ "Message": [
+  "Use the Headers & Footer settings in the Table sidebar and preserve the existing table data."
+ ],
+ "Status": "ASSIGN"
+}

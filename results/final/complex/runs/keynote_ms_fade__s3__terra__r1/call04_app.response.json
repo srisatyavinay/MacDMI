@@ -1,0 +1,14 @@
+{
+ "Observation": "The Milestones shape is selected. Its opacity is 40%, its height is 120 pt, rotation is 0°, and constrained proportions is off.",
+ "Thought": "Set the height and rotation using the Arrange controls, then show slide numbers on all slides.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2071,\"entry_ref_id\":[5],\"text\":\"250 pt\"},{\"id\":2081,\"entry_ref_id\":[5],\"text\":\"15\"},{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape settings and slide numbers.",
+ "Comment": "Applying height, rotation, and slide numbering."
+}

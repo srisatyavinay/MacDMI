@@ -1,0 +1,14 @@
+{
+ "Observation": "The document inspector shows Facing Pages is on. The heading remains selected and appears enlarged and bold, but the current font and point size are not visible in the inspector.",
+ "Thought": "Facing Pages is already enabled. I’ll open the text-format inspector to verify the heading’s font, bold state, and size before finishing.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AX",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected heading is Georgia Bold at 28 pt; correct any formatting that is not set as requested.",
+ "Comment": "Facing Pages is on; checking the heading formatting."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The presentation has one slide, and its Slide Number checkbox is off. The Title layout’s number placeholder was just enabled.",
+ "Thought": "Enable the number on the slide now that its layout supports it.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slide number is visible.",
+ "Comment": "Enabling the slide number on the presentation’s only slide."
+}

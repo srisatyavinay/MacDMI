@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected blue shape contains “Milestones” and is currently 200 pt wide.",
+ "Thought": "I can set the text size and shape width through the inspector controls, then inspect the bold and italic states.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":2116,\"entry_ref_id\":[4],\"text\":\"40\"},{\"id\":2072,\"entry_ref_id\":[5],\"text\":\"400\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect and set bold and italic, then verify the changes.",
+ "Comment": "Setting the font size and shape width."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected line “Next steps are listed below.” is highlighted. The Format sidebar shows Baskerville, Regular, 11 pt, and bold off; the Document tab is available for the facing-pages setting.",
+ "Thought": "Change the font family first using its visible popup, then set bold and size, and use the Document settings to enable facing pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Courier New, turn on bold, set the font size to 16 pt, then enable facing pages in the Document settings and verify the result.",
+ "Comment": "Opening the font family chooser for the selected line."
+}

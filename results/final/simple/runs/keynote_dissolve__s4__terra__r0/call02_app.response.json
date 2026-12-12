@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide is active, and the first slide is visible in the navigator.",
+ "Thought": "Select the first slide and open the Animate inspector.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "A",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "AS",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose the Dissolve slide transition and verify it.",
+ "Comment": "Selecting the first slide and opening Animate."
+}

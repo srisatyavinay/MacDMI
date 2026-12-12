@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected Region cells show bold text, 14 pt, and the Wrap text in cell checkbox is on. The one-footer-row option was applied in the previous step; I’ll verify it in the Table inspector before finishing.",
+ "Thought": "Formatting is visibly confirmed. The Table inspector can confirm that the footer row setting took effect.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AU",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the table shows one footer row, then finish.",
+ "Comment": "Opening the Table inspector to verify the footer row."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Units cells C2:C6 are selected and the Cell formatting sidebar is open. Data Format is currently Automatic.",
+ "Thought": "Set the selected cells' data format to Number first; then I can handle bold, left alignment, and wrapping in the text formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AY",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Number in the data-format menu. Then enable bold, left alignment, and Wrap text in the cell for the selected cells; verify the changes.",
+ "Comment": "Opening the Data Format menu for the selected Units cells."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The Add an Effect menu is open for slide 1. It shows Dissolve under Recent Effects (B) and again in the effect list (F); no transition is selected yet.",
+ "Thought": "Choose the recent Dissolve entry to apply the requested transition, then verify it appears on the slide.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the Animate inspector to confirm Dissolve is applied to slide 1.",
+ "Comment": "Selecting the Dissolve transition."
+}

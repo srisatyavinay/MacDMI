@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected and its opacity is 100%.",
+ "Thought": "Set the selected shape’s opacity and show slide numbers using the modelled controls. Then check the slideshow loop setting.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":34,\"text\":\"50%\"},{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check the changes, then enable slideshow looping if needed.",
+ "Comment": "Setting shape opacity and showing slide numbers."
+}

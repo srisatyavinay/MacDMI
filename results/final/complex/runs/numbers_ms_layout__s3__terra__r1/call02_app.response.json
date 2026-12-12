@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 has 6 rows and 5 columns, with 1 header row, 1 header column, and no footer rows.",
+ "Thought": "The table is selected. Set the three counts in the Table sidebar; these settings convert existing rows and columns rather than adding data.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":61},{\"id\":53},{\"id\":68}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the counts and that the last row remains intact.",
+ "Comment": "Changing the header and footer counts."
+}

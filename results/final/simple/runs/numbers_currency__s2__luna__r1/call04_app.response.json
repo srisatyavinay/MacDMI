@@ -1,0 +1,19 @@
+{
+ "Observation": "The sheet is visible with B3 selected; B2 and B3 contain 2.5 and 12. The Cell inspector is open and the data format is still Automatic.",
+ "Thought": "The earlier drag left only B3 selected, so I’ll explicitly select B2 and extend the selection downward to B3 before applying Currency.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm B2 and B3 are selected, then choose Currency from the data-format menu and verify the two values display as currency.",
+ "Comment": "Selecting both price cells without changing other cells."
+}

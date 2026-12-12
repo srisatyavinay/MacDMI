@@ -1,0 +1,14 @@
+{
+ "Observation": "The View menu is open. The only slide's Slide Number checkbox is currently unchecked.",
+ "Thought": "The prior attempt appears to have toggled the setting off. Close the menu and enable it for the only slide.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"escape\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable Slide Number and verify it appears.",
+ "Comment": "Returning to the slide settings."
+}

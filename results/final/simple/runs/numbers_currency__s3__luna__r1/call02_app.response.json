@@ -1,0 +1,14 @@
+{
+ "Observation": "The table shows prices 2.5 in B2 and 12 in B3. Neither price cell is selected yet, and the Cell inspector is available in the navigation forest.",
+ "Thought": "Select both target cells, then use the Cell inspector's Currency format. Selection and visit are separate actions, so I will select the cells first.",
+ "Actions": [
+  {
+   "Function": "select_controls",
+   "ControlLabel": "",
+   "Args": "{\"labels\":[\"E\",\"H\"]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Currency formatting to the selected B2 and B3 cells, then verify the result on screen.",
+ "Comment": "Selecting B2 and B3."
+}

@@ -1,0 +1,10 @@
+{
+ "Observation": "The Region cells in rows 2–6 are selected. The Table inspector is open, and the table currently has no footer rows.",
+ "Thought": "Apply bold, 14 pt, and text wrapping to the selected cells, then set the table’s last row as a footer row.",
+ "CurrentSubtask": "Format the currently selected cells as bold, 14 pt, with text wrapping on, and make the table’s last row a footer row.",
+ "Message": [
+  "Use the Text inspector for the selected-cell formatting.",
+  "Use the Table inspector’s Headers & Footer controls to set one footer row."
+ ],
+ "Status": "ASSIGN"
+}

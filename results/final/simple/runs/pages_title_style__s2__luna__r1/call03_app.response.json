@@ -1,0 +1,29 @@
+{
+ "Observation": "The screenshot shows only “Quarterly report” selected, and the formatting controls show 11 pt, bold off, and black text color.",
+ "Thought": "The selection is correctly limited to the first line. I’ll change its size to 20 pt, turn on bold, and open the text-color picker to choose red next.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"20 pt\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "Q",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "W",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose a red text color from the open color picker, then verify the first line is 20 pt, bold, and red.",
+ "Comment": "Set the selected first line to 20 pt and bold; opening text-color options."
+}

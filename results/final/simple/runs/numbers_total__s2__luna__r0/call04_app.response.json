@@ -1,0 +1,24 @@
+{
+ "Observation": "The table now has four rows, with “Total” in A4 and B4 still empty. Prices are in B2 and B3.",
+ "Thought": "Enter a SUM formula in the bottom row's Price cell, summing the prices above.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"=SUM(B2:B3)\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check that B4 contains the sum formula/result, then finish.",
+ "Comment": "Entering the sum of the prices above in B4."
+}

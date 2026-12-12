@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected text is “Quarterly report” (2 words). The Format sidebar shows Helvetica Neue, Regular, and 11 pt.",
+ "Thought": "Set the selected text’s font family to Futura and typeface to Medium Italic using the functional font menu items. Then set the size to 24 pt and verify the result.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":164},{\"id\":341}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected text’s font size to 24 pt, then check that the family, typeface, and size reflect the requested formatting.",
+ "Comment": "Applying Futura Medium Italic to the selected text."
+}

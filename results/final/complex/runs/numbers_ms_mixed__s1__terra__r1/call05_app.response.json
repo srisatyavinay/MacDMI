@@ -1,0 +1,34 @@
+{
+ "Observation": "B2:B6 is selected, and row 6 is a footer. The selected cells have mixed typefaces; the bold control appears on, while wrapping is off and the font size is 10 pt.",
+ "Thought": "Because the footer cell was already bold but the other Region cells were not, toggle bold off and back on to apply it uniformly, then set the size and wrapping.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BF",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BY",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify that the selected cells are bold, 14 pt, and wrapped.",
+ "Comment": "Applying uniform bold, 14-point text and wrapping to B2:B6."
+}

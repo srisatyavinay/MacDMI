@@ -1,0 +1,14 @@
+{
+ "Observation": "The Sort sidebar is open with the Add a Column menu expanded, listing Item, Price, and Qty. The table currently has Pen at 2.5 and Book at 12.",
+ "Thought": "Choose Price as the sort key. Then I can set descending order and apply the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Configure the Price sort rule to highest-to-lowest, apply Sort Now, and verify the reordered rows.",
+ "Comment": "Selecting Price as the sort column."
+}

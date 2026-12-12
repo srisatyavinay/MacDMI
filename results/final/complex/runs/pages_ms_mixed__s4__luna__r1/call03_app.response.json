@@ -1,0 +1,14 @@
+{
+ "Observation": "Facing Pages is on. The sentence “Sales grew in every region this quarter.” remains selected, and the Document inspector is open.",
+ "Thought": "The document setting is already enabled. I’ll inspect the Text sidebar’s typeface options so I can choose SemiBold for the selected sentence, then set its size to 18 pt.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[331]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold in the Text sidebar, set the font size to 18 pt, and verify the result.",
+ "Comment": "Facing Pages is enabled; checking available typeface choices."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "B2:B6 remain selected. Bold and wrapping are on, and the font size is 10 pt. The last row has been set as a footer.",
+ "Thought": "Set the font size for the selected range to 14 pt.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "BD",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected range shows 14 pt, bold, and wrapping on.",
+ "Comment": "Setting all five selected Region cells to 14 pt."
+}

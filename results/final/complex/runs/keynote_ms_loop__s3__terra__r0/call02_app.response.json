@@ -1,0 +1,14 @@
+{
+ "Observation": "The blue “Milestones” shape is selected, and Reflection is off.",
+ "Thought": "Enable reflection and set the selected shape’s font size to 28 pt. Then inspect the italic and slideshow settings before toggling them.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":28},{\"id\":2116,\"entry_ref_id\":[4],\"text\":\"28\"}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Check italic, enable it if needed, then enable slideshow looping and restart when idle.",
+ "Comment": "Applying reflection and setting the font size."
+}

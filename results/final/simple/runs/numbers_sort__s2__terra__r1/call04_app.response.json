@@ -1,0 +1,14 @@
+{
+ "Observation": "The Organize inspector is open on Categories; Price is selected and the rows are not yet sorted.",
+ "Thought": "Switch to the Sort tab to set a descending sort by Price.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "V",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price and descending order, apply the sort, and verify the rows.",
+ "Comment": "Opening the Sort tab."
+}

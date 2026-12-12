@@ -1,0 +1,14 @@
+{
+ "Observation": "Two paragraphs are selected; their current font is Helvetica Neue Regular at 11 pt.",
+ "Thought": "Preserve the selection and look up Times New Roman in the font family menu.",
+ "Actions": [
+  {
+   "Function": "further_query",
+   "ControlLabel": "",
+   "Args": "{\"ids\":[82]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply Times New Roman, Italic, and 14 pt, then verify.",
+ "Comment": "Looking up the font family."
+}

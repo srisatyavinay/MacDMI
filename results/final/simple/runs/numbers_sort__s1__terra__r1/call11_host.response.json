@@ -1,0 +1,7 @@
+{
+ "Observation": "The table shows Price 12 above Price 2.5, and the sort setting is Price, Descending.",
+ "Thought": "The rows are in highest-to-lowest Price order.",
+ "CurrentSubtask": "",
+ "Message": [],
+ "Status": "FINISH"
+}

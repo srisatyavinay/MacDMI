@@ -1,0 +1,19 @@
+{
+ "Observation": "The second slide is selected, and the insertion point is in the title “Timeline”.",
+ "Thought": "Select the entire title and open the text inspector to check its current formatting.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"cmd+a\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "G",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Apply italic and set the selected title to 60 pt, then verify.",
+ "Comment": "Selecting the title text."
+}

@@ -1,0 +1,19 @@
+{
+ "Observation": "The text “Quarterly report” is selected. Its current font is Helvetica Neue Regular, 11 pt.",
+ "Thought": "Set the size and choose the requested font family while preserving the selection.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"24\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Futura, then Medium Italic, and verify the formatting.",
+ "Comment": "Setting the font size and opening the font family menu."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "Cell C2 is selected, and bold is currently off.",
+ "Thought": "Turn on bold for the selected cell.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AE",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify bold is on, then finish.",
+ "Comment": "Applying bold formatting to C2."
+}

@@ -1,0 +1,30 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Add a reflection to the selected shape, make its text italic at 28 pt, and set the slideshow to loop and to restart when idle.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Enable reflection and set the selected shape’s font size to 28 pt. Then inspect the italic and slideshow settings before toggling them. | Actions: visit(, {"target_funcs": [{"id": 28}, {"id": 2116, "entry_ref_id": [4], "text": "28"}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 28, "name": "", "pressed": [""], "fuzzy": 0, "retries": 0, "closed": 0, "path": [""], "ok": true, "seconds": 1.43}, {"index": 1, "kind": "edit", "id": 2116, "name": "Font size", "pressed": ["Text", "Font size"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "Font size"], "ok": true, "seconds": 3.02}], "dropped": [], "seconds" | Comment: Applying reflection and setting the font size.
+Step 3: Thought: Enable italic, then inspect the slideshow settings before changing them. | Actions: visit(, {"target_funcs": [{"id": 2119, "entry_ref_id": [4]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 2119, "name": "italic", "pressed": ["italic"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Text", "italic"], "ok": true, "seconds": 1.53}], "dropped": [], "seconds": 1.53} | Comment: Applying italic to the shape’s text.
+Step 4: Thought: Open the Document inspector to check the slideshow settings before toggling them. | Actions: click_input(BB, {"button": "left"}) -> ok | Comment: Shape formatting is complete; checking slideshow settings.
+Step 5: Thought: Enable both slideshow settings, leaving the default idle interval unchanged. | Actions: visit(, {"target_funcs": [{"id": 1404, "entry_ref_id": [128]}, {"id": 1405, "entry_ref_id": [128]}]}) -> ok {"ok": true, "results": [{"index": 0, "kind": "control", "id": 1404, "name": "Loop slideshow", "pressed": ["Loop slideshow"], "fuzzy": 0, "retries": 0, "closed": 0, "path": ["Document", "Loop slideshow"], "ok": true, "seconds": 1.52}, {"index": 1, "kind": "control", "id": 1405, "name": "Restart show if idle for", "pressed": ["Restart show if idle for"], "fuzzy": 0, "retries": 0, "closed": 0, "path | Comment: Enabling slideshow looping and restart when idle.
+Step 6: Thought: The requested formatting and slideshow settings have been applied. | Actions: (no action) | Comment: Added reflection, set the shape text to italic at 28 pt, and enabled looping and restart after 15 minutes idle.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

@@ -1,0 +1,14 @@
+{
+ "Observation": "“Quarterly report” is selected, currently in Baskerville Regular at 11 pt.",
+ "Thought": "Choose the requested font family first, then its typeface and size.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "M",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Futura, select Medium Italic, and set 24 pt.",
+ "Comment": "Opening the font family menu."
+}

@@ -1,0 +1,34 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages. The AppAgent can use the visit interface: it names a functional control of the app and deterministic code navigates to it and operates it.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the first line, 'Quarterly report', 20 pt, bold and red.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: Select only the first paragraph so formatting applies to the entire “Quarterly report” line and not the rest of the document. | Actions: select_paragraphs(D, {"start": 1, "end": 1}) -> ok | Comment: Selecting the complete first line.
+Step 3: Thought: Set the selected line to 20 pt and bold, then choose red for its text color. | Actions: set_edit_text(O, {"text": "20"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(Q, {"button": "left", "double": false}) -> ok | Comment: Applying 20 pt and bold to the selected first line.
+Step 4: Thought: Only the text color remains. I’ll apply the standard red text-color preset while the first line is selected. | Actions: visit(, {"target_funcs": [{"id": 455}]}) -> ok {"ok": true, "results": [], "dropped": [{"id": 455, "name": "red 51"}], "seconds": 0.0} | Comment: Applying red to the selected first line.
+Step 5: Thought: Open the text color control from the current screen to access a color choice that can be applied to the selected line. | Actions: click_input(X, {"button": "left", "double": false}) -> ok | Comment: Opening the text color picker; 20 pt bold formatting is already in place.
+Step 6: Thought: The preset color visit was dropped, so I’ll use the open Text Color menu item to reveal color options and then choose red. | Actions: click_input(A, {"button": "left", "double": false}) -> ok | Comment: Opening the text color options.
+Step 7: Thought: The prior preset-color visit was dropped. I’ll open the Colors window to choose red directly, then verify the applied color. | Actions: click_input(Y, {"button": "left", "double": false}) -> ok | Comment: Opening the color chooser for the selected line.
+Step 8: Thought: The direct visit to the red preset was dropped, so I’ll open the visible fill preset picker and choose a red preset from its displayed options. | Actions: click_input(Z, {"button": "left", "double": false}) -> ok | Comment: Opening the preset picker to apply red.
+Step 9: Thought: Choose the standard red preset for the selected first line, then verify the result on the next screen. | Actions: click_input(K, {"button": "left", "double": false}) -> ok | Comment: Applying the red preset to the selected first line.
+Step 10: Thought: The requested formatting is applied to the selected first line only; the screenshot confirms the size, weight, and red text color. | Actions: (no action) | Comment: Formatted “Quarterly report” as 20 pt, bold, and red.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

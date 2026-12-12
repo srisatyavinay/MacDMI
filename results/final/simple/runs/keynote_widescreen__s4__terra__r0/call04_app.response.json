@@ -1,0 +1,14 @@
+{
+ "Observation": "The Slide Size menu is open, with Standard (4:3) selected and Widescreen (16:9) available.",
+ "Thought": "The Widescreen option in the document settings is the requested aspect ratio.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "B",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the slide size changed to Widescreen (16:9).",
+ "Comment": "Selecting Widescreen (16:9)."
+}

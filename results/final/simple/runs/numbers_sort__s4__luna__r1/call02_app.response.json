@@ -1,0 +1,14 @@
+{
+ "Observation": "Table 1 is visible with the header row Item, Price, Qty and two data rows. The Price values are 2.5 and 12; the table is currently selected via a cell.",
+ "Thought": "Use the table's Sort controls, add Price as the sort column, then choose descending/high-to-low and apply. Start by opening the add-sort-column chooser.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":218}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Inspect the sort controls after adding a sort column; set Price to descending and run the sort, then verify the row order.",
+ "Comment": "Opening the sort-column chooser."
+}

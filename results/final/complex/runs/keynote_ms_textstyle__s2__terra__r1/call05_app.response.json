@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected Milestones shape is 200 pt wide. The previous screenshot confirms Bold Italic at 40 pt.",
+ "Thought": "Set the width to 400 pt, leaving proportions unconstrained.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "R",
+   "Args": "{\"text\":\"400\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the shape width is 400 pt.",
+ "Comment": "Setting the shape width."
+}

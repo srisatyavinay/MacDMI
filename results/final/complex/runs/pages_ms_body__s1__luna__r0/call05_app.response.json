@@ -1,0 +1,14 @@
+{
+ "Observation": "The font menu is open and Times New Roman is visible as menu item AF. The selected paragraphs remain highlighted in the document.",
+ "Thought": "Select Times New Roman from the open font menu, then apply italic and set the size to 14 pt using the formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "AF",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "After selecting Times New Roman, set italic styling and 14 pt, then verify the formatting on screen.",
+ "Comment": "Choosing Times New Roman."
+}

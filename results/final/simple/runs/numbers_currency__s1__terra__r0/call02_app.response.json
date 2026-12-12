@@ -1,0 +1,24 @@
+{
+ "Observation": "The Price values are in B2 and B3, and the Table formatting sidebar is open.",
+ "Thought": "Select both price cells, then open the Cell formatting controls.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "E",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"shift+down\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "U",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Set the selected cells' data format to currency and verify.",
+ "Comment": "Selecting the price cells and opening cell formatting."
+}

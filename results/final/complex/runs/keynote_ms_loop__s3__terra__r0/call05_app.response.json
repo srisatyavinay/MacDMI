@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected shape has a visible reflection, and its text was confirmed italic at 28 pt. Loop slideshow and restart when idle are both off.",
+ "Thought": "Enable both slideshow settings, leaving the default idle interval unchanged.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1404,\"entry_ref_id\":[128]},{\"id\":1405,\"entry_ref_id\":[128]}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify both settings are enabled.",
+ "Comment": "Enabling slideshow looping and restart when idle."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is visibly set to Baskerville at 18 pt. The Text sidebar’s typeface control currently reads Regular; Facing Pages is not yet enabled.",
+ "Thought": "Inspect the typeface choices available for the selected Baskerville text, then enable Facing Pages in Document settings.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "O",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose SemiBold if available; then open Document settings, enable Facing Pages, and verify the setting.",
+ "Comment": "Opening the font typeface menu to locate SemiBold."
+}

@@ -1,0 +1,14 @@
+{
+ "Observation": "The three slideshow settings are off; the idle interval is 15 minutes. The Slide menu offers “Show Slide Numbers on All Slides.”",
+ "Thought": "Enable the three presentation settings and show slide numbers using their functional controls, leaving the idle interval unchanged.",
+ "Actions": [
+  {
+   "Function": "visit",
+   "ControlLabel": "",
+   "Args": "{\"target_funcs\":[{\"id\":1403,\"entry_ref_id\":[128]},{\"id\":1404,\"entry_ref_id\":[128]},{\"id\":1405,\"entry_ref_id\":[128]},{\"id\":563}]}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the settings and slide numbers.",
+ "Comment": "Enabling automatic playback, looping, idle restart, and slide numbers."
+}

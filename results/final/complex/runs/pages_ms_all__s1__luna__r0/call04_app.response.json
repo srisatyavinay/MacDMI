@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family picker is open and currently scrolled to fonts beginning with G; Avenir Next is not visible.",
+ "Thought": "Use the font picker’s type-to-select behavior to jump to Avenir Next, then choose it once it appears.",
+ "Actions": [
+  {
+   "Function": "type_text",
+   "ControlLabel": "",
+   "Args": "{\"text\":\"Avenir Next\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next Medium as the typeface and set the selected document text to 13 pt; verify the formatting.",
+ "Comment": "Jumping to Avenir Next in the open font list."
+}

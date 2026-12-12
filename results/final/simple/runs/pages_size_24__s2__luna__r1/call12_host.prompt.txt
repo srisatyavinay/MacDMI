@@ -1,0 +1,35 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Pages. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Pages.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the font size of the second paragraph ('Sales grew in every region this quarter.') to 24 pt.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll place the insertion point in the target sentence, select that line, and set its font size to 24 pt. | Actions: click_on_coordinates(, {"x": 0.25, "y": 0.19, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Selecting the second paragraph.
+Step 3: Thought: Set the font size field to 24 pt, then verify the result on the screen. | Actions: set_edit_text(O, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying 24 pt to the selected text.
+Step 4: Thought: I’ll undo the previous formatting, click near the beginning of the target sentence, and select to the end of its line so the following paragraphs aren’t included. | Actions: keyboard_input(, {"keys": "cmd+z"}) -> ok; click_on_coordinates(, {"x": 0.12, "y": 0.205, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "cmd+left"}) -> ok; keyboard_input(, {"keys": "cmd+shift+right"}) -> ok | Comment: Undoing the overly broad formatting and selecting only the target sentence.
+Step 5: Thought: I need to select the target sentence itself. I’ll click its line (not the line below), then select to the line end and verify the selected text before applying the size again. | Actions: click_on_coordinates(, {"x": 0.18, "y": 0.188, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Selecting the target sentence precisely.
+Step 6: Thought: Apply 24 pt to the current selection and then verify the displayed size and formatting on screen. | Actions: set_edit_text(O, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying 24 pt to the selected target sentence.
+Step 7: Thought: I should undo the last formatting change, then select the target paragraph directly by triple-clicking within its visible line. I’ll verify the selection before applying the size again. | Actions: keyboard_input(, {"keys": "cmd+z"}) -> ok; click_on_coordinates(, {"x": 0.2, "y": 0.203, "button": "left", "double": true}) -> ok | Comment: Undoing the broad formatting and selecting the target paragraph directly.
+Step 8: Thought: I’ll select only the target sentence by clicking its line and extending the selection from the line start to its end, then set its size to 24 pt. | Actions: click_on_coordinates(, {"x": 0.2, "y": 0.19, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "home"}) -> ok; keyboard_input(, {"keys": "shift+end"}) -> ok | Comment: Selecting the target sentence precisely before applying formatting.
+Step 9: Thought: I should replace the broad selection with only the target line. I’ll place the insertion point at the end of “Sales grew in every region this quarter.” and select backward to that line’s start, then verify before applying the size. | Actions: click_on_coordinates(, {"x": 0.3, "y": 0.19, "button": "left", "double": false}) -> ok; keyboard_input(, {"keys": "cmd+shift+left"}) -> ok | Comment: Selecting only the target sentence from its end.
+Step 10: Thought: The screenshot indicates the selected text is the requested seven-word sentence. I’ll set its size to 24 pt. | Actions: set_edit_text(O, {"text": "24 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok | Comment: Applying 24 pt to the selected target sentence.
+Step 11: Thought: The target paragraph is selected and the 24 pt formatting is visibly applied, so the sub-task is complete. | Actions: (no action) | Comment: Set the second paragraph to 24 pt.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

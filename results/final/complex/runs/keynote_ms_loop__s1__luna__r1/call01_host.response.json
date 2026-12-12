@@ -1,0 +1,9 @@
+{
+ "Observation": "A Keynote slide is open with the blue “Milestones” shape selected. The Style inspector is visible with a Reflection option; the Text and Arrange inspector tabs are also available.",
+ "Thought": "The request can be completed entirely in Keynote. Apply the shape reflection, format its text as italic at 28 pt, then enable slideshow looping and restarting when idle.",
+ "CurrentSubtask": "Add a reflection to the selected “Milestones” shape, make its text italic at 28 pt, and set the slideshow to loop and restart when idle.",
+ "Message": [
+  "Use the Style inspector to enable Reflection on the selected shape. Format the shape’s text using the Text inspector, and set the slideshow playback options so it loops and restarts when idle."
+ ],
+ "Status": "ASSIGN"
+}

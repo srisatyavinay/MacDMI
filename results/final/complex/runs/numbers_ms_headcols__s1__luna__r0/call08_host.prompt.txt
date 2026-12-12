@@ -1,0 +1,31 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Numbers. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Numbers.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Make the header row italic at 18 pt and centered, and give the table 2 header columns.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 2: Thought: I’ll first change the header column count to 2, then select the header row and use its text formatting controls to apply italic, 18 pt, and centered alignment. | Actions: click_input(BI, {"button": "left", "double": false}) -> ok | Comment: Opening the header column count menu.
+Step 3: Thought: I’ll choose 2 header columns, then select the header row and apply its text formatting. | Actions: click_input(C, {"button": "left", "double": false}) -> ok | Comment: Setting the table to 2 header columns.
+Step 4: Thought: I’ll select the entire header row using its row reference tab, then use the formatting controls for italic, font size, and centered alignment. | Actions: click_input(AJ, {"button": "left", "double": false}) -> ok | Comment: Selecting the header row.
+Step 5: Thought: I’ll open the Text inspector for the selected header row, then set italic, 18 pt, and centered alignment. | Actions: click_input(AW, {"button": "left", "double": false}) -> ok | Comment: Opening text formatting for the selected header row.
+Step 6: Thought: Apply 18 pt, turn on italic, and center the selected header row. Preserve the existing bold setting. | Actions: set_edit_text(BD, {"text": "18 pt"}) -> ok; keyboard_input(, {"keys": "return"}) -> ok; click_input(BG, {"button": "left", "double": false}) -> ok; click_input(BP, {"button": "left", "double": false}) -> ok | Comment: Applying the requested header-row text formatting.
+Step 7: Thought: The requested formatting and header-column setting are reflected in the current table; no further changes are needed. | Actions: (no action) | Comment: Formatted the header row as italic, 18 pt, and centered, and set the table to 2 header columns.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

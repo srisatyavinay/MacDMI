@@ -1,0 +1,19 @@
+{
+ "Observation": "The selected shape is rotated 30° and visibly reflected. Its text is currently 22 pt.",
+ "Thought": "Set the selected shape’s text size, then open document settings.",
+ "Actions": [
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "O",
+   "Args": "{\"text\":\"36\"}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "BB",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Enable automatic playback on opening and verify the settings.",
+ "Comment": "Setting the text to 36 pt and opening document settings."
+}

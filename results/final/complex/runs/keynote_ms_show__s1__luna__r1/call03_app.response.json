@@ -1,0 +1,24 @@
+{
+ "Observation": "The Document inspector is open. “Automatically play upon open,” “Loop slideshow,” and “Restart show if idle for” are all off; the idle interval is set to 15 minutes.",
+ "Thought": "Enable the three requested slideshow settings. Then I’ll locate the slide-number control and apply it across the slides.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "I",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "J",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  },
+  {
+   "Function": "click_input",
+   "ControlLabel": "K",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Confirm the three settings are enabled. Find the slide-number option and enable it on all slides.",
+ "Comment": "Enabling automatic playback, looping, and restart when idle."
+}

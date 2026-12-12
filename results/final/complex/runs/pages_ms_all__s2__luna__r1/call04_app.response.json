@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open and currently scrolled to the B–D fonts; Avenir Next is above the visible portion.",
+ "Thought": "Scroll the font menu upward to reach Avenir Next, then select it before choosing Medium and 13 pt.",
+ "Actions": [
+  {
+   "Function": "wheel_mouse_input",
+   "ControlLabel": "A",
+   "Args": "{\"wheel_dist\":6}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Avenir Next from the family menu, choose Medium, set the size to 13 pt, and verify the formatting.",
+ "Comment": "Scrolling the font family menu toward Avenir Next."
+}

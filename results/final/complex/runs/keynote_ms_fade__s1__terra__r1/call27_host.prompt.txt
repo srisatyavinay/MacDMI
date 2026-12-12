@@ -1,0 +1,37 @@
+=== SYSTEM ===
+- You are the HostAgent of a UI-focused agent framework for macOS. You coordinate an AppAgent that operates one application.
+- Your responsibilities:
+  1. Understand the user request and the current state of the application from the screenshot.
+  2. Turn the request into the sub-task for the AppAgent working in Keynote. If the request can be done in this single application, the sub-task may simply be the request itself. Do not give coordinates, keyboard shortcuts or other implementation details; only approximate positional descriptions.
+  3. When the AppAgent reports that it has finished, verify from the screenshot and the step history whether the whole user request is complete.
+- The application is already open and in front: Keynote.
+- Respond only with a JSON object with the keys:
+  "Observation": what you see that is relevant to the request,
+  "Thought": your reasoning,
+  "CurrentSubtask": the sub-task for the AppAgent ("" when the request is complete),
+  "Message": a list of tips for the AppAgent (may be empty),
+  "Status": "ASSIGN" to (re)assign the sub-task, "FINISH" when the user request is complete, "FAIL" if it cannot be completed.
+
+=== USER ===
+## User request
+Set the selected shape's opacity to 40%, rotate it to 15°, make it 250 pt tall, and show slide numbers on all slides.
+
+## Phase
+The AppAgent reported FINISH. Verify whether the whole user request is complete; ASSIGN a corrected sub-task if not.
+
+## AppAgent step history
+Step 15: Thought: The checkbox appears disabled, so I will inspect the Document settings for a presentation-wide numbering option. | Actions: click_input(AG, {"button": "left"}) -> ok | Comment: Checking why slide numbering is unavailable.
+Step 16: Thought: Select the slide in the navigator before checking its slide-number setting; the prior checkbox appeared disabled. | Actions: click_input(A, {"button": "left"}) -> ok; click_input(AH, {"button": "left"}) -> ok | Comment: Selecting the slide to check numbering.
+Step 17: Thought: There may be a presentation-wide slide-number command in the View menu. | Actions: click_input(AP, {"button": "left"}) -> ok | Comment: Checking the View menu for slide numbering.
+Step 18: Thought: A presentation-wide slide-number option may be under Keynote settings, so I will inspect the Keynote menu. | Actions: click_input(AE, {"button": "left"}) -> ok | Comment: Checking Keynote settings for slide-number visibility.
+Step 19: Thought: The presentation-wide slide-number setting may be in Keynote settings; I will inspect the Keynote menu. | Actions: click_input(AI, {"button": "left"}) -> ok | Comment: Checking Keynote settings for slide numbering.
+Step 20: Thought: Inspect Keynote settings for a presentation-wide slide-number option. | Actions: click_input(B, {"button": "left"}) -> ok | Comment: Opening Keynote settings.
+Step 21: Thought: Return to the presentation and inspect the layout placeholder state more closely. | Actions: keyboard_input(, {"keys": "cmd+w"}) -> ok | Comment: Returning to the presentation.
+Step 22: Thought: The disabled slide-level option may depend on a presentation-wide setting. I will inspect the Slide menu for a numbering command. | Actions: click_input(AM, {"button": "left"}) -> ok | Comment: Checking slide numbering commands.
+Step 23: Thought: Use the presentation-wide command to enable slide numbering. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Enabling slide numbers on all slides.
+Step 24: Thought: I will inspect the shape’s actual height and opacity to verify the earlier changes. | Actions: click_input(E, {"button": "left"}) -> ok | Comment: Slide numbers are shown on all slides.
+Step 25: Thought: The size, rotation, and slide numbering are confirmed. Check the shape’s opacity in the Style inspector. | Actions: click_input(G, {"button": "left"}) -> ok | Comment: Verifying the shape’s opacity.
+Step 26: Thought: All requested settings have been applied and verified. | Actions: (no action) | Comment: Set the shape to 40% opacity, 15° rotation, and 250 pt height, and enabled slide numbers on all slides.
+
+=== IMAGES ===
+[Current screenshot (left: the clean window; right: the same window with every control boxed and labelled):] <image>

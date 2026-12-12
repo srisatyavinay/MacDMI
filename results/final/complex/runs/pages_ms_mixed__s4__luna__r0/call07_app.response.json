@@ -1,0 +1,14 @@
+{
+ "Observation": "The selected sentence is displayed in Baskerville at 18 pt, and the typeface menu is open with SemiBold visible as control C. Facing Pages is not enabled yet.",
+ "Thought": "Choose the visible SemiBold option, then check the resulting font setting before enabling Facing Pages.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "C",
+   "Args": "{\"button\":\"left\",\"double\":false}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify SemiBold applied, then turn on Facing Pages through the Document controls.",
+ "Comment": "Applying Baskerville SemiBold to the selected sentence."
+}

@@ -1,0 +1,9 @@
+{
+ "Observation": "Keynote is open with a two-slide presentation; the slide canvas currently appears to be 4:3.",
+ "Thought": "The presentation’s slide size can be changed in Keynote’s document settings.",
+ "CurrentSubtask": "Change the presentation slide size to Wide (16:9).",
+ "Message": [
+  "Use the presentation’s document settings to change the slide size."
+ ],
+ "Status": "ASSIGN"
+}

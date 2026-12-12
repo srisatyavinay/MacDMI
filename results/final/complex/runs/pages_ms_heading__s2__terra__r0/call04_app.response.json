@@ -1,0 +1,14 @@
+{
+ "Observation": "The font family menu is open around G–K; the selected text remains highlighted.",
+ "Thought": "Futura is just above the visible entries. Typing its name in the open menu should jump to it.",
+ "Actions": [
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"f\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Select Futura, then choose Medium Italic and verify 24 pt.",
+ "Comment": "Navigating to Futura."
+}

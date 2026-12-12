@@ -1,0 +1,14 @@
+{
+ "Observation": "The Organize sidebar is open on Categories, and the Price column is selected.",
+ "Thought": "Open the Sort tab to configure the sort.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "V",
+   "Args": "{\"button\":\"left\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Choose Price and descending order, then verify the rows.",
+ "Comment": "Opening sort settings."
+}

@@ -1,0 +1,24 @@
+{
+ "Observation": "The selected paragraphs remain highlighted, and the font family is Times New Roman with Regular at 11 pt.",
+ "Thought": "Apply italic and set the size to 14 pt using the sidebar controls without changing the selection.",
+ "Actions": [
+  {
+   "Function": "click_input",
+   "ControlLabel": "S",
+   "Args": "{\"button\":\"left\"}"
+  },
+  {
+   "Function": "set_edit_text",
+   "ControlLabel": "P",
+   "Args": "{\"text\":\"14\"}"
+  },
+  {
+   "Function": "keyboard_input",
+   "ControlLabel": "",
+   "Args": "{\"keys\":\"return\"}"
+  }
+ ],
+ "Status": "CONTINUE",
+ "Plan": "Verify the selected text is Times New Roman Italic at 14 pt.",
+ "Comment": "Applying italic and 14 pt to the selection."
+}
