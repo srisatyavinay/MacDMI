@@ -1474,7 +1474,17 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - **Flagged:** pages missing for `wang2026dmi` (296–310), `xie2024osworld` (52040–52094) and `memon2003ripping` (260–269); BM25's DOI now resolves to an Emerald record (vol. 4, pp. 1–174) that differs from the original vol. 3(4) pp. 333–389 citation (kept); "most of their iWork tasks ask for a single change" verified for macOSWorld only (19 single-app iWork tasks), not for MacArena or MacAgentBench.
 - Files: `paper/report/pipeline/citation_check_2026-12-12.md` (full audit report, with suggested wording and a corrected AppAgent entry). `macdmi.tex` and `refs.bib` were not changed (citation-check is report-only).
 - Open:
-  - [ ] User decides whether to apply the 3 fixes and the page additions (in the local copy and in Overleaf).
+  - [x] User decides whether to apply the 3 fixes and the page additions (in the local copy and in Overleaf). Answer (2026-12-12): "fix them"; see the next entry.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: citation fixes applied (Claude Code for Sri Satya Vinay Venneti)
+- What:
+  - `paper/report/macdmi.tex`, Introduction ¶1: "(24 of 45) came from this navigation rather than from understanding the task" became "(24 of 45) were mechanism errors, such as locating and navigating to controls or carrying out multi-step interactions, rather than misunderstandings of the task" (DMI §5.6, Fig. 6).
+  - `macdmi.tex`, Introduction ¶3: "evaluate screenshot-driven agents" became "evaluate agents that act through screenshots, clicks and keystrokes (and, in MacAgentBench, also shell commands and AppleScript)".
+  - `paper/report/refs.bib`: `zhang2023appagent` replaced by `zhang2025appagent`, the CHI '25 version with all nine authors (Yanda Li added), DOI 10.1145/3706598.3713600; the one `\cite` in Related Work was updated. Pages added: DMI 296–310, OSWorld 52040–52094, GUI ripping 260–269. A comment line in `refs.bib` records the check.
+  - Not changed: BM25 metadata (kept the original vol. 3(4) citation); "most of their iWork tasks ask for a single change" (the user's 2026-12-12 decision; verified for macOSWorld only); the two optional wording notes (Set-of-Mark, UFO2 detection).
+- Verified: rebuilt with tectonic; 12 pages; main text and end statements end on page 8, where the references start; no overfull boxes and no undefined citations; the bibliography now renders UFO2 as Zhang et al., 2025a and AppAgent as Zhang et al., 2025b.
+- Open:
+  - [ ] Copy the two sentence edits and the `refs.bib` changes into Overleaf.
 
 ---
 
