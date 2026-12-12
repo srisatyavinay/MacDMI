@@ -1488,6 +1488,28 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 
 ---
 
+### 2026-12-12 · feature/macdmi-full · Plan for a clean code-submission branch (Claude Code for Sri Satya Vinay Venneti)
+- What: surveyed the tracked tree (25,820 files; `.git` 2.3 GB) to plan a code-only submission branch, as the user asked. Nothing was deleted or created yet.
+- Findings: `results/final` is 229 MB (16,062 files, 9,035 PNG), of which 18 MB is the logged data outside `runs/`; `topologies/` + `stability/` are 25 MB. Code depends on `stability/` and `docs/results/manual_effort.csv` (analysis), `docs/reference/upstream_topologies` (`pytest -m upstream`, regenerable), `results/*/runs/` (walkthrough only). `eval/report.py` and `eval/paper_outputs.py` exist only for the paper. `analysis.py:332` names Claude Code in a label-provenance note. The paper links `github.com/srisatyavinay/cse585_project`, whose default branch `main` holds only the initial README.
+- Proposal: an orphan branch (one fresh commit, no history) with src/tests/scripts/configs/tasks/topologies, the final-round logged data and reports, and a rewritten README; drop CLAUDE.md, AGENTS.md, .claude/, PROJECT_LOG, paper/, PDFs, probe_out/ and all non-final results.
+- Open:
+  - [x] User decisions: orphan vs normal branch; keep `results/final/*/runs/` (211 MB of screenshots and prompts) or not; keep `stability/`, `docs/OS_DIFFERENCES.md`, task docs; drop or keep `report.py`/`paper_outputs.py`; branch name and whether it becomes the default branch. **Answered 2026-12-12:** orphan; keep `runs/`; keep `stability/` and `manual_effort.csv`; keep OS_DIFFERENCES (lightly edited), drop the task docs; keep `report.py`/`paper_outputs.py`; reword the `analysis.py` provenance note; keep the report and poster, drop the video. Branch name and default branch still open.
+
+### 2026-12-12 · `submission` @ `18b59794` (orphan) · Clean code-submission branch built (Claude Code for Sri Satya Vinay Venneti)
+- What: built the orphan branch `submission` (one commit, no history, 16,213 files) in a separate worktree at the session scratchpad, so this checkout and `feature/macdmi-full` were not touched. Nothing pushed.
+  - Kept: `src/`, `tests/`, `configs/`, `tasks/`, `topologies/`, `stability/`, `results/final/` (with `runs/` and `diag/`), `docs/OS_DIFFERENCES.md`, `docs/RESULTS.md`, `docs/results/{final_simple,final_complex,crawl_summary.md,manual_effort.csv}`, `paper/report/` (tex, pdf, bib, sty/bst, generated/), `paper/poster/` (final pptx/pdf, `poster_figures.py`, figures), `scripts/{verify_checkers,walkthrough,extract_upstream_topologies}.py`, `pyproject.toml`, `.env.example`.
+  - Left out: CLAUDE.md, AGENTS.md, `.claude/`, PROJECT_LOG, `paper/video/`, `paper/report/pipeline/` (AI review records), `paper/poster/talk_script.*`, `paper/poster/build_poster.py` + `template.pptx` (main1-era builder whose input `paper/generated/` no longer exists), PDFs of the DMI paper and the proposal, `docs/TASKS_*.md`, `docs/reference/`, `probe_out/`, `scripts/probe_ax.py`, all non-final results.
+  - Edits on the branch only: README rewritten (setup, usage, reproducing the final round, results file guide); `.gitignore` cleaned; "user decision" wording dropped from OS_DIFFERENCES and a runner comment; RESULTS.md no longer points to main1; `analysis.py` provenance note says "an AI assistant" instead of "Claude Code", and the two final report.md files were regenerated with it. `tasks/iwork.yaml` left byte-identical because env.json logs its sha (`385557c2f3745280`).
+- Why: final project submission with code, setup and final results only (user request).
+- Verified: `pytest` 50 passed, 15 deselected (upstream); `analysis final/{complex,simple}` regenerates report.md identical except the reworded sentence, F1–F3 PNGs byte-identical; `eval.report` numbers/tables identical, figure PDFs differ only in CreationDate; `--crawl-only` and `poster_figures.py` reproduce the committed files; `tectonic macdmi.tex` builds with no errors; no API keys in the tree.
+- Open:
+  - [ ] Branch name (`submission`) and how graders reach it: the paper links the repo root, whose default branch `main` holds only the initial README.
+  - [ ] Remaining traces, left as logged data: `docs/results/manual_effort.csv` lists "Claude Code" as the person in both rows; the 7 `diag/` full-screen PNGs show a sliver of the VS Code / Claude Code panel; the jsonl logs contain the absolute local repo path (~9,000 times). The paper's AI Disclosure Statement names Claude Code (intended).
+  - [ ] No LICENSE file (OS_DIFFERENCES decision 1 is still open).
+  - [ ] To drop the per-run data later: delete `results/final/{simple,complex}/runs/` and `scripts/walkthrough.py`, and remove the walkthrough command and the `runs/<run_id>/` row from the README.
+  - [ ] Remove the worktree when done: `git worktree remove <scratchpad>/submission` (the branch stays).
+
+
 ## Decisions
 
 | Date | Decision | By |
@@ -1555,6 +1577,8 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-12 | Remove "Author Contributions and Other Statements"; keep the Impact Statement (content checked and edited); rename the AI statement to "AI Disclosure Statement" | Sri Satya Vinay Venneti |
 | 2026-12-12 | Link the GitHub repository (repo root) in the report; the user will make it public and merge the code into `main` later | Sri Satya Vinay Venneti |
 | 2026-12-12 | All four authors are corresponding authors, with the umich emails from the proposal | Sri Satya Vinay Venneti |
+| 2026-12-12 | Submission branch: orphan (no history) with code, setup README, final results (including per-run folders), stability data, report and poster; no AI tooling files, project log, video, talk script or non-final results | Sri Satya Vinay Venneti |
+| 2026-12-12 | Confirmed: `paper/report/pipeline/`, `paper/poster/talk_script.*`, `paper/poster/build_poster.py` and `template.pptx` stay out of the submission branch (checked: none of them is in `submission`) | Sri Satya Vinay Venneti |
 
 ---
 
