@@ -1426,6 +1426,56 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 - Open:
   - [ ] Sync `paper/report/macdmi.tex` with the Overleaf version before the next local build or commit.
 
+### 2026-12-12 · feature/macdmi-full · Final research paper: which end statements ICML requires (Claude Code for Sri Satya Vinay Venneti)
+- What: checked the ICML 2026 Call for Papers and Author Instructions, plus two ICML 2025 outstanding papers on arXiv (CollabLLM 2502.00640; Train for the Worst 2502.06768), for the user's question on the three end statements.
+  - **Impact Statement:** required for the main track; an unnumbered section before the references, next to the Acknowledgements; outside the 8-page limit.
+  - **Author Contributions and Other Statements:** not an ICML section. Neither real paper has one; both have Acknowledgements (and CollabLLM an Impact Statement). Conflicts of interest go in a "Conflict of Interest Disclosure" paragraph at the end of the introduction, and only if there is a financial conflict.
+  - **AI usage:** ICML 2026 only encourages explaining notable LLM use. ICML 2027 requires an "AI Disclosure Statement" before or after the references, outside the page limit. Neither real paper has one.
+  - Also seen: the user's local `macdmi.tex` now contains the new RQ1 paragraphs but still has "What macOS changed".
+- Open:
+  - [x] User decides whether to drop "Author Contributions and Other Statements" (recommended; its code-release sentence could move into the paper body). Answer (2026-12-12): drop it; keep the Impact Statement; rename the AI statement to "AI Disclosure Statement".
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: end statements per ICML (Claude Code for Sri Satya Vinay Venneti)
+- What (`paper/report/macdmi.tex`, the user's latest local copy):
+  - Removed "Author Contributions and Other Statements".
+    - Its code-release sentence moved to the end of the Metrics paragraph in the setup (code, forests, iWork-mini with checkers, and the number-generating script are in the repository).
+    - Equal contributions, no funding and no competing interests were dropped; the Luna-judge note is already in RQ3.
+  - Impact Statement edited:
+    - "faster and more reliable" became "cheaper and faster" (success was at the ceiling, so reliability was not shown), with the multi-surface result as evidence.
+    - Added the ethical point ICML asks for: accessibility access lets an agent operate any app, could automate unwanted actions, and MacDMI works only after the user grants the Accessibility and Screen Recording permissions.
+  - "AI Usage Statement" renamed "AI Disclosure Statement" (ICML 2027's name); its text is unchanged.
+- Verified: rebuilt; 12 pages; everything before the references ends on page 8 (with "What macOS changed" still in); no overfull boxes or undefined references.
+- The same edits were given to the user as LaTeX for Overleaf.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: repository URL (Claude Code for Sri Satya Vinay Venneti)
+- What (`paper/report/macdmi.tex`): before this, the report said only that the code "is in the project repository", with no link.
+  - Footnote on contribution 1 (MacDMI, "an open declarative interface for macOS"): "Code, forests, iWork-mini and analysis scripts: https://github.com/srisatyavinay/cse585_project."
+  - The Metrics paragraph's sentence now ends "... are in the project repository, \url{https://github.com/srisatyavinay/cse585_project}."
+  - Also asked: emails for all authors. ICML puts only corresponding authors in the affiliation footnote ("Correspondence to: ..."); `\icmlcorrespondingauthor` can be repeated, and the names are joined with commas. That footnote is also the only place the affiliation is printed, so it stays.
+- Verified: rebuilt with tectonic; 12 pages; the main text still ends on page 8; no overfull boxes; the URL breaks cleanly in the page-2 footnote.
+- Open:
+  - [ ] The repository is private (checked with `gh repo view`), and `main` holds only the README. The user will make it public and merge the code into `main` before the link is useful.
+  - [ ] Copy the two edits into Overleaf.
+  - [x] Emails of the other three authors, if they are to be corresponding authors. Answer (2026-12-12): take them from the proposal; see the next entry.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: all four authors as corresponding authors (Claude Code for Sri Satya Vinay Venneti)
+- What (`paper/report/macdmi.tex`): added `\icmlcorrespondingauthor` lines for Aiden Dsouza (aidenrds@umich.edu), Samir Khanna (samirkh@umich.edu) and Arshdeep Singh Bhatia (arshsb@umich.edu), after Sri Satya Vinay Venneti. The emails come from the proposal's author line (`feature/dev:docs/CSE585_Project_Proposal.pdf`: "{aidenrds, arshsb, samirkh, srisatya}@umich.edu"). Each email is wrapped in `\mbox{}`, because without it LaTeX hyphenated "aiden-rds" and "arsh-sb" at line ends.
+- Verified: rebuilt; the page-1 footnote lists all four, and no address is split; 12 pages; the main text still ends on page 8; no overfull boxes.
+- Open:
+  - [ ] Copy the four `\icmlcorrespondingauthor` lines into Overleaf.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: citation check of every reference (Claude Code for Sri Satya Vinay Venneti, ARS academic-paper citation-check)
+- What: checked all 20 `refs.bib` entries and all 30 `\cite` commands in `paper/report/macdmi.tex` against primary records: Crossref for the 9 DOIs; the arXiv API for the 12 arXiv versions; ACM DL, NeurIPS pages and the official NeurIPS BibTeX for venues; the 3 web sources fetched; and each claim about a source compared with that source's text (DMI PDF §5.3–5.6, benchmark papers' full text, the macos-use README, macOSWorld's task files).
+  - **All 20 references are real** and match their DOI/arXiv records. 0 orphan citations or references; no undefined citations in the build.
+  - **3 errors:**
+    1. Intro, "24 of 45 [failures] came from this navigation": in DMI, 24/45 are all *mechanism-level* failures (navigation/localization 14/45, composite interaction 7/45, ...).
+    2. Intro, "macOS benchmarks evaluate screenshot-driven agents": wrong for MacAgentBench, which also evaluates shell/AppleScript frameworks.
+    3. `zhang2023appagent` leaves out author Yanda Li; the paper is now CHI '25 (10.1145/3706598.3713600).
+  - **Flagged:** pages missing for `wang2026dmi` (296–310), `xie2024osworld` (52040–52094) and `memon2003ripping` (260–269); BM25's DOI now resolves to an Emerald record (vol. 4, pp. 1–174) that differs from the original vol. 3(4) pp. 333–389 citation (kept); "most of their iWork tasks ask for a single change" verified for macOSWorld only (19 single-app iWork tasks), not for MacArena or MacAgentBench.
+- Files: `paper/report/pipeline/citation_check_2026-12-12.md` (full audit report, with suggested wording and a corrected AppAgent entry). `macdmi.tex` and `refs.bib` were not changed (citation-check is report-only).
+- Open:
+  - [ ] User decides whether to apply the 3 fixes and the page additions (in the local copy and in Overleaf).
+
 ---
 
 ## Decisions
@@ -1492,6 +1542,9 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-12 | Name DMI as the inspiration once (introduction, plus briefly in related work); write the rest as the team's own work. Call the task suites the iWork-mini benchmark, as on the poster | Sri Satya Vinay Venneti |
 | 2026-12-12 | State in the paper why we built iWork-mini: existing macOS benchmarks' iWork tasks are too simple (mostly one change) for declarations to show a gain, so the multi-surface tasks span several surfaces | Sri Satya Vinay Venneti |
 | 2026-12-12 | Add an "AI Usage Statement" section with the user's exact text. Page limit: the report excluding references and appendix must be strictly under 8 pages (the current length qualifies; no cuts) | Sri Satya Vinay Venneti |
+| 2026-12-12 | Remove "Author Contributions and Other Statements"; keep the Impact Statement (content checked and edited); rename the AI statement to "AI Disclosure Statement" | Sri Satya Vinay Venneti |
+| 2026-12-12 | Link the GitHub repository (repo root) in the report; the user will make it public and merge the code into `main` later | Sri Satya Vinay Venneti |
+| 2026-12-12 | All four authors are corresponding authors, with the umich emails from the proposal | Sri Satya Vinay Venneti |
 
 ---
 
