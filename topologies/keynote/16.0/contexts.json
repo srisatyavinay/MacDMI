@@ -1,0 +1,22 @@
+[
+ {
+  "name": "slide",
+  "description": "a slide is shown with nothing selected",
+  "steps": [
+   {
+    "keys": "escape",
+    "wait": 1.0
+   }
+  ]
+ },
+ {
+  "name": "shape",
+  "description": "a shape on the slide is selected",
+  "steps": [
+   {
+    "select": "Rectangle",
+    "wait": 1.5
+   }
+  ]
+ }
+]

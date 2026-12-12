@@ -1,0 +1,4 @@
+run_id,task,setting,model_key,end_status,judge_category,judge_subcategory,judge_rationale,human_category,human_subcategory,labeller,notes
+numbers_total__s1__terra__r0__harness1,numbers_total,s1,terra,HARNESS_ERROR,harness,harness_error,"LookupError: expected 1 running instance of com.apple.Numbers, found 0",,,,
+numbers_sort__s1__terra__r1__harness1,numbers_sort,s1,terra,HARNESS_ERROR,harness,harness_error,"LookupError: expected 1 running instance of com.apple.Numbers, found 0",,,,
+keynote_title_style__s3__luna__r1,keynote_title_style,s3,luna,FINISH,mechanism,composite_interaction,"The agent understood that the second-slide title needed italic formatting at 60 pt, but `select_lines` returned `selected: """"`, indicating the title text was not selected. It then applied the inspector controls and finished, while the check found 80 pt and a non-italic font.",,,,

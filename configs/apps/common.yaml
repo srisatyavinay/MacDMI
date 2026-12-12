@@ -1,0 +1,42 @@
+# Shared crawl settings for the iWork apps. Blocklist entries are regexes matched case-insensitively
+# against a control's whole name; matching controls are never activated by the crawler and are left
+# out of the navigation graph (paper §4.1 "access blocklist"). Every edit here counts as manual effort
+# (log it in docs/results/manual_effort.csv).
+blocklist:
+  # destructive or irreversible
+  - "(Quit|Close|Close All|Close Window).*"
+  - "Save.*|Duplicate|Rename…?|Move To…?|Revert To.*|Delete.*|Clear All|Remove.*Password…?"
+  - "(Set|Change) Password…?|Lock|Unlock|Reduce File Size…?|Advanced"
+  # leave the app or need an account / network
+  - "Print.*|Export( To)?.*|Share.*|Collaborate.*|Send.*|Publish.*|Sign In.*|Manage Shared.*|Invite.*"
+  - "Open…?|Open Recent|New|New…|New From Template.*|Choose Theme…?|Import.*|Choose.*"
+  - "Generate.*|Assistant|Content Hub|Super Resolution|Image Playground.*|Writing Tools.*|Check for Updates.*"
+  - "Take Photo|Scan Documents|Add Sketch|Insert from iPhone or iPad|Record Audio.*|Live Video.*"
+  - "Start Dictation…?|Emoji & Symbols|AutoFill.*|Services|Help|Search"
+  # change the window layout or leave the document
+  - "(Enter|Exit) Full Screen|Minimize( All)?|Zoom( All)?|Bring All to Front|Hide .+|Show All|Move Window.*"
+  - "Tile Window.*|Move & Resize|Fill|Center|Remove Window from Set"
+  - "Play.*|Rehearse.*|Record Slideshow.*|Present.*|Keynote Live.*"
+  - "Customize Toolbar…?"
+  # table data, not navigation (one per row / column of whatever table is on screen)
+  - "(Row \\d+|Column [A-Z]+) reference tab"
+excluded_submenus: [Services, Share, AutoFill, Open Recent, Insert from iPhone or iPad, Revert To,
+                    Export To, Help, Writing Tools, Speech, Start Dictation, Move & Resize, Window]
+# system panels (NSColorPanel, NSFontPanel) whose controls are recorded but not probed: each swatch or
+# font is a data-like choice that edits the document (paper §4.1: data items are not explored)
+leaf_windows: [".*Colou?rs?", "Fonts"]
+# insert galleries (toolbar buttons): their thumbnails are recorded but not opened, since each one
+# inserts a new object whose inspector would be mapped again under every thumbnail
+galleries: [Table, Chart, Shape]
+# insert buttons (toolbar): pressing one inserts an object (text box, comment, pivot table) and selects it,
+# so what appears is that new object's inspector, reachable in a real document only through the object;
+# recorded as leaves, nothing they reveal is kept (found in sweep numbers_ms1: Font size routed via Text)
+inserters: [Text, Comment, Pivot Table]
+max_depth: 3
+settle: 0.8
+# forest / serialization (paper §3.2-3.3); open decisions 3, 8, 9 in docs/OS_DIFFERENCES.md
+threshold: 50
+core_depth: 6
+desc_length: 30
+marked_types: {TextField: Edit, TextArea: Edit, ComboBox: Edit, CheckBox: CheckBox, RadioButton: RadioButton}
+container_types: [MenuBarItem, MenuItem, MenuButton, PopUpButton, RadioButton, Button, Tab, Group]

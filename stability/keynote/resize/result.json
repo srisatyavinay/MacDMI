@@ -1,0 +1,25 @@
+{
+ "app": "keynote",
+ "condition": "resize",
+ "baseline_ids": 569,
+ "condition_ids": 571,
+ "ids_unchanged": 1.0,
+ "added": 2,
+ "removed": 0,
+ "replay_n": 20,
+ "replay_ok": 13,
+ "replay_by_context": {
+  "slide": [
+   7,
+   10
+  ],
+  "shape": [
+   6,
+   10
+  ]
+ },
+ "replay_errors": [
+  "NOT_FOUND",
+  "TIMEOUT"
+ ]
+}

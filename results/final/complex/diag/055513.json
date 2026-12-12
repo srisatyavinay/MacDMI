@@ -1,0 +1,85 @@
+{
+ "reason": "RuntimeError: stray windows remain: [None, 'keynote_ms_textstyle.key']",
+ "windows": [
+  {
+   "owner": "Window Server",
+   "title": "StatusIndicator",
+   "layer": 2147483630
+  },
+  {
+   "owner": "Window Server",
+   "title": "StatusIndicator",
+   "layer": 2147483630
+  },
+  {
+   "owner": "Keynote",
+   "title": "",
+   "layer": 103
+  },
+  {
+   "owner": "Window Server",
+   "title": "Menubar",
+   "layer": 24
+  },
+  {
+   "owner": "Screenshot",
+   "title": "",
+   "layer": 24
+  },
+  {
+   "owner": "Keynote",
+   "title": "keynote_ms_textstyle.key",
+   "layer": 0
+  },
+  {
+   "owner": "Pages",
+   "title": "pages_ms_mixed.pages",
+   "layer": 0
+  },
+  {
+   "owner": "Numbers",
+   "title": "numbers_ms_mixed.numbers",
+   "layer": 0
+  },
+  {
+   "owner": "Code",
+   "title": "Preview Untitled-1 \u2014 cse585_project",
+   "layer": 0
+  },
+  {
+   "owner": "Finder",
+   "title": "ASS",
+   "layer": 0
+  },
+  {
+   "owner": "Notification Center",
+   "title": "List",
+   "layer": -2147483601
+  },
+  {
+   "owner": "Notification Center",
+   "title": "Up Next",
+   "layer": -2147483601
+  },
+  {
+   "owner": "Window Server",
+   "title": "underbelly",
+   "layer": -2147483602
+  },
+  {
+   "owner": "Finder",
+   "title": "",
+   "layer": -2147483603
+  },
+  {
+   "owner": "WindowManager",
+   "title": "Wallpaper",
+   "layer": -2147483624
+  },
+  {
+   "owner": "Window Server",
+   "title": "Display 1 Backstop",
+   "layer": -2147483626
+  }
+ ]
+}
