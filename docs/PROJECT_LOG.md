@@ -1347,6 +1347,85 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - Rebuilt with tectonic: no undefined references and no overfull boxes.
   - 12 pages; the main text still ends on page 8; Figure 1 stays on page 2, the same page as its first reference.
 
+### 2026-12-12 · feature/macdmi-full · Final research paper: clarity review, Phase 0 (Claude Code for Sri Satya Vinay Venneti, academic-paper-reviewer)
+- What: a second review of `paper/report/macdmi.tex`, this time for **clarity only**, at the user's request. Reader persona: the course professor, who has read only the proposal. Two kinds of finding: *under-framed* (a term or result missing the few words that say what it is, e.g. the abstract's "retrieved slice") and *over-detailed* (internals, bugs, run history such as the Pages crawl's 25-minute cap and resume). The user asked for the paper to be revised from the review afterwards.
+- Files: `paper/report/pipeline/clarity_review/phase0.md` (field analysis, coverage, four reviewer cards: the course instructor, metrics/comparisons, DMI domain, macOS accessibility + technical writing; stakeholder check on Card #4).
+- Open:
+  - [x] User confirms the reviewer cards (skill Iron Rule: Phase 1 waits for this). Answer: accepted as written ("Yes go ahead", 2026-12-12).
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: clarity review, panel and decision (Claude Code for Sri Satya Vinay Venneti, academic-paper-reviewer)
+- What: the five-seat clarity review of `paper/report/macdmi.tex`. All files are in `paper/report/pipeline/clarity_review/`: `contract.json` (round-1 contract, new `generated_at`, a clarity note in `agent_amendments`), `metadata.json`, `manuscript.tex` (the reviewed copy), `*.phase1.md` / `*.phase2.md` per seat, `*.conformance.txt`, `provenance_input.json` / `provenance.json`, `synthesis.md` (decision package with attachments), `author_letter.md`.
+- Verified: contract valid; all five Phase 1 and Phase 2 cards PASS `check_phase_conformance`; every quoted anchor occurs verbatim in the manuscript; provenance PASS (all axes false except role separation: inline, one session, one model family); `check_panel_synthesis` PASS; `check_author_letter` PASS (one quotation paraphrased on the first run). Scripts run with the pyenv `python3` (has `jsonschema`) or `.venv/bin/python` (has `yaml`).
+- Decision: **Major Revision**, mechanical (every dimension warn; F3 fired), but in substance a rewrite of wording: no new numbers or runs.
+  - Required: R1 say what S4's retrieved slice is (the map's controls closest in meaning to the sub-task, with paths) and that "a third" means prompt tokens per agent call (consensus of three seats); R2 define navigation forest, the four interfaces, surfaces and core steps at first use, one name per quantity; R3 metrics in plain words before the formula; R4 name the metric and the differing setting in every DMI comparison.
+  - 14 suggested (S1–S14): abstract's last sentence on routes; contributions in plain words; relation to the proposal (isolated environment, AX-Imp, second model); conclusion scope; counts/caption/caching; the "navigation depth" heading; cut run history (Pages cap and resume, rule-update order, re-run cause); background terms; compress design internals; failures by task content; anecdotes to lessons; macOS terms and stability procedure; stakeholders; "where people get lost".
+- Advisory: no suggested references this round; the claim check did not run (no subagent); acronym check on the PDF text attached.
+- Next: revise the paper from the roadmap (user asked for it with the review).
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: revised for clarity from the review (Claude Code for Sri Satya Vinay Venneti)
+- What: applied all 4 required and 14 suggested items of `paper/report/pipeline/clarity_review/synthesis.md` to `paper/report/macdmi.tex`. Wording only: no number, table or result changed. The revision coaching step (Phase 2.5) was skipped, because the user asked for the paper to be revised directly.
+  - **Terms framed (under-framed items):**
+    - The abstract now says what the navigation forest is (a map with one click path to every control) and names the four interfaces.
+    - S4 is defined in the abstract, the contributions and its own section as "the forest controls closest in meaning to the current sub-task", and "a third of the prompt" is now prompt tokens per call.
+    - "Surfaces" (menus, sidebar tabs, pop-ups, dialogs) and the single-/multi-surface suites are defined in the introduction.
+    - One name per quantity: forest (not map or slice), core steps (not navigation calls or core LLM calls), stored click paths (not routes).
+    - The metrics paragraph gives the plain-word meaning before the formula.
+    - Every DMI comparison now names its metric and setting, and the 8.58/7.94 ablation numbers are labelled with/without the forest (checked against `docs/Windows_DMI.pdf`).
+    - "The gain follows navigation depth" became "The gain appears on multi-surface tasks, not single-surface ones".
+    - Counts such as 16/18 say what they count; prompt caching is explained in a clause.
+    - RQ3 failures are named by what the task asks, not by task ID.
+    - The stability procedure, the coverage exclusions and macOS terms are explained in plain words.
+    - The conclusion now says "DMI's design carries over" and that the effect on success could not be tested.
+    - "Relation to the proposal" now covers AX-Imp, S0, the non-isolated crawl and the second model.
+    - Limitations name who maintains the forest and what lies outside the results.
+  - **Cut (over-detailed items):**
+    - Run history: the Pages 25-minute cap and resume; the order of rule updates; the cause of the two re-runs; the run date.
+    - Implementation internals: the selector string and its count of 16; the restore ladder, now one sentence; the byte-identical test wording; AXPress/AXPick/AXShowMenu; fuzzy-matching weights; the error-code list; the "11 tools" of the MCP server; the clause-splitting and round-robin details of S4; the "previous screenshot boxed" detail of S1.
+    - Debugging stories: the colour-panel and inserter anecdotes; the run-loop and Screen View bugs; the dropped task, now stated as the toggle lesson.
+    - The acronym UNG.
+    - The unsupported "where people also get lost".
+  - `src/macdmi/eval/report.py`: figure labels now match the text ("Normalized core steps"; "(b) Click paths replayed"). Regenerated: every `.tex` output is byte-identical, and only the figure PDFs changed.
+- How to run: `PYTHONPATH=src .venv/bin/python -m macdmi.eval.report`, then `cd paper/report && tectonic macdmi.tex`.
+- Verified: rebuilt; 12 pages; the main text (Conclusion) still ends on page 8; no overfull boxes or undefined references; pages 1, 4, 5 and 8 checked as rendered.
+- Open:
+  - [ ] Optional: a re-review (Stage 3') of the revised paper against the clarity roadmap.
+  - [ ] Not committed (the user has not asked).
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: DMI named once; suites named iWork-mini (Claude Code for Sri Satya Vinay Venneti)
+- What: at the user's request, `paper/report/macdmi.tex` now reads as the team's own work.
+  - DMI is named once each in the abstract ("Inspired by it, we present MacDMI"), the introduction ("Our work takes its inspiration from ... DMI") and related work.
+  - Related work now holds the one comparison with DMI's Office numbers: a 43.5% cut in calls against our 41.7%, plus the note that its success effect could not be tested here and that the crawler, forest builder and pruning were written by us.
+  - Removed everywhere else: "following DMI", "as in DMI", "upstream", "DMI's ablation", "DMI's algorithms"; the in-text Office comparisons (crawl time, tokens per control, success baseline, 43.5%, the GPT-5 ablation, 61% one-shot, 81% policy failures).
+  - Renamed: "Background: DMI" is now "Background: declarative GUI interfaces"; the RQ3 labels are "Without/With declarations".
+  - The S3/S4 labels "GUI+DMI" stay, as the name of the interface type.
+- What (iWork-mini): the 30 tasks are now called the **iWork-mini** benchmark, as on the poster: in the abstract, contribution 3, related work, the setup, the appendix caption and the release statement.
+- Verified: rebuilt; 12 pages; the Conclusion still ends on page 8; no overfull boxes or undefined references; pages 1–2 checked as rendered.
+- Not committed.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: why we built iWork-mini (Claude Code for Sri Satya Vinay Venneti)
+- What: `paper/report/macdmi.tex` now says why the team built its own benchmark (user request).
+  - Related work, macOS benchmarks: most iWork tasks in existing macOS benchmarks ask for a single change; on such short tasks our single-surface results show no measurable gain; a declarative interface pays off when controls must be found across several menus, sidebar tabs and pop-ups, so we built iWork-mini with such tasks.
+  - Setup, Apps and tasks: one sentence with the same reason, pointing to related work. The duplicate "most of those benchmarks' iWork tasks ask for a single change" clause was removed.
+  - Framing (Claude Code's choice, stated to the user): the suite tests the setting a declarative interface is built for, not "to show gains". The Limitations already say it measures that regime, not how often it occurs in real use.
+- Verified: rebuilt; 12 pages; the Conclusion still ends on page 8; no overfull boxes or undefined references.
+- Not committed.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: AI Usage Statement; page limit checked (Claude Code for Sri Satya Vinay Venneti)
+- What: added `\section*{AI Usage Statement}` before the references in `paper/report/macdmi.tex`, with the user's text word for word. The line-break hyphens from the pasted copy ("de-velopment", "responsibil-ity", "re-viewed") were joined. The old Claude Code sentence in "Author Contributions and Other Statements" was removed as a duplicate; the sentence that Luna proposed the failure labels stays.
+- Page limit (user): the report, excluding references and appendix, must be strictly under 8 pages. It already is: the main text, Impact, Contributions and AI Usage statements fill 7 pages plus most of page 8, and the references start on page 8.
+  - I first read the limit as "must end on page 7" and tried moving Table 1 and Figure 4 to the appendix and cutting "What macOS changed". The user pointed out it was already under 8 pages, so all of that was reverted. No content was cut.
+- Verified: rebuilt; 12 pages in total; nothing before the references runs past page 8; no overfull boxes or undefined references.
+- Not committed.
+
+### 2026-12-12 · feature/macdmi-full · Final research paper: RQ1 build paragraphs rewritten for Overleaf (Claude Code for Sri Satya Vinay Venneti)
+- What: the user found the two RQ1 build paragraphs (crawl time, restoring state, configuration, core-topology size, coverage) unclear without prior context. They asked for LaTeX to paste into Overleaf, where they now edit the paper.
+  - The rewrite explains in place: what the crawler presses and when it stops, why state must be restored, what a relaunch is, what the configuration items are, what the core topology and coverage are, where the dropped controls came from (insert thumbnails creating objects), and what a missing control means for a task.
+  - It runs longer, so to stay under the page limit the "What macOS changed" paragraph in the Discussion is deleted (it repeated §4.1–4.2 and §6.3).
+  - Tested in a scratch build: 12 pages; everything before the references ends on page 8; no overfull boxes.
+- Files: the replacement text is saved at `paper/report/pipeline/clarity_review/overleaf_rq1_build_paragraphs.tex`. The local `paper/report/macdmi.tex` was **not** changed, so it is now behind Overleaf.
+- Open:
+  - [ ] Sync `paper/report/macdmi.tex` with the Overleaf version before the next local build or commit.
+
 ---
 
 ## Decisions
@@ -1409,6 +1488,10 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-09 | Paper numbers come from a **new generator module** (not the old `paper_outputs.py`); RQ3 failure labels are reported as unconfirmed judge proposals; Stage 1 research in quick mode (citation verification plus a few close works) | Sri Satya Vinay Venneti |
 | 2026-12-09 | Stage 3 review (Major Revision, 4 required + 17 suggested changes) accepted as information only; the paper pipeline is paused before Stage 4, and the post-Stage-2.5 PDF stands ("This is just a course project. It is fine.") | Sri Satya Vinay Venneti |
 | 2026-12-10 | Related Work goes right after the Introduction, as in ICML papers, not before the Conclusion as in DMI | Sri Satya Vinay Venneti |
+| 2026-12-12 | Run a clarity-only review for a reader who has read only the proposal (cut run history and internals, frame terms in a few words), then revise the paper from it; reviewer cards accepted as written | Sri Satya Vinay Venneti |
+| 2026-12-12 | Name DMI as the inspiration once (introduction, plus briefly in related work); write the rest as the team's own work. Call the task suites the iWork-mini benchmark, as on the poster | Sri Satya Vinay Venneti |
+| 2026-12-12 | State in the paper why we built iWork-mini: existing macOS benchmarks' iWork tasks are too simple (mostly one change) for declarations to show a gain, so the multi-surface tasks span several surfaces | Sri Satya Vinay Venneti |
+| 2026-12-12 | Add an "AI Usage Statement" section with the user's exact text. Page limit: the report excluding references and appendix must be strictly under 8 pages (the current length qualifies; no cuts) | Sri Satya Vinay Venneti |
 
 ---
 

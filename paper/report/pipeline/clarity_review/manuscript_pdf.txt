@@ -1,0 +1,1632 @@
+MacDMI: Declarative Model Interfaces for LLM Agents on macOS
+
+Sri Satya Vinay Venneti 1 Aiden Dsouza 1 Samir Khanna 1 Arshdeep Singh Bhatia 1
+
+Abstract
+
+agent uses. SWE-agent showed that redesigning the action interface, with the model unchanged, substantially
+improves software-engineering agents (Yang et al., 2024).
+The Declarative Model Interface (DMI) applies this idea
+to GUIs (Wang et al., 2026). Ofﬂine, DMI explores an
+application and records which control reveals which, producing a navigation forest in which every control has one
+unambiguous path. Online, the agent declares the controls
+it wants to reach or set, and deterministic code walks the
+paths. This separates policy (what to do, left to the model)
+from mechanism (how to reach it, done by code). On 27 Microsoft Ofﬁce tasks, DMI raised a UFO2 agent’s success
+from 44.4% to 74.1% and cut its steps by 43.5% (Wang
+et al., 2026; Zhang et al., 2025).
+
+GUI agents spend one LLM call on nearly every
+click, so reaching a setting buried in menus and
+inspector tabs takes long, fragile action chains.
+The Declarative Model Interface (DMI) lets an
+agent name the control and the state it wants
+while deterministic code does the navigation, but
+it exists only for Windows. We present MacDMI,
+a port of DMI to the macOS Accessibility API:
+an ofﬂine crawler that maps each app into a navigation forest, an executor that reaches declared
+controls through accessibility actions, and a variant that gives the agent a retrieved slice of the forest instead of the whole map. On 480 runs over
+30 Pages, Numbers and Keynote tasks, with two
+models and four interfaces, success is near the
+ceiling, so we compare effort. On tasks that cross
+several surfaces, DMI cuts the stronger model’s
+LLM calls by 41.7% (DMI reported 43.5% on
+Ofﬁce) and its navigation calls by 59% (95% CI
+38%–72%); on single-surface tasks the gain is
+not measurable. The retrieved slice, at a third of
+the prompt, keeps most of the reduction. Control
+identiﬁers are stable, but only 60%–75% of the
+crawled routes replay from a fresh start.
+
+DMI is built on Windows UI Automation and evaluated
+only on Ofﬁce. macOS agents have no equivalent: macOS
+benchmarks evaluate screenshot-driven agents (Yang et al.,
+2025; Muryn et al., 2026; Fu et al., 2026), and open-source
+macOS servers for the Model Context Protocol (MCP) expose only imperative clicks, typing and key presses (Mediar
+AI, 2025). DMI’s authors expect the design to carry over to
+other accessibility frameworks, but this has not been tested.
+We test it. MacDMI rebuilds DMI on the macOS Accessibility API (Apple Inc., 2026) for Apple’s Pages, Numbers
+and Keynote, and we ask three questions:
+• RQ1 (build). Can a navigation forest be extracted
+from macOS apps, at what cost, and does it stay valid?
+
+1. Introduction
+Computer-use agents built on large language models operate desktop software through its graphical interface. The
+interface was designed for people, and it is imperative: to
+make text bold, an agent opens a menu, ﬁnds a submenu,
+clicks an item, and checks the result, spending one model
+call per step. Each step can fail, and the failures compound.
+In DMI’s analysis, about half of a GUI agent’s failures (24
+of 45) came from this navigation and interaction rather than
+from understanding the task (Wang et al., 2026).
+
+• RQ2 (efﬁciency). With the model ﬁxed, does declaring targets beat imperative GUI actions in LLM calls,
+tokens, time and cost? Is the gain from the forest as
+knowledge or from the declarative interface, and can
+a retrieved slice of the forest replace the whole map?
+• RQ3 (failures). Where does the declarative interface
+still fail on macOS?
+Our contributions are:
+
+Most work improves the agent: better grounding, planning, or training. A different lever is the interface the
+
+1. MacDMI, an open implementation of DMI on macOS: an accessibility crawler with context-aware differential capture and a state-restore ladder, the forest and core-topology pipeline (conformance-tested
+against the upstream code), an executor for the visit
+
+1
+
+Computer Science and Engineering, University of Michigan,
+Ann Arbor, MI, USA. Correspondence to: Sri Satya Vinay Venneti <srisatya@umich.edu>.
+Preprint. December 10, 2026.
+
+1
+
+MacDMI: Declarative Model Interfaces on macOS
+
+declaration and seven state and observation declarations, and an MCP server (Section 4).
+
+Ofﬂine, once per app version
+Fixture doc
++ contexts
+
+2. A retrieval variant (S4) that replaces the full core
+topology in the prompt with the forest controls retrieved for each sub-task.
+
+Differential
+AX crawl
+
+Navigation
+graph + rules
+
+core (S3) or
+retrieved slice (S4)
+
+Online, every step
+AppAgent
+(LLM)
+
+3. Two iWork task suites, 12 single-surface and 18
+multi-surface tasks, each with a start document built
+by AppleScript and an AppleScript checker veriﬁed
+to fail before and pass after a scripted solution.
+
+Forest + core
+topology
+
+visit([id,
+...])
+
+Executor:
+path walk
+
+AX actions
+on the app
+
+per-target results, errors
+
+Figure 1. MacDMI. Ofﬂine, a crawler builds a navigation forest
+from the macOS Accessibility tree. Online, the agent declares
+targets; the executor reaches them through accessibility actions
+and reports structured results.
+
+4. A controlled evaluation of 480 runs over four interfaces and two models, with paired bootstrap intervals (Section 6). The gain from DMI follows navigation depth; the forest alone helps only the stronger
+model; retrieval keeps most of the gain at a third of the
+prompt; and the forest’s identiﬁers are stable while a
+quarter to two-ﬁfths of its routes are not.
+
+2009) because control names are short.
+
+3. Background: DMI
+DMI (Wang et al., 2026) has an ofﬂine and an online phase.
+Ofﬂine modelling. A modeller clicks each candidate control and records which controls appear; the result is a UI
+navigation graph (UNG) whose edges mean “pressing u
+reveals v”. The UNG has cycles and nodes reachable along
+many paths. DMI removes back edges to obtain a singlesource DAG, then turns it into a navigation forest: a node
+with several parents is either cloned under each parent or,
+when cloning its subtree is too costly, externalized into a
+shared subtree that other trees reference. Every control
+then has one path. Because the full forest is too large
+for a prompt, DMI extracts a core topology (limited depth,
+large enumerations such as font lists collapsed) and offers
+further_query to expand a node on demand.
+
+2. Related work
+Interfaces for agents. SWE-agent showed that the design of the agent-computer interface substantially changes
+how well a model performs software-engineering tasks
+(Yang et al., 2024). AXIS prefers application APIs
+over UI actions and can derive new APIs by exploration
+(Lu et al., 2025); DMI instead works on unmodiﬁed
+GUIs through accessibility (Wang et al., 2026). UFO2
+combines accessibility-based control detection with multiaction turns on Windows (Zhang et al., 2025) and is the
+baseline of DMI and of this work. Set-of-Mark prompting
+introduced labelled screenshots for grounding (Yang et al.,
+2023).
+Exploring GUIs. GUI ripping reverse-engineers an application’s windows and widgets into a GUI forest for testing (Memon et al., 2003). On Android, AppAgent builds
+a reference document by exploration (Zhang et al., 2023)
+and AutoDroid builds UI transition graphs that guide an
+LLM (Wen et al., 2024). GUIrilla crawls macOS apps
+through accessibility to produce training data and task sets
+(Garkot et al., 2025); our crawler differs in building pathunambiguous navigation structures for run-time execution.
+
+Online declarations. The agent calls visit with a list of
+target identiﬁers, optionally with text for edit ﬁelds and an
+entry_ref_id chain for controls inside shared subtrees.
+The executor ﬁnds where the path meets the current screen,
+presses the remaining controls, and reports each target’s
+outcome. Seven further declarations set or read state (scroll
+position, line or paragraph selection, control selection, toggle state, text values, and text reads). When a declaration
+cannot do a step, the agent falls back to the baseline’s GUI
+actions.
+
+macOS benchmarks. macOSWorld (Yang et al., 2025),
+MacArena (Muryn et al., 2026) and MacAgentBench (Fu
+et al., 2026) evaluate computer-use agents on macOS with
+script-based, deterministic checks, as our suites do; most of
+their iWork tasks ask for one change. OSWorld (Xie et al.,
+2024) provides the Ofﬁce tasks DMI used.
+
+Baseline. DMI is evaluated inside UFO2 (Zhang et al.,
+2025), where a HostAgent decomposes the request and an
+AppAgent acts on a labelled screenshot plus a list of accessible controls, possibly several actions per turn. A run has
+a ﬁxed three-call overhead (assign, report completion, verify), so DMI deﬁnes core steps as LLM calls minus three.
+
+Retrieval for tool use. Retrieval-augmented generation
+(Lewis et al., 2020) and API retrieval for tool calling (Patil
+et al., 2024) keep large knowledge bases out of the prompt;
+S4 applies this to a navigation forest, fusing dense and lexical rankings (Cormack et al., 2009; Robertson & Zaragoza,
+
+4. MacDMI
+MacDMI keeps DMI’s algorithms and replaces everything
+that touches the operating system (Figure 1). The upstream
+2
+
+MacDMI: Declarative Model Interfaces on macOS
+Table 1. DMI’s state and observation declarations on macOS.
+UIA: the Windows UI Automation pattern upstream uses.
+
+release contains the forest serializer and the online code,
+but no crawler, forest builder, pruning or evaluation runner;
+we reimplemented those from the paper. On upstream’s
+own Ofﬁce forests, our serializer and entry-reference data
+are byte-identical to upstream’s, and rebuilding each forest
+from its graph at any externalization threshold yields exactly upstream’s click paths.
+
+Declaration
+
+UIA pattern
+
+macOS accessibility
+mechanism
+
+set_scrollbar_pos Scroll
+
+settable AXValue of the scroll
+bar
+select_lines
+Text (line)
+AXRangeForLine →
+AXSelectedTextRange
+select_paragraphs Text (paragraph) split AXValue on breaks →
+range
+select_controls
+SelectionItem
+AXSelected = true
+get_texts
+Text, Value
+AXValue, AXTitle,
+AXDescription
+set_toggle_state Toggle
+read AXValue; AXPress if
+different
+set_texts
+Value
+set AXValue, read back
+
+4.1. Controls and identiﬁers on macOS
+macOS exposes each app as a tree of AXUIElements with
+a role, attributes and actions (Apple Inc., 2026). A control’s
+identiﬁer follows DMI: primary | role | three nearest ancestors, where the primary is the stable AXIdentifier
+when present, else the name. Two macOS-speciﬁc rules
+were needed. First, many menu items expose their action
+selector (fieldTypeSelectedWithMenuItem:) as
+their identiﬁer, shared by up to 16 items; identiﬁers ending in a colon are therefore replaced by the name. Second,
+content containers (pages, cells, rows) contribute their role
+rather than their name, so identiﬁers do not depend on the
+document’s text. Instead of Windows z-order, every control
+is tagged with its surface (menu bar, open menu, popover,
+sheet, window), and the topmost operable surface is the
+open menu, then popover, then sheet, then the focused window. Closed macOS menus are enumerable, so the crawler
+reads the menu bar without clicking it.
+
+ﬁeld would ﬁrst insert a text box. Collapse lists (for example the font family list) are folded in the core topology and
+remain reachable through further_query.
+4.3. Forest, core topology and execution
+Back-edge removal, cost-based externalization (threshold
+50) and core extraction (depth 6, plus the collapse list) follow DMI. A node that lost children in the core is marked
+[...] so the model can tell it apart from a leaf and expand it. The executor receives a parsed visit call, rejects
+the whole call if any identiﬁer is unknown, and for each
+target resolves the full path (through the entry_ref_id
+chain for shared subtrees). It searches the path backwards
+for the deepest control already on the topmost surface,
+closes surfaces that block it, and presses the remaining
+controls with their accessibility action (AXPress, then
+AXPick or AXShowMenu), waiting for each to appear.
+Text targets are focused, ﬁlled and committed with Return. Fuzzy matching (same role, weighted name and ancestor similarity, vetoed by a differing AXIdentifier)
+handles small identiﬁer drift. Every failure returns a structured code (NOT_FOUND, NOT_ENABLED, TIMEOUT,
+PARSE_ERROR, . . . ) with a hint such as “this control
+appears when a shape is selected”. Table 1 maps the
+seven state and observation declarations to accessibility
+mechanisms; each ﬁrst checks its capability and returns
+UNSUPPORTED rather than degrading silently. The same
+executor is exposed as an MCP server (Model Context Protocol, 2026) with 11 tools (topology, further_query,
+visit, observation and the seven declarations); the evaluation calls it in-process.
+
+4.2. Ofﬂine crawl
+For each context, a selection state set up by AppleScript
+and accessibility steps (Pages: text selected; Numbers: a
+cell or a shape; Keynote: the slide or a shape), the crawler
+performs a depth-ﬁrst differential capture: it presses a candidate, diffs full accessibility snapshots before and after,
+records the newly visible controls as its children, and explores them. Each control is probed once per context. After a probe the crawler must restore the context. It climbs a
+ladder of increasingly expensive steps and stops at the ﬁrst
+that restores the baseline snapshot: Escape, closing an extra
+window or sheet (never the document), undoing the speciﬁc
+interaction (reselecting the previous tab, toggling a checkbox back), re-applying the context’s selection, up to four
+Cmd+Z presses, and ﬁnally a full relaunch from a rebuilt
+ﬁxture. Crawls ran on the evaluation Mac rather than an
+isolated machine, so a blocklist (Save.*, Print.*, Quit
+and similar) keeps destructive controls from being pressed.
+
+4.4. S4: a retrieved slice instead of the map
+
+Four rule types, all in one shared conﬁguration, keep the
+map useful. Galleries (insert-table, chart and shape thumbnails) and leaf windows (the system Colors and Fonts panels) are recorded but not probed. Inserters (toolbar buttons that insert and select a new object, such as Text) are
+leaves: otherwise the inspector of the inserted object is
+recorded as the button’s children, and visiting a font-size
+
+The core topology adds 17–24K tokens to every AppAgent
+call (Table 3). S4 replaces it with the controls retrieved for
+each assigned sub-task. The index holds every functional
+control of the full forest (leaves and toggles, the executor’s
+own rule), each described by its name, type, description
+and ancestor names. Ranking fuses cosine similarity of
+3
+
+MacDMI: Declarative Model Interfaces on macOS
+
+text-embedding-3-small embeddings with BM25
+(Robertson & Zaragoza, 2009) by reciprocal rank fusion
+(Cormack et al., 2009). The sub-task is split into clauses
+at commas, semicolons and conjunctions; the whole query
+and each clause are ranked, and the rankings are merged
+round-robin into a top-20 list. Each hit is shown with
+the identiﬁers of its path nodes, not as a ﬂat list, so the
+model still sees where a control lives. The agent can issue
+search_controls for 10 more hits; all hits stay in the
+prompt for the rest of the run.
+
+Prompts are adapted from upstream and include its ten incontext examples (translated to macOS and to non-iWork
+apps) and, for S3 and S4, its visit rules.
+Models and protocol. gpt-6.1-terra (“Terra”) and
+the smaller gpt-6-luna (“Luna”), both at medium reasoning effort through OpenRouter with the provider pinned.
+Each task runs twice per interface and model: 30 tasks × 4
+interfaces × 2 models × 2 = 480 runs, capped at 30 LLM
+calls each, executed on one Mac on 3 December 2026 (6.2
+hours of run time, $14.90 of API cost). 2 attempts that
+failed before the ﬁrst LLM call (the app was not found running after a reset) were set aside and re-run; no agent failure
+was re-run.
+
+5. Evaluation setup
+Apps and tasks. Pages, Numbers and Keynote 16.0 on macOS 27.2.1. The single-surface suite has 12 hand-written
+tasks, one per tier (single step, deep navigation, stateful,
+multi-step) per app; most targets are on the starting screen
+or one menu away. The multi-surface suite has 18 tasks (6
+per app); each asks for three or four changes whose controls
+sit on at least two surfaces (inspector tabs, pop-ups, menus,
+document settings), for example “Set the selected shape’s
+opacity to 40%, rotate it to 15◦ , make it 250 pt tall, and
+show slide numbers on all slides”. The target object is preselected. Start documents are built by AppleScript at each
+reset, which also clears the apps’ recent-fonts list so no run
+sees an earlier run’s choice. Checkers read the document
+through AppleScript; for every task, each sub-check fails
+on the start document and all pass after a scripted solution.
+Table 4 (appendix) lists all instructions. Like macOSWorld
+and MacAgentBench (Yang et al., 2025; Fu et al., 2026),
+the suites use scripted start states and deterministic checkers; most of those benchmarks’ iWork tasks ask for a single
+change.
+
+Metrics. Following DMI, success rate (SR) is over all runs;
+steps (LLM calls), time, tokens and cost are means over
+successful runs. For model m and interface s, let Tm be
+the tasks that every interface solved at least once and cs,t
+the mean core steps of s’s successful
+∑ runs of task t. Normalized core steps are c̄s = |T1m | t∈Tm cs,t , and the change
+∑
+∑
+against S1 is ∆s = t cs,t / t cS1,t − 1 (negative: fewer
+calls). With two runs per cell, we report 95% percentilebootstrap intervals for ∆s by resampling tasks (10,000 resamples), which treats tasks as the unit of variation.
+Relation to the proposal. The baseline sees a screenshot
+as well as the accessibility tree (as in UFO2 and DMI)
+rather than the tree alone; the optional screenshot-only interface was not run; the scope is the three iWork apps;
+manual effort is reported as conﬁguration items, not personhours; and S4 was added.
+
+6. Results
+
+Interfaces. All four share the UFO2-style agent, observation and action schema; only the AppAgent’s prompt and
+permitted functions differ.
+
+6.1. RQ1: building and keeping the map
+Table 3 summarizes the build. Each crawl ran until every
+candidate was explored: 35 minutes for Pages (a 25-minute
+capped run, then a resume), 74 for Numbers and 55 for
+Keynote, against DMI’s under three hours per Ofﬁce app.
+The cost is in restoring state, not in probing. A full relaunch followed 7% of Pages and 7% of Numbers probes
+but 16% of Keynote’s, whose transition and build effects
+Cmd+Z does not fully undo. Hand conﬁguration is small,
+9–12 items per app (contexts, their setup steps and collapse
+entries) plus 34 shared rules, but each rule was found by
+watching the crawler fail: a colour panel that recoloured
+text on every swatch probe, menus whose items all shared
+one selector identiﬁer, and inserters that grafted an inserted
+object’s inspector onto a toolbar button.
+
+• S1 GUI-only: a screen-region screenshot (clean and
+annotated with alphabetic labels coloured by control
+type (Yang et al., 2023)), the labelled control list with
+values, from the second call the previous screenshot
+with acted-on controls boxed, and GUI actions (click,
+type, keys, scroll).
+• S2 GUI + forest: S1 plus the core topology as knowledge; DMI functions are rejected. This is DMI’s ablation.
+• S3 GUI+DMI: S1 plus visit, further_query,
+the seven declarations and the core topology, as in
+DMI.
+
+The rules shrink the core topologies from 60.0K and 93.8K
+tokens to 17.4K and 20.6K (Keynote 24.1K), 12–16 tokens
+per control (DMI reports 15). The price is coverage: the forest holds 62%, 51% and 83% of observed controls, against
+
+• S4 GUI+DMI, retrieved: S3 with the retrieved slice
+and search_controls in place of the core topology.
+4
+
+MacDMI: Declarative Model Interfaces on macOS
+Table 2. Main results. Solved: successful runs of all runs. Steps: LLM calls per successful run (three are ﬁxed overhead). Core:
+normalized core steps over the tasks every interface solved (Terra 18 and 12 tasks, Luna 16 and 12). ∆Core: change against S1
+(intervals in the text). Time, tokens (prompt plus completion) and cost (m$ = 0.001 USD) per successful run.
+Model
+
+Interface
+
+Solved
+
+Steps
+
+Core
+
+Multi-surface tasks (18 tasks, 288 runs)
+Terra
+S1 GUI-only
+36/36
+S2 GUI + forest
+36/36
+S3 GUI+DMI
+36/36
+S4 GUI+DMI, retrieved
+36/36
+Luna
+S1 GUI-only
+34/36
+S2 GUI + forest
+34/36
+S3 GUI+DMI
+34/36
+S4 GUI+DMI, retrieved
+36/36
+
+10.19
+7.89
+5.94
+6.58
+9.26
+9.15
+7.38
+6.94
+
+7.19
+4.89
+2.94
+3.58
+6.38
+6.19
+4.38
+3.97
+
+Single-surface tasks (12 tasks, 192 runs)
+Terra
+S1 GUI-only
+24/24
+S2 GUI + forest
+24/24
+S3 GUI+DMI
+24/24
+S4 GUI+DMI, retrieved
+24/24
+Luna
+S1 GUI-only
+24/24
+S2 GUI + forest
+24/24
+S3 GUI+DMI
+23/24
+S4 GUI+DMI, retrieved
+24/24
+
+6.17
+5.50
+5.88
+6.04
+7.08
+6.79
+6.74
+6.04
+
+3.17
+2.50
+2.88
+3.04
+4.08
+3.79
+3.71
+3.04
+
+Table 3. Build cost and size of the three navigation forests (the
+ones every run used). Coverage: controls in the forest ÷ controls ever observed; “before rules” is the same crawl without the
+gallery, inserter and collapse rules (Keynote was crawled with
+them).
+
+Crawl time (min)
+Contexts
+Probes
+Relaunches
+Controls observed
+Graph nodes
+Graph edges
+Forest nodes (shared)
+Core nodes
+Core tokens
+Tokens per control
+Coverage after rules
+Coverage before rules
+Conﬁg items (app + shared)
+
+Numbers
+
+Keynote
+
+35
+1
+393
+26
+2,643
+1,645
+1,741
+1,752 (1)
+1,449
+17.4K
+12.0
+62%
+91%
+9+34
+
+74
+2
+973
+67
+3,117
+1,601
+1,731
+1,867 (4)
+1,449
+20.6K
+14.2
+51%
+93%
+10+34
+
+55
+2
+683
+111
+1,353
+1,123
+1,675
+2,138 (10)
+1,512
+24.1K
+15.9
+83%
+–
+12+34
+
+Time (s)
+
+Tokens (K)
+
+m$
+
+61.5
+52.0
+47.2
+43.1
+38.6
+38.7
+39.1
+36.7
+
+79
+179
+130
+57
+71
+213
+171
+62
+
+75.1
+65.6
+53.8
+52.4
+7.2
+8.9
+7.8
+6.1
+
+35.4
+32.6
+34.8
+32.7
+31.1
+29.6
+29.3
+28.4
+
+41
+110
+124
+49
+51
+146
+150
+49
+
+40.5
+44.2
+51.7
+44.4
+5.3
+6.5
+6.9
+4.7
+
+−32%
+−59%
+−50%
+−3%
+−31%
+−38%
+
+−21%
+−9%
+−4%
+−7%
+−9%
+−26%
+
+(a) Control IDs unchanged
+
+100
+Percent
+
+Pages
+
+∆Core
+
+75
+
+100
+
+100
+
+(b) Routes replayed
+
+100
+87
+79
+
+75
+
+70
+
+70
+
+65
+
+60
+
+50
+
+0
+
+30
+
+25
+
+25
+
+15
+
+Pages
+
+Numbers Keynote
+Relaunch
+
+Resize
+
+Pages
+
+Numbers Keynote
+French UI
+
+Figure 2. Stability of the forest for 20 sampled core leaves per app,
+measured on each crawl before its ﬁnal rule update. (a) Identiﬁers
+are unchanged after a relaunch or a window resize and mostly
+unchanged under a French UI. (b) Only 60–75% of stored routes
+reach their leaf when replayed from a fresh start in the leaf’s own
+context.
+
+91% and 93% before the rules. The excluded controls are
+mostly inspectors of objects that gallery probes inserted,
+colour swatches and table reference tabs, which no task
+needs; but some coverage gaps do matter. Keynote’s forest has the font pop-ups without their lists, no transition
+list and no slide-size pop-up, because the crawler observed
+but never probed them; tasks needing them fall back to the
+GUI.
+
+ones survive; name-based ones do not). Routes are another matter: replaying sampled core leaves from a fresh
+start reaches only 60%–75% of them, and 15%–30% in
+French. The failures are not identiﬁer drift. Differential
+capture credits a click with everything that appears after
+it, including side effects of earlier probes and of edits the
+probe made, so some routes go through controls that appear
+only in the state the crawler happened to be in (“Drop Cap
+Preset → 3 lines → Page 1”). The crawl stores the right
+control on the wrong route. DMI’s executor masks part of
+this at run time, because the agent usually starts close to the
+target and the executor searches backwards from the screen,
+but a route validator at build time is needed (Section 7).
+
+Stability (Figure 2). We measured stability on the same
+crawls before the last rule update (the inserter rule and
+serialization changes were applied afterwards without recrawling), so the replay rates describe the crawl, not exactly the ﬁnal forests. Identiﬁers are fully stable across
+a relaunch and a window resize, and 70%–87% survive a
+switch to a French interface (the AXIdentifier-based
+5
+
+MacDMI: Declarative Model Interfaces on macOS
+
+runs and Luna in 11/36, 20 of their 31 searches looked for
+the font-size control, which the instructions name only by
+its value (“at 28 pt”).
+
+6.2. RQ2: efﬁciency
+Success is at the ceiling. Terra solved 240/240 runs and
+Luna 233/240 (Table 2). Unlike on Ofﬁce, where DMI’s
+GUI-only baseline solved under half the tasks, success here
+cannot separate the interfaces; the comparison rests on effort.
+
+Time and cost. The forest adds 17–24K tokens to every
+S2 and S3 call; prompt caching absorbs much of it (75%
+of S3’s prompt tokens are cached, against 33% in S1), but
+latency per call still rises (Terra 4.8 s in S1, 6.7 s in S3). On
+multi-surface tasks fewer calls win: Terra’s time per successful run changes by −23% in S3 and −30% in S4, and
+its cost by −28% and −30%. Luna’s time barely changes
+(+1%, −5%), because its per-call latency rises almost as
+much as its calls fall. On single-surface tasks the forest is
+pure overhead: Terra’s cost per run changes by +28% in
+S3 and +10% in S4, so retrieval removes most of the premium.
+
+The gain follows navigation depth (Figure 3a). On multisurface tasks, S3 cuts Terra’s normalized core steps from
+7.19 to 2.94 (−59%, 95% CI −72% to −38%; fewer on
+16/18 tasks) and Luna’s from 6.38 to 4.38 (−31%, CI
+−50% to −10%). Total LLM calls per successful Terra run
+fall from 10.19 to 5.94 (−41.7%), close to DMI’s −43.5%
+on Ofﬁce (8.16 to 4.61). On single-surface tasks the change
+is small and its interval includes zero for both models (Terra
+−9%, CI −33% to +15%; Luna −9%, CI −39% to +16%).
+When the target is already on screen, the GUI agent needs
+one click and a declaration saves nothing.
+
+One-shot completion is rare. DMI completed over 61%
+of successful Ofﬁce runs in a single AppAgent action
+(four calls). Here, 17% of Terra’s successful multi-surface
+S3 runs did (S4: 8%). Three reasons appear in the
+logs: visit carries values only for text ﬁelds (103 of
+477 declared targets), so toggles and pop-up choices often need a GUI action or a second call; our tasks ask
+for three or four changes; and S4 agents spend a call
+on search_controls. Agents also mix modes freely:
+44% of the actions in multi-surface S3 and S4 runs were
+GUI actions (169 of 255 were clicks).
+
+The gain is navigation knowledge, and where it is missing (Figure 3b). Terra’s Keynote tasks show the mechanism. In S1, Terra averaged 10.58 core steps there: in the
+27-call run of keynote_ms_fade (Appendix C), it set
+opacity, height and rotation in its ﬁrst two AppAgent calls
+and then spent 17 calls (4–20) searching the Document settings, the View menu, the Slide menu, the slide inspector,
+the layout editor and the Document inspector for “show
+slide numbers on all slides”, which lives at Slide → Show
+Slide Numbers on All Slides. With the forest, the same
+task took one visit that declared all four targets (three of
+them with values) and one click. Luna’s Keynote gain is
+the smallest (7.00 to 6.20): on 3/5 of its Keynote tasks, S3
+took as many core steps as S1 or more (Table 5).
+
+6.3. RQ3: failures
+The executor is reliable. In multi-surface S3 and S4 runs,
+agents issued 232 visit calls with 466 executed targets,
+of which 444 (95.3%) were reached, in 2.1 s each over
+2.0 presses on average. All 13 parse errors concerned
+entry_ref_id (almost all a missing chain for a control in a shared subtree); there were 8 NOT_FOUND and
+1 TIMEOUT, and fuzzy matching was never needed. After
+every structured error the agent recovered, by a corrected
+visit or a GUI action; 2 of the 15 runs with an error still
+failed, for an unrelated reason (the opacity ﬁeld below).
+
+The forest alone helps the stronger model. With the forest as knowledge but no declarations (S2), Terra’s multisurface core steps change by −32% (CI −53% to −1%),
+almost entirely on Keynote (fewer calls on only 6/18 tasks,
+so this result is fragile), while Luna’s change by −3% (CI
+−19% to +14%). This is the reverse of DMI’s ablation,
+where the forest did not help GPT-5 (normalized steps 8.58
+vs. 7.94) and helped GPT-5-mini slightly. Here the stronger
+model can turn a map into clicks; the weaker one gains only
+when code walks the map for it. Declarations still add to
+the map for both models (S3 vs. S2).
+
+All seven agent failures are Luna’s: 6 of 288 multisurface runs and 1 of 192 single-surface runs. An LLM
+judge (Luna) labelled each from the logged trajectory; we
+checked the labels against the logs, but no second person
+has conﬁrmed them.
+
+Retrieval keeps most of the gain at a third of the
+prompt. S4 changes Terra’s multi-surface core steps by
+−50% (CI −66% to −25%) against −59% for S3, and
+Luna’s by −38% (CI −51% to −25%), slightly more than
+S3’s −31%; S4 is also the only interface in which Luna
+solved all 36 multi-surface runs. The AppAgent prompt
+shrinks from 31.2K to 10.9K tokens per call (Figure 4); the
+retrieved controls take 0.7K of it. The cost of a partial map
+is search: Terra issued search_controls in 17/36 S4
+
+• Without DMI (S1, S2). Three are policy failures: in
+three numbers_ms_mixed runs (S1 ×2, S2), the
+agent wrote “keep bold enabled” and never applied
+bold, which only one of ﬁve cells had. The fourth is a
+navigation failure: in one pages_ms_body S2 run,
+the agent hit the 30-call cap scrolling the font list.
+• With DMI, mechanism in our declarations. In both
+6
+
+MacDMI: Declarative Model Interfaces on macOS
+
+2
+
+0
+
+Terra
+
+Luna
+
+Terra
+
+S1 GUI-only
+
+Luna
+
+0
+
+Pages
+
+S2 GUI + forest
+
+6.2
+
+2
+
+Numbers
+S3 GUI+DMI
+
+10.6
+
+Keynote
+
+5.4
+
+4
+
+7.0
+
+4
+
+5.3
+
+6
+
+2.7
+2.8
+
+6
+
+5.6
+5.1
+
+8
+
+Luna
+7.8
+
+8
+
+Terra
+
+4.2
+3.8
+
+10
+6.5
+
+10
+
+(b) Multi-surface tasks by app
+
+3.7
+3.2
+3.9
+
+12
+
+2.1
+2.8
+
+Single-surface
+
+4.8
+5.0
+
+Multi-surface
+
+3.5
+4.0
+
+(a) By suite (95% bootstrap CI over tasks)
+
+6.2
+6.0
+
+Core LLM calls per task
+
+12
+
+Pages
+
+Numbers
+
+Keynote
+
+S4 GUI+DMI, retrieved
+
+Figure 3. Normalized core LLM calls per task (calls beyond the three ﬁxed ones). (a) Declaring targets (S3, S4) cuts navigation on
+multi-surface tasks for both models; on single-surface tasks all intervals overlap. Error bars: 95% bootstrap intervals of the mean over
+tasks. (b) On multi-surface tasks the gain is largest on Keynote for Terra and smallest on Keynote for Luna.
+
+Core LLM calls per task
+
+8
+
+Tasks that cross inspector tabs, pop-ups and menus, which
+is where people also get lost, show the Ofﬁce-sized reduction. A deployment could add the map only when the target
+is not on screen, which S4’s retrieval already approximates.
+
+S1 Terra
+
+6
+
+S1 Luna
+S4 Luna
+
+4
+
+S2 Luna
+S2 Terra
+
+S3 Luna
+
+Model strength. The forest as plain knowledge helped
+Terra but not Luna, and declarations helped both. Weak
+models beneﬁt most from moving mechanism into code;
+strong models beneﬁt from the knowledge alone, so the
+split between “map” and “interface” depends on the model,
+not only on the design.
+
+S4 Terra
+S3 Terra
+
+2
+0
+
+Terra
+Luna
+
+5
+
+10
+
+15
+20
+25
+30
+Prompt tokens per AppAgent call (K)
+
+35
+
+What macOS changed. Most of the port was mechanical,
+but three macOS behaviours shaped the design: menu items
+that share selector identiﬁers, inspectors whose content depends on the selection (hence contexts and inserter rules),
+and text ﬁelds that apply values only on commit (hence our
+set_texts failures). Others were operational rather than
+algorithmic: a process without a run loop sees stale frontmost and running-application lists, and Pages opens documents in a page-less Screen View unless a preference is
+changed.
+
+Figure 4. Prompt tokens per AppAgent call against normalized
+core steps, multi-surface tasks. Arrows: replacing the core topology (S3) with a retrieved slice (S4).
+
+keynote_ms_numbers S3 runs, set_texts
+wrote 50% into Keynote’s opacity ﬁeld and read 50%
+back, but the shape stayed fully opaque: the ﬁeld applies a value only when the edit is committed, and our
+declaration veriﬁes the control, not the document. In
+keynote_title_style (S3), select_lines
+returned an empty selection on a slide title and the
+agent formatted nothing.
+
+What we would ﬁx next. (i) Validate every stored route
+by replaying it from a fresh start at build time and keep
+only routes that reproduce, which addresses the 25–40%
+replay misses. (ii) Make declarations verify their effect on
+the document, not on the control. (iii) Let visit declare
+a toggle’s target state (“Bold on”), so checkmarked menu
+items and toggles are set rather than ﬂipped; an earlier task
+was dropped from our suites because visit turned off an
+option that was on by default.
+
+DMI found 81% of its residual failures to be policy-level.
+Our few DMI failures are the opposite: they are mechanism
+failures that our port introduced, and each has a concrete ﬁx
+(commit and verify a document property; fail on an empty
+selection).
+
+Limitations. Success is at the ceiling, so we cannot measure DMI’s effect on success, which was its largest effect
+on Ofﬁce. Each conﬁguration ran twice; the bootstrap
+treats tasks as the unit and does not model run-to-run variance within a task. The tasks are ours, on small synthetic
+documents, and the multi-surface suite was designed to
+
+7. Discussion and limitations
+When does declaring pay off? The beneﬁt scales with
+how much navigation a task hides. Our single-surface tasks,
+like most iWork tasks in existing macOS benchmarks, put
+the target one click away, and there DMI only adds prompt.
+7
+
+MacDMI: Declarative Model Interfaces on macOS
+
+References
+
+need deep navigation, so it measures the regime where DMI
+should help rather than its frequency in real use. One Mac,
+one app version, English (except the stability test) and two
+models from one vendor limit generality. Coverage gaps in
+Keynote’s forest push some steps back to the GUI. The failure labels are judge proposals checked by the authors, not
+independently conﬁrmed. Crawls ran on the evaluation machine with a blocklist instead of an isolated environment.
+
+Apple Inc. AXUIElement.h. Apple Developer Docuhttps://developer.apple.com/
+mentation,
+documentation/applicationservices/
+axuielement_h, 2026.
+Cormack, G. V., Clarke, C. L. A., and Büttcher, S. Reciprocal rank fusion outperforms Condorcet and individual
+rank learning methods. In Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval, pp. 758–759, 2009.
+doi: 10.1145/1571941.1572114.
+
+8. Conclusion
+DMI carries over to macOS. A crawler over the Accessibility API builds navigation forests for Pages, Numbers
+and Keynote in at most 74 minutes each, with 9–12 appspeciﬁc conﬁguration items plus 34 shared rules, and an
+agent that declares its targets needs 41.7% fewer LLM calls
+on tasks that cross surfaces, about what DMI achieved on
+Ofﬁce. The gain follows navigation depth, the map alone
+helps only the stronger model, and a retrieved slice of the
+map keeps most of the gain at a third of the prompt. The
+weak points are in building and verifying, not in the idea:
+routes recorded by differential capture must be validated,
+and declarations must check the document rather than the
+control.
+
+Fu, Y., Fu, B., Wu, Z., Cheng, S., Sun, X., Yang, B., Li, Z.,
+Zhao, Y., Ding, Z., Liu, Z., Wang, S., Qi, B., and Zhou,
+B. MacAgentBench: Benchmarking AI agents on realworld macOS desktop. arXiv preprint arXiv:2606.22557,
+2026.
+Garkot, S., Shamrai, M., Synytsia, I., and Hirna, M. GUIrilla: A scalable framework for automated desktop UI exploration. arXiv preprint arXiv:2510.16051, 2025. 3rd
+DATA-FM Workshop at ICLR 2026.
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin,
+V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t.,
+Rocktäschel, T., Riedel, S., and Kiela, D. Retrievalaugmented generation for knowledge-intensive NLP
+tasks. In Advances in Neural Information Processing
+Systems, volume 33, pp. 9459–9474, 2020.
+
+Impact Statement
+This work aims to make computer-use agents faster and
+more reliable by changing the interface they use rather than
+the model. More capable desktop agents can act with less
+human oversight, so declarations inherit DMI’s conservative design: unknown targets reject the whole call, destructive controls (save, print, quit) are blocklisted, and every
+failure is reported to the agent. Our experiments involved
+no human subjects or personal data; agents edited synthetic
+documents on the authors’ own machine.
+
+Lu, J., Zhang, Z., Yang, F., Zhang, J., Wang, L., Du, C., Lin,
+Q., Rajmohan, S., Zhang, D., and Zhang, Q. AXIS: Efﬁcient human-agent-computer interaction with API-ﬁrst
+LLM-based agents. In Proceedings of the 63rd Annual
+Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 7711–7743, 2025. doi:
+10.18653/v1/2025.acl-long.381.
+
+Author Contributions and Other Statements
+
+Mediar AI. mcp-server-macos-use: An MCP server
+for controlling macOS apps through accessibility.
+https://github.com/mediar-ai/
+mcp-server-macos-use, 2025.
+
+All authors contributed equally to the design, implementation, evaluation and writing. No external funding supported this work, and the authors declare no competing interests. The code, the three navigation forests, both task
+suites with their checkers, and the module that generates
+every number, table and ﬁgure in this paper from the run
+logs (macdmi.eval.report) are in the project repository; the raw logs of the 480 runs (prompts, screenshots,
+replies and actions) are available from the authors. The implementation, analysis and this manuscript were developed
+with the help of an AI coding assistant (Claude Code); the
+authors reviewed and are responsible for all content. The
+models under study (GPT-6.1 Terra and GPT-6 Luna) are
+subjects of the evaluation, and Luna also proposed the failure labels.
+
+Memon, A. M., Banerjee, I., and Nagarajan, A. GUI ripping: Reverse engineering of graphical user interfaces
+for testing. In Proceedings of the 10th Working Conference on Reverse Engineering (WCRE). IEEE, 2003. doi:
+10.1109/WCRE.2003.1287256.
+Model Context Protocol.
+Model context protocol
+speciﬁcation, version 2026-07-28.
+https://
+modelcontextprotocol.io/specification,
+2026.
+Muryn, V., Shamrai, M., Mazepa, S., and Khodysko, Y.
+MacArena: Benchmarking computer use agents on an
+8
+
+MacDMI: Declarative Model Interfaces on macOS
+
+online macOS environment. In 2nd AIWILD Workshop
+at the 43rd International Conference on Machine Learning (ICML), 2026. arXiv:2606.06560.
+
+Zhang, C., Huang, H., Ni, C., Mu, J., Qin, S., He, S.,
+et al. UFO2: The desktop AgentOS. arXiv preprint
+arXiv:2504.14603, 2025.
+
+Patil, S. G., Zhang, T., Wang, X., and Gonzalez, J. E.
+Gorilla: Large language model connected with massive
+APIs. In Advances in Neural Information Processing
+Systems, volume 37, pp. 126544–126565, 2024. doi:
+10.52202/079017-4020.
+Robertson, S. and Zaragoza, H. The probabilistic relevance
+framework: BM25 and beyond. Foundations and Trends
+in Information Retrieval, 3(4):333–389, 2009. doi: 10.
+1561/1500000019.
+Wang, Y., Li, M., and Chen, H. From imperative to declarative: Towards LLM-friendly OS interfaces for boosted
+computer-use agents. In Proceedings of the 21st European Conference on Computer Systems (EuroSys ’26).
+ACM, 2026. doi: 10.1145/3767295.3803576.
+Wen, H., Li, Y., Liu, G., Zhao, S., Yu, T., Li, T. J.-J., Jiang,
+S., Liu, Y., Zhang, Y., and Liu, Y. AutoDroid: LLMpowered task automation in Android. In Proceedings
+of the 30th Annual International Conference on Mobile
+Computing and Networking (MobiCom ’24), pp. 543–
+557. ACM, 2024. doi: 10.1145/3636534.3649379.
+Xie, T., Zhang, D., Chen, J., Li, X., Zhao, S., Cao, R.,
+Hua, T. J., Cheng, Z., Shin, D., Lei, F., Liu, Y., Xu, Y.,
+Zhou, S., Savarese, S., Xiong, C., Zhong, V., and Yu, T.
+OSWorld: Benchmarking multimodal agents for openended tasks in real computer environments. In Advances
+in Neural Information Processing Systems, volume 37,
+2024. doi: 10.52202/079017-1650.
+Yang, J., Zhang, H., Li, F., Zou, X., Li, C., and Gao,
+J. Set-of-mark prompting unleashes extraordinary visual
+grounding in GPT-4V. arXiv preprint arXiv:2310.11441,
+2023.
+Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S.,
+Narasimhan, K., and Press, O. SWE-agent: Agentcomputer interfaces enable automated software engineering. In Advances in Neural Information Processing Systems, volume 37, pp. 50528–50652, 2024. doi: 10.
+52202/079017-1601.
+Yang, P., Ci, H., and Shou, M. Z. macOSWorld: A multilingual interactive benchmark for GUI agents. In Advances
+in Neural Information Processing Systems, volume 38,
+2025. arXiv:2506.04135.
+Zhang, C., Yang, Z., Liu, J., Han, Y., Chen, X., Huang,
+Z., Fu, B., and Yu, G. AppAgent: Multimodal agents
+as smartphone users. arXiv preprint arXiv:2312.13771,
+2023.
+9
+
+MacDMI: Declarative Model Interfaces on macOS
+
+A. Tasks
+Table 4. All 30 task instructions, as given to the agent. Each multi-surface task has three or four sub-checks, each failing on the start
+document.
+Task
+Single-surface
+pages_bold_title
+pages_font_courier
+pages_size_24
+pages_title_style
+numbers_bold_cell
+numbers_currency
+numbers_sort
+numbers_total
+keynote_new_slide
+keynote_dissolve
+keynote_widescreen
+keynote_title_style
+Multi-surface
+numbers_ms_price
+numbers_ms_headcols
+numbers_ms_layout
+numbers_ms_percent
+numbers_ms_units
+numbers_ms_mixed
+pages_ms_title
+pages_ms_body
+pages_ms_note
+pages_ms_all
+pages_ms_heading
+pages_ms_mixed
+keynote_ms_numbers
+keynote_ms_layout
+keynote_ms_textstyle
+keynote_ms_show
+keynote_ms_fade
+keynote_ms_loop
+
+Instruction
+Make the selected text bold.
+Change the font of all the text in the document to Courier New.
+Set the font size of the second paragraph (’Sales grew in every region this quarter.’)
+to 24 pt.
+Make the ﬁrst line, ’Quarterly report’, 20 pt, bold and red.
+Make the text in the selected cell bold.
+Format the prices in column B (cells B2 and B3) as currency.
+Sort the rows of the table by Price, from highest to lowest.
+Add a new row at the bottom of the table with ’Total’ in column A and, in column B,
+a formula that sums the prices above it.
+Add a new slide at the end of the presentation.
+Apply the Dissolve transition to the ﬁrst slide.
+Change the slide size of the presentation to Wide (16:9).
+On the second slide, make the title ’Timeline’ italic and 60 pt.
+Format the selected prices as currency, make them bold, align them to the right, and
+set the font size to 14 pt.
+Make the header row italic at 18 pt and centered, and give the table 2 header columns.
+Change the table to have 2 header rows and 2 header columns, and turn its last row
+into a footer row.
+Show the selected margins as percentages, make them italic, center them, and set the
+font size to 16 pt.
+Format the selected units as numbers, make them bold, align them to the left, and
+wrap the text in the cells.
+Make the selected regions bold at 14 pt with text wrapping on, and turn the table’s
+last row into a footer row.
+Make the selected heading Georgia Bold at 28 pt, and turn on facing pages for the
+document.
+Set the selected paragraphs to Times New Roman Italic at 14 pt.
+Format the selected line as Courier New Bold, 16 pt, and turn on facing pages.
+Change all the text to Avenir Next Medium at 13 pt.
+Make the selected text Futura Medium Italic, 24 pt.
+Make the selected sentence Baskerville SemiBold at 18 pt, and turn on facing pages.
+Show slide numbers on all slides, set the slideshow to loop, and make the selected
+shape 50% opaque.
+Rotate the selected shape to 30◦ , give it a reﬂection, make its text 36 pt, and have the
+presentation play automatically when it is opened.
+Make the text in the selected shape bold and italic at 40 pt, and make the shape 400
+pt wide.
+Set the presentation to play automatically when it is opened, loop, and restart when
+idle, and show slide numbers on all slides.
+Set the selected shape’s opacity to 40%, rotate it to 15◦ , make it 250 pt tall, and show
+slide numbers on all slides.
+Add a reﬂection to the selected shape, make its text italic at 28 pt, and set the
+slideshow to loop and to restart when idle.
+
+10
+
+MacDMI: Declarative Model Interfaces on macOS
+
+B. Per-task results
+Table 5. Mean LLM calls per successful run, by task, model and interface (two runs per cell; a superscript gives successes/runs when
+not all succeeded).
+Terra
+
+Luna
+
+Task
+
+S1
+
+S2
+
+S3
+
+S4
+
+S1
+
+S2
+
+S3
+
+S4
+
+Multi-surface
+numbers_ms_price
+numbers_ms_headcols
+numbers_ms_layout
+numbers_ms_percent
+numbers_ms_units
+numbers_ms_mixed
+pages_ms_title
+pages_ms_body
+pages_ms_note
+pages_ms_all
+pages_ms_heading
+pages_ms_mixed
+keynote_ms_numbers
+keynote_ms_layout
+keynote_ms_textstyle
+keynote_ms_show
+keynote_ms_fade
+keynote_ms_loop
+
+8.0
+7.0
+9.0
+8.0
+8.0
+7.0
+9.5
+8.0
+8.5
+9.5
+10.5
+9.0
+19.5
+7.0
+6.5
+15.5
+27.0
+6.0
+
+8.0
+7.0
+9.0
+8.0
+8.0
+8.0
+9.5
+10.5
+8.5
+9.0
+8.0
+8.5
+6.5
+7.0
+7.5
+6.0
+7.0
+6.0
+
+4.0
+6.0
+4.0
+4.0
+6.0
+6.5
+7.0
+5.0
+7.0
+6.0
+5.5
+8.5
+6.0
+6.0
+7.5
+5.0
+5.5
+7.5
+
+5.0
+6.5
+4.0
+6.0
+6.5
+7.0
+8.0
+6.0
+6.0
+6.0
+5.5
+10.5
+7.0
+8.0
+7.0
+5.0
+6.0
+8.5
+
+8.0
+8.0
+9.0
+8.0
+10.0
+–0/2
+9.5
+11.0
+8.5
+10.0
+7.5
+10.5
+7.5
+13.0
+8.5
+9.0
+12.5
+7.0
+
+8.0
+7.5
+9.0
+8.0
+8.0
+12.01/2
+10.0
+11.01/2
+9.0
+11.5
+10.5
+13.0
+8.0
+7.5
+9.0
+6.5
+9.0
+9.5
+
+5.0
+9.5
+4.0
+5.5
+4.5
+7.5
+7.5
+5.0
+6.5
+7.5
+6.0
+11.0
+–0/2
+13.0
+9.5
+6.0
+6.5
+11.0
+
+5.0
+7.5
+4.0
+5.0
+7.5
+7.0
+6.0
+5.0
+6.5
+7.0
+5.0
+11.0
+6.5
+10.5
+7.0
+6.0
+10.0
+8.5
+
+Single-surface
+pages_bold_title
+pages_font_courier
+pages_size_24
+pages_title_style
+numbers_bold_cell
+numbers_currency
+numbers_sort
+numbers_total
+keynote_new_slide
+keynote_dissolve
+keynote_widescreen
+keynote_title_style
+
+4.0
+5.0
+5.5
+11.0
+5.0
+6.0
+10.5
+5.0
+5.0
+6.0
+6.0
+5.0
+
+4.0
+5.0
+5.0
+6.0
+5.0
+6.0
+8.0
+5.0
+5.0
+6.0
+6.0
+5.0
+
+4.0
+5.5
+5.0
+12.0
+5.0
+5.0
+6.0
+5.0
+4.5
+8.0
+5.5
+5.0
+
+4.0
+5.0
+5.0
+10.0
+5.0
+5.0
+10.0
+5.0
+4.5
+6.5
+6.5
+6.0
+
+4.0
+6.0
+11.5
+11.5
+5.0
+6.5
+11.0
+5.0
+5.0
+6.5
+6.0
+7.0
+
+4.0
+6.0
+12.5
+9.0
+4.0
+7.0
+10.5
+5.5
+5.0
+7.0
+6.0
+5.0
+
+4.0
+6.0
+4.5
+14.0
+5.0
+8.0
+11.0
+5.0
+4.0
+7.0
+6.0
+6.01/2
+
+4.0
+5.0
+5.0
+12.5
+4.5
+6.5
+9.0
+5.0
+4.0
+6.0
+6.0
+5.0
+
+11
+
+MacDMI: Declarative Model Interfaces on macOS
+
+C. Example trajectory
+Task keynote_ms_fade with Terra, ﬁrst repetition. Letters are the screenshot labels of the current step; in S3, one
+visit sets opacity, height and rotation (with values) and the slide-number menu item, and a single click ﬁnishes. In S1,
+most of the clicks between the ﬁrst seven actions and the end are the search for the slide-number setting.
+S1 GUI-only: 27 LLM calls
+set_edit_text(AC, {"text": "40%"})
+keyboard_input(, {"keys": "return"})
+click_input(H)
+set_edit_text(Q, {"text": "250"})
+keyboard_input(, {"keys": "return"})
+set_edit_text(AA, {"text": "15"})
+keyboard_input(, {"keys": "return"})
+click_input(AV)
+click_input(AS)
+click_input(AI)
+click_input(A)
+click_input(AH)
+click_input(J)
+click_input(AG)
+click_input(AH)
+click_input(R)
+click_input(O)
+click_input(K)
+click_input(AP)
+keyboard_input(, {"keys": "escape"})
+click_input(AG)
+click_input(AH)
+click_input(J)
+click_input(AG)
+click_input(AP)
+click_input(G)
+click_input(E)
+click_input(AI)
+click_input(G)
+click_input(I)
+S3 GUI+DMI: 5 LLM calls
+visit([{"id": 34, "text": "40%"}, {"id": 2071, "entry_ref_id": [5], "text": "250"}, {"id": 2081, "entry_ref_id":
+,→ [5], "text": "15"}, {"id": 563}])
+click_input(G)
+
+12
+
+

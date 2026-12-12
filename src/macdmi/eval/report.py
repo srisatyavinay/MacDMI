@@ -382,7 +382,7 @@ def fig_steps(D: dict[str, Data], out: Path):
             cis = {s: boot_ci(list(per_task_core(d, mk, s, tasks).values())) for s in SETTINGS}
             groups.append((M, vals, cis))
     _bars(a, groups, 12)
-    _clean(a, "Core LLM calls per task")
+    _clean(a, "Normalized core steps")
     for x, name in ((0.5, "Multi-surface"), (2.5, "Single-surface")):
         a.text(x, 11.3, name, ha="center", va="center", color=INK, fontsize=7.5, style="italic")
     a.axvline(1.5, color=INK2, linewidth=0.6, linestyle=(0, (3, 3)))
@@ -421,7 +421,7 @@ def fig_tokens(D: dict[str, Data], out: Path):
     ax.scatter([], [], marker="o", color=INK2, s=20, label="Terra")
     ax.scatter([], [], marker="s", color=INK2, s=20, label="Luna")
     ax.legend(frameon=False, loc="lower right", fontsize=6.5)
-    _clean(ax, "Core LLM calls per task")
+    _clean(ax, "Normalized core steps")
     ax.xaxis.grid(True, color=GRID, linewidth=0.6)
     ax.set_xlabel("Prompt tokens per AppAgent call (K)", color=INK2)
     ax.set_xlim(5, 36)
@@ -436,7 +436,7 @@ def fig_stability(out: Path):
     rs = {(r["app"], r["condition"]): r for r in stability()}
     fig, axes = plt.subplots(1, 2, figsize=(3.25, 1.85), sharey=True)
     for ax, (title, f) in zip(axes, [("(a) Control IDs unchanged", lambda r: r["ids_unchanged"]),
-                                     ("(b) Routes replayed", lambda r: r["replay_ok"] / r["replay_n"])]):
+                                     ("(b) Click paths replayed", lambda r: r["replay_ok"] / r["replay_n"])]):
         w = 0.27
         for j, app in enumerate(APPS):
             vals = [100 * f(rs[(app, cond)]) for cond in STAB]
