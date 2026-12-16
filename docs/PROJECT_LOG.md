@@ -1509,6 +1509,48 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
   - [ ] To drop the per-run data later: delete `results/final/{simple,complex}/runs/` and `scripts/walkthrough.py`, and remove the walkthrough command and the `runs/<run_id>/` row from the README.
   - [ ] Remove the worktree when done: `git worktree remove <scratchpad>/submission` (the branch stays).
 
+### 2026-12-12 · `submission_2` @ `cbb1dd84` (orphan) · Trimmed submission branch without per-run folders (Claude Code for Sri Satya Vinay Venneti)
+- What: second orphan branch, same tree as `submission` minus `results/final/{simple,complex}/runs/` (screenshots, prompts, replies) and `scripts/walkthrough.py`: 180 files, results 18 MB. README: walkthrough command and the `runs/<run_id>/` row removed; a note says the runner writes per-run folders but they are left out for size. Built in a separate worktree in the session scratchpad. `diag/` (7 full-screen PNGs from failed resets) is still included.
+- Pushes: `git push -u origin submission` (about 230 MB) started first, `git push -u origin submission_2` started while it was still running; both requested by the user. Results are recorded in the next entry.
+- Verified: `pytest` 50 passed, 15 deselected; `analysis final/{complex,simple}` reports and F1–F3 identical to the committed copies; `eval.report` numbers and tables identical (figure PDFs differ only in CreationDate); `poster_figures.py` and `--crawl-only` reproduce the committed files.
+- Open:
+  - [ ] Which of `submission` / `submission_2` is the one to submit; delete the other on origin afterwards if wanted.
+
+### 2026-12-12 · origin · Both submission branches pushed (Claude Code for Sri Satya Vinay Venneti)
+- What: `git push -u origin submission` and `git push -u origin submission_2` both succeeded (exit 0). `git ls-remote` shows `submission` at `18b59794` and `submission_2` at `cbb1dd84`; both track their origin branches.
+- Open:
+  - [ ] Pick the branch to submit; make it the default branch on GitHub (or put it on `main`), since the paper links the repo root.
+  - [ ] Remove the two scratchpad worktrees when done (`git worktree remove`); the branches stay.
+
+### 2026-12-15 · `submission_2` @ `01ae57e6`, local `main` @ `af9eb307` · README rewrite, report link to the renamed repo, merge into main (Claude Code for Sri Satya Vinay Venneti)
+- What:
+  - The GitHub repository was renamed `srisatyavinay/cse585_project` → `srisatyavinay/MacDMI` (now **public**; all branches intact). `origin` now points to `https://github.com/srisatyavinay/MacDMI.git` (shared git config, so every worktree uses it).
+  - `paper/report/macdmi.tex` replaced with the user's latest version (identical to this checkout's uncommitted copy), with both repository links (contribution footnote, Metrics paragraph) changed to `https://github.com/srisatyavinay/MacDMI`. The same two-link edit was made to this checkout's uncommitted `paper/report/macdmi.tex`, so the two copies are byte-identical. `macdmi.pdf` rebuilt with tectonic.
+  - `README.md` rewritten from the user's README guide: title and one-line description, 3 badges, poster chart `steps_by_depth.png` as the hero figure, why it matters with headline numbers, contents, features, how it works (Mermaid diagram + S1–S4 table), tech stack, getting started (prerequisites, install, `.env.example`, macOS permissions), usage (offline analysis command with real output, MCP server, more commands, reproducing the final round), results table, logged-data guide, project structure, running tests, known issues and next steps, key challenges, team and acknowledgments, contributing, license. Every number taken from `paper/report/generated/numbers.tex` or `docs/RESULTS.md`.
+  - Committed on `submission_2` (`01ae57e6`) and pushed. Merged into `main` locally with `--allow-unrelated-histories` (`af9eb307`; README add/add conflict resolved to the new README; tree identical to `submission_2`; `5680d21` kept as first parent, so a fast-forward for origin).
+- Verified: fresh clone of `submission_2` in the scratchpad → `pip install -e ".[dev]"` OK, `pytest` 50 passed / 15 deselected, `analysis final/complex` report.md identical to the committed one. PDF: 12 pages, no overfull boxes or undefined references, main text ends on page 8, both links show `github.com/srisatyavinay/MacDMI`.
+- **Not done: `git push origin main` was rejected** ("protected branch hook declined"). `main`'s protection has `lock_branch: true` (read-only), a required pull request with 1 approving review, and `enforce_admins: true`. Branch protection was left unchanged.
+- Open:
+  - [x] User: unlock `main` (Settings → Branches → main: turn off "Lock branch"; and the required review, or "Do not allow bypassing", since the owner cannot approve their own PR), then `git push origin main` from the `submission_2` worktree; local `main` is at `af9eb307`. Answer (2026-12-15): the user deleted the protection rules; see the next entry.
+  - [ ] License for the repo (OS_DIFFERENCES decision 1 still open). README says no license yet, all rights reserved. Upstream DMI is MIT (Microsoft).
+  - [ ] Overleaf copy of `macdmi.tex`: change the two repository links to the new URL.
+  - [ ] Other branches (`feature/macdmi-full` docs, `submission`) still mention `cse585_project`; GitHub redirects the old URL.
+
+
+### 2026-12-15 · origin `main` @ `af9eb307` · MacDMI merged into main on GitHub (Claude Code for Sri Satya Vinay Venneti)
+- What: the user deleted `main`'s branch protection (the API now answers "Branch not protected"). `git push origin main` fast-forwarded `5680d218..af9eb307`.
+- Verified: `git ls-remote origin main` = `af9eb307`; GitHub serves the new README (19,651 bytes, same as the local file) and `paper/report/macdmi.pdf` (212,524 bytes) on `main`.
+- Open:
+  - [ ] Branch protection on `main` is now off; re-add it later if wanted.
+
+
+### 2026-12-15 · `main` @ `13a3e01e`, `submission_2` @ `2a0b7c95`, `feature/macdmi-full` · README points to the full results; latest report on this branch (Claude Code for Sri Satya Vinay Venneti)
+- What:
+  - README (on `main` and `submission_2`): the top links line and the "Logged data" section now point to `feature/macdmi-full` for the full evaluation results: the per-run folders of all 480 final runs (`results/final/{simple,complex}/runs/`, 192 + 288 folders, about 210 MB), the earlier sweeps (pilots, smokes, `main1`, `complex1`, `numbers_ms1/2`) with their reports, and the development history and project log; with a single-branch clone command.
+  - The commit landed directly on `main` (`13a3e01e`), because the `submission_2` worktree had been switched to `main` (reflog: "checkout: moving from submission_2 to main", not run by Claude Code); pushed. Cherry-picked onto `submission_2` (`2a0b7c95`, tree identical to `main`) in a temporary worktree and pushed. The scratchpad worktree stays on `main`.
+  - This branch: committed the latest `paper/report/macdmi.tex` (the user's version with the two `MacDMI` links) and the rebuilt `macdmi.pdf` (copied from `main`; every other `paper/report` file was already identical to `main`'s), together with this log.
+- Verified: `git ls-remote` shows `main` at `13a3e01e` and `submission_2` at `2a0b7c95`; `git ls-tree` on `origin/feature/macdmi-full` lists 192 simple and 288 complex run folders.
+
 
 ## Decisions
 
@@ -1579,6 +1621,11 @@ Sri Satya Vinay Venneti asked to do everything without further questions, loggin
 | 2026-12-12 | All four authors are corresponding authors, with the umich emails from the proposal | Sri Satya Vinay Venneti |
 | 2026-12-12 | Submission branch: orphan (no history) with code, setup README, final results (including per-run folders), stability data, report and poster; no AI tooling files, project log, video, talk script or non-final results | Sri Satya Vinay Venneti |
 | 2026-12-12 | Confirmed: `paper/report/pipeline/`, `paper/poster/talk_script.*`, `paper/poster/build_poster.py` and `template.pptx` stay out of the submission branch (checked: none of them is in `submission`) | Sri Satya Vinay Venneti |
+| 2026-12-12 | Also publish `submission_2`: the submission tree without per-run folders (18 MB of results), as an orphan branch | Sri Satya Vinay Venneti |
+| 2026-12-15 | `main` should hold `submission_2` (merge it); README rewritten following the user's README guide | Sri Satya Vinay Venneti |
+| 2026-12-15 | Repository renamed to `srisatyavinay/MacDMI`; update `origin` and the links in the report `.tex` and PDF; the user's latest `macdmi.tex` goes into `main` with its compiled PDF | Sri Satya Vinay Venneti |
+| 2026-12-15 | Branch protection on `main` removed (by the user) so the merge could be pushed | Sri Satya Vinay Venneti |
+| 2026-12-15 | README on `main` points to `feature/macdmi-full` for the full evaluation results; the latest report (tex + PDF) also goes on `feature/macdmi-full` | Sri Satya Vinay Venneti |
 
 ---
 
