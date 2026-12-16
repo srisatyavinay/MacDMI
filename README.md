@@ -21,7 +21,8 @@ surfaces, it cut GPT-6.1 Terra's LLM calls per task by **41.7%** and its cost pe
 tested solved nearly every task.
 
 📄 [Project report (PDF)](paper/report/macdmi.pdf) · 🖼️ [Poster (PDF)](paper/poster/macdmi_poster_final.pdf) ·
-📊 [Results summary](docs/RESULTS.md)
+📊 [Results summary](docs/RESULTS.md) ·
+🗂️ [Full evaluation results (`feature/macdmi-full` branch)](https://github.com/srisatyavinay/MacDMI/tree/feature/macdmi-full)
 
 ## Contents
 
@@ -240,8 +241,18 @@ Rebuild every table and figure from the logs:
 ### Logged data
 
 `results/final/{simple,complex}/` holds the final round's logs, joined by `run_id`. The runner also writes per-run
-folders (`runs/<run_id>/`, with every prompt, reply and screenshot). They are left out of this repository for size,
-and no table or figure needs them.
+folders (`runs/<run_id>/`, with every prompt, reply and screenshot). They are left out of `main` for size, and no
+table or figure needs them.
+
+> **Full evaluation results:** the [`feature/macdmi-full`](https://github.com/srisatyavinay/MacDMI/tree/feature/macdmi-full)
+> branch has everything left out of `main`:
+> - the per-run folders of all 480 final runs (`results/final/{simple,complex}/runs/`: every prompt, reply and
+>   screenshot, about 210 MB);
+> - the earlier development sweeps (pilots, smoke tests, `main1`, `complex1`, `numbers_ms1/2`) with their reports;
+> - the full development history and project log.
+>
+> It is the development branch, so its layout and README differ from `main`'s. To get only that branch:
+> `git clone --branch feature/macdmi-full --single-branch https://github.com/srisatyavinay/MacDMI.git`
 
 | File | Contents |
 |---|---|
